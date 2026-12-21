@@ -1,0 +1,760 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 9, Day 1 Board Notes : Section 7.5 (Solving Rational Equations)
+%  and Section 8.1 (Radical Functions).
+%
+%  THIS FILE IS BUILT FOR A 60-MINUTE WORKING PERIOD.
+%  The rest of the class meeting goes to the one W8_D2 example that was
+%  not reached (see "Before the clock starts" in the front matter).
+%  TODAY'S CLOCK STARTS AT SEGMENT 1, not at the start of class.
+%  Lesson is written to 56 minutes against a 1:00 hard stop. Core path
+%  is 45. The eleven minutes between core and budget are blue
+%  (optional) material, listed in cut order below. The last four
+%  minutes are margin, not material. If you get some of them back, the
+%  surplus goes into Segment 3 (the extraneous solution) and Segment 9
+%  (simplifying radicals) -- not into the optional problems, which are
+%  already written to be cut first.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  Shipped with \pattertrue (full teaching copy). Flip to \patterfalse
+%  for the document-camera copy; nothing moves on the page.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Sixty minutes, two sections from two different chapters, joined by
+%  one idea each and one thread between them. Section 7.5 is W8_D2's
+%  LCD with an equals sign attached: multiply both sides by the LCD and
+%  the denominators disappear -- which is exactly why every answer must
+%  be checked against the excluded values. Section 8.1 opens Chapter 8:
+%  a rational exponent is a radical (the denominator is the index), and
+%  a radical is simplified by pulling out factors in groups of the
+%  index. The thread: W8_D1's "factors, not terms" rule comes back one
+%  last time -- the product property splits a product under a radical,
+%  never a sum.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "An expression, you simplify:
+%  the LCD rewrites the fractions and the denominator stays. An
+%  equation, you solve: the LCD multiplies both sides and the
+%  denominator is gone -- and because it is gone, every answer gets
+%  checked against the excluded values." Say it in Segment 1, say it
+%  again in Segment 3 when x = 2 gets thrown out, and say it exactly
+%  the same way both times.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- the LCD of rational expressions (W8_D2, 7.4)
+%    -- multiplying by the LCD to clear fractions (W8_D2 complex
+%       fractions, Segment 11) -- if the leftover was Example 16, they
+%       saw it fifteen minutes ago
+%    -- factoring trinomials with a != 1 (W6_D1) -- Example 18 needs it
+%    -- exponent rules, in particular (x^a)^b = x^{ab} -- 8.1 leans on it
+%    -- perfect squares to 15^2 and perfect cubes to 5^3
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked solution in both decks
+%  was checked. 7.5 is clean. 8.1 HAS ONE REAL MATH ERROR, and it must
+%  be corrected on the projector (Segment 8):
+%    -- 8.1 slide 23 writes sqrt((-5)^2) = -5. It is 5. The slide is
+%       trying to say "25 has two square roots, 5 and -5"; what it
+%       actually says contradicts its own next slide (slide 24, the
+%       principal-root box: the even root of a^n is |a|).
+%  Three smaller things, flagged in green where they come up:
+%    -- 8.1 slide 21's square-root definition omits b >= 0, so as
+%       written it allows sqrt(25) = -5. Same fix as slide 23.
+%    -- The 8.1 deck labels TWO DIFFERENT examples "Example 7"
+%       (evaluating radicals, slides 25-26; simplifying, slides 30-33).
+%    -- Two images have WRONG ALT TEXT (only matters to a student using
+%       a screen reader on the posted deck): 8.1 slide 22 reads b^n as
+%       b^2, and 8.1 slide 19 reads the horizontal line y = 5 as
+%       y = 6.15. The images themselves are correct. Worth one email to
+%       whoever posts decks.
+%  And one gap: the 7.5 deck goes from 3x^2+22x-56=0 straight to the
+%  two roots without factoring (slide 12). The factoring is on the
+%  board in Example 18.
+%
+%  EXAMPLE NUMBERING. *** SET THIS BEFORE YOU COMPILE. *** \lastexE
+%  below is the number W8_D2's LAST example (ex:complex) printed as.
+%  With W8_D2 compiled at \lastexD = 7, that is 16, so today starts at
+%  Example 17. If you changed W8_D2's \lastexD, change \lastexE to
+%  whatever ex:complex printed as and nothing else breaks: every
+%  cross-reference below uses \ref.
+%
+%  New macros versus W8_D2
+%  -----------------------
+%      \excluded{..}  typesets the boxed "Excluded: x != .." line that
+%                     opens every rational equation (Segments 2--5).
+%      \reject{..}    an answer thrown out as extraneous: X-cancelled,
+%                     like \nope, but it is CORRECT work, not an error.
+%  RETAINED: everything from W8_D2 -- \formone, \divout, \nope, \rem,
+%  \un, \co, \fnbox, \soap, \attempt, excont. polynom stays loaded so the
+%  preamble is identical to W8_D2; it is not used today. pgfplots IS
+%  used today, once (the butterfly sketch in Example 22).
+%  REMOVED versus W8_D2: nothing.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}              % <-- Times text + math, single package.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{polynom}               % retained from W8_D1; unused today
+\usepackage{pgfplots}              % used once: Example 22 sketch
+\pgfplotsset{compat=1.16}
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W9\_D1}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 7.5, 8.1}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+% *** SET ME: the number W8_D2's last example (ex:complex) printed as.
+% With W8_D2 compiled at \lastexD = 7, that is 16.
+\newcommand{\lastexE}{16}
+\setcounter{exnum}{\lastexE}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2 -- 3.5 --------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ retained from 7.1 / 7.2 ---------------------
+% Dividing out a common factor: single slash, NOT the X of \nope.
+\newcommand{\divout}[1]{\cancel{#1}}
+% Boxed remainder in synthetic division.
+\newcommand{\rem}[1]{\boxed{#1}}
+
+%------------------------ retained from 7.3 / 7.4 ---------------------
+% The "form of 1" that moves a fraction onto the LCD.
+\newcommand{\formone}[1]{\dfrac{#1}{#1}}
+
+%------------------------ new for 7.5 ---------------------------------
+% The excluded-values line that opens every rational equation.
+\newcommand{\excluded}[1]{\fbox{\textbf{Excluded:}~$#1$}}
+% An extraneous answer, thrown out. X-cancelled like \nope, but this is
+% CORRECT work: the answer was found honestly and is rejected on purpose.
+\newcommand{\reject}[1]{{\color{\answercolor}\xcancel{#1}\,\textup{\scriptsize(extraneous)}}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 9, Day 1:} Solving Rational Equations; Radical Functions\\[3pt]
+  {\small Section 7.5 -- Solving Rational Equations \quad$\bullet$\quad Section 8.1 -- Radical Functions}\\[3pt]
+  {\small\itshape Working period 60 min, clock starting at Segment 1. \textbf{Lesson budgeted at 56}; the last 4 are margin, not material. Core path is 45. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: leftover, pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Before the clock starts: the W8\_D2 leftover}
+\small
+The class meeting is longer than this file. The time before Segment 1
+belongs to the \textbf{one W8\_D2 example you did not reach}. Teach it from
+W8\_D2's page, exactly as written there --- wrong version first, test
+value last --- and \textbf{do not shorten its check to make up time}; the
+check is the part students skip on their own.\\[4pt]
+\textbf{Then start today's clock at 0:00 on Segment 1.} Every time on this
+page is measured from there. If the leftover runs long, you do not have
+60 minutes; you have 60 minus the overrun, and the cut list below absorbs
+up to 11.\\[4pt]
+\textbf{Assignment carry-over.} Whatever the leftover was, it is assigned
+\emph{with} today's material --- add it to whichever stopping point below
+you reach. If the leftover was a complex fraction
+(Example~\lastexE), say so in the opening line: Segment 1 is the same move.
+\end{defbox}
+
+\begin{defbox}{Pacing plan --- four clock checks (from the start of Segment 1)}
+\small
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:08} & Starting Segment 3, the extraneous solution. \textbf{You are in Section 7.5.}\\
+\textbf{B \; 0:19} & Starting Segment 5, shared work. \quad(0:15 if Segment 4 was cut.)\\
+\textbf{C \; 0:28} & Starting Segment 6. \textbf{You are in Section 8.1.}\\
+\textbf{D \; 0:53} & Close.\\
+\textbf{E \; 1:00} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint C is the one that matters, and 0:31 is a hard floor.}
+Section 8.1 opens a new chapter: it is new notation (index, radicand,
+rational exponents) and the one skill every later 8.x section is built
+on --- simplifying a radical. It cannot be read off the slides, because
+the slides divide exponents by the index without ever saying why. If it is
+0:31 and you are still in Section 7.5, \textbf{finish the equation on the
+board, state the answer, skip the check and the \emph{You try}, and start
+Segment 6 anyway.} The work problem's check is one line of arithmetic they
+can do at home; radical notation is not.\\[3pt]
+\textbf{The early decision is at 0:15, not at a checkpoint.} Segment 4
+(Example~\ref{ex:ratc2}) is the hard call. \textbf{If Segment 3 is
+finished by 0:15, do Segment 4. If it is 0:16 or later, skip it} and say
+so. Do not decide by how the room feels.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are six.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are six today; one of them
+(Segment 8) is the slide deck's own error.\\[2pt]
+\textbf{\fbox{Excluded:}} $=$ the first line of every rational equation.
+Write it \emph{before} you multiply by anything.\\[2pt]
+\textbf{\reject{$x=2$}} $=$ an \emph{extraneous} answer, always labeled --- correct
+algebra, rejected on purpose. Different from a crossed-out error, and say
+so the first time (Segment 3): ``this X means \emph{found and thrown out},
+not \emph{wrong}.''
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 60-minute day}
+Two sections at the book's pace is about seventy-five minutes: 7.5 checks
+every answer with a decimal table, and 8.1 has a calculator-driven
+modeling example and eight radicals to evaluate or simplify. Four
+decisions bring it to 56.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Excluded values replace decimal checks.} The slides check
+        Example~\ref{ex:ratc} by typing both sides into a calculator table.
+        On the board, $x=2$ is rejected in one second because it is on the
+        \fbox{Excluded:} line you wrote first. The exact-fraction checks that
+        remain are short ($\tfrac58=\tfrac58$, $-\tfrac1{11}=-\tfrac1{11}$).
+  \item \textbf{The butterfly model is taught as function evaluation,
+        not as a calculator lesson.} Parts (a)--(b) are a scatterplot and a
+        graph; point at the slide and say one sentence. Parts (c)--(d) are
+        plug-in and domain/range, and they are the board work.
+  \item \textbf{One rule simplifies every radical}: divide each exponent by
+        the index --- the quotient comes out, the remainder stays in. It is
+        7.2's division, on exponents, and it replaces the slides' three-step
+        box in practice.
+  \item \textbf{Segment 4 is the hard call, decided by the clock at 0:15}
+        --- read the cut list before class.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before
+class, and circle \textbf{0:31}. \textbf{Plan the board:} the
+\emph{Rational exponents} box (Segment 6) must survive until Segment 9,
+where ``divide the exponent by the index'' is that box read backwards.
+Put it on a panel you will not need to erase. The \emph{Steps to solve}
+box (Segment 1) can go once the work problem starts.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:simp}(d)}, the fifth root} (2 min) --- (a)--(c) already teach exponent $\div$ index; (d) is the same rule with a bigger index.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:butterfly}(e)}, mass from airspeed} (2 min) --- it previews solving radical equations, which is a later section.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:prop}(b)}, the second proportion} (1 min) --- (a) is the whole technique.
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 5}} (2 min) --- cuttable standing at the board.
+  \item \textcolor{optblue}{\textbf{Segment 4}, Example~\ref{ex:ratc2}} (4 min) --- \textbf{last in cut order, first on the clock. Read the hard call below.}
+\end{enumerate}
+That is 11 minutes of slack: 7 in 7.5, 4 in 8.1.\\[4pt]
+\textbf{Never cut Segment 1} (equation versus expression, and the steps box),
+\textbf{Example~\ref{ex:prop}(a)}, \textbf{Segment 3 in full} (the
+extraneous solution --- the reason 7.5 exists), \textbf{Example~\ref{ex:work}}
+\emph{including} the added-times error, \textbf{Segment 6 in full}
+(rational exponents), \textbf{Example~\ref{ex:butterfly}(c)--(d)},
+\textbf{Segment 8 in full} (principal roots and the slide correction),
+\textbf{Example~\ref{ex:simp}(a)--(c)} \emph{including} the
+$\sqrt{x^2+25}$ error, and \textbf{the close}.\\[4pt]
+\textbf{The one hard call.} Segment 4 --- Example~\ref{ex:ratc2}, a
+sum of two fractions equal to a fraction over a factored trinomial --- is
+the second repetition of the hardest problem type in 7.5, and it is the
+one where the answer \emph{survives} the check after the room has just
+watched $x=2$ get thrown out. That matters: a student who has seen only
+Example~\ref{ex:ratc} starts to believe ``one answer always gets
+rejected.'' But it falls at 0:15, before you know how 8.1 will go, so the
+rule is mechanical: \textbf{Segment 3 done by 0:15, do it; otherwise skip
+it.} If you skip it, \textbf{say so out loud} and say the sentence anyway:
+``Sometimes nothing gets rejected. The excluded list decides, not a
+pattern.''
+\end{defbox}
+
+\begin{defbox}{Three honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to. \textbf{Add the W8\_D2 leftover to all three.}\\[4pt]
+\textbf{End of Segment 5} \pnote{about 0:28 --- means 7.5 ran long; it happens when the extraneous solution turns into a discussion}\\
+Assign: all of 7.5. \emph{Nothing} from 8.1. Say out loud that you are not
+assigning it.\\[3pt]
+\textbf{End of Segment 8} \pnote{about 0:44 --- the butterfly model ran long, which is normal}\\
+Assign: all of 7.5, and 8.1 rational exponents, the radical model, and
+evaluating roots. \emph{Not} simplifying radicals --- a student who has
+not seen ``exponent $\div$ index'' will try to take $\sqrt{x^3}$ as
+$x^{1.5}$ and stop.\\[3pt]
+\textbf{End of Segment 9} \pnote{about 0:53 --- you had a clean run}\\
+Assign: everything in 7.5 and 8.1.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Four
+specific traps today, and \textbf{all four produce an answer that looks
+finished}. A student who does not write the excluded values keeps $x=2$
+and reports two solutions. A student who adds the work \emph{times} gets
+$54$ hours --- slower together than either painter alone. A student who
+reads $w^{2/3}$ with the index on top writes $\sqrt{w^3}$. A student who
+splits a sum writes $\sqrt{x^2+25}=x+5$. \textbf{None of the four trips an
+alarm.} \textbf{A test value catches three of them}: plug it into the
+original and the answer, as in W8\_D1 and W8\_D2. \textbf{The fourth ---
+the work problem --- is caught by asking whether the answer is
+reasonable}, because the wrong equation checks perfectly against itself.
+Say that difference out loud in Segment 5.
+\end{defbox}
+
+\begin{talkbox}{Board numbers versus slide numbers}
+If you project the Cengage decks, their example numbers will not match the board.
+Board Example~\ref{ex:prop} $=$ 7.5 slide Ex 5(a)--(b);
+Example~\ref{ex:ratc} $=$ Ex 5(c); Example~\ref{ex:ratc2} $=$ Ex 5(d);
+Example~\ref{ex:work} $=$ Ex 6.
+Example~\ref{ex:ratexp} $=$ 8.1 slide Ex 1; Example~\ref{ex:butterfly} $=$ Ex 4;
+Example~\ref{ex:eval} $=$ the \emph{first} ``Ex 7'' (slides 25--26);
+Example~\ref{ex:simp} $=$ the \emph{second} ``Ex 7'' (slides 30--33).
+\textbf{The 8.1 deck uses ``Example 7'' twice.} Say once: ``the slides number
+their own way --- copy the board's numbers.''
+\end{talkbox}
+
+\say{Opening line: ``Last time the LCD rewrote fractions so we could add them, and the denominator stayed. Today there is an equals sign, and that changes everything: multiply both sides by the LCD and the denominators are just \emph{gone}. That is the good news and the danger. Second half of today, Chapter 8 starts --- roots. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 7.5, Solving Rational Equations (28 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Equation versus expression \pnote{never cut}}{3 min}
+
+\begin{defbox}{Steps to solve a rational equation}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Determine the \textbf{excluded values} --- every $x$ that makes a denominator zero. \textbf{Factor the denominators first.}
+  \item Multiply \textbf{both sides} of the equation by the LCD --- \textbf{every term}.
+  \item Solve the remaining equation.
+  \item Check the answer(s): \textbf{reject any answer on the excluded list.}
+\end{enumerate}
+\textbf{An expression you simplify; an equation you solve.} Only an equation lets you clear the denominators.
+\end{defbox}
+
+\say{\textbf{Two notes; the second is the central fact of the day.}\\
+(1) \textbf{The error to write and cross out is clearing the fractions of an \emph{expression}}, which looks exactly like today's move:
+\[ \nope{\frac{2}{x}+\frac{3}{x+1} \;=\; 2(x+1)+3x \;=\; 5x+2} \]
+There is no equals sign in the problem, so there is nothing to multiply ``both sides'' of --- multiplying an expression by $x(x+1)$ changes its value. \textbf{Check with $x=1$}: the original is $2+\frac32=\frac72$; the wrong answer is $7$. (The right answer, by W8\_D2, is $\frac{5x+2}{x(x+1)}$ --- \emph{the denominator stays}.) Expect to see this on homework all week.\\
+(2) \textbf{Say the central sentence now}: ``An expression, you simplify: the LCD rewrites the fractions and the denominator stays. An equation, you solve: the LCD multiplies both sides and the denominator is gone --- and because it is gone, every answer gets checked against the excluded values.'' The second half pays off in Segment 3.}
+
+%---------------------------------------------------------------
+\segment{2. Proportions \pnote{never cut (a); (b) optional}}{5 min}
+
+\begin{example}[Solve. Check the answer in the original equation.]\label{ex:prop}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{12}{x+3}=\dfrac{7}{x-5}$
+  \item $\dfrac{4}{x-4}=\dfrac{3}{x+7}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; \excluded{x\neq-3,\;x\neq5} \quad \textbf{LCD $=(x+3)(x-5)$.}
+\[ (x+3)(x-5)\cdot\frac{12}{x+3} = \frac{7}{x-5}\cdot(x+3)(x-5) \]
+\[ \divout{(x+3)}(x-5)\cdot\frac{12}{\divout{x+3}} = \frac{7}{\divout{x-5}}\cdot(x+3)\divout{(x-5)} \]
+\[ 12(x-5)=7(x+3) \;\Longrightarrow\; 12x-60=7x+21 \;\Longrightarrow\; 5x=81 \;\Longrightarrow\; x=\frac{81}{5} \]
+$\frac{81}{5}$ is not excluded. \textbf{Check:} $x+3=\frac{96}{5}$ and $x-5=\frac{56}{5}$, so
+$\dfrac{12}{96/5}=\dfrac{60}{96}=\dfrac58$ and $\dfrac{7}{56/5}=\dfrac{35}{56}=\dfrac58$. \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; \excluded{x\neq4,\;x\neq-7} \quad Multiply by $(x-4)(x+7)$:
+\[ 4(x+7)=3(x-4) \;\Longrightarrow\; 4x+28=3x-12 \;\Longrightarrow\; x=-40 \]
+\textbf{Check:} $\dfrac{4}{-44}=-\dfrac1{11}$ and $\dfrac{3}{-33}=-\dfrac1{11}$. \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Write the \fbox{Excluded:} line first, every time, even here where nothing gets rejected.} It costs ten seconds and it is the step Segment 3 depends on. Same rule as W8\_D1: read the domain off the original.\\
+(2) \textbf{Students will say ``just cross-multiply.''} Agree --- for \emph{one fraction equals one fraction}, cross-multiplying is exactly what multiplying by the LCD produces: $12(x-5)=7(x+3)$. \textbf{It stops working the moment there are two terms on a side} (Segment 3). The LCD method always works; teach that one.\\
+(3) \textbf{The slides check (a) with decimals} ($0.625=0.625$). The exact check above is just as fast and shows the answer is \emph{exactly} right, not right to three places. Either is fine; do not let ``$x=16.2$'' replace $\frac{81}{5}$ as the answer.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. The extraneous solution \pnote{never cut}}{7 min}
+
+\begin{example}[Solve. Check the answer(s).]\label{ex:ratc}
+\[ \frac{7}{x+5}+\frac{3x}{x-2}=\frac{42}{x^2+3x-10} \]
+\ans{%
+Factor the denominator on the right first: $x^2+3x-10=(x+5)(x-2)$.
+\[ \frac{7}{x+5}+\frac{3x}{x-2}=\frac{42}{(x+5)(x-2)} \qquad \excluded{x\neq-5,\;x\neq2} \]
+\textbf{LCD $=(x+5)(x-2)$.} Multiply \textbf{every term} by it:
+\[ \divout{(x+5)}(x-2)\cdot\frac{7}{\divout{x+5}}+(x+5)\divout{(x-2)}\cdot\frac{3x}{\divout{x-2}}=\frac{42}{\divout{(x+5)(x-2)}}\cdot\divout{(x+5)(x-2)} \]
+\[ 7(x-2)+3x(x+5)=42 \]
+\[ 7x-14+3x^2+15x=42 \;\Longrightarrow\; 3x^2+22x-56=0 \]
+Factor (AC $=-168$; $28$ and $-6$):
+\[ (3x+28)(x-2)=0 \;\Longrightarrow\; x=-\frac{28}{3} \quad\text{or}\quad \reject{x=2} \]
+\textbf{$x=2$ is on the excluded list --- it is extraneous.} \quad The only solution is $x=-\dfrac{28}{3}$.}
+\say{\textbf{Three notes; the first is the reason this segment is never cut.}\\
+(1) \textbf{The error to write and cross out is reporting both answers}:
+\[ \nope{x=-\tfrac{28}{3}\ \text{or}\ x=2} \]
+Both came out of correct algebra, so students trust both. \textbf{Plug $x=2$ into the original}: $\frac{7}{7}+\frac{6}{0}$ --- undefined. Then say the central sentence again, all of it: ``An equation, you solve: the LCD multiplies both sides and the denominator is gone --- and because it is gone, every answer gets checked against the excluded values.'' \textbf{Multiplying by $(x-2)$ is multiplying by zero when $x=2$}, and multiplying both sides by zero makes any equation true. That is where the fake answer comes from.\\
+(2) \textbf{Point at the two kinds of X now}: the crossed-out line above is an \emph{error}; the red \reject{$x=2$} is \emph{correct work} --- found and thrown out on purpose.\\
+(3) \textbf{The slides skip the factoring} --- they go from $3x^2+22x-56=0$ straight to the roots (slide 12). Do the AC step on the board. And note the slides find out $x=2$ is bad by typing it into a calculator table and getting ERROR; \textbf{you already knew from the first line}. That is what the \fbox{Excluded:} line is for. (Cross-multiplying, from Segment 2, has nothing to cross here --- three terms.)}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. When nothing gets rejected \pnote{the hard call --- Segment 3 done by 0:15, do it; otherwise skip}}{4 min}
+
+\begin{example}[Solve. Check the answer(s).]\label{ex:ratc2}
+\[ \frac{2}{x+3}+\frac{7}{x+4}=\frac{4x-11}{x^2+7x+12} \]
+\ans{%
+$x^2+7x+12=(x+3)(x+4)$. \quad \excluded{x\neq-3,\;x\neq-4} \quad \textbf{LCD $=(x+3)(x+4)$.}
+\[ 2(x+4)+7(x+3)=4x-11 \]
+\[ 2x+8+7x+21=4x-11 \;\Longrightarrow\; 9x+29=4x-11 \;\Longrightarrow\; 5x=-40 \;\Longrightarrow\; x=-8 \]
+$-8$ is not excluded. \textbf{Check:} left side $\dfrac{2}{-5}+\dfrac{7}{-4}=-\dfrac{8}{20}-\dfrac{35}{20}=-\dfrac{43}{20}$; \;
+right side $\dfrac{-43}{(-5)(-4)}=-\dfrac{43}{20}$. \checkmark}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The point of this one: the answer survives.} Say it: ``Sometimes nothing gets rejected. The excluded list decides, not a pattern.'' A student who has only seen Example~\ref{ex:ratc} will start throwing out an answer every time.\\
+(2) \textbf{Have the room do the multiplying-through}; you only write the line $2(x+4)+7(x+3)=4x-11$ after someone tells you what each term becomes. If it comes out right, Segment 3 landed.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Shared work \pnote{never cut, the added-times error included; You try optional}}{9 min}
+
+\begin{defbox}{Shared work: rates add, times do not}
+\[ \text{work rate}=\frac{1}{\text{time to do the whole job}} \]
+If person 1 takes $a$ hours alone, person 2 takes $b$ hours alone, and together they take $t$ hours:
+\[ \frac1a+\frac1b=\frac1t \]
+\textbf{Together must be faster than either one alone:} $t$ is less than both $a$ and $b$.
+\end{defbox}
+
+\begin{example}[Tariq can paint a house alone in 30 hours. Natalya can paint it alone in 24 hours. How long will it take them working together?]\label{ex:work}
+\ans{%
+\textbf{Rates.} Tariq paints $\frac1{30}$ of the house per hour; Natalya, $\frac1{24}$; together, $\frac1t$.
+\[ \frac1{30}+\frac1{24}=\frac1t \qquad \excluded{t\neq0} \qquad \textbf{LCD}=120t \]
+\[ \overset{4}{\divout{120}}\,t\cdot\frac{1}{\divout{30}}+\overset{5}{\divout{120}}\,t\cdot\frac{1}{\divout{24}}=\frac{1}{\divout{t}}\cdot120\divout{t} \]
+\[ 4t+5t=120 \;\Longrightarrow\; 9t=120 \;\Longrightarrow\; t=\frac{120}{9}=\frac{40}{3}=13\tfrac13 \]
+\textbf{Reasonable?} $13\frac13<24<30$. \checkmark \quad \textbf{Check:} $\dfrac{4}{120}+\dfrac{5}{120}=\dfrac{9}{120}=\dfrac{3}{40}=\dfrac{1}{40/3}$. \checkmark\\[2pt]
+Working together, they paint the house in $13\frac13$ hours (13 hours 20 minutes).}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is adding the times}:
+\[ \nope{30+24=54\ \text{hours}} \]
+Ask the room: ``Two people, and it takes \emph{longer} than either one alone?'' Then the other common one, averaging: $\frac{30+24}{2}=27$ --- still slower than Natalya alone. \textbf{Times do not add; rates do.} A rate is ``how much of the house per hour,'' and that is what two painters pool.\\
+(2) \textbf{Why the reasonableness check matters more than the plug-in check here}: if you set up $30+24=t$, the answer $t=54$ checks perfectly against your own wrong equation. Plugging in only catches algebra errors; \textbf{it cannot catch a wrong setup}. This is the one problem today where ``does this make sense?'' is the check that matters.\\
+(3) \textbf{The LCD $120t$ includes the $t$.} Students find $120$ and forget the $t$ --- then the right side never clears. $t$ is a denominator like any other, and $t\neq0$ is today's least surprising excluded value.}
+\end{example}
+
+\youtry{One hose fills a pool in 6 hours; a second hose fills it in 3 hours. How long with both? \cuttable\ \ans{$\dfrac16+\dfrac13=\dfrac1t$; \; multiply by $6t$: \; $t+2t=6$, \; $t=2$ hours. Less than 3. \checkmark}}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 8.1, Radical Functions (25 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``New chapter. Chapter 7 was fractions with polynomials in them. Chapter 8 is roots --- and the first thing to know is that a root is just an exponent that happens to be a fraction.''}
+
+\segment{6. Radicals and rational exponents \pnote{never cut}}{5 min}
+
+\begin{defbox}{Radicals and rational exponents}
+\[ \sqrt[n]{x} \qquad n=\text{\textbf{index}},\quad x=\text{\textbf{radicand}} \qquad(\text{square root: } n=2,\ \text{not written}) \]
+\[ x^{1/n}=\sqrt[n]{x} \qquad\qquad x^{m/n}=\sqrt[n]{x^m}=\big(\sqrt[n]{x}\,\big)^m \]
+\textbf{The denominator of the exponent is the index.} \quad If $x$ is negative, $n$ must be odd.
+\end{defbox}
+
+\begin{example}[Rewrite in radical form.]\label{ex:ratexp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^{1/5}$
+  \item $w^{2/3}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The denominator 5 becomes the index: \; $x^{1/5}=\sqrt[5]{x}$.\\[3pt]
+\textbf{(b)} \; Denominator 3 is the index; numerator 2 stays as the power:
+\[ w^{2/3}=\big(w^2\big)^{1/3}=\sqrt[3]{w^2} \qquad\big(\text{also } =(\sqrt[3]{w}\,)^2\big) \]}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Anchor on numbers first, ten seconds:} $25^{1/2}=\sqrt{25}=5$ because $\big(25^{1/2}\big)^2=25^1$ --- the power-of-a-power rule they already trust. $8^{1/3}=\sqrt[3]8=2$. That is the whole reason the notation works.\\
+(2) \textbf{The error to write and cross out is the index from the wrong place}, in (b):
+\[ \nope{w^{2/3}=\sqrt{w^3}} \]
+\textbf{Check with $w=8$}: $8^{2/3}=\big(\sqrt[3]{8}\big)^2=4$, but $\sqrt{8^3}=\sqrt{512}\approx22.6$. ``The root is on the bottom'' --- like a tree.\\
+(3) \textbf{Leave this box up until Segment 9.} Simplifying a radical is this box read backwards: $\sqrt[3]{n^6}=n^{6/3}=n^2$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. A radical model \pnote{never cut (c)--(d); (e) optional}}{6 min}
+
+\begin{example}[Neotropical butterflies. The mean forward airspeed $V$, in meters per second, of a butterfly with body mass $m$ grams is modeled by $V(m)=8.7\sqrt{m}$.]\label{ex:butterfly}
+\begin{enumerate}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em]
+  \item[(a)--(b)] Scatterplot the data and graph the model; describe the fit and the shape. \pnote{from the slides --- say, do not compute}
+  \item[(c)] Estimate the airspeed of a butterfly with mass 0.5 gram.
+  \item[(d)] Give a reasonable domain and range for the model.
+  \item[(e)] Estimate the mass of a butterfly whose airspeed is 5 m/s. \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)--(b)} \; Sketch only:\\[2pt]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=3.6cm,
+  xmin=0,xmax=0.8,ymin=0,ymax=8.5,
+  xlabel={\small $m$ (grams)},ylabel={\small $V$ (m/s)},
+  tick label style={font=\scriptsize},
+  axis lines=left,
+  every axis plot/.append style={color=\answercolor}]
+\addplot[domain=0:0.8,samples=60,thick] {8.7*sqrt(x)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates
+  {(0.1,2.75)(0.13,3.14)(0.16,3.46)(0.21,3.99)(0.25,4.36)(0.3,4.77)(0.4,5.49)(0.63,6.91)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The model passes through the data. Increasing, and \textbf{bending down} --- not linear.\\[3pt]
+\textbf{(c)} \; $V(0.5)=8.7\sqrt{0.5}\approx8.7(0.707)\approx6.15$. \; About 6.15 meters per second.\\[3pt]
+\textbf{(d)} \; Mass must be a small positive number near the data: \textbf{domain $[0.08,\,0.75]$}.
+$V$ is increasing, so the range runs from the left end to the right end:
+\[ V(0.08)=8.7\sqrt{0.08}\approx2.46, \qquad V(0.75)=8.7\sqrt{0.75}\approx7.53 \]
+\textbf{Range $[2.46,\,7.53]$.}}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; Set $V(m)=5$: \; $8.7\sqrt{m}=5 \;\Longrightarrow\; \sqrt{m}=\dfrac{5}{8.7}\approx0.575 \;\Longrightarrow\; m\approx0.575^2\approx0.33$ gram.}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{(a)--(b) are a calculator exercise}; put the slide up and say one sentence: ``the curve goes through the dots, rises, and bends.'' The bend is the shape of every square root function --- fast at first, then slower. Do not spend board time here.\\
+(2) \textbf{(d) is the part with an idea in it.} The domain is a modeling choice, stay near the data, and $[0.08,0.75]$ is one reasonable answer, not \emph{the} answer. The range is \emph{not} a choice: because $V$ only increases, it is the outputs at the two ends of the domain. \textbf{Ask: what about $m=-1$?} A negative mass is meaningless and $\sqrt{-1}$ is not a real number --- the model and the math agree. That sets up Segment 8.\\
+(3) \textbf{If you keep (e):} the slides trace on a calculator. On the board, ``undo the square root by squaring'' is intuitive enough to do now, and it previews solving radical equations later in the chapter. Check: $8.7\sqrt{0.33}\approx4.998$. \checkmark}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{8. Principal roots \pnote{never cut, slide correction included}}{5 min}
+
+\begin{defbox}{Principal root}
+$\sqrt{a}=b$ means $b^2=a$ \textbf{and $b\geq0$}. \quad $\sqrt[n]{a}=b$ means $b^n=a$ (and $b\geq0$ when $n$ is even).
+\[ \sqrt[n]{a^n}=a \ \ \text{if $n$ is odd}, \qquad \sqrt[n]{a^n}=|a| \ \ \text{if $n$ is even} \]
+An \textbf{even} root of a negative number is \textbf{not a real number}. An odd root of a negative number is negative.
+\end{defbox}
+
+\begin{example}[Evaluate without a calculator.]\label{ex:eval}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{36}$ \qquad (b) \; $\sqrt[3]{8}$ \qquad (c) \; $\sqrt[3]{-27}$ \qquad (d) \; $\sqrt[4]{625}$
+\end{enumerate}
+\ans{%
+Rewrite each radicand as a perfect power of the index:
+\[ \textbf{(a)}\ \sqrt{6^2}=6 \qquad \textbf{(b)}\ \sqrt[3]{2^3}=2 \qquad \textbf{(c)}\ \sqrt[3]{(-3)^3}=-3 \qquad \textbf{(d)}\ \sqrt[4]{5^4}=5 \]}
+\say{\textbf{Three notes; the first is a correction to the slides.}\\
+(1) \textbf{8.1 slide 23 is wrong, and it is on the projector.} It writes $\sqrt{(-5)^2}=-5$. Write it on the board and cross it out:
+\[ \nope{\sqrt{(-5)^2}=-5} \qquad\qquad \sqrt{(-5)^2}=\sqrt{25}=5=|-5| \]
+What the slide means is true: \emph{the number 25 has two square roots}, $5$ and $-5$. But \emph{the symbol} $\sqrt{25}$ means only the principal one, $5$. Point at the box: $\sqrt{a^2}=|a|$ --- the slide's own next slide (24) says so. Slide 21's definition has the same gap: it omits $b\geq0$. \textbf{Say ``the board is right, the slide is wrong'' once, plainly}, and move on.\\
+(2) \textbf{(c) is the contrast to point at}: $\sqrt[3]{-27}=-3$ is fine, because $(-3)^3=-27$. But $\sqrt{-36}$ is not a real number --- no real number squares to $-36$. Odd roots of negatives: fine. Even roots of negatives: not real. And $-\sqrt{36}=-6$ is fine --- the minus is outside.\\
+(3) \textbf{(d): factor 625 to find the fourth power.} $625=25\cdot25=5^4$. Anyone who knows their perfect squares can find perfect fourth powers this way.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. Simplifying radicals \pnote{never cut (a)--(c), $\sqrt{x^2+25}$ error included; (d) optional}}{9 min}
+
+\begin{defbox}{Simplifying a radical}
+\textbf{Product property:} \; $\sqrt[n]{a\cdot b}=\sqrt[n]{a}\cdot\sqrt[n]{b}$ \quad --- a \textbf{product}, never a sum.\\[3pt]
+\textbf{Rule:} divide each exponent by the index. \textbf{The quotient comes out; the remainder stays in.}\\[3pt]
+\textbf{Simplified when:} no factor of the radicand is a perfect power of the index; every exponent inside is less than the index. \textit{(No fractions inside, no radicals in a denominator --- later.)}
+\end{defbox}
+
+\needspace{12\baselineskip}
+\begin{example}[Simplify. Assume all variables are nonnegative.]\label{ex:simp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{25x^2}$
+  \item $\sqrt[3]{8m^3n^6}$
+  \item $\sqrt{15x^3y^6}$
+  \item $\sqrt[5]{96a^2b^8c^{10}}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\sqrt{25x^2}=\sqrt{5^2}\cdot\sqrt{x^2}=5^{2/2}x^{2/2}=5x$\\[3pt]
+\textbf{(b)} \; Index 3: look for cubes. \; $\sqrt[3]{2^3m^3n^6}=2^{3/3}m^{3/3}n^{6/3}=2mn^2$\\[3pt]
+\textbf{(c)} \; Index 2. \; $x^3$: $3\div2=1$ remainder 1. \; $y^6$: $6\div2=3$ remainder 0. \; $15=3\cdot5$, no squares.
+\[ \sqrt{15x^3y^6}=\sqrt{x^2y^6}\cdot\sqrt{15x}=xy^3\sqrt{15x} \]}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; Index 5. \; $96=2^5\cdot3$. \; $a^2$: stays in. \; $b^8$: $8\div5=1$ r 3. \; $c^{10}$: $10\div5=2$ r 0.
+\[ \sqrt[5]{96a^2b^8c^{10}}=\sqrt[5]{2^5b^5c^{10}}\cdot\sqrt[5]{3a^2b^3}=2bc^2\sqrt[5]{3a^2b^3} \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is splitting a sum}:
+\[ \nope{\sqrt{x^2+25}=x+5} \]
+\textbf{Check with $x=1$}: $\sqrt{26}\approx5.1$, but $1+5=6$. (Do not pick $x=0$ --- it happens to work, which is how this error survives.) \textbf{The product property splits products, not sums} --- W8\_D1's ``factors, not terms,'' one more time. $\sqrt{x^2+25}$ is already simplified.\\
+(2) \textbf{``Quotient out, remainder in'' is 7.2's division on exponents} --- say so; it makes (c) mechanical. The slides write $x^{2/2}y^{6/2}$, which is the Segment 6 box read backwards: point at it. And in (a), \textbf{``nonnegative'' is why the answer is $5x$ and not $5|x|$} --- Segment 8's box again.\\
+(3) \textbf{In (c), the slide factors 15 as $3\cdot5$ and puts it back}; that is the right habit, because a hidden square ($\sqrt{12x}=2\sqrt{3x}$) only shows up after factoring the number. Ask the room: is $\sqrt{15x}$ done? Yes --- no square divides 15.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Close}{3 min}
+
+\begin{defbox}{Today on one board}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}@{}}
+\toprule
+\textbf{Rational equation} & Excluded values \textbf{first}; multiply both sides by the LCD --- every term; solve; \textbf{reject excluded answers}.\\
+\textbf{Shared work} & Rates add, times do not: $\frac1a+\frac1b=\frac1t$. Together is faster than either alone.\\
+\midrule
+\textbf{Rational exponent} & $x^{m/n}=\sqrt[n]{x^m}$: the denominator is the index.\\
+\textbf{Principal root} & $\sqrt{\phantom{x}}$ means the nonnegative root. Even root of a negative: not real.\\
+\textbf{Simplify} & Exponent $\div$ index: quotient out, remainder in. Products split; \textbf{sums do not}.\\
+\midrule
+\textbf{Check} & A test value in the original and the answer. For a setup: is the answer reasonable?\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+An expression, you simplify and the denominator stays; an equation, you
+solve, the LCD makes the denominator disappear --- and anything that
+disappears has to be checked for, so the excluded values are written
+first and every answer is checked against them. \; A root is an exponent
+that is a fraction, its denominator is the index, and simplifying a
+radical is dividing each exponent by that index. \; Both sections today
+have a forbidden input --- a zero denominator in 7.5, a negative under an
+even root in 8.1 --- and both are found the same way: by reading the
+original, before you do any algebra.
+\end{talkbox}
+
+\say{Say those three while pointing at the summary box. Do not rewrite anything. \textbf{If you are short, say the first and the third and stop} --- the forbidden-input idea is what connects the two chapters, and it is the start of the domain of a radical function next class.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the three cases, and \textbf{the W8\_D2 leftover goes on top of whichever one you reached}. Say it out loud \emph{and} write it on the board. If you cut Segment 4, say that it is assigned anyway: it is practice, not new content.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``Is $\sqrt{9+16}$ equal to $\sqrt9+\sqrt{16}$?'' Let someone say yes, then compute both: $\sqrt{25}=5$ versus $3+4=7$. \textbf{The students who can say why it fails have understood the product property} --- and they will not write $\sqrt{x^2+25}=x+5$ on the homework.}
+
+\say{\textbf{Bridge to next class, ten seconds:} ``Today we simplified one radical at a time. Next, we do arithmetic with them --- adding $\sqrt{x}$'s works exactly like combining like terms, and the product property is how you multiply them.''}
+
+\end{document}

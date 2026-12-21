@@ -1,0 +1,1028 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Board Notes : Section 4.5 (Solving Equations by Factoring -- not
+%  reached last class) and Section 4.6 (Solving Quadratic Equations by
+%  Using the Quadratic Formula; systems involving quadratic functions).
+%
+%  THIS FILE IS BUILT FOR A 75-MINUTE CLASS.
+%  Lesson is written to 69 minutes against a 1:15 hard stop. Core path
+%  is 57. The twelve minutes between core and budget are blue
+%  (optional) material, listed in cut order below. The last six minutes
+%  are margin, not material. If you get some of them back, the surplus
+%  goes into Segment 6 (the quadratic formula, part (b)) and Segment 9
+%  (reading a table) -- not into the optional problems, which are
+%  already written to be cut first.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  Shipped with \pattertrue (full teaching copy). Flip to \patterfalse
+%  for the document-camera copy; nothing moves on the page.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes and two decks of 40 and 42 slides. At slide pace
+%  that is two days. It fits at board pace because the day has ONE NEW
+%  TOOL and ONE NEW QUESTION, and both reduce to things the room already
+%  owns:
+%      the new tool     the quadratic formula = completing the square,
+%                       done once, with letters (last class, Segment 5)
+%      the new question a system = "where are two outputs equal?"
+%                       = set them equal = an equation from today.
+%  4.5 (factoring) is first because it was not reached last class, and
+%  because its central rule -- ZERO ON ONE SIDE FIRST -- is also the
+%  first step of the quadratic formula and of every system. One corner
+%  line serves the whole hour.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "A product is zero only when a
+%  factor is zero -- get zero on one side before you factor; the zeros
+%  are the horizontal intercepts, and a polynomial can change sign only
+%  at a zero. The quadratic formula is completing the square done once,
+%  with letters: it solves every quadratic that is set to zero, its two
+%  answers are twins across x = -b/(2a), and b^2 - 4ac tells you how
+%  many there are. A system asks where two outputs are equal: set them
+%  equal, solve, and find y -- every answer is a point." Say the first
+%  sentence in Segment 2, the second in Segment 7, the third in
+%  Segment 10, and all three, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- Sections 4.1-4.4: vertex form, twins across x = h, range from k,
+%       square root property with +/-, completing the square, "no real
+%       solution" when the height is not in the range
+%    -- factoring trinomials, including the AC method (grouping), and
+%       factoring out a GCF -- from earlier in the term
+%    -- simplifying a square root: sqrt(116) = 2 sqrt(29)
+%    -- linear systems by graphing, substitution, elimination (the 4.6
+%       deck says so on slide 31)
+%    -- interval notation; brackets vs parentheses
+%
+%  THE PUBLISHER SLIDES THIS TIME. The 4.5 deck was audited for
+%  W11_D2 and has no mathematical errors; that audit is not repeated.
+%  Every worked number in the 4.6 deck was recomputed: x = 4, -2
+%  (discriminant 324); t = 9/2, -5/2 (784; table 50, 50); 123.72,
+%  sqrt ~ 11.1229, x ~ 1.018, -2.253; x = 0, -7, -2/5 (table 133, 7.6);
+%  116, x ~ -0.615, -11.385; x = +/- sqrt 14 ~ +/- 3.742; x = 0, -3
+%  (table -12); (4, 2) and (-2, 14) from the graph (the curves are
+%  y = x^2 - 4x + 2 and y = 2x^2 - 6x - 6, which meet exactly there);
+%  (2, 10) and (5, 64) from the table (Y1 = 3x^2 - 3x + 4,
+%  Y2 = 2x^2 + 4x - 6); (-3, -3), (2, 17); 3x^2 + 5x - 3 = 0, sqrt 61,
+%  x ~ 0.468, -2.135, y ~ 9.03, 25.52 -- all right.
+%  ONE thing is not right:
+%    -- 4.6 SLIDE 35, Example 4(c): the second intersection is
+%       estimated at (-0.115, 2.48). The x is fine. The y is impossible:
+%       in the two rows that bracket the crossing (x = -0.12 and
+%       x = -0.11) every output in BOTH columns is between 2.414 and
+%       2.466, so the crossing height is too. 2.48 is above all four.
+%       The table's functions are Y1 = x^2 + 5x + 3, Y2 = -x^2 - 4x + 2;
+%       the exact crossing is x = (-9 + sqrt 73)/4 ~ -0.114, y ~ 2.443.
+%       Board Example 21(c). The first estimate, (-4.38, 0.3), is fine
+%       (exact: -4.386, 0.307).
+%  Two things that are not wrong but are worth knowing:
+%    -- Slide 23 leaves 3(b) as (-12 +/- sqrt 116)/2. It simplifies to
+%       -6 +/- sqrt 29. The board simplifies it.
+%    -- Slide 7 writes sqrt(4a^2) = 2a. Strictly it is 2|a|; the +/-
+%       absorbs the sign. Only if a student asks.
+%  Six things the deck leaves out, flagged in green where they come up:
+%    -- THE DISCRIMINANT GETS ONE SENTENCE (slide 29), negative case
+%       only, and no example. Nothing shows b^2 - 4ac = 0, and nothing
+%       says a perfect-square discriminant means "it would have
+%       factored." Board Example 19.
+%    -- NO TWIN CHECK. The formula is -b/(2a) +/- (a distance): the two
+%       answers are twins across x = -b/(2a). Every pair today checks
+%       that way. Segment 5 box, and every example after.
+%    -- NO DECISION RULE. Slides 18-19 list four methods; Example 3
+%       gives a one-line reason for each choice. Board Segment 8 box.
+%    -- NOTHING SHOWS WHAT GOES WRONG IF THE EQUATION IS NOT SET TO
+%       ZERO before reading a, b, c. Example 1(b) quietly does it right.
+%       That error produces "no real solution" -- an answer that looks
+%       finished. Example 18(b), crossed out.
+%    -- NO SYSTEM WITH FEWER THAN TWO SOLUTIONS. Segment 10 You try
+%       (optional).
+%    -- NOTHING WARNS that a graph of a system tempts students to read
+%       the horizontal intercepts. Example 21(a), crossed out.
+%  Deck example numbers skip: 4.6 shows 1, 3, 4, 5 (4.5 shows 1, 4, 5).
+%  Both decks have an Example 1, an Example 4 and an Example 5. See the
+%  talkbox.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct:
+%    -- 4.6 slide 15: reads "negative(negative 4.2)" in the formula;
+%       the image has -(4.2). b = 4.2 is positive, so -b = -4.2.
+%    -- 4.6 slide 33: Example 4(a) gives the shallower parabola's
+%       horizontal intercepts as about -0.8 and 3.5. They are about 0.6
+%       and 3.4 (2 +/- sqrt 2). The intersections it gives are right.
+%    -- 4.5 slide 22: the two graphs are described in swapped order.
+%    -- 4.5 slide 18: the vertical intercept is read as (0, -15); the
+%       function on slide 20 gives (0, -16).
+%  The first one changes the mathematics.
+%
+%  EXAMPLE NUMBERING. *** SET THIS BEFORE YOU COMPILE. *** \lastexprev
+%  below is the number of the last example TAUGHT last class. It ships
+%  at 14: W11_D2 stopped at the end of its Segment 7 (Example 14, the
+%  graph with horizontal intercepts), so today's examples print as
+%  15-22 and the three 4.5 examples keep the numbers they had in W11_D2.
+%  If last class stopped somewhere else, set it here and change the
+%  literal "Example~14" in Segments 3 and 7 (search "Example~14").
+%  Also set \daylabel (the header) below.
+%
+%  New macros versus W11_D2
+%  ------------------------
+%      \qformula    the quadratic formula, display form.
+%      \disc        b^2 - 4ac.
+%      \calcrow     one row of a calculator table (the given tables in
+%                   Example 21 are part of the QUESTION, so they are
+%                   black and never hidden).
+%  RETAINED: everything from W11_D2, so the preamble compiles the same.
+%  Unused today: \formone, \reject, \divout, \rem, \domainline,
+%  \excluded, \soap, \co, \fnbox, \attempt, \twin, radsketch,
+%  datasketch, excont, excarry, polynom.
+%  REMOVED versus W11_D2: nothing.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}              % <-- Times text + math, single package.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{polynom}               % retained from W8_D1; unused today
+\usepackage{pgfplots}              % USED TODAY: graphs
+\pgfplotsset{compat=1.16}
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space. The
+% graphs inside answers go white too, axes and tick labels included.
+% The graphs and tables that ARE the question (givensketch, Example 21's
+% calculator tables) stay black.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+% *** SET ME: the day label printed in the header.
+\newcommand{\daylabel}{W12\_D1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\daylabel}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 4.5, 4.6}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+% *** SET ME: the number of the last example TAUGHT last class.
+% At 14, today's examples print as 15-22.
+\newcommand{\lastexprev}{14}
+\setcounter{exnum}{\lastexprev}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+% Unused today.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% An example planned for a previous day and taught today. Unused today:
+% the 4.5 examples were never started, so they are numbered normally.
+\newenvironment{excarry}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1} {\small(from previous day).}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2 -- 3.5 --------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ retained from 7.1 -- 8.5 --------------------
+% All unused today; kept so the preamble matches the rest of the term.
+\newcommand{\divout}[1]{\cancel{#1}}
+\newcommand{\rem}[1]{\boxed{#1}}
+\newcommand{\formone}[1]{\dfrac{#1}{#1}}
+\newcommand{\excluded}[1]{\fbox{\textbf{Excluded:}~$#1$}}
+\newcommand{\reject}[1]{{\color{\answercolor}\xcancel{#1}\,\textup{\scriptsize(extraneous)}}}
+\newcommand{\domainline}[1]{\fbox{\textbf{Domain:}~$#1$}}
+\pgfplotsset{radsketch/.style={%
+  width=0.46\linewidth,height=3.9cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor!60!black}}}
+
+%------------------------ retained from 4.2 -- 4.3 --------------------
+% Hand-graph axes through the origin. Everything takes \answercolor, so
+% the whole picture vanishes with \solutionsfalse.  USED TODAY: Ex. 19.
+\pgfplotsset{parsketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny,color=\answercolor},
+  label style={color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  clip=false}}
+% Scatterplot axes along the left and bottom. Unused today.
+\pgfplotsset{datasketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=left,
+  tick label style={font=\tiny,color=\answercolor},
+  label style={font=\scriptsize,color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/1000 sep={}}}}
+% A symmetric pair: (a) <-> (b). Unused today.
+\newcommand{\twin}[2]{(#1)\;\longleftrightarrow\;(#2)}
+
+%------------------------ retained from 4.4 -- 4.5 --------------------
+% A graph that is part of the QUESTION: black, light grid, never hidden.
+% USED TODAY: Examples 16 and 21.
+\pgfplotsset{givensketch/.style={%
+  width=0.46\linewidth,height=5.0cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  grid=major,grid style={gray!30},
+  every axis plot/.append style={color=black},
+  clip=false}}
+% Plus-or-minus square root.
+\newcommand{\pmroot}[1]{\pm\sqrt{#1}}
+
+%------------------------ NEW today -----------------------------------
+% The quadratic formula, display form, and its discriminant.
+\newcommand{\qformula}{x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}}
+\newcommand{\disc}{b^2-4ac}
+% One row of a calculator table that is part of the QUESTION (black).
+\newcommand{\calcrow}[3]{$#1$ & $#2$ & $#3$\\}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries \daylabel:} Factoring, the Quadratic Formula, and Systems with Quadratics\\[3pt]
+  {\small Section 4.5 -- Solving Equations by Factoring \quad$\bullet$\quad Section 4.6 -- Solving Quadratic Equations by Using the Quadratic Formula}\\[3pt]
+  {\small\itshape Class period 75 min, clock starting at the start of class. \textbf{Lesson budgeted at 69}; the last 6 are margin, not material. Core path is 57. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: contingency, pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Before the clock starts: what this file assumes}
+\small
+\textbf{Last class stopped at the end of 4.4} (W11\_D2, end of Segment 7,
+Example~14). So the 4.5 boxes are not on anyone's notes, and the
+``\emph{factor}:'' corner line was never finished. If last class stopped
+earlier, \textbf{do not finish 4.4 here}: assign what is left of it and
+start at Segment 1 anyway; reset \verb|\lastexprev|. If last class
+\emph{did} reach part of 4.5, start at the first segment not done and
+bank the time.\\[4pt]
+\textbf{The warm-up may already be done.} W11\_D2's close offered the
+same question --- $(x-3)^2=25$ two ways --- for a spare ninety seconds.
+If you asked it, Segment 1 is one minute: point at it, say the last
+sentence, move on.\\[4pt]
+\textbf{Factoring is assumed}, including the AC method. Segment 2 uses
+it and does not reteach it. If the room is rusty, the grouping in
+Example~\ref{ex:fact}(a) is written out in full --- do it slowly there
+and nowhere else.\\[4pt]
+\textbf{Calculators are needed today}, unlike last class: the formula with
+decimals (Example~\ref{ex:qf}(c), Example~\ref{ex:sysalg}(b)) and the
+tables in Segment 9. The deck checks every answer with a calculator table
+or graph; \textbf{the board checks with one line of plugging in, or the
+twin check.} Both are fine. Say: ``store the unrounded answer; round once,
+at the end.''\\[4pt]
+\textbf{Bring the printed page under the document camera} for Segment 3
+(Example~\ref{ex:graph16}) and Segment 9 (Example~\ref{ex:systab}). Those
+graphs and tables \emph{are the question}; students must read numbers off
+them.\\[4pt]
+\textbf{Assignment carry-over.} Last class should have assigned 4.4 and
+nothing from 4.5. Everything of 4.5 goes on today's assignment once
+Segment 4 is done.
+\end{defbox}
+
+\begin{defbox}{Pacing plan --- four clock checks (from the start of class)}
+\small
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.78\linewidth}@{}}
+\textbf{A \; 0:03} & Starting Segment 2. \textbf{You are in Section 4.5.}\\
+\textbf{B \; 0:23} & Starting Segment 5, the quadratic formula. \textbf{You are in Section 4.6.} \quad(0:19 if both 4.5 optional items were cut.)\\
+\textbf{C \; 0:51} & Starting Segment 9. \textbf{You are in systems.}\\
+\textbf{D \; 1:06} & Close.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint B is the one that matters, and 0:31 is a hard floor.}
+From the start of Segment 5 the core path to the end of the close is 38
+minutes. If it is 0:31 and you are still in Section 4.5, \textbf{finish
+the part on the board, skip whatever is left of Segment 4, and start
+Segment 5 anyway.} The inequality is one example on the homework; the
+quadratic formula is the tool the rest of the chapter runs on, and the
+deck never shows what happens when you read $a$, $b$, $c$ off an equation
+not set to zero.\\[3pt]
+\textbf{Checkpoint C has a floor too: 0:53.} Core from Segment 9 to the
+end of the close is 16. If it is 0:53 and you are still choosing methods
+in Example~\ref{ex:choose}, \textbf{finish the part on the board and start
+Segment 9}; (d) is Example~\ref{ex:fact}(a)'s lesson again.\\[3pt]
+\textbf{Checkpoint A is the one that slips.} The warm-up is a problem
+that feels like chat. If it is 0:04, stop: the factoring half \emph{is}
+Segment 2.\\[3pt]
+\textbf{The early decision is at 0:23, and it is the hard call.} The
+derivation of the formula (Segment 5, blue) happens \textbf{only if
+Segment 5 starts by 0:23. At 0:24 or later, skip it} and say so. Do not
+decide by how the room feels.\\[3pt]
+\textbf{Three smaller clock decisions:} Example~\ref{ex:graph16}(b) only if
+(a) is done by 0:14; the Segment 4 You try only if Example~\ref{ex:ineq}
+is done by 0:21; Example~\ref{ex:qf}(c) only if (b) is done by 0:34.
+\textbf{The late decision is at 1:04}: the Segment 10 You try happens only
+if Example~\ref{ex:sysalg} is done by then.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board, graphs included.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[2pt]
+\textbf{Black graphs on a grid, and black calculator tables,} are part of the question (Segments 3 and 9). They do not vanish.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are nine; most are two lines.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are eleven today, all on the core
+path. None of them is the deck's; the deck's one wrong line is handled in
+green.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 75-minute day}
+At slide pace this is two days: 40 slides of 4.5 and 42 of 4.6. The 4.6
+deck spends four slides deriving the formula and eight on four ``choose a
+method'' equations. It fits only because the day has \emph{one new tool}
+and \emph{one new question}, and both turn into things the room already
+owns. Six decisions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{4.5 is taught compactly but whole}, as written for last
+        class --- its crossed-out lines are the ones 4.6 needs.
+  \item \textbf{One corner line for the hour: ``zero on one side
+        \emph{first}.''} It is step 1 of factoring, step 1 of the formula,
+        and step 2 of every system. Three of today's eleven crossed-out
+        lines break it.
+  \item \textbf{The formula is read as a center $\pm$ a distance}:
+        $-\tfrac{b}{2a}\pm\tfrac{\sqrt{\disc}}{2a}$. That gives the twin
+        check for free and ties it to last week's $x=h$.
+  \item \textbf{The discriminant gets its own example}
+        (Example~\ref{ex:disc}), all three cases, decided before solving.
+        The deck gives it one sentence.
+  \item \textbf{Systems are not a new technique}: set the outputs equal
+        and it is an equation from today. The only new thing is that the
+        answer is a \emph{point}.
+  \item \textbf{The derivation is the hard call}, decided by the clock at
+        0:23 --- read the cut list before class.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before class,
+and circle \textbf{0:31}. \textbf{Plan the board:} two corner lines. The
+first goes up before Segment 2 and stays all hour: ``\emph{zero on one side
+first} --- before you factor, before you read $a,b,c$.'' The second goes
+up at Segment 9: ``\emph{system}: set the outputs equal; every answer is a
+point.'' The \emph{Zero factor} box (Segment 2) must survive until the end
+of Segment 4. The \emph{Quadratic formula} box (Segment 5) and the
+\emph{Discriminant} box (Segment 7) must survive until the end of
+Segment 10. The \emph{Which method} box (Segment 8) can go after Segment 8.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:graph16}(b)}} (2 min) --- (a) already does the method; (b) only adds a negative $a$.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:qf}(c)}, decimal coefficients} (3 min) --- Example~\ref{ex:sysalg}(b) does the ``store it, round once'' habit later, on the core path.
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 4}, the $\leq$ version} (2 min) --- only if Example~\ref{ex:ineq} is done by 0:21. If cut, say the bracket sentence (Segment 4, note 3).
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 10}, a system with no solution} (2 min) --- only if Example~\ref{ex:sysalg} is done by 1:04. If cut, say: ``a line can meet a parabola twice, once, or never --- the discriminant of the equation you get says which.''
+  \item \textcolor{optblue}{\textbf{Deriving the formula}, Segment 5} (3 min) --- \textbf{the hard call. Read it below.}
+\end{enumerate}
+That is 12 minutes of slack: 4 in 4.5, 8 in 4.6.\\[4pt]
+\textbf{Never cut} the warm-up (unless already done --- see above),
+\textbf{Example~\ref{ex:fact}(a), (b)} \emph{including} the not-set-to-zero
+error, \textbf{Example~\ref{ex:graph16}(a)}, \textbf{Example~\ref{ex:ineq}},
+\textbf{the formula box}, \textbf{Example~\ref{ex:qf}(a), (b)}
+\emph{including} reading $c=5$ off an equation not set to zero,
+\textbf{Example~\ref{ex:disc}}, \textbf{Example~\ref{ex:choose}},
+\textbf{Example~\ref{ex:systab}} \emph{including} reading the intercepts,
+\textbf{Example~\ref{ex:sysalg}}, and \textbf{the close}.\\[4pt]
+\textbf{The one hard call.} The derivation is the only place the room sees
+\emph{why} the formula is true, and it is last class's completing the
+square with letters --- so it costs three minutes, not ten. But the deck
+does it in full (slides 5--7), nothing later today depends on it, and the
+center-$\pm$-distance reading of the formula is in the box either way. So
+the rule is mechanical: \textbf{Segment 5 starts by 0:23, derive it;
+otherwise skip it.} If you skip it, \textbf{say so out loud} and say two
+sentences: ``The formula is what you get when you complete the square on
+$ax^2+bx+c=0$ once, with letters --- slides 5 to 7 do it, and every step is
+Example~12. That's why it has a $\pm$: it ends with the square root
+property.''
+\end{defbox}
+
+\begin{defbox}{Four honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to.\\[4pt]
+\textbf{End of Segment 3} \pnote{about 0:16 --- only if something went badly wrong}\\
+Assign: the 4.5 exercises that solve by factoring and find a function
+from a graph. \emph{Not} the inequalities. \emph{Nothing} from 4.6. Say it
+out loud.\\[3pt]
+\textbf{End of Segment 4} \pnote{about 0:23 --- 4.5 done, 4.6 not started}\\
+Assign: all of 4.5. \emph{Nothing} from 4.6 --- a student who meets the
+formula from the deck never sees what goes wrong when the equation is not
+set to zero.\\[3pt]
+\textbf{End of Segment 8} \pnote{about 0:51 --- every quadratic equation done, systems not}\\
+Assign: all of 4.5, and the 4.6 exercises that solve equations (formula,
+discriminant, choosing a method). \emph{Not} the systems.\\[3pt]
+\textbf{End of Segment 10} \pnote{about 1:06 --- you had a clean run}\\
+Assign: everything in 4.5 and 4.6.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Four specific
+traps today, and \textbf{all four produce an answer that looks finished}.
+A student who factors before setting to zero solves $x(2x-21)=-27$ and
+writes $x=-27$.
+A student who solves an inequality like an equation writes $x>-4$ for
+$(x+4)(x-1)>0$.
+A student who reads $c=5$ off $4t^2-8t+5=50$ gets a negative discriminant
+and writes ``no real solution.''
+A student who solves a system and stops at $x$ writes ``$x=-3$, $x=2$.''
+\textbf{None of the four trips an alarm by itself.} \textbf{Plugging in
+catches the first two}: $x=-27$ does not satisfy the equation; $x=0$ is
+``in'' $x>-4$ and makes the inequality false. \textbf{A sign change catches
+the third}: at $t=0$ the left side is $5$, at $t=5$ it is $65$, so it
+passed $50$ in between --- ``no solution'' cannot be right.
+\textbf{Checking in both equations catches the fourth}: you cannot check
+a point you never found. Say ``check it, every time --- one line'' in the
+close.
+\end{defbox}
+
+\begin{talkbox}{Board numbers versus slide numbers}
+If you project the Cengage decks, their example numbers will not match the
+board. \textbf{Both decks have an Example~1, an Example~4 and an
+Example~5, all different.} Example~\ref{ex:fact} $=$ 4.5 Ex~1 (slides 9--15);
+Example~\ref{ex:graph16} $=$ 4.5 Ex~4 (slides 22--30);
+Example~\ref{ex:ineq} $=$ 4.5 Ex~5 (slides 34--40);
+Example~\ref{ex:qf} $=$ 4.6 Ex~1 (slides 10--16);
+Example~\ref{ex:disc} is \textbf{not in the deck} (slide 29 states it in one sentence);
+Example~\ref{ex:choose} $=$ 4.6 Ex~3 (slides 20--28);
+Example~\ref{ex:systab} $=$ 4.6 Ex~4 (slides 33--35);
+Example~\ref{ex:sysalg} $=$ 4.6 Ex~5 (slides 37--42).
+The 4.6 deck has no Example~2. Say once: ``the slides number their own
+way --- copy the board's numbers.''
+\end{talkbox}
+
+\say{Opening line: ``Last class you solved quadratics in vertex form by undoing the square. Today there are two more ways --- factoring, and a formula that always works --- and then a new kind of question: where do two graphs meet? It all starts with one rule. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 4.5, Solving Equations by Factoring (23 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Warm-up: one equation, two ways \pnote{never cut, unless done last class}}{3 min}
+
+\youtry{Solve $(x-3)^2=25$ two ways: by the square root property, and by multiplying out, moving $25$ over, and factoring.
+\ans{\\[3pt]
+\textbf{Square root:} \; $x-3=\pm5 \;\Rightarrow\; x=8$ \; or \; $x=-2$.\\[2pt]
+\textbf{Factoring:} \; $x^2-6x+9=25 \;\Rightarrow\; x^2-6x-16=0 \;\Rightarrow\; (x-8)(x+2)=0 \;\Rightarrow\; x=8$ \; or \; $x=-2$.}}
+
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is squaring a difference term by term}:
+\[ \nope{(x-3)^2=x^2+9=25\;\Rightarrow\;x=\pm4} \]
+\textbf{Check}: $(4-3)^2=1$, not $25$. ``$(x-3)^2$ is $(x-3)(x-3)$ --- there's a middle term, $-6x$.''\\
+(2) \textbf{Ask: ``Which was faster? Why?''} The answer to want: ``it was already in vertex form.'' \textbf{The form tells you the method.}\\
+(3) \textbf{Then the question that opens 4.5}: ``In the factoring way, why does $(x-8)(x+2)=0$ mean $x$ is $8$ or $-2$? That step needs a rule.'' Write the first corner line now: ``\emph{zero on one side first} --- before you factor, before you read $a,b,c$.'' Say the second half is for later today.}
+
+%---------------------------------------------------------------
+\segment{2. The zero factor property \pnote{never cut}}{7 min}
+
+\begin{defbox}{Zero factor property \quad(4.5 slides 7--8)}
+If $ab=0$, then $a=0$ or $b=0$ (or both). \quad \textbf{Only for zero.}\\[3pt]
+\textbf{Steps:} \; 1. Set the polynomial equal to $0$. \; 2. Factor completely. \; 3. Set each factor $=0$; solve. \; 4. Check.
+\end{defbox}
+
+\begin{example}[Solve by factoring. Check the answers. \pnote{4.5 Example 1, slides 9--15}]\label{ex:fact}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $2x^2+27=21x$ \qquad\qquad (b) \; $x^3+8x^2+15x=0$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $2x^2-21x+27=0$. \; AC: $2\cdot27=54=(-3)(-18)$, and $-3+(-18)=-21$.\\[2pt]
+\hspace*{1em}$2x^2-3x-18x+27=0 \;\Rightarrow\; x(2x-3)-9(2x-3)=0 \;\Rightarrow\; (2x-3)(x-9)=0$\\[2pt]
+\hspace*{1em}$x=\tfrac32$ \; or \; $x=9$. \qquad Check: \; $2\left(\tfrac94\right)+27=31.5=21\left(\tfrac32\right)$ \checkmark \qquad $162+27=189=21(9)$ \checkmark\\[4pt]
+\textbf{(b)} \; GCF first: \; $x(x^2+8x+15)=0 \;\Rightarrow\; x(x+3)(x+5)=0$\\[2pt]
+\hspace*{1em}$x=0$ \; or \; $x=-3$ \; or \; $x=-5$. \qquad Check: \; $-27+72-45=0$ \checkmark \quad $-125+200-75=0$ \checkmark \quad $0=0$ \checkmark}
+\say{\textbf{Four notes; the fourth is the first sentence of the central fact.}\\
+(1) \textbf{The error to write and cross out is factoring before setting to zero}, in (a):
+\[ \nope{x(2x-21)=-27\;\Rightarrow\;x=-27\;\text{or}\;2x-21=-27} \]
+\textbf{Check}: $x=-27$ gives $2(729)+27=1485$ on the left and $-567$ on the right. ``Two numbers can multiply to $-27$ a million ways. They can multiply to zero only one way: one of them is zero.'' Point at the corner line.\\
+(2) \textbf{The error to write and cross out is dividing by $x$}, in (b):
+\[ \nope{\tfrac{x^3+8x^2+15x}{x}=0\;\Rightarrow\;x=-3,\;-5} \]
+\textbf{Check}: plug in $x=0$ --- it works, and it was thrown away. ``Never divide by something that could be zero. Factor it out instead; it becomes an answer.''\\
+(3) \textbf{(b) has three answers.} A cubic can. The number of factors is the number of answers to look for.\\
+(4) \textbf{Say the first sentence of the central fact now}: ``A product is zero only when a factor is zero --- get zero on one side before you factor; the zeros are the horizontal intercepts, and a polynomial can change sign only at a zero.'' The last clause waits for Segment 4.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. A quadratic function from its graph \pnote{never cut (a); (b) optional}}{6 min}
+
+\begin{defbox}{From the graph \quad(4.5 slide 21)}
+Zeros $r$, $s$ $\;\Rightarrow\;$ $f(x)=a(x-r)(x-s)$. \quad One more point gives $a$. \quad Multiply out: $ax^2+bx+c$.
+\end{defbox}
+
+\begin{example}[Find the quadratic function in standard form, $f(x)=ax^2+bx+c$. \pnote{4.5 Example 4, slides 22--30; slides 18--20 are the same method, unnumbered}]\label{ex:graph16}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,
+  xmin=-6,xmax=4.5,ymin=-15,ymax=15,
+  xtick={-5,-4,-3,-2,-1,1,2,3,4},ytick={-15,-10,-5,5,10,15},
+  title={\small (a)}]
+  \addplot[domain=-5.6:4.4,samples=80,thick]{x^2+x-12};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[givensketch,
+  xmin=-6,xmax=14,ymin=-100,ymax=40,
+  xtick={-4,-2,2,4,6,8,10,12},ytick={-100,-80,-60,-40,-20,20,40},
+  title={\small (b) \cuttable}]
+  \addplot[domain=-1.6:10.4,samples=80,thick]{-2*x^2+14*x-20};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ans{%
+\textbf{(a)} \; Zeros $-4$, $3$: \; $f(x)=a(x+4)(x-3)$. \; Point $(1,-10)$: \; $-10=a(5)(-2)=-10a \;\Rightarrow\; a=1$.\\[2pt]
+\hspace*{1em}$f(x)=(x+4)(x-3)=x^2+x-12$. \quad Check: $f(0)=-12$, and the graph crosses the $y$-axis at $-12$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Zeros $2$, $5$: \; $f(x)=a(x-2)(x-5)$. \; Point $(10,-80)$: \; $-80=a(8)(5)=40a \;\Rightarrow\; a=-2$.\\[2pt]
+\hspace*{1em}$f(x)=-2(x^2-7x+10)=-2x^2+14x-20$. \quad Check: $f(0)=-20$ \checkmark; \; $a<0$, opens down \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the factor signs}, in (a):
+\[ \nope{f(x)=a(x-4)(x+3)} \]
+\textbf{Check}: plug in a zero. $(-4-4)(-4+3)=8\neq0$. ``A zero at $-4$ comes from $x+4=0$ --- run the solving backward.'' It is the vertex-form sign rule again: the number in the factor has the opposite sign.\\
+(2) \textbf{Pick the extra point where the graph crosses a grid corner}, and do not use a zero --- a zero gives $0=0$ and no $a$. The deck uses $(1,-10)$ and $(10,-80)$; both are on grid lines. The $y$-intercept is the natural check \emph{afterward}.\\
+(3) \textbf{Point back at Example~14 from last class} (if anyone has it open): zeros $-3$ and $8$, point $(0,36)$: $36=a(3)(-8)=-24a$, so $a=-1.5$ --- the same $a$ as its vertex form. Same parabola, two forms. The axis is halfway between the zeros: for (a), $x=-\tfrac12$. Ten seconds.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Quadratic inequalities \pnote{never cut; You try optional}}{7 min}
+
+\begin{defbox}{Steps to solving a polynomial inequality \quad(4.5 slide 33)}
+1. Zero on the right. \; 2. Factor; find the zeros. \; 3. Zeros on a number line. \; 4. Test one point in each interval in the \textbf{original}. \; 5. Answer $=$ the true intervals.
+\end{defbox}
+
+\begin{example}[Solve $x^2+3x-4>0$. Give the solution on a number line, in interval notation, and in inequality notation. \pnote{4.5 Example 5, slides 34--40}]\label{ex:ineq}
+\ans{%
+$(x+4)(x-1)=0 \;\Rightarrow\; x=-4,\;x=1$. \quad Three intervals:\\[3pt]
+\begin{tabular}{@{}lccc@{}}
+Interval & $(-\infty,-4)$ & $(-4,1)$ & $(1,\infty)$\\
+Test point & $x=-6$ & $x=0$ & $x=5$\\
+$x^2+3x-4$ & $36-18-4=14$ & $-4$ & $25+15-4=36$\\
+$>0$? & true & false & true\\
+\end{tabular}\\[4pt]
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,color=\answercolor]
+  \draw[<->] (-9,0) -- (6,0);
+  \foreach \t in {-8,...,5} \draw (\t,0.12) -- (\t,-0.12) node[below,font=\tiny] {$\t$};
+  \draw[line width=2.2pt,<-] (-9,0) -- (-4.1,0);
+  \draw[line width=2.2pt,->] (1.1,0) -- (6,0);
+  \node[font=\large] at (-4.05,0.02) {)};
+  \node[font=\large] at (1.05,0.02) {(};
+\end{tikzpicture}
+\end{center}
+Interval: \; $(-\infty,-4)$ or $(1,\infty)$ \qquad Inequality: \; $x<-4$ or $x>1$}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is solving it like an equation}:
+\[ \nope{x+4>0\;\text{or}\;x-1>0\;\Rightarrow\;x>-4} \]
+\textbf{Check with a test point}: $x=0$ is in ``$x>-4$,'' and it makes the left side $-4$, which is not $>0$. The zero factor property is about \emph{zero}; it says nothing about ``positive.'' That is why we test.\\
+(2) \textbf{Why testing one point per interval is enough}: say the last clause of the central sentence --- \textbf{a polynomial can change sign only at a zero}. Between $-4$ and $1$ it is all one sign, so one test speaks for the whole interval. Then the picture: $y=x^2+3x-4$ opens up and crosses at $-4$ and $1$ --- \emph{above} the axis outside the zeros, \emph{below} between them. Sketch it in five seconds, over the number line. \textbf{This clause comes back twice in 4.6} --- in Example~\ref{ex:qf}(b) and in reading tables in Segment 9.\\
+(3) \textbf{Parentheses at $-4$ and $1$}: they make the left side $0$, and $0>0$ is false. The deck does only ``$>$'', so it never shows an endpoint included. \textbf{If the You try is cut, say}: ``With $\geq$ or $\leq$, the zeros \emph{are} solutions --- brackets.''\\
+(4) \textbf{The deck writes ``or'' between the intervals} (slide 40). $\cup$ means the same; accept either.}
+\end{example}
+
+\begin{optional}
+\youtry{Solve $x^2+3x-4\leq0$. \ans{Same zeros and tests; now the \emph{false} middle is the answer, and the zeros count ($0\leq0$). \; $[-4,1]$, \; $-4\leq x\leq1$. \; Brackets on the number line.}}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 4.6, The Quadratic Formula and Systems (43 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``Factoring is fast when it works. But most quadratics don't factor nicely, and completing the square every time is slow. So we'll complete the square \emph{once}, on every quadratic at the same time --- with letters --- and keep the answer. That's the quadratic formula.''}
+
+\segment{5. The quadratic formula \pnote{never cut the box; the derivation is the hard call}}{4 min}
+
+\begin{defbox}{The quadratic formula \quad(4.6 slides 8--9)}
+If $ax^2+bx+c=0$ and $a\neq0$, then \quad $\qformula$\\[4pt]
+Read it as a \textbf{center $\pm$ a distance}: \quad $x=-\dfrac{b}{2a}\pm\dfrac{\sqrt{\disc}}{2a}$ \quad --- the two answers are twins across $x=-\dfrac{b}{2a}$.\\[4pt]
+\textbf{Steps:} \; 1. Zero on one side. \; 2. Standard form; read $a$, $b$, $c$ \textbf{with their signs}. \; 3. Substitute, every number in parentheses. \; 4. Simplify: exact, then approximate. \; 5. Check.
+\end{defbox}
+
+\begin{optional}
+\ans{%
+\textbf{Where it comes from} (completing the square, last class's steps, on $ax^2+bx+c=0$):\\[3pt]
+\hspace*{1em}$x^2+\dfrac bax=-\dfrac ca$ \qquad Half of $\dfrac ba$ is $\dfrac{b}{2a}$; squared, $\dfrac{b^2}{4a^2}$; add to both sides:\\[3pt]
+\hspace*{1em}$\left(x+\dfrac{b}{2a}\right)^2=\dfrac{b^2}{4a^2}-\dfrac{4ac}{4a^2}=\dfrac{\disc}{4a^2}
+$\\[3pt]
+\hspace*{1em}$\;\Rightarrow\; x+\dfrac{b}{2a}=\pm\dfrac{\sqrt{\disc}}{2a}
+\;\Rightarrow\; \qformula$}
+\say{\textbf{Only if Segment 5 started by 0:23.} Point at the steps from last class's completing-the-square box, if anyone has them: ``Step 2, divide by $a$. Step 3, half of $b/a$, squared, both sides. Step 5, square root property --- \emph{that's} where the $\pm$ comes from.'' If a student asks why $\sqrt{4a^2}$ is $2a$ and not $2|a|$: the $\pm$ already covers both signs. The deck (slides 5--7) does exactly this; do not slow down.}
+\end{optional}
+
+\say{\textbf{Two notes.}\\
+(1) \textbf{The center $\pm$ distance line is the payoff of last class}: in vertex form the answers were twins across $x=h$. Here they are twins across $x=-\tfrac b{2a}$. So $-\tfrac{b}{2a}$ \emph{is} $h$ --- the axis of symmetry. ``You'll use that again when we graph from standard form.'' Do not write a vertex rule today.\\
+(2) \textbf{Point at the corner line}: step 1 is the same as factoring. ``$c$ is the constant \emph{when the other side is zero}, not whatever constant you see.''}
+
+%---------------------------------------------------------------
+\segment{6. Using the quadratic formula \pnote{never cut (a), (b); (c) optional}}{10 min}
+
+\begin{example}[Solve. Give exact answers and approximations to three decimal places. Check. \pnote{4.6 Example 1, slides 10--16}]\label{ex:qf}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3x^2-6x-24=0$ \qquad (b) \; $4t^2-8t+5=50$ \qquad (c) \; $3.4x^2+4.2x-7.8=0$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a=3,\;b=-6,\;c=-24$.\\[2pt]
+\hspace*{1em}$x=\dfrac{-(-6)\pm\sqrt{(-6)^2-4(3)(-24)}}{2(3)}=\dfrac{6\pm\sqrt{36+288}}{6}$\\[3pt]
+\hspace*{1em}$\phantom{x}=\dfrac{6\pm\sqrt{324}}{6}=\dfrac{6\pm18}{6}$\\[3pt]
+\hspace*{1em}$x=\dfrac{24}{6}=4$ \; or \; $x=\dfrac{-12}{6}=-2$\\[3pt]
+\hspace*{1em}Check: \; $48-24-24=0$ \checkmark \qquad $12+12-24=0$ \checkmark \qquad Twins across $-\tfrac{b}{2a}=\tfrac66=1$: each $3$ away \checkmark\\[4pt]
+\textbf{(b)} \; Zero first: \; $4t^2-8t-45=0$. \; $a=4,\;b=-8,\;c=-45$.\\[2pt]
+\hspace*{1em}$t=\dfrac{8\pm\sqrt{64+720}}{8}=\dfrac{8\pm\sqrt{784}}{8}=\dfrac{8\pm28}{8}$\\[3pt]
+\hspace*{1em}$t=\dfrac{36}{8}=\dfrac92=4.5$ \; or \; $t=\dfrac{-20}{8}=-\dfrac52=-2.5$\\[3pt]
+\hspace*{1em}Check: \; $4(20.25)-36+5=50$ \checkmark \quad $4(6.25)+20+5=50$ \checkmark \\[2pt]
+\hspace*{1em}Twins across $t=1$: each $3.5$ away \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $a=3.4,\;b=4.2,\;c=-7.8$. \; $\disc=17.64+106.08=123.72$.\\[2pt]
+\hspace*{1em}$x=\dfrac{-4.2\pm\sqrt{123.72}}{6.8}$ \quad(exact) \qquad $x\approx\dfrac{-4.2\pm11.1229}{6.8}$ \;$\Rightarrow\;$ $x\approx1.018$ \; or \; $x\approx-2.253$\\[3pt]
+\hspace*{1em}Check: twins across $-\tfrac{4.2}{6.8}\approx-0.618$: \; $1.018+0.618=1.636$, \; $-0.618-(-2.253)=1.635$ \checkmark}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is $-b$ copied as $b$'s own sign}, in (a):
+\[ \nope{x=\frac{-6\pm18}{6}\;\Rightarrow\;x=2,\;x=-4} \]
+\textbf{Check}: $3(4)-12-24=-24\neq0$. ``$b$ is $-6$, so $-b$ is $-(-6)=6$. That's why every number goes in parentheses.''\\
+(2) \textbf{The error to write and cross out is reading $c$ before setting to zero}, in (b):
+\[ \nope{c=5:\;\;\disc=64-80=-16\;\Rightarrow\;\text{no real solution}} \]
+\textbf{This is the dangerous one: ``no real solution'' looks like a finished answer.} \textbf{Check with a sign change}: at $t=0$ the left side is $5$; at $t=5$ it is $65$. It went from below $50$ to above $50$, so somewhere in between it \emph{was} $50$. Point at the corner line.\\
+(3) \textbf{(a) and (b) would have factored}: $324=18^2$ and $784=28^2$ are perfect squares --- (a) is $3(x-4)(x+2)$. ``The formula always works. Factoring is faster when it works.'' Segment 7 turns that into a test.\\
+(4) \textbf{(c), if you do it}: compute $\disc$ first and store it; one set of parentheses around the whole numerator. \textbf{If you post the deck}: slide 15's alt text reads ``$-(-4.2)$''; the image correctly has $-(4.2)$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. The discriminant \pnote{never cut; not in the deck}}{5 min}
+
+\begin{defbox}{The discriminant $\disc$ \quad(4.6 slide 29)}
+The number under the root decides how many real solutions, \textbf{before you solve}:\\[2pt]
+\hspace*{1em}positive $\Rightarrow$ two \qquad zero $\Rightarrow$ one \qquad negative $\Rightarrow$ none.\\[2pt]
+Whole-number $a,b,c$ and a \textbf{perfect-square} discriminant $\Rightarrow$ it factors.
+\end{defbox}
+
+\begin{example}[Without solving, how many real solutions? Would it factor? \pnote{board only; slide 29 gives the negative case in one sentence}]\label{ex:disc}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2-6x+9=0$ \qquad (b) \; $2x^2+3x+5=0$ \qquad (c) \; $4t^2-8t-45=0$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $(-6)^2-4(1)(9)=36-36=0$. \; \textbf{One} solution: $x=3$ \; ($(x-3)^2=0$).\\[2pt]
+\textbf{(b)} \; $3^2-4(2)(5)=9-40=-31$. \; \textbf{None.}\\[2pt]
+\textbf{(c)} \; $(-8)^2-4(4)(-45)=784=28^2$. \; \textbf{Two}, and it factors: $(2t-9)(2t+5)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[parsketch,width=0.33\linewidth,height=3.7cm,
+  xmin=-0.5,xmax=6.5,ymin=-2,ymax=10,xtick={3},ytick=\empty,
+  title={\scriptsize\color{\answercolor}(a) touches once}]
+  \addplot[domain=0:6,samples=50,thick]{x^2-6*x+9};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[parsketch,width=0.33\linewidth,height=3.7cm,
+  xmin=-3,xmax=2,ymin=-2,ymax=15,xtick=\empty,ytick=\empty,
+  title={\scriptsize\color{\answercolor}(b) never reaches $0$}]
+  \addplot[domain=-2.5:1.5,samples=50,thick]{2*x^2+3*x+5};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[parsketch,width=0.33\linewidth,height=3.7cm,
+  xmin=-4,xmax=6,ymin=-55,ymax=35,xtick={-2.5,4.5},ytick=\empty,
+  xticklabels={$-2.5$,$4.5$},
+  title={\scriptsize\color{\answercolor}(c) crosses twice}]
+  \addplot[domain=-3.5:5.5,samples=50,thick]{4*x^2-8*x-45};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Three notes; the third is the second sentence of the central fact.}\\
+(1) \textbf{The error to write and cross out is squaring only the $6$}, in (a):
+\[ \nope{-6^2-4(1)(9)=-36-36=-72\;\Rightarrow\;\text{none}} \]
+\textbf{Check}: $x=3$ gives $9-18+9=0$. It has a solution. ``$-6^2$ is $-36$; $(-6)^2$ is $36$. Square $b$ \emph{with} its sign --- the square of a real number is never negative.''\\
+(2) \textbf{Tie it to last class}: a negative under the root meant ``the parabola never reaches that height.'' Same here, with the height $0$: (b) opens up and never gets down to the axis; (a) just touches it; (c) crosses. Point at the three sketches. \textbf{(c) is Example~\ref{ex:qf}(b)} --- the perfect square is why it would have factored.\\
+(3) \textbf{Say the second sentence of the central fact now}: ``The quadratic formula is completing the square done once, with letters: it solves every quadratic that is set to zero, its two answers are twins across $x=-\tfrac b{2a}$, and $\disc$ tells you how many there are.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{8. Choosing a method \pnote{never cut}}{9 min}
+
+\begin{defbox}{Which method? Ask in this order \quad(4.6 slides 18--19 list the four)}
+1. Degree $3$ or more? \; Zero on one side; factor, GCF first.\\
+2. No $x$-term, or already $(x-h)^2$? \; Square root property.\\
+3. Zero on one side and it factors quickly? \; Factor.\\
+4. Anything else: \; \textbf{quadratic formula} --- it always works on a quadratic.
+\end{defbox}
+
+\begin{example}[Solve using any method. Say which method and why before you start. \pnote{4.6 Example 3, slides 20--28}]\label{ex:choose}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $5x^3+37x^2-5x=-19x$ \qquad (b) \; $x^2+12x+7=0$ \qquad (c) \; $5x^2-30=40$ \qquad (d) \; $2x(x+5)=4x$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Degree 3: factor. \; $5x^3+37x^2+14x=0 \;\Rightarrow\; x(5x^2+37x+14)=0$. \; AC: $70=2\cdot35$.\\[2pt]
+\hspace*{1em}$x(5x^2+2x+35x+14)=x\big[x(5x+2)+7(5x+2)\big]=x(x+7)(5x+2)=0$ \;$\Rightarrow\;$ $x=0,\;-7,\;-\tfrac25$\\[2pt]
+\hspace*{1em}Check $x=-7$: \; $-1715+1813+35=133=-19(-7)$ \checkmark\\[4pt]
+\textbf{(b)} \; Does not factor ($\disc=144-28=116$, not a perfect square): formula.\\[2pt]
+\hspace*{1em}$x=\dfrac{-12\pm\sqrt{116}}{2}=\dfrac{-12\pm2\sqrt{29}}{2}=-6\pm\sqrt{29}$ \qquad $x\approx-0.615$ \; or \; $x\approx-11.385$ \qquad Twins across $-6$ \checkmark\\[4pt]
+\textbf{(c)} \; No $x$-term: square root. \; $5x^2=70 \;\Rightarrow\; x^2=14 \;\Rightarrow\; x=\pmroot{14}\approx\pm3.742$\\[4pt]
+\textbf{(d)} \; Not set to zero, so not ready to factor. \; $2x^2+10x=4x \;\Rightarrow\; 2x^2+6x=0 \;\Rightarrow\; 2x(x+3)=0 \;\Rightarrow\; x=0,\;-3$\\[2pt]
+\hspace*{1em}Check $x=-3$: \; $2(-3)(2)=-12=4(-3)$ \checkmark}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is ``doesn't factor, so no solution,''} in (b):
+\[ \nope{x^2+12x+7\text{ does not factor}\;\Rightarrow\;\text{no real solution}} \]
+\textbf{Check}: $\disc=116>0$, so two. Or the sign change: $x=0$ gives $7$, $x=-1$ gives $-4$ --- it crossed zero in between, and $-0.615$ is right there. ``Doesn't factor means doesn't factor \emph{nicely}. The formula doesn't care.''\\
+(2) \textbf{(b) simplified}: the deck stops at $\tfrac{-12\pm\sqrt{116}}{2}$ (slide 23). $\sqrt{116}=2\sqrt{29}$, and the $2$ divides out. Completing the square gets $-6\pm\sqrt{29}$ in two lines here ($a=1$, $b$ even) --- either is fine; say so.\\
+(3) \textbf{(d) looks factored and is not ready}: it is Example~\ref{ex:fact}(a)'s trap in disguise. And do not divide both sides by $2x$ --- that throws away $x=0$, which Example~\ref{ex:fact}(b) already warned about. Point at the corner line.\\
+(4) \textbf{The formula is for degree 2 only.} (a) is why rule 1 comes first.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. Systems from a graph or a table \pnote{never cut}}{6 min}
+
+\say{\textbf{Transition}, and write the second corner line: ``\emph{system}: set the outputs equal; every answer is a point.'' Say: ``So far: one function, one given output, find the input. Now two functions. Where do they have the \emph{same} output? On a graph, that's where they cross.''}
+
+\begin{defbox}{Systems with a quadratic: graphs and tables \quad(4.6 slides 31--32)}
+\textbf{Graph:} the solutions are where the two graphs \textbf{cross each other} --- points $(x,y)$.\\[2pt]
+\textbf{Table:} a row where $Y_1=Y_2$. If there is none, find where $Y_1-Y_2$ \textbf{changes sign}: a crossing is between those two rows, at a height between their outputs.
+\end{defbox}
+
+\begin{example}[Estimate the solutions of each system. \pnote{4.6 Example 4, slides 33--35}]\label{ex:systab}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,width=0.45\linewidth,height=5.6cm,
+  xmin=-4,xmax=7,ymin=-12,ymax=28,
+  xtick={-3,-2,-1,1,2,3,4,5,6},ytick={-12,-8,-4,4,8,12,16,20,24,28},
+  title={\small (a)}]
+  \addplot[domain=-3.45:7,samples=80,thick,dashed]{x^2-4*x+2};
+  \addplot[domain=-2.88:5.88,samples=80,thick]{2*x^2-6*x-6};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{0.21\linewidth}\centering
+{\small (b)}\\[2pt]\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$X$ & $Y_1$ & $Y_2$\\
+\midrule
+\calcrow{0}{4}{-6}
+\calcrow{1}{4}{0}
+\calcrow{2}{10}{10}
+\calcrow{3}{22}{24}
+\calcrow{4}{40}{42}
+\calcrow{5}{64}{64}
+\calcrow{6}{94}{90}
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}\centering
+{\small (c)}\\[2pt]\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$X$ & $Y_1$ & $Y_2$\\
+\midrule
+\calcrow{-4.4}{0.36}{0.24}
+\calcrow{-4.375}{0.26562}{0.35938}
+\calcrow{-4.35}{0.1725}{0.4775}
+\calcrow{-0.13}{2.3669}{2.5031}
+\calcrow{-0.12}{2.4144}{2.4656}
+\calcrow{-0.11}{2.4621}{2.4279}
+\calcrow{-0.1}{2.51}{2.39}
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\ans{%
+\textbf{(a)} \; The graphs cross at about $(-2,14)$ and $(4,2)$.\\[2pt]
+\textbf{(b)} \; $Y_1=Y_2$ at $x=2$ and $x=5$: \; $(2,10)$ and $(5,64)$.\\[2pt]
+\textbf{(c)} \; $Y_1-Y_2$: \; $+$ at $-4.4$, $-$ at $-4.375$ \;$\Rightarrow$\; about $(-4.39,\;0.31)$.\\[2pt]
+\hspace*{1em}$Y_1-Y_2$: \; $-$ at $-0.12$, $+$ at $-0.11$ \;$\Rightarrow$\; about $(-0.114,\;2.44)$. \; (Height: between $2.414$ and $2.466$; the middle is about $2.44$.)}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is reading the horizontal intercepts}, in (a) --- the habit from Segments 2--7:
+\[ \nope{\text{solutions }x\approx-0.8,\;0.6,\;3.4,\;3.8} \]
+\textbf{Check}: at $x\approx0.6$ the dashed graph is at $0$, but the solid one is down near $-9$. Not the same output. ``Intercepts answer $f(x)=0$. A system asks $f(x)=g(x)$ --- where they meet \emph{each other}.''\\
+(2) \textbf{(c) is the last clause of the 4.5 sentence again}: $Y_1-Y_2$ is a polynomial, it can change sign only at a zero, and its zeros are the crossings. Any $x$ strictly between the two rows is a fair estimate (the deck says $-4.38$; exact is $-4.386$).\\
+(3) \textbf{The deck's slide 35 estimates the second crossing at $(-0.115,\,2.48)$.} The $x$ is fine. \textbf{The $y$ cannot be right}: in those two rows all four outputs are between $2.414$ and $2.466$, so the crossing height is too; $2.48$ is above every one of them. About $2.44$. Say it plainly --- it is the rule in the box, applied.\\
+(4) \textbf{(a) is exact, as it happens}: the graphs are $y=x^2-4x+2$ and $y=2x^2-6x-6$, and setting them equal gives $x^2-2x-8=0$, so $x=4,\,-2$. \textbf{Only say this if Segment 10 is on time}; it is a ten-second preview.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Systems by substitution \pnote{never cut; You try optional}}{9 min}
+
+\begin{defbox}{Systems with a quadratic: algebra \quad(4.6 slide 36)}
+1. Set the two outputs equal. \; 2. Zero on one side; solve (any method). \; 3. \textbf{Find each $y$} --- in the simpler equation. \; 4. Check each point in the \textbf{other} equation.
+\end{defbox}
+
+\begin{example}[Solve. Round to two decimal places. Check. \pnote{4.6 Example 5, slides 37--42}]\label{ex:sysalg}
+\[ \text{(a)}\;\; \begin{cases} y=4x+9\\ y=x^2+5x+3 \end{cases} \qquad \text{(b)}\;\; \begin{cases} y=5x^2+2x+7\\ y=2x^2-3x+10 \end{cases} \]
+\ans{%
+\textbf{(a)} \; $4x+9=x^2+5x+3 \;\Rightarrow\; 0=x^2+x-6=(x+3)(x-2)$ \;$\Rightarrow$\; $x=-3$ or $x=2$\\[2pt]
+\hspace*{1em}$y=4(-3)+9=-3$; \quad $y=4(2)+9=17$. \qquad \textbf{$(-3,-3)$ and $(2,17)$}\\[2pt]
+\hspace*{1em}Check in the parabola: \; $9-15+3=-3$ \checkmark \qquad $4+10+3=17$ \checkmark\\[4pt]
+\textbf{(b)} \; $5x^2+2x+7=2x^2-3x+10 \;\Rightarrow\; 3x^2+5x-3=0$. \; $\disc=25+36=61$.\\[2pt]
+\hspace*{1em}$x=\dfrac{-5\pm\sqrt{61}}{6}$ \;$\Rightarrow\;$ $x\approx0.4684$ \; or \; $x\approx-2.1350$\\[3pt]
+\hspace*{1em}$y=5x^2+2x+7$: \; $y\approx9.03$; \; $y\approx25.52$. \quad \textbf{$(0.47,\,9.03)$ and $(-2.14,\,25.52)$}\\[2pt]
+\hspace*{1em}Check, other one: $2(0.4684)^2-3(0.4684)+10\approx9.03$ \checkmark \quad $2(-2.135)^2-3(-2.135)+10\approx25.52$ \checkmark}
+\say{\textbf{Four notes; the fourth is the third sentence of the central fact.}\\
+(1) \textbf{The error to write and cross out is stopping at $x$}, in (a):
+\[ \nope{x=-3,\;x=2} \]
+\textbf{Check}: try to check it --- you can't. A check needs a $y$ to compare. ``The question was where two graphs meet. A place on a graph is a point.'' Point at the second corner line.\\
+(2) \textbf{Substitute into the simpler equation, check in the other.} In (a) the line is simpler; checking in the parabola catches a slip in either.\\
+(3) \textbf{(b)'s rounding.} If $x$ is rounded to $0.468$ first, the two equations give $9.031$ and $9.034$ --- the deck's table shows exactly that (slide 42). That is rounding, not an error; both round to $9.03$. ``Store it, round once, at the end.''\\
+(4) \textbf{Say the third sentence of the central fact now}: ``A system asks where two outputs are equal: set them equal, solve, and find $y$ --- every answer is a point.''}
+\end{example}
+
+\begin{optional}
+\youtry{Solve $\begin{cases} y=2x-3\\ y=x^2+2 \end{cases}$ \;\;
+\ans{$2x-3=x^2+2 \;\Rightarrow\; x^2-2x+5=0$. \; $\disc=4-20=-16$. \; \textbf{No solution}: the line passes under the parabola. A line meets a parabola twice, once, or never --- the discriminant says which.}}
+\end{optional}
+
+%---------------------------------------------------------------
+\needspace{24\baselineskip}
+\segment{11. Close}{3 min}
+
+\begin{defbox}{Today on one board}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Factored form} & Zero on one side \emph{first}; each factor $=0$. Never divide by $x$.\\
+\textbf{From a graph} & Zeros give the factors; one more point gives $a$.\\
+\textbf{Inequality} & Zeros on a line; one test point per interval; $>$ parentheses, $\geq$ brackets.\\
+\midrule
+\textbf{Formula} & Zero on one side \emph{first}; $a,b,c$ with signs. Twins across $x=-\tfrac b{2a}$.\\
+\textbf{Discriminant} & $\disc$: positive two, zero one, negative none. Perfect square: it factors.\\
+\textbf{Which method} & Degree 3+: factor. \; No $x$-term: square root. \; Else: formula.\\
+\midrule
+\textbf{System} & Set outputs equal; solve; find $y$. Every answer is a point.\\
+\textbf{Always} & Check --- one line.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+A product is zero only when a factor is zero --- get zero on one side
+before you factor; the zeros are the horizontal intercepts, and a
+polynomial can change sign only at a zero. \;
+The quadratic formula is completing the square done once, with letters:
+it solves every quadratic that is set to zero, its two answers are twins
+across $x=-\tfrac b{2a}$, and $\disc$ tells you how many there are. \;
+A system asks where two outputs are equal: set them equal, solve, and
+find $y$ --- every answer is a point.
+\end{talkbox}
+
+\say{Say those three while pointing at the summary box. Do not rewrite anything. \textbf{If you are short, say the first and the third and stop} --- the formula is a technique they will practice; the other two are the reasons the techniques work.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the four cases. Say it out loud \emph{and} write it on the board. If you skipped the derivation, point them to slides 5--7.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``Name the method --- don't solve: $(x+2)^2=7$; \; $x^2-5x=0$; \; $x^2+x-1=0$; \; $y=x+1$ and $y=x^2-1$.'' Square root; factor ($x(x-5)$); formula ($\disc=5$, not a perfect square); set equal, then factor ($x^2-x-2=(x-2)(x+1)$). \textbf{The students who name all four without writing have understood the day: the form tells you the method.}}
+
+\end{document}

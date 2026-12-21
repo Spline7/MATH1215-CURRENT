@@ -1,0 +1,876 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 3, Day 2 Board Notes : the model/extrapolation box owed from
+%  W3_D2, then all of Section 2.1 and all of Section 2.2.
+%
+%  THIS FILE ASSUMES THE FULL 75-MINUTE PERIOD IS YOURS.
+%  No quiz is budgeted. The lesson is written to 65 minutes against a
+%  1:15 hard stop, which leaves ten minutes of margin on purpose --
+%  see the pacing box for what that margin is actually for. If you DO
+%  have a quiz this period, cut items 1 through 4 off the cut list
+%  before you walk in and the lesson lands at 50.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS -- unchanged from W3_D2
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  WHERE THIS FILE PICKS UP
+%  ------------------------
+%  W3_D2 ran the best-fit-line example (Example 38) but the
+%  "Model and extrapolation" definition box just above it never made
+%  it onto the board. Section 2.1 leans on the word "extrapolation"
+%  and on model breakdown within its first ten minutes, so Segment 1
+%  pays that debt. It is five minutes and it is self-contained.
+%
+%  IF YOU DID BOARD THAT DEFINITION, delete Segment 1. Nothing later
+%  in the file depends on it beyond the vocabulary. That buys five
+%  minutes and the whole hour gets comfortable.
+%
+%  Example numbering picks up at 42, since W3_D2 ended at Example 41
+%  (Alphabet). If you cut examples that day, or if Section 1.8 has
+%  happened since, adjust \setcounter{exnum} to match your board.
+%  Same for \chead -- it says W2_D4; change it if your day numbering
+%  has drifted.
+%
+%  New macro versus W3_D2: \gsl{m}{b}{xmin}{xmax}, which draws the
+%  line y = mx + b across a given x-range with arrows on both ends.
+%  Systems means two lines per picture, and typing endpoints twice per
+%  picture by hand is how you get a graph that does not actually cross
+%  where you said it does. Slopes may be given as decimals or as
+%  fractions -- \gsl{2/3}{-7}{-2}{10} works.
+%
+%  Otherwise the macro set is exactly W3_D2's, so anything you already
+%  edited there pastes in here unchanged.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}                  % coordinate graphs
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionsfalse         % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\patterfalse              % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W2\_D4}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 1.6, 2.1--2.2}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{41}          % <-- W3_D2 ended at Example 41
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%---------------------------- graphs --------------------------------
+% \plane{xmin}{xmax}{ymin}{ymax}{x labels}{y labels}{body}
+\iftablet \newcommand{\gu}{0.38cm} \else \newcommand{\gu}{0.48cm} \fi
+\newcommand{\plane}[7]{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {#1,...,#2} \draw[gray!22,very thin] (\i,#3) -- (\i,#4);
+  \foreach \j in {#3,...,#4} \draw[gray!22,very thin] (#1,\j) -- (#2,\j);
+  \draw[<->,gray!70] (#1,0) -- (#2,0);
+  \draw[<->,gray!70] (0,#3) -- (0,#4);
+  \foreach \i in {#5} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j in {#6} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\j$};
+  #7
+\end{tikzpicture}
+\end{center}}
+% straight line through two points, arrows on both ends
+\newcommand{\gline}[4]{\draw[<->,\answercolor,thick] (#1,#2) -- (#3,#4);}
+% NEW: line from slope and intercept: \gsl{m}{b}{xmin}{xmax}
+\newcommand{\gsl}[4]{\draw[<->,\answercolor,thick]
+  (#3,{(#1)*(#3)+(#2)}) -- (#4,{(#1)*(#4)+(#2)});}
+% plain segment, no arrows -- for best-fit lines drawn only over the data
+\newcommand{\gseg}[4]{\draw[\answercolor,thick] (#1,#2) -- (#3,#4);}
+% plotted point with a label: \gpt{x}{y}{placement}{label}
+\newcommand{\gpt}[4]{\fill[\answercolor] (#1,#2) circle (2.1pt);
+  \node[#3,font=\scriptsize,text=\answercolor,inner sep=2.5pt] at (#1,#2) {#4};}
+% plotted data point, no label
+\newcommand{\gdot}[2]{\fill[\answercolor] (#1,#2) circle (2.0pt);}
+% floating label, no dot: \gnote{x}{y}{placement}{text}
+\newcommand{\gnote}[4]{\node[#3,font=\scriptsize,text=\answercolor,
+  inner sep=2pt] at (#1,#2) {#4};}
+% dashed vertical test line: \gvline{x}{ymin}{ymax}
+\newcommand{\gvline}[3]{\draw[\answercolor,dashed,thin] (#1,#2) -- (#1,#3);}
+% dashed horizontal guide: \ghline{y}{xmin}{xmax}
+\newcommand{\ghline}[3]{\draw[\answercolor,dashed,thin] (#2,#1) -- (#3,#1);}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 3, Day 2:} Two Lines at Once\\[3pt]
+  {\small Finish Section 1.6 \quad$\bullet$\quad Section 2.1 -- Systems of Linear Equations \quad$\bullet$\quad Section 2.2 -- The Substitution Method}\\[3pt]
+  {\small\itshape Class length 75 min. \textbf{Lesson budgeted at 65}; the last 10 are margin, not material. Core path is 47. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- four clock checks}
+\small
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:05} & Extrapolation boarded. Starting Segment 2 (Section 2.1).\\
+\textbf{B \; 0:19} & Starting Segment 5 (types of systems).\\
+\textbf{C \; 0:33} & Starting Segment 7. \textbf{You are in Section 2.2.}\\
+\textbf{D \; 0:53} & Starting Segment 10 --- the three outcomes. Protect it.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{The ten-minute margin is not spare lesson.} It is the announcement
+somebody makes at the door, the four minutes of questions about last
+class's quiz, and the fact that Segment 7 always runs long the first
+time you teach it. Do not spend the margin in advance by adding
+material to the front.\\[3pt]
+\textbf{Checkpoint C is the one that matters.} If it is 0:38 and you are
+still in 2.1, stop wherever you are and jump to Segment 7. A class that
+sees all of 2.1 and none of 2.2 has seen a chapter opener. A class that
+sees most of 2.1 and the substitution method has seen a lesson.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Six in the lesson; only the
+five substitution steps runs long.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on 75 minutes}
+Two full sections plus a debt is about 95 minutes at the book's pace.
+Four decisions bring it to 65. All four are already built in.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Classification is taught once, in pictures, and reused
+        in algebra.} The consistent/inconsistent/dependent trio appears
+        in 2.1 as three graphs and again in 2.2 as three algebraic
+        outcomes. Segment 5 draws the three graphs; Segment 10 attaches
+        the algebra to those same three graphs \emph{without redrawing
+        them}. Teaching it twice costs six minutes and produces students
+        who think there are six cases.
+  \item \textbf{One system is deliberately left unfinished.} The system
+        $2x + 5y = 20$, $y = 4x - 18$ gets classified in Segment 5 and
+        solved in Segment 8. Say ``we can see there is exactly one
+        answer and we cannot yet find it'' and move on. It costs nothing,
+        and closing it twenty minutes later is the best thirty seconds
+        in the lesson.
+  \item \textbf{Do not graph pork and chicken.} The two models cross at
+        $t = 48$ and the data stop at $t = 16$. Any hand graph of that is
+        either a five-minute project or a lie about the scale. Say so out
+        loud --- that admission is what makes Section 2.2 feel necessary
+        rather than assigned.
+  \item \textbf{Substitution is Section 1.3 with one sentence in front of
+        it.} Steps 3, 4 and 5 are solving a linear equation, which they
+        have done for two weeks. The only new instruction is step 2. Say
+        ``you already know steps 3 through 5'' in exactly those words ---
+        it worked on Monday for 1.7 and it works here for the same reason.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before class,
+and circle \textbf{0:33}.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Segment 6b}, finding an intersection on the TI} (3 min) --- hand it out. Same call you made about STAT PLOT on Monday, for the same reason.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:salary}}, the two salary plans} (6 min) --- the applied substitution problem. Segment 8 already showed every move in it. Assign it, and say out loud that it is the kind of problem the section is actually for.
+  \item \textcolor{optblue}{\textbf{The chicken half of Example \ref{ex:pork}}} (2 min) --- hand them $C(t) = 2.265t + 54.837$ and say you found it the same way you just found $P(t)$. Nothing is lost but a repetition.
+  \item \textcolor{optblue}{\textbf{Segment 3}, solutions from a table} (4 min) --- it is a stated objective of 2.1, so this one stings. If you cut it, spend 30 seconds pointing at the two tables and saying ``the solution is the row where these two columns agree.'' That is the objective, honestly if thinly met.
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 8}} (2 min).
+  \item \textcolor{optblue}{\textbf{Part (b) of Example \ref{ex:extrap}}} (1 min) --- the interpolation half.
+\end{enumerate}
+That is 18 minutes of slack. \textbf{Never cut Segment 2} (what a system
+and a solution are), \textbf{Segment 5} (the three types --- Segment 10
+points back at its graphs), \textbf{Segment 7} (the substitution method),
+or \textbf{Segment 10} (reading the three algebraic outcomes, which is
+the single most-missed exam item in this chapter).
+\end{defbox}
+
+\begin{defbox}{Three honest stopping points, and what to assign at each}
+You will land at one of these. Pick the assignment to match where you
+actually stopped, not where you meant to.\\[4pt]
+\textbf{End of Segment 5} \pnote{about 0:26 --- means something went badly wrong, or a great question ate ten minutes}\\
+Assign: 2.1 only --- classifying systems from equations, and solving by
+graphing. Nothing from 2.2.\\[3pt]
+\textbf{End of Segment 8} \pnote{about 0:47 --- the most likely landing spot}\\
+Assign: all of 2.1, plus the mechanical substitution problems from 2.2.
+\emph{Not} the ones with two outcomes-and-no-solution twists, and not the
+word problems.\\[3pt]
+\textbf{End of Segment 10} \pnote{about 1:00 --- the good day}\\
+Assign: all of 2.1 and all of 2.2.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Section 2.2's
+no-solution and infinitely-many cases look like arithmetic mistakes to a
+student who has not been told what they mean, and they will spend an hour
+looking for the error.
+\end{defbox}
+
+\say{Opening line: ``One sentence we owe from last time, and then the whole rest of the day is one idea: what happens when you have \emph{two} equations at once and you need one answer that satisfies both. We will find that answer three ways --- with a picture, with a table, and with algebra --- and only one of the three actually works. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART 0 --- What Wednesday Owed You (5 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Model and extrapolation \pnote{delete if this got boarded}}{5 min}
+
+\begin{defbox}{Model, extrapolation, interpolation}
+A line drawn through a scatterplot is a \textbf{graphical model} of the
+data.\\[3pt]
+Using a model to predict \emph{outside} the data you were given is called
+\textbf{extrapolation}.\\[3pt]
+Using a model to predict \emph{inside} the data you were given is called
+\textbf{interpolation}.
+\end{defbox}
+
+\begin{talkbox}{Which word matters, and which is just tidy}
+\textbf{Extrapolation} is the one the book presses on and the one that
+gets assessed, because it is the one that can go wrong --- every model
+breakdown you will ever see is an extrapolation. Interpolation is here
+only so that the other word has something to contrast with. Say it, do
+not drill it.
+\end{talkbox}
+
+\say{Fifteen seconds of framing before the box: ``Last time we read a prediction off a picture and then found an equation that gave the same prediction to two decimals. Neither one told us how far we are allowed to push it. That is what this word is for.''}
+
+\begin{example}[The Texas model from last class.]\label{ex:extrap} With $t =$ years since 2010 and the data running from 2012 to 2020, we found $P(t) = 0.58t + 24.68$, the population of Texas in millions.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Predict the population in 2030. Which word is it?
+  \item Predict the population in the middle of 2017. Which word is it?
+  \item What does the model say about 1900?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $2030$ is $t = 20$: \; $P(20) = 0.58(20) + 24.68 = 36.28$ million.\\
+The data ran from $t = 2$ to $t = 10$, and $20$ is outside that --- \textbf{extrapolation}.\\[4pt]
+\textbf{(b)} \; Mid-2017 is $t = 7.5$: \; $P(7.5) = 0.58(7.5) + 24.68 = 29.03$ million.\\
+$7.5$ sits between $2$ and $10$ --- \textbf{interpolation}.\\[4pt]
+\textbf{(c)} \; $1900$ is $t = -110$: \; $P(-110) = 0.58(-110) + 24.68 = -39.12$ million.\\
+A negative number of people. \textbf{Model breakdown} --- and it is an extrapolation that caused it.}
+\say{Part (c) is the whole segment; (a) and (b) are just there to make the two words concrete. Ask them, before you compute, whether they expect the answer to be reasonable. Somebody will say ``it will be small'' --- nobody says ``it will be negative.'' Then do the arithmetic. The number $-39.12$ does more work than any sentence you could say about it.\\[3pt]
+Then the payoff line, and it is the one to carry into today: ``The model does not know what it is a model \emph{of}. It will hand you a negative population with total confidence. Checking whether an answer makes sense is your job, not the equation's --- and in about forty minutes you will get an answer of 2048 for a question about meat, and you will have to decide whether to believe it.''}
+\end{example}
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 2.1, Systems of Linear Equations (28 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{Transition, and make it a real one: ``Every single thing we have done so far has had one equation in it. Starting now there are two, and they are both true at the same time, and we want the one point where that is possible. That is not a new kind of algebra --- it is a new kind of \emph{question}, and the whole chapter is about answering it.''}
+
+\segment{2. What a system is, and what a solution is \pnote{never cut}}{4 min}
+
+\begin{defbox}{System of linear equations; solution of a system}
+A \textbf{system of linear equations} is a set of two or more linear
+equations considered together.\\[3pt]
+A \textbf{solution of a system} of two linear equations is an ordered
+pair that is a solution to \emph{every} equation in the system.\\[3pt]
+On a graph, the solutions are the \textbf{intersection point(s)} of the
+lines.
+\end{defbox}
+
+\begin{talkbox}{The word ``and''}
+Two equations in a system are joined by \emph{and}, never by \emph{or}.
+The point has to work in the first one \textbf{and} the second one. A
+point that satisfies only one of them is not a partial solution --- it
+is not a solution. This is why every check in this chapter has two
+columns.
+\end{talkbox}
+
+\begin{example}[Verifying a solution.] Show that $(15,\,35)$ is the solution of
+\[
+y = 2x + 5, \qquad y = 4x - 25.
+\]
+\ans{%
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$35 \stackrel{?}{=} 2(15) + 5$ & $35 \stackrel{?}{=} 4(15) - 25$\\[3pt]
+$35 \stackrel{?}{=} 30 + 5$ & $35 \stackrel{?}{=} 60 - 25$\\[3pt]
+$35 = 35$ \checkmark & $35 = 35$ \checkmark
+\end{tabular}
+\end{center}
+It works in both, so $(15,35)$ is the solution of the system.}
+\say{Board the two-column check now and keep the format for the rest of the hour --- you will use it four more times today. Then the question that earns the segment: ``Does $(0,5)$ solve this system?'' It satisfies the first equation exactly. Let somebody say yes, then substitute it into the second and get $5 = -25$. Thirty seconds, and it makes the word \emph{and} do real work.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Finding a solution numerically \pnote{cuttable --- see cut list}}{4 min}
+
+\begin{example}[The same system, from tables.]\label{ex:numeric} Build a table for each equation and find the solution.
+
+\begin{center}\small
+\begin{tabular}{@{}cc@{\hspace{3.5em}}cc@{}}
+\toprule
+$x$ & $y = 2x+5$ & $x$ & $y = 4x-25$\\
+\midrule
+0  & 5  & 0  & $-25$\\
+5  & 15 & 5  & $-5$\\
+10 & 25 & 10 & 15\\
+15 & \textbf{35} & 15 & \textbf{35}\\
+20 & 45 & 20 & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{At $x = 15$ both equations give $y = 35$. The solution is $(15,\,35)$ --- the same answer as before, found without a picture.}
+\end{example}
+
+\begin{talkbox}{Watch the gap, not the columns}
+Subtract the two output columns as you go down: $30$, $20$, $10$, $0$,
+$-10$. The gap shrinks by ten every step and passes through zero exactly
+once. That is what ``the lines cross'' looks like in a table --- and it
+is also how you know that if the gap goes from positive to negative
+without ever hitting zero, the answer is between two of your rows and you
+need a smaller step.
+\end{talkbox}
+
+\say{Say why we are bothering, because they will ask: the graph of this system is useless by hand. The intersection is at $(15,35)$, so honest axes need to run to 35 in one direction and to $-25$ in the other, and the lines look nearly identical near the origin. Point at the numbers and say ``I am not going to draw this, and that is the point --- some systems the picture cannot answer.'' Sixty seconds later you \emph{will} draw one, because that one has small numbers, and the contrast is the lesson.}
+
+%---------------------------------------------------------------
+\segment{4. Finding a solution by graphing}{6 min}
+
+\begin{talkbox}{The method, such as it is}
+Put both lines on one set of axes --- slope and intercept, same as
+always. Read the intersection. Then \emph{check it in both equations},
+because a point read off a hand-drawn graph is a guess until it
+substitutes correctly.
+\end{talkbox}
+
+\begin{example}[Solve by graphing, then check.] \; $y = \dfrac{2}{3}x - 7$ \quad and \quad $y = -x + 3$.
+\ans{%
+First line: intercept $(0,-7)$, slope $\frac{2}{3}$ --- right 3, up 2.\\
+Second line: intercept $(0,3)$, slope $-1$ --- right 1, down 1.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-3,...,10} \draw[gray!22,very thin] (\i,-9) -- (\i,6);
+  \foreach \j in {-9,...,6} \draw[gray!22,very thin] (-3,\j) -- (10,\j);
+  \draw[<->,gray!70] (-3,0) -- (10.6,0);
+  \draw[<->,gray!70] (0,-9) -- (0,6.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j in {-8,-6,-4,-2,2,4,6} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\j$};
+  \gsl{2/3}{-7}{-2}{10}
+  \gsl{-1}{3}{-3}{9}
+  \gpt{6}{-3}{below right}{$(6,-3)$}
+\end{tikzpicture}
+\end{center}
+The lines cross at $(6,\,-3)$. Check it in both:
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$-3 \stackrel{?}{=} \tfrac{2}{3}(6) - 7$ & $-3 \stackrel{?}{=} -(6) + 3$\\[3pt]
+$-3 \stackrel{?}{=} 4 - 7$ & $-3 \stackrel{?}{=} -6 + 3$\\[3pt]
+$-3 = -3$ \checkmark & $-3 = -3$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(6,-3)$.}
+\say{Draw both lines before you say anything about the answer, and make them tell you where it is. Then the honest sentence, which sets up the entire rest of the day: ``This worked because the answer landed on a lattice point with small coordinates. I chose it to. If the answer had been $\left(\frac{27}{5},\, \frac{16}{7}\right)$ you would not have read that off any graph either of us can draw.'' Do not oversell graphing --- you are going to replace it in twenty minutes and they should already suspect why.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Three things that can happen \pnote{never cut}}{7 min}
+
+\begin{defbox}{Consistent, inconsistent, dependent}
+A system is \textbf{consistent} if it has \emph{at least one} solution.\\
+A system is \textbf{inconsistent} if it has \emph{no} solutions.\\[3pt]
+Two lines that are the same line are called \textbf{dependent}. A
+dependent system is consistent and has infinitely many solutions ---
+every point on the line.
+\end{defbox}
+
+\ans{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gsl{-1}{4}{-2}{5}
+  \gpt{2}{2}{below right}{}
+  \gnote{0.5}{-5.2}{below}{one solution}
+  \gnote{0.5}{-6.6}{below}{consistent}
+\end{tikzpicture}
+\hspace{1.3em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gnote{0.5}{-5.2}{below}{infinitely many}
+  \gnote{0.5}{-6.6}{below}{consistent, dependent}
+\end{tikzpicture}
+\hspace{1.3em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gsl{0.5}{-2}{-4}{5}
+  \gnote{0.5}{-5.2}{below}{no solution}
+  \gnote{0.5}{-6.6}{below}{inconsistent}
+\end{tikzpicture}
+\end{center}}
+
+\say{\textbf{Draw these three and do not erase them.} Segment 10 is these same three pictures with algebra written under them, twenty minutes from now, and if you have to redraw them you will spend three minutes doing it. Leave a hand's width of blank board under each one.}
+
+\begin{talkbox}{You can tell which one it is without graphing}
+Put both equations in slope-intercept form and compare two numbers.
+\emph{Different slopes} $\rightarrow$ they cross once $\rightarrow$ one
+solution. \emph{Same slope, different intercept} $\rightarrow$ parallel
+$\rightarrow$ none. \emph{Same slope, same intercept} $\rightarrow$ one
+line wearing two disguises $\rightarrow$ infinitely many. That is the
+entire classification, and it is two numbers.
+\end{talkbox}
+
+\begin{example}[Classify each system. Do not solve it yet.]\label{ex:classify}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $y = 3x + 5$, \quad $y = 3x - 2$
+  \item $2x + 5y = 20$, \quad $y = 4x - 18$
+  \item $y = \frac{1}{3}x + 4$, \quad $x - 3y = -12$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Both slopes are $3$; the intercepts are $5$ and $-2$. Parallel.\\
+\textbf{Inconsistent --- no solution.}\\[5pt]
+\textbf{(b)} \; The first equation is not in slope-intercept form yet:
+\begin{align*}
+2x + 5y &= 20\\
+5y &= -2x + 20\\
+y &= -\tfrac{2}{5}x + 4
+\end{align*}
+Slopes $-\frac{2}{5}$ and $4$ are different. \textbf{Consistent --- exactly one solution.}\\[5pt]
+\textbf{(c)} \; The second equation is not in slope-intercept form yet:
+\begin{align*}
+x - 3y &= -12\\
+-3y &= -x - 12\\
+y &= \tfrac{1}{3}x + 4
+\end{align*}
+Same slope \emph{and} same intercept as the first. Same line.\\
+\textbf{Consistent, dependent --- infinitely many solutions;} every point on $y = \frac{1}{3}x + 4$.}
+\say{Two things.\\
+(1) In (c), the win is that they wrote two different-looking equations and got the identical line. Say ``these were never two lines'' and point at the middle picture. Students find the dependent case slippery because it looks like a trick; it is not a trick, it is a disguise, and naming it that way helps.\\
+(2) In (b) --- \textbf{stop, and do not solve it.} Say this out loud: ``We now know for certain this system has exactly one answer, and we have no way to find it. Graphing it means plotting $y = 4x - 18$, which leaves the board. Remember this one.'' Then leave it written on the board. You close this loop in Segment 8 and it lands.}
+\end{example}
+
+\youtry{Classify. \; $y = -2x + 7$ and $4x + 2y = 14$: \ans{$4x+2y=14 \Rightarrow y = -2x+7$. Same line --- consistent, dependent, infinitely many.} \qquad
+$y = \frac{3}{4}x - 1$ and $3x - 4y = 20$: \ans{$3x-4y=20 \Rightarrow y = \frac{3}{4}x - 5$. Same slope, different intercept --- inconsistent, no solution.}}
+
+%---------------------------------------------------------------
+\segment{6. A system built out of two models}{7 min}
+
+\say{``Here is where this is going, and it is worth saying before the numbers. Two weeks from now nobody hands you a system. Somebody hands you two situations that are both changing, and the question is when they will be equal --- when the cheaper plan stops being cheaper, when the smaller company passes the bigger one. Each situation gets a model. The two models are a system. That is the whole application half of this chapter.''}
+
+\begin{example}[Pork and chicken.]\label{ex:pork} World production, in millions of metric tons.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Year & 2006 & 2008 & 2010 & 2012 & 2014 & 2016\\
+\midrule
+Pork & 95.902 & 98.107 & 103.058 & 106.933 & 110.566 & 111.962\\
+Chicken & 65.010 & 72.957 & 78.246 & 83.282 & 86.549 & 89.336\\
+\bottomrule
+\end{tabular}
+\end{center}
+Find a model for each, and estimate when chicken production will equal pork production.
+
+\ans{%
+\textbf{Define and adjust.} \; $t =$ years since 2000; the inputs become $6,8,\dots,16$.\\
+$P(t) =$ pork produced worldwide, in millions of metric tons.\\
+$C(t) =$ chicken produced worldwide, in millions of metric tons.\\[5pt]
+\textbf{Pork.} Using $(6,\,95.902)$ and $(16,\,111.962)$:
+\begin{align*}
+m &= \frac{111.962 - 95.902}{16 - 6} = \frac{16.06}{10} = 1.606\\[3pt]
+95.902 &= 1.606(6) + b\\
+95.902 &= 9.636 + b\\
+86.266 &= b
+\end{align*}
+\[
+P(t) = 1.606t + 86.266
+\]}
+\begin{optional}
+\ans{\textbf{Chicken.} \cuttable \; The first and last points are a poor fit here --- the chicken data bend early --- so use $(8,\,72.957)$ and $(14,\,86.549)$:
+\begin{align*}
+m &= \frac{86.549 - 72.957}{14 - 8} = \frac{13.592}{6} \approx 2.265\\[3pt]
+72.957 &= 2.265(8) + b\\
+72.957 &= 18.12 + b\\
+54.837 &= b
+\end{align*}
+\[
+C(t) = 2.265t + 54.837
+\]}
+\end{optional}
+\ans{%
+\textbf{The question.} Chicken equals pork when $C(t) = P(t)$ --- a system, and its solution is where the two lines cross. Reading it off the calculator: about $t = 48$, with both near $163$.\\[3pt]
+In 2048, world pork and chicken production would both be about 163 million metric tons.}
+\say{Three things, and then get out.\\
+(1) Point at the two slopes, $1.606$ and $2.265$, \emph{before} solving anything, and ask who catches up to whom. Chicken is behind by thirty and gaining by about $0.66$ a year. Somebody in the room will divide those two numbers in their head and say ``about fifty years'' --- and they will be right, and they will have just invented the substitution method. If that happens, say so, and hold the moment for Segment 7.\\
+(2) \textbf{Do not draw this.} Say why: the crossing is at $t = 48$ and your data stop at $16$, so an honest graph is three-quarters empty and the two lines are nearly on top of each other where the data actually live. This is exactly the situation Segment 3 warned about, and it is the argument for algebra.\\
+(3) Then the callback, and it is why Segment 1 was worth five minutes: 2048 is thirty-two years past the data. That is extrapolation of the most extreme kind, and the honest answer is \emph{model breakdown} --- the number is arithmetic, not a forecast. Say ``I would not bet a dollar on 2048'' and mean it. They are watching whether the vocabulary from the start of class was real.}
+\end{example}
+
+\begin{optional}
+\segment{6b. Finding an intersection on the TI \pnote{first thing to cut --- hand it out}}{3 min}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textsf{Y=} \; Enter the first equation in \textsf{Y1} and the second in \textsf{Y2}. Both must be solved for $y$ first.
+  \item \textsf{WINDOW} \; Set it wide enough to contain the crossing. For pork and chicken that is \textsf{Xmax} around $60$ and \textsf{Ymax} around $175$ --- far past the data.
+  \item \textsf{GRAPH} \; If you do not see two lines crossing, the window is wrong. Fix the window, not the equations.
+  \item \textsf{2nd} $\rightarrow$ \textsf{TRACE} (\textsf{CALC}) $\rightarrow$ \textsf{5:intersect}.
+  \item It asks three questions. \textsf{First curve?} \textsf{ENTER}. \textsf{Second curve?} \textsf{ENTER}. \textsf{Guess?} Move the cursor near the crossing and \textsf{ENTER}.
+  \item The intersection appears at the bottom of the screen.
+  \item \textsf{2nd} $\rightarrow$ \textsf{GRAPH} (\textsf{TABLE}) also works: scroll until the \textsf{Y1} and \textsf{Y2} columns agree. Slower, but it is the numerical method from Segment 3 and it makes the connection.
+\end{enumerate}
+
+\say{If you run this live, run it yourself on the projector at full speed while they watch, then give ninety seconds and walk the room. The two errors that eat the clock: a window that does not contain the intersection, so \textsf{intersect} reports nothing or reports a crossing off-screen; and an equation not solved for $y$ before it went into \textsf{Y=}. Say both out loud before they start.}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 2.2, The Substitution Method (25 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{``Three ways to find where two lines cross. The picture needs the answer to be small and round. The table needs the answer to land on a row you happened to type. Neither of those is a method --- they are luck with a procedure attached. Here is the one that always works, and the good news, which I want you to say back to me at the end: you already know most of it.''}
+
+\segment{7. The substitution method \pnote{never cut}}{8 min}
+
+\begin{defbox}{Solving a system by substitution}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Solve one of the two equations for one of the variables.
+  \item Substitute that expression into the \emph{other} equation. Use parentheses.
+  \item Simplify and solve. One equation, one variable.
+  \item Substitute that answer back into either original equation to get the other variable.
+  \item Check the solution in \emph{both} original equations.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Why it works, in one sentence}
+Two unknowns is one too many to solve, so trade one of them away: if
+$w$ \emph{is} $5k+7$, then anywhere a $w$ appears you are allowed to
+write $5k+7$ instead. After that trade there is one variable left, and
+you have been solving those since Chapter 1.
+\end{talkbox}
+
+\say{Board the five steps, then immediately say the sentence that shrinks them: ``Steps 3, 4 and 5 are solving a linear equation and checking it. You have done that for two weeks. There is exactly one new instruction in this box and it is step 2.'' The box looks like five new things; it is one.}
+
+\begin{example}[Solve by substitution, and check.] \; $w = 5k + 7$ \quad and \quad $w = -3k + 23$.
+\ans{%
+\textbf{Step 1.} \; $w$ is already alone in the first equation. Nothing to do.\\[3pt]
+\textbf{Step 2.} \; Wherever the second equation says $w$, write $5k+7$:
+\[
+5k + 7 = -3k + 23
+\]
+\textbf{Step 3.} \; One variable. Solve it.
+\begin{align*}
+5k + 7 &= -3k + 23\\
+8k + 7 &= 23 && \text{\small Add } 3k \text{ to both sides.}\\
+8k &= 16 && \text{\small Subtract 7 from both sides.}\\
+k &= 2
+\end{align*}
+\textbf{Step 4.} \; Back into either original equation:
+\[
+w = 5(2) + 7 = 17
+\]
+\textbf{Step 5.} \; Check in both.
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$17 \stackrel{?}{=} 5(2) + 7$ & $17 \stackrel{?}{=} -3(2) + 23$\\[3pt]
+$17 = 17$ \checkmark & $17 = 17$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(2,\,17)$ --- that is $k = 2$, $w = 17$.}
+\say{Two things worth the seconds.\\
+(1) When both equations are already solved for the same variable, step 2 \emph{is} setting the two right-hand sides equal to each other. Say that plainly --- ``if $w$ equals both of these, then these equal each other'' --- because almost every model in this book arrives in that form, and students who only ever see the general procedure miss how easy the common case is.\\
+(2) The ordered pair is $(2,17)$ and \emph{not} $(17,2)$. The input goes first regardless of which letter it is. This is the most common wrong answer on this section and it is a formatting error, not a math error, which makes it maddening to lose points on. Say it once, firmly.}
+\end{example}
+
+\youtry{Finish the pork-and-chicken question from ten minutes ago. Solve $\;1.606t + 86.266 = 2.265t + 54.837$. \ans{$31.429 = 0.659t$, \; so $t \approx 47.7$ --- the year 2048, and now to one decimal instead of by squinting at a screen.}}
+
+\say{That \emph{You try} is worth protecting even when the clock is bad. It is ninety seconds and it retires the calculator answer from twelve minutes earlier with real algebra. ``Same answer, one decimal better, no window settings, no guessing.''}
+
+%---------------------------------------------------------------
+\segment{8. When only one equation is solved for a variable}{6 min}
+
+\begin{example}[The one we left on the board.] \; $2x + 5y = 20$ \quad and \quad $y = 4x - 18$.
+\ans{%
+\textbf{Step 1.} \; The second equation is already solved for $y$.\\[3pt]
+\textbf{Step 2.} \; Substitute $4x - 18$ for $y$ in the first equation. \emph{Parentheses.}
+\[
+2x + 5(4x - 18) = 20
+\]
+\textbf{Step 3.}
+\begin{align*}
+2x + 20x - 90 &= 20 && \text{\small Distribute the 5.}\\
+22x - 90 &= 20\\
+22x &= 110\\
+x &= 5
+\end{align*}
+\textbf{Step 4.} \; $y = 4(5) - 18 = 20 - 18 = 2$.\\[3pt]
+\textbf{Step 5.}
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$2(5) + 5(2) \stackrel{?}{=} 20$ & $2 \stackrel{?}{=} 4(5) - 18$\\[3pt]
+$10 + 10 = 20$ \checkmark & $2 = 2$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(5,\,2)$. The system is consistent, as we already knew.}
+\say{Open by pointing at the board: ``Fifteen minutes ago we proved this had exactly one answer and admitted we could not find it. Watch.'' Then work it without commentary until $x = 5$, and let the room have the moment. This is the single best-earned payoff in the lesson and it costs nothing but having left the problem up.\\[3pt]
+The one place to slow down is the parentheses in step 2. Write $2x + 5(4x-18)$ and then, beside it, write $2x + 5 \cdot 4x - 18$ and cross it out. Seeing the wrong version once, crossed out, prevents it better than warning against it.}
+\end{example}
+
+\begin{talkbox}{Which variable to solve for}
+When neither equation is solved for anything, pick the variable with a
+coefficient of $1$ or $-1$. Solving $x + 3y = 11$ for $x$ costs nothing;
+solving $7x - 4y = 9$ for $x$ hands you fractions to carry through four
+more lines. Same answer either way --- one route is just much shorter.
+\end{talkbox}
+
+\youtry{$x + 3y = 11$ \; and \; $y = 2x - 1$. \ans{$x + 3(2x-1) = 11 \Rightarrow 7x - 3 = 11 \Rightarrow x = 2$, then $y = 2(2)-1 = 3$. Solution $(2,3)$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{9. An application: two salary plans \pnote{cut second if the clock beats you}}{6 min}
+
+\begin{example}[Changing the commission structure.]\label{ex:salary} Clear Sign Designs is changing how it pays its sales force. The old plan: \$1000 per month base, plus 8\% commission on sales. The new plan: \$500 per month base, plus 10\% commission on sales.
+
+(a) Write a model for each plan. \; (b) Find the sales amount at which the two plans pay the same.
+
+\ans{%
+\textbf{(a)} \; $s =$ sales made during the month, in dollars.\\
+$O(s) =$ monthly salary in dollars under the old plan.\\
+$N(s) =$ monthly salary in dollars under the new plan.\\[3pt]
+Percents become decimals:
+\[
+O(s) = 1000 + 0.08s \qquad\qquad N(s) = 500 + 0.10s
+\]
+\textbf{(b)} \; The plans pay the same when $N(s) = O(s)$:
+\begin{align*}
+500 + 0.10s &= 1000 + 0.08s\\
+500 + 0.02s &= 1000 && \text{\small Subtract } 0.08s.\\
+0.02s &= 500 && \text{\small Subtract 500.}\\
+s &= 25{,}000
+\end{align*}
+And the salary at that point:
+\[
+N(25{,}000) = 500 + 0.10(25{,}000) = 500 + 2500 = 3000
+\]
+At \$25{,}000 in monthly sales, both plans pay \$3000.}
+\say{The algebra is thirty seconds. Spend the rest of the time on the part that is actually the point, and ask it rather than telling it: ``Who wins under the new plan?'' Try $s = 10{,}000$: old pays $1800$, new pays $1500$. Try $s = 40{,}000$: old pays $4200$, new pays $4500$. So below \$25{,}000 the old plan is better and above it the new plan is better --- which is exactly what ``give the sales force incentives'' was engineered to do.\\[3pt]
+Then the sentence that makes the intersection mean something: ``The solution of the system is not the answer to the company's question. It is the \emph{dividing line} between the two answers.'' That idea is the whole reason systems get used, and it is worth more than the value $25{,}000$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{10. When both variables disappear \pnote{never cut}}{7 min}
+
+\say{``One more thing and it is the thing people lose points on. Sometimes you do substitution correctly and \emph{every variable vanishes}. Students assume they broke something and start over. They did not. The algebra is telling them the answer --- they just have not been taught to read it. Two minutes from now you will be able to.''}
+
+\begin{example}[Solve, then classify.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $r = 4.1t + 6.3$, \quad $3r - 12.3t = 18.9$
+  \item $y = 4x + 9$, \quad $y = 4x - 9$
+  \item $S = 1500 + 0.05c$, \quad $S = 0.05c + 750$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Substitute $4.1t + 6.3$ for $r$:
+\begin{align*}
+3(4.1t + 6.3) - 12.3t &= 18.9\\
+12.3t + 18.9 - 12.3t &= 18.9\\
+18.9 &= 18.9
+\end{align*}
+Every variable is gone and what is left is \textbf{true}. \; Infinitely many solutions; consistent, dependent. Any solution of $r = 4.1t + 6.3$ solves the system.\\[5pt]
+\textbf{(b)} \; Both are solved for $y$, so set them equal:
+\begin{align*}
+4x + 9 &= 4x - 9\\
+9 &= -9
+\end{align*}
+Every variable is gone and what is left is \textbf{false}. \; No solution; inconsistent. (Same slope, different intercepts --- parallel.)\\[5pt]
+\textbf{(c)} \; Both are solved for $S$:
+\begin{align*}
+1500 + 0.05c &= 0.05c + 750\\
+1500 &= 750
+\end{align*}
+False. \; No solution; inconsistent. Also parallel: both have slope $0.05$.}
+\end{example}
+
+\begin{defbox}{Reading the result of a substitution}
+\textbf{You get a value for each variable} $\rightarrow$ one solution.
+Consistent. The lines cross once.\\[3pt]
+\textbf{The variables vanish and a \emph{true} statement remains}
+($18.9 = 18.9$) $\rightarrow$ infinitely many solutions. Consistent,
+dependent. It is one line.\\[3pt]
+\textbf{The variables vanish and a \emph{false} statement remains}
+($9 = -9$) $\rightarrow$ no solution. Inconsistent. The lines are
+parallel.
+\end{defbox}
+
+\say{Board this box \emph{underneath the three graphs from Segment 5} --- one case under each picture, left to right, in the order they are already drawn. Do not redraw the graphs. The whole reason those pictures have been sitting there for twenty minutes is this moment, and the visual pairing does more than the words do.\\[3pt]
+Then the line that keeps them from panicking on a quiz: ``Losing all your variables is not an error. It is an answer. True means \emph{always}; false means \emph{never}.'' Say it twice --- once now and once during the close.}
+
+%---------------------------------------------------------------
+\segment{11. Close}{2 min}
+
+\begin{talkbox}{The four sentences of today}
+A solution of a system has to satisfy \emph{both} equations, so every
+check has two columns. \; Graphs and tables find the solution only when
+the numbers are kind; substitution always finds it. \; Substitution is
+one new instruction --- trade a variable for what it equals --- attached
+to algebra you already had. \; If the variables all vanish, read what is
+left: true means infinitely many, false means none.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where each already lives. Do not write them. If you are short on time, say the last one and stop --- it is the one they cannot reconstruct on their own.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the three cases. Say the assignment out loud and write it on the board; ``check the LMS'' at 1:14 gets read by about a third of them.}
+
+\say{\textbf{If you are somehow ahead} --- possible only if Segment 1 was already done Wednesday and nobody asked a hard question --- do not start 2.3. Spend the time on Segment 8 in reverse: you write a solution like $(3,-2)$ and \emph{they} invent a system with that solution. It is harder than it sounds, it forces them to think about what a solution \emph{is} rather than how to grind one out, and every one of their answers is self-checking.}
+
+\say{\textbf{Bridge to next class, ten seconds if you have them:} ``Substitution needs one equation already solved for something, or easy to solve. Next time: what to do when neither one is, and neither one is going to be.''}
+
+\end{document}

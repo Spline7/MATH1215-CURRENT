@@ -1,0 +1,1020 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Board Notes : the end of Section 5.3 (Domain and Range; graphs of the
+%  form a*b^x + c -- carried over from last class), Section 5.4 (Finding
+%  Exponential Models), and Section 5.5 (Exponential Growth and Decay
+%  Rates and Compounding Interest) -- all of 5.5 on a clean run.
+%
+%  THIS FILE IS BUILT FOR A 75-MINUTE CLASS.
+%  Lesson is written to 69 minutes against a 1:15 hard stop. Core path
+%  is 57. The twelve minutes between core and budget are blue
+%  (optional) material, listed in cut order below. The last six minutes
+%  are margin, not material. If you get some of them back, the surplus
+%  goes into Segment 5 (why those two points) and Segment 9 (where
+%  (1 + r/n)^(nt) comes from) -- not into the optional problems, which
+%  are already written to be cut first.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  Shipped with \pattertrue (full teaching copy). Flip to \patterfalse
+%  for the document-camera copy; nothing moves on the page.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, slides 14--34 of the 5.3 deck, 38 slides of 5.4 and 20 of 5.5. At slide
+%  pace that is two days. It fits at board pace because the whole day
+%  is the corner line from last class, used three ways:
+%      a = the start, b = the multiplier.
+%      5.3 (end)  the picture: the graph never reaches its asymptote and
+%                 stays on a's side of it -- that IS the range.
+%      5.4        run it backward from two points: divide to kill a,
+%                 the power equation from 5.2 gives b, put b back for a.
+%      5.5        the multiplier is 1 + r. Compounding multiplies by
+%                 1 + r/n, nt times. Continuous is P e^(rt).
+%  5.5 is the natural place to run out of time, so it is last, and it
+%  is written so that every segment of it ends at an honest stopping
+%  point.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "The graph of a times b^x plus c
+%  never touches its asymptote y = c and stays on a's side of it, so the
+%  domain is all real numbers and the range is everything on that side
+%  of c. To find an exponential from two points, divide the two
+%  equations so that a cancels, solve the power equation for b and keep
+%  the positive root, then put b back to find a -- and if one point is
+%  the vertical intercept, that output is a. A percent change is a
+%  multiplication: b = 1 + r, so growth has b > 1 and decay has r
+%  negative; compounding n times a year multiplies by 1 + r/n, nt
+%  times, and compounding continuously gives P e^(rt)."
+%  Say the first sentence in Segment 3, the second in Segment 7, the
+%  third in Segment 10 (or at the end of Segment 9 if 10 is not
+%  reached), and all three, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- last class: 5.1, 5.2, and 5.3 through graphing a*b^x by hand
+%       (Example 28, 5.3 Example 1): (0, a), asymptote y = 0, no
+%       horizontal intercept, b > 1 growth / b < 1 decay
+%    -- power equations (5.2): reciprocal power, +/- if even
+%    -- "divide consecutive outputs" from 5.1; exponent t/k for spacing k
+%    -- the modeling steps for linear and quadratic data (define
+%       variables, adjust, scatterplot, pick type, find, check)
+%    -- domain and range of a MODEL: from the situation, close to the
+%       data, range from the endpoints (linear and quadratic models)
+%    -- percent as a decimal; the calculator's ^ key
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in the 5.4 and
+%  5.5 decks was recomputed: 5.4 Ex 1: b^3 = 8, b = 2, a = 6;
+%  b^2 = 1/9, b = 1/3, a = 2700. Ex 2: 36.4^(1/12) = 1.3492 (1.349),
+%  1.349^13 = 48.995. Ex 3: I(2) = 0.018, I(28) = 43.685 with the
+%  deck's a. Ex 4: b^3 = 500.5, b = 7.9397 (7.94), P(4) = 7949.0.
+%  5.5 Ex 2: O(60) = 889.1. Ex 5: (1 + 0.03/365)^1460 = 1.127491292,
+%  A = 5637.46. Ex 6: 2000e^0.21 = 2467.356 -- all right. The 5.3 numbers
+%  carried over (5(1.25)^x, -30(0.7)^x, 3(2)^x + 4, -400(0.5)^x - 80)
+%  were checked last time and are right.
+%  ONE thing is not right, and two carried-over typos still matter:
+%    -- 5.4 SLIDE 21 ROUNDS a TO 0.010. The value is 0.0102. Rounded to
+%       0.010, the model misses the very points it was built from:
+%       I(13) = 0.49 (should be 0.5), I(25) = 17.8 (should be 18.2).
+%       Slide 23's I(30) = 79.498 becomes 81.1 with a = 0.0102 (81.4
+%       with everything stored), and slide 29's range [0.018, 43.685]
+%       becomes [0.019, 44.6]. The conclusion (model breakdown against
+%       Cisco's 50.1) does not change. Board Examples 32 and 33 keep
+%       a = 0.0102 and say the deck's numbers once in green, so students
+%       recognize them in the book.
+%    -- 5.3 SLIDE 16, (0, -inf) for (0, inf), and 5.3 SLIDE 31,
+%       "y > 0" for y > 4 -- the same two talkboxes as last time,
+%       Segments 2 and 3.
+%  Two things that are not wrong but are worth knowing:
+%    -- 5.4 slide 35's ALT TEXT reads "500 * 5 = b^3". The slide itself
+%       shows 500.5. Matters only to a student using a screen reader.
+%    -- 5.4 EXAMPLE 3's lower range value is 0.018 (or 0.019), and the
+%       data value at t = 2 is 0.001. The model is eighteen times too
+%       high at the left end of its own domain. Segment 6 talkbox.
+%  Six things the decks leave out, flagged in green where they come up:
+%    -- 5.5 NEVER SHOWS A DECAY RATE. r = b - 1 is negative when b < 1,
+%       and no slide does one. Example 36, board only.
+%    -- 5.5 SLIDE 7 SAYS a start and a rate give a model, and never
+%       writes one. Example 36(a).
+%    -- 5.5 NEVER SAYS WHERE (1 + r/n)^(nt) COMES FROM. It is a*b^x
+%       with a = P, b = 1 + r/n, and x = nt periods. Segment 9 talkbox.
+%    -- 5.4 NEVER CONNECTS BACK TO 5.1. The buckthorn ratios are about
+%       2.8 per half year, and 2.82^2 = 7.95 -- the same b. Segment 7.
+%    -- 5.4 NEVER SAYS the range of a MODEL is not the range of the
+%       FUNCTION, which was (0, inf) twenty minutes earlier. Example 33,
+%       crossed out.
+%    -- 5.5 NEVER COMPARES compounding frequencies, so "continuous"
+%       sounds like it must pay a lot more. It pays two cents more than
+%       daily on Example 37. Examples 37 and 38, optional.
+%  Deck example numbers: 5.3 shows 1, 3, 4; 5.4 shows 1-4; 5.5 shows
+%  2, 5, 6. 5.4 AND 5.5 BOTH HAVE AN EXAMPLE 2. See the talkbox.
+%
+%  EXAMPLE NUMBERING. *** SET THIS BEFORE YOU COMPILE. *** \lastexprev
+%  below is the number of the last example TAUGHT last class. It ships
+%  at 28: W13_D2 stopped after Example 28 (5.3 Example 1, graphing
+%  a*b^x), so Examples 29 and 30 -- planned for last class, never
+%  taught -- keep their numbers, and today prints 29-38. Students who
+%  copied last class's board see the numbering continue with no gap.
+%  If last class stopped somewhere else, set it here. Also set
+%  \daylabel (the header) below.
+%
+%  New macros versus W13_D2
+%  ------------------------
+%      none. datasketch (retained from 4.2--4.3) is USED again today
+%      for the two scatterplots, Examples 32 and 34.
+%  RETAINED: everything from W13_D2, so the preamble compiles the same.
+%  Unused today: \formone, \reject, \divout, \rem, \domainline,
+%  \excluded, \soap, \co, \fnbox, \attempt, \twin, \qformula, \disc,
+%  \calcrow, \pmroot, radsketch, parsketch, givensketch, excont,
+%  excarry, polynom. (\ratio is used again, Segment 7.)
+%  REMOVED versus W13_D2: nothing.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}              % <-- Times text + math, single package.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{polynom}               % retained from W8_D1; unused today
+\usepackage{pgfplots}              % USED TODAY: graphs and scatterplots
+\pgfplotsset{compat=1.16}
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space. The
+% graphs inside answers go white too, axes and tick labels included.
+% The tables that ARE the question (Examples 32 and 34) stay black.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+% *** SET ME: the day label printed in the header.
+\newcommand{\daylabel}{W14\_D1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\daylabel}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 5.3, 5.4, 5.5}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+% *** SET ME: the number of the last example TAUGHT last class.
+% At 28, today's examples print as 29-38.
+\newcommand{\lastexprev}{28}
+\setcounter{exnum}{\lastexprev}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+% Unused today.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% An example planned for a previous day and taught today. Unused today:
+% Examples 29 and 30 were never printed on a board, so they simply keep
+% their numbers through \lastexprev.
+\newenvironment{excarry}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1} {\small(from previous day).}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2 -- 3.5 --------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ retained from 7.1 -- 8.5 --------------------
+% All unused today; kept so the preamble matches the rest of the term.
+\newcommand{\divout}[1]{\cancel{#1}}
+\newcommand{\rem}[1]{\boxed{#1}}
+\newcommand{\formone}[1]{\dfrac{#1}{#1}}
+\newcommand{\excluded}[1]{\fbox{\textbf{Excluded:}~$#1$}}
+\newcommand{\reject}[1]{{\color{\answercolor}\xcancel{#1}\,\textup{\scriptsize(extraneous)}}}
+\newcommand{\domainline}[1]{\fbox{\textbf{Domain:}~$#1$}}
+\pgfplotsset{radsketch/.style={%
+  width=0.46\linewidth,height=3.9cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor!60!black}}}
+
+%------------------------ retained from 4.2 -- 4.3 --------------------
+\pgfplotsset{parsketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny,color=\answercolor},
+  label style={color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  clip=false}}
+% USED TODAY: scatterplot + model, Examples 32 and 34.
+\pgfplotsset{datasketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=left,
+  tick label style={font=\tiny,color=\answercolor},
+  label style={font=\scriptsize,color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/1000 sep={}}}}
+\newcommand{\twin}[2]{(#1)\;\longleftrightarrow\;(#2)}
+
+%------------------------ retained from 4.4 -- 4.6 --------------------
+\pgfplotsset{givensketch/.style={%
+  width=0.46\linewidth,height=5.0cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  grid=major,grid style={gray!30},
+  every axis plot/.append style={color=black},
+  clip=false}}
+\newcommand{\pmroot}[1]{\pm\sqrt{#1}}
+\newcommand{\qformula}{x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}}
+\newcommand{\disc}{b^2-4ac}
+\newcommand{\calcrow}[3]{$#1$ & $#2$ & $#3$\\}
+
+%------------------------ retained from 5.1 -- 5.3 --------------------
+% One row of a two-column data table that is part of the QUESTION (black).
+\newcommand{\datarow}[2]{$#1$ & $#2$\\}
+% A "divide consecutive outputs" entry. USED: Segment 7 talkbox.
+\newcommand{\ratio}[3]{\tfrac{#1}{#2}=#3}
+% Hand-graph axes for an exponential. Everything takes \answercolor, so
+% the whole picture vanishes with \solutionsfalse. USED: warm-up, Ex. 29, 30.
+\pgfplotsset{expsketch/.style={%
+  width=0.46\linewidth,height=5.0cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny,color=\answercolor},
+  label style={color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  clip=false}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries \daylabel:} Exponential Functions --- Ranges, Models, and Rates\\[3pt]
+  {\small Section 5.3 (end) -- Graphing Exponential Functions \quad$\bullet$\quad Section 5.4 -- Finding Exponential Models \quad$\bullet$\quad Section 5.5 -- Growth and Decay Rates and Compounding Interest}\\[3pt]
+  {\small\itshape Class period 75 min, clock starting at the start of class. \textbf{Lesson budgeted at 69}; the last 6 are margin, not material. Core path is 57. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: contingency, pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Before the clock starts: what this file assumes}
+\small
+\textbf{Last class stopped after Example~28} (W13\_D2, Segment~7: graphing
+$a\cdot b^x$ by hand). Today begins with what was Segment~8 of that file.
+Examples~29 and~30 are the same problems with the same numbers --- they
+were never on a board, so nothing is renumbered. If last class got into
+Example~29, set \verb|\lastexprev| to $29$, start at Segment~3, and give
+the 3 minutes to Segment~5.\\[4pt]
+\textbf{The board was erased.} The \emph{Graph of $a\cdot b^x$} box from
+last class is rewritten in the warm-up, in two lines. Do not re-teach it.\\[4pt]
+\textbf{Calculators are needed all day} from Segment~4 on:
+Example~\ref{ex:iot}, \ref{ex:iotdr}, \ref{ex:weed}, \ref{ex:otter},
+\ref{ex:daily}, \ref{ex:cont}. Say once: ``\verb|^| is the exponent key;
+$36.4^{1/12}$ needs the $1/12$ in parentheses; $e^x$ is \texttt{2nd LN}.
+\textbf{Store} values --- do not round in the middle.''\\[4pt]
+\textbf{Bring the printed page under the document camera} for
+Examples~\ref{ex:iot} and~\ref{ex:weed}. Those tables \emph{are the
+question}.\\[4pt]
+\textbf{Assignment carry-over.} Last class should have assigned 5.1 and 5.2
+and the 5.3 exercises that only graph $a\cdot b^x$. The rest of 5.3 goes
+on today's assignment once Segment~3 is done.
+\end{defbox}
+
+\begin{defbox}{Pacing plan --- four clock checks (from the start of class)}
+\small
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.78\linewidth}@{}}
+\textbf{A \; 0:03} & Starting Segment 2. \textbf{You are finishing Section 5.3.}\\
+\textbf{B \; 0:18} & Starting Segment 4, two points. \textbf{You are in Section 5.4.} \quad(0:13 if both 5.3 optional items were cut.)\\
+\textbf{C \; 0:46} & Starting Segment 8. \textbf{You are in Section 5.5.} \quad(0:44 if Example~\ref{ex:weed}(c) was cut.)\\
+\textbf{D \; 1:06} & Close.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint B is the one that matters, and 0:23 is a hard floor.}
+5.3 is old business. Every minute past 0:18 comes out of 5.5, and 5.5 is
+the section you were asked to get as far into as possible. If it is 0:23
+and you are still in Section 5.3, \textbf{finish the part on the board,
+skip whatever is left of Segment~3, and start Segment~4 anyway.}\\[3pt]
+\textbf{Checkpoint C has a floor too: 0:50.} Core from Segment~8 to the end
+of the close is 18. If it is 0:50 and you are still in 5.4, \textbf{finish
+Example~\ref{ex:weed}(a), skip (b) and (c), say the second sentence of the
+central fact, and start Segment~8.} (b) is one substitution, and (c) is
+Example~\ref{ex:iotdr} again.\\[3pt]
+\textbf{Checkpoint A is the one that slips.} The warm-up is one graph and
+a recap. If it is 0:04, stop: Example~\ref{ex:range}(b) repeats the point.\\[3pt]
+\textbf{The early decision is at 0:14, and it is the hard call.}
+Example~\ref{ex:shift}(b), the shifted graph with negative $a$, happens
+\textbf{only if (a) is done by 0:14. Later than that, skip it} and say so.
+Do not decide by how the room feels.\\[3pt]
+\textbf{Five smaller clock decisions:} Example~\ref{ex:range}(c) only if
+(b) is done by 0:07; Example~\ref{ex:weed}(c) only if (b) is done by 0:44;
+Example~\ref{ex:rate}(b) only if (a) is done by 0:52; the compounding table
+in Example~\ref{ex:daily} only if the example is done by 1:00; the
+continuous-versus-daily line in Example~\ref{ex:cont} only if the example
+is done by 1:05.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board, graphs included.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[2pt]
+\textbf{Black tables} are part of the question (Examples~\ref{ex:iot} and~\ref{ex:weed}). They do not vanish.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are ten; most are two lines.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are twelve today, all on the core
+path. None of them is the deck's; the deck's rounding of $a$ is handled
+in green.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 75-minute day}
+At slide pace this is two days: the last third of 5.3, 38 slides of 5.4
+and 20 of 5.5. The 5.4 deck spends 14 slides on one data set; 5.5 spends
+five slides on one substitution. It fits only because all three sections
+are \emph{last class's corner line} --- $a$ = the start, $b$ = the
+multiplier --- used three ways. Six decisions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{5.3 gets one rule, not twelve slides}: the graph never
+        touches its asymptote and stays on $a$'s side of it. That
+        sentence \emph{is} the domain and the range.
+  \item \textbf{5.4 is a 5.2 problem in disguise.} Divide the two
+        equations, $a$ cancels, and what is left is a power equation ---
+        reciprocal power, $\pm$ if even, and the minus is thrown away
+        because a base is positive. Second corner line, Segment~4.
+  \item \textbf{One data set, not two, gets the full seven steps.}
+        Example~\ref{ex:iot} does them all; Example~\ref{ex:weed} skips
+        to ``the intercept is $a$.''
+  \item \textbf{The range of a model is not the range of the function.}
+        Twenty minutes after writing $(0,\infty)$, they will write it
+        again for a model with a domain of $[2,28]$. Cross it out.
+  \item \textbf{5.5 is one equation: $b=1+r$.} Compounding is the same
+        line with $b=1+r/n$ and $x=nt$. Say that, and the formula stops
+        being something to memorize.
+  \item \textbf{The hard call is early} --- Example~\ref{ex:shift}(b),
+        decided at 0:14. Read the cut list before class.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before class,
+and circle \textbf{0:23}. \textbf{Plan the board:} two corner lines. The
+first goes up in the warm-up and stays all hour: ``$a$ = start (at $x=0$),
+$b$ = the multiplier.'' In Segment~8 you add ``$=1+r$'' to the end of it.
+The second goes up at Segment~4: ``two points: \emph{divide} $\to b$ (keep
+$b>0$); put back $\to a$.'' The \emph{Graph} box (warm-up) must survive to
+the end of Segment~3. The \emph{Two points} box (Segment~4) must survive
+until the end of Segment~7. The \emph{Rate} box (Segment~8) must survive to
+the end of the hour.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:range}(c)}} (1 min) --- (a) already has $a>0$; (c) only swaps growth for decay, and the range does not change.
+  \item \textcolor{optblue}{\textbf{The continuous-versus-daily line, Example~\ref{ex:cont}}} (1 min) --- if cut, say: ``Continuous pays two cents more than daily on the \$5000. More often helps less and less.''
+  \item \textcolor{optblue}{\textbf{The compounding table, Example~\ref{ex:daily}}} (2 min) --- annually through daily. Nice; the formula is the point.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:weed}(c)}} (2 min) --- the domain and range of a model is Example~\ref{ex:iotdr}. If cut, say the answer: ``$[0,4]$, so $[2,7949]$.''
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:rate}(b)}} (2 min) --- reading a decay rate off a function. (a) already makes $b<1$ from a rate; (b) runs it backward. If cut, say: ``$40(0.85)^x$: $r=0.85-1=-0.15$, so it decays 15\% per step.''
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:shift}(b)}, shifted with negative $a$} (4 min) --- \textbf{the hard call. Read it below.}
+\end{enumerate}
+That is 12 minutes of slack: 5 in 5.3, 2 in 5.4, 5 in 5.5.\\[4pt]
+\textbf{Never cut} the warm-up, \textbf{Example~\ref{ex:range}(a), (b)},
+\textbf{Example~\ref{ex:shift}(a)}, \textbf{Example~\ref{ex:twopt}}
+\emph{including} rejecting $-\tfrac13$ in (b), \textbf{Example~\ref{ex:iot}}
+\emph{including} the model breakdown in (c), \textbf{Example~\ref{ex:iotdr}},
+\textbf{Example~\ref{ex:weed}(a), (b)}, \textbf{the Segment~8 box},
+\textbf{Example~\ref{ex:otter}}, \textbf{Example~\ref{ex:rate}(a)},
+\textbf{Example~\ref{ex:daily}}, \textbf{Example~\ref{ex:cont}}, and
+\textbf{the close}.\\[4pt]
+\textbf{The one hard call.} Example~\ref{ex:shift}(b) is the only place the
+room sees a negative $a$ \emph{and} a shift together, and that combination
+is on the 5.3 homework. But nothing new happens in it: (a) does the shift,
+Example~\ref{ex:range}(b) does the negative $a$, and the Segment~3 box
+covers both. And it is four minutes that come straight out of 5.5. So the
+rule is mechanical: \textbf{(a) done by 0:14, do (b); otherwise skip it.}
+If you skip it, \textbf{say so out loud} and say two sentences: ``Negative
+$a$ puts the graph \emph{below} its asymptote. For $-400(0.5)^x-80$ the
+asymptote is $y=-80$, the intercept is $(0,-480)$, and the range is
+$(-\infty,-80)$ --- slides 32 to 34 of the 5.3 deck draw it.''
+\end{defbox}
+
+\begin{defbox}{Four honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to.\\[4pt]
+\textbf{End of Segment 3} \pnote{about 0:18 --- only if something went badly wrong}\\
+Assign: the rest of 5.3. \emph{Nothing} from 5.4 or 5.5. Say it out loud.\\[3pt]
+\textbf{End of Segment 7} \pnote{about 0:46 --- 5.3 and 5.4 done, 5.5 not started}\\
+Assign: the rest of 5.3, and all of 5.4. \emph{Nothing} from 5.5 --- a
+student who meets $r=b-1$ from the deck alone never sees a decay rate.\\[3pt]
+\textbf{End of Segment 9} \pnote{about 1:02 --- rates and compounding done, $e$ not}\\
+Assign: 5.3, 5.4, and the 5.5 exercises on rates and on $A=P(1+r/n)^{nt}$.
+\emph{Not} the ones that say ``continuously'' or use $e$.\\[3pt]
+\textbf{End of Segment 10} \pnote{about 1:06 --- you had a clean run}\\
+Assign: everything in 5.3, 5.4 and 5.5.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Four specific
+traps today, and \textbf{all four produce an answer that looks finished}.
+A student who reads the range off the intercept writes $(7,\infty)$ for
+$3(2)^x+4$.
+A student who divides the equations and forgets the exponent gets $b=8$
+from $(2,24)$ and $(5,192)$.
+A student who reads the rate as the base says the otters grew $105.7\%$ a
+year.
+A student who leaves $t$ out of the exponent gets \$5152.27 after
+``4 years.''
+\textbf{None of the four trips an alarm by itself.} \textbf{Plugging a
+point in catches the first two}: $f(-1)=5.5$ is below $7$; $0.375(8)^5$ is
+$12{,}288$, not $192$. \textbf{Asking ``does that sound right?'' catches the
+last two}: 105.7\% means more than doubling every year; \$152 on \$5000 at
+3\% is one year's interest, not four. Say ``check it, every time --- one
+line'' in the close.
+\end{defbox}
+
+\begin{talkbox}{Board numbers versus slide numbers}
+If you project the Cengage decks, their example numbers will not match the
+board. \textbf{5.4 and 5.5 both have an Example~2, different problems.}
+Example~\ref{ex:range} $=$ 5.3 Ex~3 (slides 19--24);
+Example~\ref{ex:shift} $=$ 5.3 Ex~4 (slides 28--34);
+Example~\ref{ex:twopt} $=$ 5.4 Ex~1 (slides 6--10);
+Example~\ref{ex:iot} $=$ 5.4 Ex~2 (slides 14--24);
+Example~\ref{ex:iotdr} $=$ 5.4 Ex~3 (slides 28--29);
+Example~\ref{ex:weed} $=$ 5.4 Ex~4 (slides 32--38);
+Example~\ref{ex:otter} $=$ 5.5 Ex~2 (slides 8--9);
+Example~\ref{ex:rate} is \textbf{not in the deck};
+Example~\ref{ex:daily} $=$ 5.5 Ex~5 (slides 13--15);
+Example~\ref{ex:cont} $=$ 5.5 Ex~6 (slides 19--20).
+Say once: ``the slides number their own way --- copy the board's numbers.''
+\end{talkbox}
+
+\say{Opening line: ``Last time we drew exponential graphs. Today we finish the picture --- where the graph lives --- and then we turn it around twice: first, given points, find the function; then, given a percent, find the function. Same two numbers all day: where it starts and what it multiplies by. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 5.3, finished: Domain, Range, and the Shift (18 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Warm-up: the graph from last time \pnote{never cut}}{3 min}
+
+\begin{defbox}{Recap: the graph of $f(x)=a\cdot b^x$ \quad(5.3 slides 6--8; rewrite, do not re-teach)}
+Through $(0,a)$. \; Asymptote $y=0$. \; No horizontal intercept. \quad $a>0$: above; $b>1$ up, $0<b<1$ down. \quad $a<0$: below, direction \textbf{flips}.
+\end{defbox}
+
+\youtry{For $f(x)=-2(3)^x$: find the vertical intercept and the asymptote, say whether it increases or decreases, and sketch it from three points.
+\ans{%
+$(0,-2)$; \; asymptote $y=0$. \; $a<0$: below the axis. \; $b=3>1$ but $a$ flips it: \textbf{decreasing}.\\[2pt]
+Points: $(-1,-0.67)$, $(0,-2)$, $(1,-6)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.40\linewidth,height=4.2cm,
+  xmin=-3,xmax=2,ymin=-20,ymax=3,xtick={-2,-1,1},ytick={-2,-6,-18},
+  title={\scriptsize\color{\answercolor}$-2(3)^x$}]
+  \addplot[domain=-3:2,samples=60,thick]{-2*3^x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,-0.667) (0,-2) (1,-6) (2,-18)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}}
+
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is reading direction from $b$ alone}:
+\[ \nope{b=3>1\;\Rightarrow\;\text{increasing}} \]
+\textbf{Check}: $f(0)=-2$, $f(1)=-6$. It went \emph{down}. ``Every step multiplies by 3 --- and three times a negative is more negative.''\\
+(2) This is the graph Example~\ref{ex:range}(b) needs, and it is the reason the range has two cases.\\
+(3) Write the first corner line now --- it is last class's, and it stays all hour: ``$a$ = start (at $x=0$), $b$ = the multiplier.''}
+
+%---------------------------------------------------------------
+\segment{2. Domain and range \pnote{never cut (a), (b); (c) optional}}{5 min}
+
+\begin{defbox}{Domain and range of $a\cdot b^x$ \quad(5.3 slides 14--18)}
+Domain: all real numbers, $(-\infty,\infty)$.\\[2pt]
+Range: \; $a>0$: $(0,\infty)$, $y>0$. \qquad $a<0$: $(-\infty,0)$, $y<0$. \qquad \textbf{$b$ does not matter.}
+\end{defbox}
+
+\begin{example}[Find the domain and range. \pnote{5.3 Example 3, slides 19--24}]\label{ex:range}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=5(1.25)^x$ \qquad (b) \; $g(x)=-30(0.7)^x$ \qquad (c) \; $h(x)=400(0.8)^x$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a>0$, growth. \; Domain $(-\infty,\infty)$; \; Range $(0,\infty)$, $y>0$.\\[3pt]
+\textbf{(b)} \; $a<0$: below the axis; decay flipped, so \textbf{increasing} toward $y=0$. \; Domain $(-\infty,\infty)$; \; Range $(-\infty,0)$, $y<0$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.40\linewidth,height=4.2cm,
+  xmin=-3,xmax=5,ymin=-80,ymax=10,xtick={-2,-1,1,2,3,4},ytick={-30,-60},
+  title={\scriptsize\color{\answercolor}(b) $-30(0.7)^x$}]
+  \addplot[domain=-2.5:5,samples=60,thick]{-30*(0.7)^x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-2,-61.22) (0,-30) (1,-21) (2,-14.7)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $a>0$, decay. \; Domain $(-\infty,\infty)$; \; Range $(0,\infty)$ --- the same as (a).}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is stopping the range at the intercept}, in (b):
+\[ \nope{\text{Range: }y\geq-30} \]
+\textbf{Check}: $g(-2)=-30/0.49\approx-61.2$, below $-30$. ``The intercept is one point on the way. To the left this keeps going down forever; to the right it creeps up to $0$ and never gets there --- so $0$ is the only edge.''\\
+(2) \textbf{The deck's slide 16 has a typo}: it lists the ranges as $(-\infty,0)$ ``or $(0,-\infty)$.'' The second is $(0,\infty)$. Say it plainly.\\
+(3) \textbf{This is why $2^x=-8$ had no solution} in 5.2: $-8$ is not in the range. A height the graph never reaches, like 4.6. \textbf{If Segment~3 will not be reached}, say the first sentence of the central fact here with $c=0$: ``never touches $y=0$, stays on $a$'s side.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Exponentials of the form $a\cdot b^x+c$ \pnote{never cut (a); (b) is the hard call}}{10 min}
+
+\begin{defbox}{The graph of $f(x)=a\cdot b^x+c$ \quad(5.3 slides 26--27)}
+Adding $c$ shifts the graph up or down $|c|$. \quad Asymptote $y=c$. \quad Vertical intercept $(0,\,a+c)$.\\[3pt]
+Domain $(-\infty,\infty)$. \quad Range: \; $a>0$ (above the asymptote): $(c,\infty)$. \qquad $a<0$ (below): $(-\infty,c)$.
+\end{defbox}
+
+\begin{example}[Sketch. Write the horizontal asymptote. Find the domain and range. \pnote{5.3 Example 4, slides 28--34}]\label{ex:shift}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=3(2)^x+4$ \qquad\qquad (b) \; $g(x)=-400(0.5)^x-80$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $c=4$: asymptote $y=4$. \; $f(0)=3+4=7$: intercept $(0,7)$. \; $a>0$: above $y=4$. \; $b=2$: increasing.\\[2pt]
+\hspace*{1em}Points: $(-1,5.5)$, $(0,7)$, $(1,10)$, $(2,16)$. \; Domain $(-\infty,\infty)$; \; \textbf{Range $(4,\infty)$, $y>4$}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.42\linewidth,height=4.6cm,
+  xmin=-4,xmax=3,ymin=-2,ymax=20,xtick={-3,-2,-1,1,2},ytick={4,7,10,16},
+  title={\scriptsize\color{\answercolor}(a) $3(2)^x+4$}]
+  \addplot[domain=-4:2.3,samples=60,thick]{3*2^x+4};
+  \addplot[domain=-4:3,dashed]{4};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,5.5) (0,7) (1,10) (2,16)};
+  \node[font=\tiny,color=\answercolor,anchor=north] at (axis cs:2.2,4) {$y=4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $c=-80$: asymptote $y=-80$. \; $g(0)=-400-80=-480$. \; $a<0$: below $y=-80$. \; $b=0.5$ decay, flipped: \textbf{increasing}.\\[2pt]
+\hspace*{1em}Points: $(-1,-880)$, $(0,-480)$, $(1,-280)$, $(2,-180)$, $(3,-130)$. \; Domain $(-\infty,\infty)$; \; \textbf{Range $(-\infty,-80)$, $y<-80$}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.42\linewidth,height=5.4cm,
+  xmin=-1.5,xmax=5,ymin=-1000,ymax=50,xtick={-1,1,2,3,4},ytick={-880,-480,-280},
+  xticklabel style={anchor=south,yshift=1pt},
+  title={\scriptsize\color{\answercolor}(b) $-400(0.5)^x-80$}]
+  \addplot[domain=-1.2:5,samples=60,thick]{-400*(0.5)^x-80};
+  \addplot[domain=-1.5:5,dashed]{-80};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,-880) (0,-480) (1,-280) (2,-180) (3,-130)};
+  \node[font=\tiny,color=\answercolor,anchor=north] at (axis cs:4.2,-90) {$y=-80$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\end{optional}
+\say{\textbf{Four notes; the fourth is the first sentence of the central fact.}\\
+(1) \textbf{The error to write and cross out is reading the range off the intercept}, in (a):
+\[ \nope{\text{Range: }(7,\infty)} \]
+\textbf{Check}: $f(-1)=5.5$, below $7$. ``The edge of the range is the asymptote, not the intercept.'' It is Example~\ref{ex:range}(b)'s error again, moved up 4.\\
+(2) \textbf{The deck's slide 31 says ``Range: $y>0$ or $(4,\infty)$.''} The interval is right; the inequality is not. $y>4$. Say it plainly --- it is the shift, and the slide forgot it.\\
+(3) \textbf{``$a$ positive, so above the horizontal axis''} (slide 29) is true here, but the reason is wrong: $a>0$ puts the graph above its \emph{asymptote}. With $3(2)^x-10$: $x=1$ gives $-4$, $x=2$ gives $2$ --- it crosses the $x$-axis. \textbf{With a $c$, a horizontal intercept can exist.}\\
+(4) \textbf{Say the first sentence of the central fact now}: ``The graph of $a$ times $b^x$ plus $c$ never touches its asymptote $y=c$ and stays on $a$'s side of it, so the domain is all real numbers and the range is everything on that side of $c$.''}
+\end{example}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 5.4, Finding Exponential Models (28 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``That's the picture from the function. Now backward: I give you the picture --- a couple of points, or data --- and you find $a$ and $b$. For a line you needed two points to get $m$ and $b$. Same here.''}
+
+\segment{4. An exponential through two points \pnote{never cut}}{9 min}
+
+\begin{defbox}{Exponential through two points \quad(5.4 slide 5)}
+1. Put each point into $y=a\cdot b^x$: two equations. \quad 2. \textbf{Divide} them (later over earlier): $a$ cancels, a power equation in $b$ is left.\\[2pt]
+3. Solve for $b$ --- reciprocal power; if even, \textbf{keep only $b>0$}. \quad 4. Put $b$ and one point back to find $a$. \quad 5. Write $f$; check the other point.
+\end{defbox}
+
+\say{Write the second corner line now: ``two points: \emph{divide} $\to b$ (keep $b>0$); put back $\to a$.''}
+
+\begin{example}[Find the exponential function through the points. \pnote{5.4 Example 1, slides 6--10}]\label{ex:twopt}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $(2,24)$ and $(5,192)$ \qquad\qquad (b) \; $(1,900)$ and $(3,100)$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $24=a\,b^2$, \quad $192=a\,b^5$. \qquad
+$\dfrac{192}{24}=\dfrac{a\,b^5}{a\,b^2} \;\Rightarrow\; 8=b^3 \;\Rightarrow\; b=8^{1/3}=2$.\\[3pt]
+\hspace*{1em}$24=a(2)^2=4a \;\Rightarrow\; a=6$. \qquad $f(x)=6(2)^x$. \quad Check: $f(5)=6(32)=192$ \checkmark\\[5pt]
+\textbf{(b)} \; $900=a\,b$, \quad $100=a\,b^3$. \qquad
+$\dfrac{100}{900}=\dfrac{a\,b^3}{a\,b} \;\Rightarrow\; \tfrac19=b^2 \;\Rightarrow\; b=\pm\tfrac13 \;\Rightarrow\; b=\tfrac13$ \; (a base is positive).\\[3pt]
+\hspace*{1em}$900=a\left(\tfrac13\right) \;\Rightarrow\; a=2700$. \qquad $f(x)=2700\left(\tfrac13\right)^x$. \quad Check: $f(3)=2700/27=100$ \checkmark \quad Decay: $b<1$.}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is forgetting the exponent after dividing}, in (a):
+\[ \nope{\tfrac{192}{24}=8\;\Rightarrow\;b=8} \]
+\textbf{Check}: then $24=a(8)^2$ gives $a=0.375$, and $0.375(8)^5=12{,}288$, not $192$. ``Dividing gives $b^5/b^2=b^3$ --- three steps between $x=2$ and $x=5$. Eight is three multiplications' worth.''\\
+(2) \textbf{The error to write and cross out is keeping the minus}, in (b):
+\[ \nope{f(x)=2700\left(-\tfrac13\right)^x} \]
+\textbf{Check}: $f(1)=-900$, not $900$, and $f(\tfrac12)$ is not a real number at all. ``The $\pm$ is right for the equation $b^2=\tfrac19$. The base of an exponential has to be positive, so one of the two is thrown away.'' Same habit as rejecting a negative time.\\
+(3) \textbf{Why divide?} The two equations multiply their variables together, so subtracting doesn't remove anything. Dividing cancels $a$ --- the 4.6 elimination idea with $\div$ instead of $-$. And $192/24$ is the 5.1 move: \emph{divide outputs to find the multiplier}.\\
+(4) \textbf{What's left is a 5.2 power equation} --- reciprocal power, $\pm$ if even. Nothing new.\\
+(5) \textbf{Later over earlier} keeps the exponent positive. The other way gives $b^{-3}=\tfrac18$ --- also right, just harder.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Modeling exponential data \pnote{never cut}}{10 min}
+
+\begin{defbox}{Modeling steps for exponentials \quad(5.4 slide 13)}
+Same as linear and quadratic except steps 4--5: \quad 1. Define variables; adjust data. \; 2. Scatterplot. \; 3. Pick a model type.\\[2pt]
+4. Pick two points --- \textbf{far apart}, one flat, one steep --- and solve for $b$. \; 5. Use $b$ and a point to find $a$. \; 6. Write the model. \; 7. Graph it with the data.
+\end{defbox}
+
+\begin{example}[The internet of things: total devices connected to the internet. \; (a) Find a model. \; (b) Estimate the number of devices in 2020. \; (c) Cisco estimated $50.1$ billion for 2020. Compare. \pnote{5.4 Example 2, slides 14--24}]\label{ex:iot}
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year & Devices (billions)\\
+\midrule
+\datarow{1992}{0.001}
+\datarow{2003}{0.5}
+\datarow{2012}{8.7}
+\datarow{2013}{11.2}
+\datarow{2014}{14.2}
+\datarow{2015}{18.2}
+\datarow{2016}{22.9}
+\bottomrule
+\end{tabular}
+\qquad{\scriptsize Source: Cisco.}
+\end{center}
+\ans{%
+\textbf{(a)} \; $t$ = years since 1990; \; $I(t)$ = devices, in billions. \; Adjusted inputs: $2, 13, 22, 23, 24, 25, 26$.\\[2pt]
+\hspace*{1em}Scatterplot: flat on the left, steep on the right, nothing before 1990 $\Rightarrow$ \textbf{exponential}, not quadratic.\\[3pt]
+\hspace*{1em}Points $(13,0.5)$ and $(25,18.2)$: \quad $0.5=a\,b^{13}$, \; $18.2=a\,b^{25}$.\\[2pt]
+\hspace*{1em}$\dfrac{18.2}{0.5}=b^{12} \;\Rightarrow\; 36.4=b^{12} \;\Rightarrow\; b=36.4^{1/12}\approx1.349$ \; (keep $b>0$).\\[3pt]
+\hspace*{1em}$0.5=a(1.349)^{13}\approx48.995\,a \;\Rightarrow\; a\approx0.0102$. \qquad $I(t)=0.0102(1.349)^t$.\\[2pt]
+\hspace*{1em}Check: $I(13)\approx0.500$ \checkmark, \; $I(25)\approx18.15$ \checkmark
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.52\linewidth,height=4.6cm,
+  xmin=0,xmax=30,ymin=0,ymax=26,xtick={0,5,10,15,20,25,30},ytick={0,5,10,15,20,25},
+  xlabel={$t$ (years since 1990)},ylabel={$I$ (billions)}]
+  \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(2,0.001) (13,0.5) (22,8.7) (23,11.2) (24,14.2) (25,18.2) (26,22.9)};
+  \addplot[domain=0:26.6,samples=80,thick]{0.0102*1.349^x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; 2020 is $t=30$. \; $I(30)=0.0102(1.349)^{30}\approx81.1$ \textbf{billion devices}.\\[3pt]
+\textbf{(c)} \; $81.1$ is much more than Cisco's $50.1$. \; The growth is slowing --- \textbf{model breakdown} four years past the data.}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is plugging in the year}, in (b):
+\[ \nope{I(2020)=0.0102(1.349)^{2020}} \]
+\textbf{Check}: that's a number with 261 digits --- the calculator says \texttt{OVERFLOW}. ``$t$ counts years since 1990. Define the variable, then use it.'' Same error as 8:00\,P.M. in the rumor problem.\\
+(2) \textbf{The deck rounds $a$ to $0.010$} (slide 21) and gets $I(30)\approx79.5$ (slide 23). With $0.010$ the model misses its own points: $I(13)=0.49$, $I(25)=17.8$. ``$a$ is tiny, so two decimal places is one significant digit. Keep three: $0.0102$ --- or store it.'' Same conclusion either way; tell them the book's answer is $79.5$.\\
+(3) \textbf{Why not $(2,0.001)$?} It's one significant digit --- the real value could be $0.0005$ or $0.0014$. And two points close together, like $(25,\,\cdot)$ and $(26,\,\cdot)$, magnify every rounding. Far apart, both trustworthy.\\
+(4) \textbf{Why not quadratic?} A parabola would turn and go back \emph{up} to the left of its vertex --- devices before 1990. The deck says this on slide 19; it's the model-type habit from 4.3.\\
+(5) \textbf{A different pair of points gives a slightly different model.} That's normal --- it's an eyeball fit, like the linear ones. Check it against the scatterplot.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Domain and range of an exponential model \pnote{never cut}}{3 min}
+
+\begin{defbox}{Domain and range of a model \quad(5.4 slides 26--27)}
+Domain: from the situation --- a little beyond the data, not far (exponentials explode). \quad Range: the outputs at the \textbf{endpoints} of the domain, lowest to highest.
+\end{defbox}
+
+\begin{example}[A reasonable domain and range for the model $I(t)=0.0102(1.349)^t$. \pnote{5.4 Example 3, slides 28--29}]\label{ex:iotdr}
+\ans{%
+Domain: $[2,\,28]$ \; (from 1992, two years past the data). \quad
+$I(2)\approx0.019$, \; $I(28)\approx44.6$. \quad Increasing, so \textbf{range $[0.019,\,44.6]$}.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the range of the function}:
+\[ \nope{\text{Range: }(0,\infty)} \]
+``That was the range of $a\cdot b^x$ on \emph{all} real numbers --- ten minutes ago, and right then. A model lives on its domain. Plug in the two ends.''\\
+(2) \textbf{The deck's numbers} are $[0.018,\,43.685]$ --- from $a=0.010$. Same idea.\\
+(3) \textbf{Look at the left end}: the model says $0.019$ billion in 1992, and the data say $0.001$. Eighteen times too high. That's why the domain doesn't go further left --- and why it doesn't go much past 2018 on the right. If the model were decreasing, the left endpoint would be the \emph{top} of the range: still write low to high.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. When the vertical intercept is in the data \pnote{never cut (a), (b); (c) optional}}{6 min}
+
+\begin{defbox}{Given the vertical intercept \quad(5.4 slides 30--31)}
+If $(0,a)$ is in the data, \textbf{that output is $a$}. \; One more point --- far away --- gives one equation, and $b$ comes out of it. No dividing.
+\end{defbox}
+
+\begin{example}[Buckthorn plants on one acre. \; (a) Find a model. \; (b) Estimate the number after 4 years. \; (c) Find a reasonable domain and range. \pnote{5.4 Example 4, slides 32--38}]\label{ex:weed}
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Years & Plants\\
+\midrule
+\datarow{0}{2}
+\datarow{0.5}{6}
+\datarow{1}{16}
+\datarow{1.5}{45}
+\datarow{2}{126}
+\datarow{2.5}{355}
+\datarow{3}{1001}
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{%
+\textbf{(a)} \; $t$ = years since the invasion began; \; $P(t)$ = plants on the acre. \; Flat then steep: exponential.\\[2pt]
+\hspace*{1em}$(0,2)$: $a=2$, \; $P(t)=2\,b^t$. \; $(3,1001)$: \; $1001=2\,b^3 \;\Rightarrow\; b^3=500.5 \;\Rightarrow\; b=500.5^{1/3}\approx7.94$.\\[2pt]
+\hspace*{1em}$P(t)=2(7.94)^t$. \quad Check: $P(1.5)=2(7.94)^{1.5}\approx44.7$ \; vs.\ $45$ \checkmark
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.46\linewidth,height=4.4cm,
+  xmin=0,xmax=3.3,ymin=0,ymax=1100,xtick={0,0.5,1,1.5,2,2.5,3},ytick={0,250,500,750,1000},
+  xlabel={$t$ (years)},ylabel={$P$}]
+  \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(0,2) (0.5,6) (1,16) (1.5,45) (2,126) (2.5,355) (3,1001)};
+  \addplot[domain=0:3.05,samples=80,thick]{2*7.94^x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; $P(4)=2(7.94)^4\approx7949$ \textbf{plants}.}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; Starts at the invasion: $t=0$. \; Land and water run out, so not far past the data: $t=4$.\\[2pt]
+\hspace*{1em}Domain $[0,\,4]$; \; Range $[P(0),P(4)]=[2,\,7949]$.}
+\end{optional}
+\say{\textbf{Four notes; the fourth is the second sentence of the central fact.}\\
+(1) \textbf{The error to write and cross out is stopping at $b^3$}, in (a):
+\[ \nope{1001=2\,b^3\;\Rightarrow\;b=500.5} \]
+\textbf{Check}: $P(1)=2(500.5)=1001$ --- but at one year the table says $16$. ``$500.5$ is what three years multiply by. One year is the cube root.''\\
+(2) \textbf{The 5.1 way gets the same $b$.} The inputs are $0.5$ apart: $\ratio{16}{6}{2.67}$, $\ratio{45}{16}{2.81}$, $\ratio{126}{45}{2.80}$, $\ratio{355}{126}{2.82}$, $\ratio{1001}{355}{2.82}$ --- about $2.82$ per half year, and $2.82^2\approx7.95$ per year. The deck never makes the connection. (The early ratios wobble because $2$ and $6$ are small whole numbers.)\\
+(3) \textbf{Slide 34}: don't pick two points too close together --- $(0,2)$ and $(0.5,6)$ would give $b=9$.\\
+(4) \textbf{Say the second sentence of the central fact now}: ``To find an exponential from two points, divide the two equations so that $a$ cancels, solve the power equation for $b$ and keep the positive root, then put $b$ back to find $a$ --- and if one point is the vertical intercept, that output is $a$.''}
+\end{example}
+
+%=====================================================================
+\begin{center}\large\bfseries PART III --- Section 5.5, Growth and Decay Rates and Compounding Interest (20 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``Last piece. In the news nobody says `the base is 1.057.' They say `growing 5.7\% a year.' A percent is a multiplication --- so a percent every year is repeated multiplication. That's an exponential.''}
+
+\segment{8. Growth and decay rates \pnote{never cut the box, Ex.~\ref{ex:otter}, Ex.~\ref{ex:rate}(a); \ref{ex:rate}(b) optional}}{8 min}
+
+\begin{defbox}{Growth or decay rate \quad(5.5 slide 6)}
+$r$ = the percent change per unit of time, \textbf{as a decimal}. \qquad $b=1+r$ \qquad $r=b-1$\\[3pt]
+Growth: $r>0$, $b>1$. \qquad \textbf{Decay: $r<0$, $0<b<1$} --- losing 8\% leaves 92\%, $b=0.92$.
+\end{defbox}
+
+\say{Add to the end of the first corner line: ``$b$ = the multiplier \textbf{$=1+r$}.''}
+
+\begin{example}[California sea otters, 1914--1975: $O(t)=31.95(1.057)^t$, \; $t$ years since 1900. \; (a) Predict the population in 1960. \; (b) What was the growth rate? \pnote{5.5 Example 2, slides 8--9}]\label{ex:otter}
+\ans{%
+\textbf{(a)} \; $t=60$: \; $O(60)=31.95(1.057)^{60}\approx889$ \textbf{sea otters}.\\[3pt]
+\textbf{(b)} \; $r=b-1=1.057-1=0.057$: \; growing \textbf{5.7\% per year}.}
+\end{example}
+
+\begin{example}[\; (a) A town of $1200$ people loses $8\%$ of its population each year. Write a model and estimate the population after 5 years. \; (b) \cuttable\ What is the rate for $f(x)=40(0.85)^x$? \pnote{board only --- not in the deck}]\label{ex:rate}
+\ans{%
+\textbf{(a)} \; $a=1200$; \; $r=-0.08$, \; $b=1+(-0.08)=0.92$. \qquad $P(t)=1200(0.92)^t$.\\[2pt]
+\hspace*{1em}$P(5)=1200(0.92)^5\approx791$ \textbf{people}. \quad Check: $P(1)=1104$, and $1200-8\%$ of $1200=1104$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $r=0.85-1=-0.15$: \; \textbf{decaying 15\% per unit} of $x$.}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is reading the base as the rate}, in Example~\ref{ex:otter}(b):
+\[ \nope{r=1.057=105.7\%} \]
+\textbf{Check}: 105.7\% growth would more than double the otters every year. ``The 1 in $1.057$ is the otters you already had. The $0.057$ is the new ones.''\\
+(2) \textbf{The error to write and cross out is using the rate as the base}, in Example~\ref{ex:rate}(a):
+\[ \nope{P(t)=1200(0.08)^t} \]
+\textbf{Check}: $P(1)=96$ --- that's losing 92\% in a year. ``Lose 8\%, \emph{keep} 92\%. The base is what's left.''\\
+(3) \textbf{The deck never shows a decay rate} --- every 5.5 slide is growth --- and slide 7 says a start and a rate make a model without ever making one. Example~\ref{ex:rate} is both.\\
+(4) \textbf{Percent to decimal first}: $5.7\%=0.057$. $b=1+5.7=6.7$ is the next most common error.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. Compounding interest \pnote{never cut the example; the table is optional}}{8 min}
+
+\begin{defbox}{Compound interest \quad(5.5 slide 12)}
+$A=P\left(1+\dfrac{r}{n}\right)^{nt}$ \qquad $A$ = amount, \; $P$ = principal (deposit), \; $r$ = annual rate (decimal), \; $n$ = compoundings per year, \; $t$ = years.\\[3pt]
+$n$: \; annually $1$, \; quarterly $4$, \; monthly $12$, \; daily $365$.
+\end{defbox}
+
+\begin{example}[\$5000 is invested at $3\%$ annual interest compounded daily. What is the balance after 4 years? \pnote{5.5 Example 5, slides 13--15}]\label{ex:daily}
+\ans{%
+$P=5000$, \; $r=0.03$, \; $n=365$, \; $t=4$.\\[3pt]
+$A=5000\left(1+\dfrac{0.03}{365}\right)^{365\cdot4}=5000\left(1+\dfrac{0.03}{365}\right)^{1460}\approx5000(1.127491)\approx\$5637.46$.}
+\begin{optional}
+\ans{%
+\textbf{How often matters less than you'd think} --- same \$5000, 3\%, 4 years:\\[3pt]
+\hspace*{1em}\begin{tabular}{@{}lccccc@{}}
+$n$ & $1$ & $4$ & $12$ & $365$ & continuous\\
+$A$ & \$5627.54 & \$5634.96 & \$5636.64 & \$5637.46 & \$5637.48\\
+\end{tabular}}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is leaving $t$ out of the exponent}:
+\[ \nope{A=5000\left(1+\tfrac{0.03}{365}\right)^{365}\approx\$5152.27} \]
+\textbf{Check}: \$152 is 3\% of \$5000 --- one year's interest, not four. ``The exponent counts compoundings: 365 a year, for 4 years.''\\
+(2) \textbf{Where the formula comes from} --- the deck never says. A 3\% \emph{annual} rate paid daily pays $\tfrac{0.03}{365}$ each day, so each day multiplies by $1+\tfrac{0.03}{365}$. That's $b=1+r$ again, per day. And there are $365\cdot4$ days. It is $a\cdot b^x$ with $a=P$, $b=1+\tfrac rn$, $x=nt$.\\
+(3) \textbf{Type it all at once, or store.} The deck writes $0.000082192$, which is fine. Rounding $1+\tfrac{0.03}{365}$ to $1.0001$ gives \$5785.94 --- a \$148 error from one rounding.\\
+(4) \textbf{If time is short}, say the third sentence of the central fact here, ending at ``$nt$ times.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Compounding continuously, and the number $e$ \pnote{never cut the example; the comparison is optional}}{4 min}
+
+\begin{defbox}{The number $e$, and continuous compounding \quad(5.5 slides 16--18)}
+$e\approx2.718281828$ \; (irrational, like $\pi$; between $2$ and $3$). \qquad Compounded \textbf{continuously}: \quad $A=Pe^{rt}$.
+\end{defbox}
+
+\begin{example}[\$2000 is invested at $3\%$ annual interest compounded continuously. What is the balance after 7 years? \pnote{5.5 Example 6, slides 19--20}]\label{ex:cont}
+\ans{%
+$P=2000$, \; $r=0.03$, \; $t=7$. \qquad $A=2000e^{0.03(7)}=2000e^{0.21}\approx\$2467.36$.}
+\begin{optional}
+\ans{%
+\textbf{Example~\ref{ex:daily} continuously}: \; $5000e^{0.03(4)}=5000e^{0.12}\approx\$5637.48$ --- \textbf{two cents} more than daily.}
+\end{optional}
+\say{\textbf{Three notes; the third is the third sentence of the central fact.}\\
+(1) \textbf{The error to write and cross out is the parentheses on the calculator}:
+\[ \nope{2000\,e^{0.03}\cdot7\approx14{,}426} \]
+\textbf{Check}: \$2000 at 3\% doesn't become \$14{,}000 in seven years. ``The whole $rt$ goes in the exponent: \texttt{2000e\^{}(0.03*7)}.''\\
+(2) \textbf{``Continuously'' is the limit of compounding more and more often} --- the table in Example~\ref{ex:daily} creeps up to it and stops. $e^{rt}$ is $a\cdot b^x$ with $b=e^r$. On the 5.5 slide 17 graph, $e^x$ sits between $2^x$ and $3^x$.\\
+(3) \textbf{Say the third sentence of the central fact now}: ``A percent change is a multiplication: $b=1+r$, so growth has $b>1$ and decay has $r$ negative; compounding $n$ times a year multiplies by $1+r/n$, $nt$ times, and compounding continuously gives $Pe^{rt}$.''}
+\end{example}
+
+%---------------------------------------------------------------
+\needspace{26\baselineskip}
+\segment{11. Close}{3 min}
+
+\begin{defbox}{Today on one board}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Range of $ab^x+c$} & Asymptote $y=c$; $a>0$: $(c,\infty)$; \; $a<0$: $(-\infty,c)$. Domain: all reals.\\
+\midrule
+\textbf{Two points} & Divide $\to$ power equation for $b$; keep $b>0$; put back $\to a$.\\
+\textbf{Intercept given} & $(0,a)$ is $a$; one equation for $b$.\\
+\textbf{Model's range} & Plug in the ends of the domain --- not $(0,\infty)$.\\
+\midrule
+\textbf{Rate} & $b=1+r$; \; $r=b-1$. Decay: $r<0$.\\
+\textbf{Compounding} & $A=P(1+r/n)^{nt}$. \quad Continuously: $A=Pe^{rt}$.\\
+\midrule
+\textbf{Always} & Check --- one line.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+The graph of $a$ times $b^x$ plus $c$ never touches its asymptote $y=c$ and
+stays on $a$'s side of it, so the domain is all real numbers and the range
+is everything on that side of $c$. \;
+To find an exponential from two points, divide the two equations so that
+$a$ cancels, solve the power equation for $b$ and keep the positive root,
+then put $b$ back to find $a$ --- and if one point is the vertical
+intercept, that output is $a$. \;
+A percent change is a multiplication: $b=1+r$, so growth has $b>1$ and
+decay has $r$ negative; compounding $n$ times a year multiplies by
+$1+r/n$, $nt$ times, and compounding continuously gives $Pe^{rt}$.
+\end{talkbox}
+
+\say{Say those three while pointing at the summary box. Do not rewrite anything. \textbf{If you are short, say the second and the third and stop} --- the first finishes old business; the other two are today's new tools. If Segment~10 was not reached, stop the third sentence at ``$nt$ times,'' and erase ``Continuously'' from the summary.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the four cases. Say it out loud \emph{and} write it on the board. If you skipped Example~\ref{ex:shift}(b), point them to 5.3 slides 32--34.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``In your head: what is the rate for $250(1.04)^t$? For $250(0.96)^t$? Find $b$ for the exponential through $(0,5)$ and $(2,45)$. And what is the range of $3(0.5)^x-2$?'' Growth 4\%; decay 4\% ($r=-0.04$); $b^2=9$, $b=3$; $(-2,\infty)$. \textbf{The students who get all four without writing have understood the day: the multiplier is $1+r$, two points divide to give it, and $a$ and $c$ tell you where the graph lives.}}
+
+\end{document}

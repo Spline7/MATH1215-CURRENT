@@ -1,0 +1,1263 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  FINAL EXAM STUDY GUIDE  (student-facing, printable)
+%
+%  Built on the W6_D1 board-notes preamble. Same fonts, same geometry,
+%  same tablet/Letter toggle, same three-color logic, same tcolorbox
+%  vocabulary. What changed and why is documented below.
+%
+%  ---------------------------------------------------------------
+%  ONE CHANGE YOU SHOULD KNOW ABOUT BEFORE YOU POST THIS ANYWHERE
+%  ---------------------------------------------------------------
+%  In the board notes, \solutionsfalse typesets answers in WHITE so
+%  nothing moves on the page -- and you flagged the caveat yourself:
+%  select-all in the PDF gets them back. For a handout that goes to
+%  students on the LMS, that leak is fatal. So in THIS file \ans is a
+%  real conditional: when \solutionsfalse the answer text is never
+%  written to the PDF at all, and \workspace opens blank work space
+%  in its place.
+%
+%  Consequence: the two builds are NOT the same page count. That is
+%  intentional. Build twice:
+%      \solutionsfalse  -> the student copy. Post this one.
+%      \solutionstrue   -> the answer key. Your copy, or release later.
+%
+%  ---------------------------------------------------------------
+%  HOW THIS IS ORGANIZED, AND WHY IT IS NOT IN TEXTBOOK ORDER
+%  ---------------------------------------------------------------
+%  The nine modules are ordered by how heavily the departmental final
+%  actually tests them, not by chapter number. Module 7 (logarithms
+%  and inverses) is the single largest block on the exam and it is
+%  physically the longest module here. Modules students cannot touch
+%  yet are still included -- this is a semester-long companion, not a
+%  December cram sheet. Tell them to work each module as you reach it.
+%
+%  Every module header carries a \weight badge and every problem set
+%  carries a \finalref tag pointing at the matching problems on the
+%  official departmental review and the SP21 key, so a student who
+%  wants the department's own wording can go find it.
+%
+%  ---------------------------------------------------------------
+%  New macros versus W6_D1
+%  ---------------------------------------------------------------
+%      \module{title}{sections}{weight}  module header with badges
+%      \weight{n}{text}   exam-weight badge, used inside \module
+%      \finalref{text}    small right-aligned cross-reference tag
+%      \workspace{len}    blank work space; collapses in the key build
+%      \prob              problem counter environment (parallel to
+%                          \begin{example} but numbered P1, P2, ...)
+%      \parts             shorthand enumerate for (a) (b) (c)
+%  REPURPOSED: talkbox was "say it, do not write it." Here it is
+%      "watch out" -- the error that costs points. Same green, same
+%      dashed border, new title text.
+%  RETAINED UNCHANGED: defbox, \nope, \ans, \pnote, the tablet
+%      toggle, colors, header/footer, spacing block.
+%  UNUSED BUT KEPT for continuity: \say, \co, \fnbox, \un, \soap,
+%      \attempt, the example/excont environments.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{multicol}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionsfalse         % <-- \solutionstrue builds the ANSWER KEY
+
+\newif\ifpatter
+\pattertrue             % <-- instructor-facing margin notes; \patterfalse for students
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\definecolor{rulegray}{HTML}{BFBFBF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}
+\fi
+% The watch-out boxes are FOR STUDENTS, so they must survive \patterfalse.
+\definecolor{warngreen}{HTML}{1B5E3A}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Final Exam Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Final Exam Preparation}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{\answercolor}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% REPURPOSED talkbox: now the "this is the error that costs points" box.
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=warngreen,coltext=warngreen,
+  colbacktitle=white,coltitle=warngreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{warngreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% Original talkbox kept so W6_D1 content can be pasted in unchanged.
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2--3.5 ---------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ new for the study guide ---------------------
+% Exam-weight badge.
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+% Module header: title, textbook sections, exam weight.
+\newcommand{\module}[3]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}\hfill\weight{#3}%
+  \par\nobreak\vspace{1pt}%
+  {\small\itshape Textbook: #2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}%
+}
+
+% Cross-reference to the official departmental materials.
+\newcommand{\finalref}[1]{%
+  \par\vspace{-2pt}{\footnotesize\itshape\textcolor{optblue}{$\hookrightarrow$~#1}}\par\vspace{4pt}}
+
+% Blank work space for the student build; collapses in the key build.
+% Argument is a length, e.g. \workspace{1.5in}.
+% To switch to ruled lines instead of blank space, replace the \vspace{#1}
+% line with a loop of \hrule's -- but blank space is better for math work,
+% where students need room for fractions and radicals, not writing lines.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+  \fi}
+
+% Problem environment, numbered P1, P2, ... and reset each module.
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Final Exam Study Guide}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}\\[3pt]
+  {\small\itshape Nine modules, ordered by how heavily the final actually tests them.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+%=====================================================================
+\begin{center}\large\bfseries HOW TO USE THIS GUIDE\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Read this page once, in September. It will save you in December.}
+This guide is a \textbf{semester-long companion}, not a cram sheet. It
+covers the entire final exam, so most of it will be unfamiliar right
+now. \textbf{That is expected.} Work each module as we reach the
+material in class, then come back and rework it before the final.\\[4pt]
+Three things to know about the final exam itself:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Only a scientific calculator is allowed.} Not a
+        graphing calculator, not a phone. Every problem in this guide
+        can be done with one, and several are written specifically to
+        make you do algebraically what a graphing calculator would
+        have done for you.
+  \item \textbf{Exact answers in completely reduced form}, unless the
+        problem says ``estimate'' or gives you a rounding instruction.
+  \item \textbf{Units and sentences count.} When a problem gives you a
+        real-world context, the answer is a sentence with units, not a
+        bare number. Several modules here drill exactly that, because
+        it is where the easiest points get thrown away.
+\end{itemize}
+\end{defbox}
+
+\begin{watchbox}{The single most useful thing on this page}
+The final is \textbf{cumulative and lopsided}. Roughly \textbf{four out
+of every ten questions} come from exponential and logarithmic
+functions --- material we do not reach until November. If you treat
+this course as ``study hard for each test, then forget it,'' the
+November material will arrive while you are still shaky on the
+September material it is built from, and there will be no time left.\\[4pt]
+\textbf{The fix is small and boring: rework one earlier module every
+week.} Fifteen minutes. The students who do this do not have to
+relearn Chapter 1 in December.
+\end{watchbox}
+
+\begin{defbox}{What is on the final, module by module}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Module} & \textbf{Sections} & \textbf{Share of exam}\\
+\midrule
+1. Linear functions and models      & 1.2--1.4        & high\\
+2. Which kind of function is this?  & 1.6--1.7, 4.1, 5.1 & moderate\\
+3. Reading graphs                   & 1.5, 2.5, 4.1, 5.3, 8.2 & moderate\\
+4. Exponent rules; absolute value   & 3.1, 2.5        & low\\
+5. Quadratics in vertex form        & 4.1--4.2        & high\\
+6. Exponential functions and models & 5.1, 5.3, 5.5   & high\\
+7. Inverses and logarithms          & 6.1--6.6        & \textbf{highest}\\
+8. Rational expressions             & 7.1--7.4        & low\\
+9. Radical functions and models     & 8.1, 8.2, 8.5   & moderate\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Material we cover in class that is \emph{not} directly on the final}
+You are still responsible for all of it on unit tests, and some of it
+is a tool you will need later even though it is never the question
+itself. But when you are budgeting review time in December, these are
+not where the points are:\\[4pt]
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Sections} & \textbf{Status}\\
+\midrule
+2.1--2.4 \; Systems, linear inequalities & Not on the final\\
+3.2--3.3 \; Combining and composing functions & Not on the final\\
+3.4--3.5 \; Factoring & \textbf{Tool only} --- you need it for Module 8\\
+4.3--4.7 \; Completing the square, quadratic formula & Not on the final\\
+5.2, 5.4 & Not on the final\\
+7.5 \; Solving rational equations & Not on the final\\
+8.3, 8.4, 8.6 \; Radical arithmetic, complex numbers & Not on the final\\
+\bottomrule
+\end{tabular}\normalsize\\[5pt]
+\textbf{Read the factoring row twice.} Factoring never appears as
+``factor this'' on the final. It appears buried inside Module 8, where
+you cannot find a domain or add two rational expressions without it.
+Weak factoring does not cost you a factoring question --- it costs you
+the rational expressions questions.
+\end{defbox}
+
+\say{\textbf{Instructor note.} This page is the honest version and students respond well to it, but it does commit you publicly. If you would rather not hand students a list of what is not on the final, delete the third \texttt{defbox} above --- nothing else in the file references it. The \texttt{\textbackslash patterfalse} toggle hides this note and every other \texttt{\textbackslash say} without moving anything on the page.}
+
+%=====================================================================
+\module{MODULE 1 \quad Linear Functions and Models}{Sections 1.2--1.4}{high}
+\setcounter{probnum}{0}
+
+\begin{defbox}{What you must be able to do}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Given a linear model, state the slope \textbf{and write a
+        sentence explaining what it means in that situation}, with units.
+  \item Given a linear model, state the vertical intercept as a
+        \textbf{point} and write a sentence explaining its meaning.
+  \item Given two data points, build the linear model. Show the slope
+        calculation.
+  \item Use the model to predict a value, and answer in a sentence.
+\end{enumerate}
+\end{defbox}
+
+\begin{watchbox}{The two sentences are the whole question}
+``The slope is 18.4'' earns almost nothing. The question asks what it
+\emph{means}. A complete slope sentence has three parts: \textbf{what
+is changing}, \textbf{whether it goes up or down}, and \textbf{how much
+per what}. A complete intercept sentence names the \textbf{starting
+year or starting condition} and the \textbf{starting amount}, with
+units. Write both out longhand every time you practice, even when it
+feels tedious. On the exam you will write what you practiced.
+\end{watchbox}
+
+\begin{prob}[The number of registered electric vehicles, $E$ (in thousands),
+in a certain state $t$ years since 2010 can be modeled by $E = 18.4t + 21$.]
+\begin{parts}
+  \item Give the slope and write a sentence explaining its meaning.
+  \item Give the $E$-intercept as a point and write a sentence explaining its meaning.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) The slope is $18.4$. The number of registered electric
+vehicles is increasing by 18.4 thousand vehicles per year.\\
+(b) The $E$-intercept is $(0,21)$. In 2010, there were 21 thousand
+registered electric vehicles in the state.}
+\finalref{Same skill as Final Review \#1 and \#2; SP21 \#1--\#3.}
+\end{prob}
+
+\begin{prob}[In 2012 a public library circulated 46,500 items. In 2017 it
+circulated 39,000 items. Assume the decline is linear.]
+\begin{parts}
+  \item Write a linear model $C(t)$ for items circulated $t$ years since 2010. Show the slope calculation.
+  \item Predict the circulation in 2021. Answer in a sentence.
+\end{parts}
+\workspace{1.9in}
+\ans{(a) The two points are $(2,\,46500)$ and $(7,\,39000)$.
+\[ m = \frac{39000-46500}{7-2} = \frac{-7500}{5} = -1500 \]
+Using $(2,46500)$: $46500 = -1500(2) + b$, so $b = 49500$.
+\[ C(t) = -1500t + 49500 \]
+(b) $C(11) = -1500(11) + 49500 = 33{,}000$. According to the model,
+the library circulated about 33,000 items in 2021.}
+\finalref{Same skill as Final Review \#24 and \#25; SP21 \#22.}
+\end{prob}
+
+\begin{prob}[A gym charges a \$35 one-time joining fee plus \$22 per month.]
+\begin{parts}
+  \item Write a linear model $M(t)$ for the total amount paid after $t$ months.
+  \item Find the total paid after 18 months.
+  \item Find an inverse function for this model.
+  \item Use the inverse to find how many months produce a total of \$497. Show work.
+\end{parts}
+\workspace{2.1in}
+\ans{(a) $M(t) = 22t + 35$.\\
+(b) $M(18) = 22(18) + 35 = 396 + 35 = \$431$.\\
+(c) Solve $M = 22t + 35$ for $t$: \; $t(M) = \dfrac{M-35}{22}$.\\
+(d) $t(497) = \dfrac{497-35}{22} = \dfrac{462}{22} = 21$. It takes 21
+months to pay a total of \$497.}
+\finalref{Parts (c)--(d) are Section 6.1 --- Final Review \#26 and \#27, SP21 \#26.
+Come back to them after Module 7.}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 2 \quad Which Kind of Function Is This?}{Sections 1.6--1.7, 4.1, 5.1}{moderate}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The test, from a table of values}
+Look at what happens to the outputs as $x$ increases by 1 each time.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Linear} --- the outputs change by the \textbf{same
+        amount} each step. That constant difference is the slope $m$.
+  \item \textbf{Exponential} --- the outputs are \textbf{multiplied by
+        the same number} each step. That multiplier is the base $b$.
+        Find it by dividing any output by the one before it.
+  \item \textbf{Quadratic} --- neither of the above, but the outputs
+        rise and then fall (or fall and then rise) \textbf{symmetrically}.
+        The turning point is the vertex.
+\end{itemize}
+\end{defbox}
+
+\begin{watchbox}{Divide, do not subtract, when you suspect exponential}
+The most common error here is checking differences, seeing they are
+not constant, and concluding ``quadratic'' without ever checking
+ratios. $6, 18, 54, 162$ has differences $12, 36, 108$ --- not
+constant --- but ratios $3, 3, 3$. It is exponential. \textbf{Check
+differences first, then ratios, and only then consider quadratic.}
+\end{watchbox}
+
+\begin{prob}[For each table, identify the function as linear, exponential,
+or quadratic. If linear, give the slope $m$. If exponential, give the base
+multiplier $b$. If quadratic, give the vertex.]
+
+\vspace{4pt}
+\begin{center}
+\small
+\begin{tabular}{@{}cc@{\qquad\qquad}cc@{\qquad\qquad}cc@{}}
+\toprule
+$x$ & $f(x)$ & $x$ & $g(x)$ & $x$ & $h(x)$\\
+\midrule
+0 & 5    & 0 & 12  & 0 & 5\\
+1 & 20   & 1 & 7   & 1 & 8\\
+2 & 80   & 2 & 2   & 2 & 9\\
+3 & 320  & 3 & $-3$  & 3 & 8\\
+4 & 1280 & 4 & $-8$  & 4 & 5\\
+5 & 5120 & 5 & $-13$ & 5 & 0\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\workspace{1.6in}
+\ans{$f$ is \textbf{exponential}, $b = 4$ (each output is 4 times the
+one before).\\
+$g$ is \textbf{linear}, $m = -5$ (each output is 5 less than the one
+before).\\
+$h$ is \textbf{quadratic}, vertex $(2,\,9)$ (the outputs rise to 9 and
+then fall symmetrically: 8 appears at both $x=1$ and $x=3$, 5 at both
+$x=0$ and $x=4$).}
+\finalref{Final Review \#5; SP21 \#6, \#7, \#8.}
+\end{prob}
+
+\begin{prob}[Explain, in one sentence each, how you would tell a linear
+function from an exponential one \emph{from a scatterplot alone}, and an
+exponential one from a quadratic one.]
+\workspace{1.2in}
+\ans{Linear points fall along a straight line; exponential points
+curve upward (or flatten toward zero) with increasing steepness and
+never turn around. Exponential curves keep going the same direction
+forever; quadratic curves turn around exactly once, so a quadratic
+scatterplot has a high point or a low point in it.}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 3 \quad Reading Graphs}{Sections 1.5, 2.5, 4.1, 5.3, 8.2}{moderate}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Four questions the exam asks about every graph}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Estimate $f(a)$.} Go to $x=a$ on the horizontal axis,
+        go up or down to the curve, read the height. Answer is a
+        \textbf{number}.
+  \item \textbf{Estimate the $x$-value(s) making $f(x)=b$.} Go to
+        $y=b$, go across to the curve, read straight down. There may
+        be \textbf{more than one}, and the exam expects all of them.
+  \item \textbf{Intercepts.} Vertical intercept is where the graph
+        crosses the $y$-axis. Horizontal intercepts are where it
+        crosses the $x$-axis. Both are recorded as \textbf{points}.
+  \item \textbf{Domain and range}, in interval notation.
+\end{enumerate}
+\end{defbox}
+
+\begin{watchbox}{Three ways students lose points on graph questions}
+\textbf{One:} answering $f(a)$ with a point instead of a number, or an
+intercept with a number instead of a point. Reread which one the
+problem asked for.\\
+\textbf{Two:} giving one answer when the graph crosses that height
+twice. A parabola and an absolute value graph almost always give two.\\
+\textbf{Three:} range. The domain of most graphs in this course is
+$(-\infty,\infty)$ and it is nearly free. \textbf{The range is the one
+that is actually being tested}, and it is where the bracket-versus-
+parenthesis decision lives: a vertex or corner point \emph{is}
+attained, so it gets a square bracket; a horizontal asymptote on an
+exponential graph is \emph{never} reached, so it gets a parenthesis.
+\end{watchbox}
+
+\begin{prob}[Use the graph in \textbf{Final Review \#6} (the decreasing
+exponential curve) to answer each question.]
+\begin{parts}
+  \item Estimate $f(1)$.
+  \item Estimate the $x$-value that makes $f(x) = 10$.
+  \item What point is the vertical intercept?
+  \item State the domain and range.
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $f(1) = 20$. \quad (b) $x = 2$. \quad (c) $(0,\,40)$.\\
+(d) Domain $(-\infty,\infty)$, range $(0,\infty)$. \textbf{Note the
+parenthesis on 0:} the curve approaches the $x$-axis but never touches
+it, so 0 is not in the range.}
+\end{prob}
+
+\begin{prob}[Use the graph in \textbf{Final Review \#8} (the V-shaped
+absolute value graph with corner at $(4,-6)$) to answer each question.]
+\begin{parts}
+  \item Estimate $f(9)$.
+  \item Estimate the $x$-value(s) that make $f(x) = 6$.
+  \item Estimate the horizontal intercept(s). Record answers as points.
+  \item State the domain and range.
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $f(9) \approx 4$. \quad (b) $x \approx 0$ and $x \approx 10$
+--- \textbf{two answers}. \quad (c) $(2,0)$ and $(7,0)$.\\
+(d) Domain $(-\infty,\infty)$, range $[-6,\infty)$. \textbf{Square
+bracket on $-6$:} the corner point is actually on the graph, so $-6$
+is attained.}
+\end{prob}
+
+\begin{prob}[Without graphing, state the domain and range of each function.]
+\begin{parts}
+  \item $f(x) = -2(x-5)^2 + 8$
+  \item $g(x) = 4^x$
+  \item $h(x) = \sqrt{x+6}$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) Domain $(-\infty,\infty)$, range $(-\infty,\,8]$ --- opens
+down, so 8 is the maximum and it is attained.\\
+(b) Domain $(-\infty,\infty)$, range $(0,\infty)$ --- an exponential
+never reaches 0.\\
+(c) Domain $[-6,\infty)$, range $[0,\infty)$ --- you cannot take the
+square root of a negative, and a principal square root is never
+negative.}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 4 \quad Exponent Rules and Absolute Value Equations}{Sections 3.1, 2.5}{low}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The rules you need cold}
+\begin{align*}
+x^m \cdot x^n &= x^{m+n} &
+\frac{x^m}{x^n} &= x^{m-n} &
+(x^m)^n &= x^{mn}\\[3pt]
+x^{-n} &= \frac{1}{x^n} &
+x^0 &= 1 \;\; (x \neq 0) &
+x^{m/n} &= \sqrt[n]{x^m} = \left(\sqrt[n]{x}\right)^m
+\end{align*}
+\textbf{Strategy for a messy expression:} simplify \emph{inside} the
+parentheses first, then apply the outside exponent, then clear any
+remaining negative exponents last.
+\end{defbox}
+
+\begin{watchbox}{A negative exponent is not a negative number}
+$x^{-3}$ means $\frac{1}{x^3}$. It does \textbf{not} mean $-x^3$, and
+it does not make the answer negative. Write
+$\nope{\left(2x\right)^{-3} = -8x^3}$ --- the correct value is
+$\frac{1}{8x^3}$. This one error accounts for more lost points in
+Section 3.1 than everything else combined.\\[4pt]
+Also: \textbf{anything to the zero power is 1.} If you see a zero
+exponent on the outside of a large ugly expression, stop. The answer
+is 1. Do not simplify the inside first --- that is wasted time the
+problem is deliberately offering you.
+\end{watchbox}
+
+\begin{prob}[Simplify. Write all answers without negative exponents.]
+\begin{parts}
+  \item $\left(\dfrac{6x^5}{2x^2y^3}\right)^{-1}$
+  \item $\left(\dfrac{8m^3n^{-1}}{2m^{-2}n^4}\right)^{-2}$
+  \item $\left(\dfrac{17p^6q^{-3}z^{11}}{4r^5s^{-2}}\right)^{0}$
+\end{parts}
+\workspace{1.7in}
+\ans{(a) Inside: $\dfrac{6x^5}{2x^2y^3} = \dfrac{3x^3}{y^3}$. Then the
+$-1$ flips it: \; $\boxed{\dfrac{y^3}{3x^3}}$\\[4pt]
+(b) Inside: $\dfrac{8m^3n^{-1}}{2m^{-2}n^4} = 4m^{5}n^{-5} =
+\dfrac{4m^5}{n^5}$. Then raise to $-2$: \;
+$\left(\dfrac{4m^5}{n^5}\right)^{-2} = \left(\dfrac{n^5}{4m^5}\right)^{2}
+= \boxed{\dfrac{n^{10}}{16m^{10}}}$\\[4pt]
+(c) $\boxed{1}$}
+\finalref{Final Review \#12.}
+\end{prob}
+
+\begin{prob}[Evaluate without a calculator.]
+\begin{parts}
+  \item $25^{3/2}$ \qquad (b) $81^{1/4}$ \qquad (c) $8^{-2/3}$ \qquad (d) $16^{1/2}$
+\end{parts}
+\workspace{1.1in}
+\ans{(a) $\left(\sqrt{25}\right)^3 = 5^3 = 125$. \quad
+(b) $\sqrt[4]{81} = 3$. \quad
+(c) $\dfrac{1}{8^{2/3}} = \dfrac{1}{\left(\sqrt[3]{8}\right)^2} = \dfrac{1}{4}$. \quad
+(d) $4$.}
+\finalref{This is the skill behind Final Review \#11, where $f(x)=16^x$ and you must
+find $f\!\left(\tfrac12\right)$. Same idea, wearing a Chapter 5 costume.}
+\end{prob}
+
+\begin{prob}[Solve each absolute value equation.]
+\begin{parts}
+  \item $|x - 7| = 12$
+  \item $2|m + 3| - 10 = 4$
+  \item $5|p - 2| + 8 = 3$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $x - 7 = 12$ or $x - 7 = -12$, so $x = 19$ or $x = -5$.\\
+(b) Isolate first: $2|m+3| = 14$, so $|m+3| = 7$. Then $m+3 = 7$ or
+$m+3 = -7$, giving $m = 4$ or $m = -10$.\\
+(c) Isolate first: $5|p-2| = -5$, so $|p-2| = -1$. \textbf{No
+solution} --- an absolute value can never be negative.}
+\finalref{Final Review \#23.}
+\end{prob}
+
+\begin{watchbox}{Isolate the absolute value bars before you split}
+In (b), splitting into two cases before isolating gives
+$\nope{2(m+3)-10 = 4 \text{ or } 2(m+3)-10=-4}$, which is wrong. The
+bars must be alone on one side \emph{first}. And in (c), always check
+whether the isolated value is negative before doing any more work ---
+if it is, you are done, and the answer is ``no solution.''
+\end{watchbox}
+
+%=====================================================================
+\module{MODULE 5 \quad Quadratics in Vertex Form}{Sections 4.1--4.2}{high}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Vertex form: $f(x) = a(x-h)^2 + k$}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Opens up} if $a > 0$, \textbf{opens down} if $a < 0$.
+        The exam asks you to say \emph{how you know}, so name the sign of $a$.
+  \item \textbf{Vertex} is $(h,\,k)$. Watch the sign: $(x+2)^2$ means
+        $h = -2$.
+  \item \textbf{Axis of symmetry} is the line $x = h$.
+  \item \textbf{Vertical intercept}: evaluate $f(0)$, report as a point.
+  \item \textbf{Symmetric point}: same height as the vertical
+        intercept, reflected across the axis. If the vertical
+        intercept is at $x=0$ and the axis is $x=h$, the symmetric
+        point is at $x = 2h$.
+  \item \textbf{Domain} is always $(-\infty,\infty)$. \textbf{Range} is
+        $[k,\infty)$ if it opens up, $(-\infty,k]$ if it opens down.
+\end{itemize}
+\end{defbox}
+
+\begin{watchbox}{The sign of $h$, every single time}
+For $f(x) = 2(x+2)^2 + 3$, the vertex is
+$\nope{(2,\,3)}$ --- it is $(-2,\,3)$. Vertex form is written
+$a(x-h)^2+k$, so $(x+2)$ is really $(x-(-2))$. Say it out loud as
+``$x$ minus negative two'' until it stops catching you.
+\end{watchbox}
+
+\begin{prob}[Let $f(x) = 3(x+1)^2 - 12$.]
+\begin{parts}
+  \item Does the graph open up or down? Explain how you know.
+  \item What point is the vertex?
+  \item What is the equation of the axis of symmetry?
+  \item What point is the vertical intercept?
+  \item What point is symmetric to the vertical intercept?
+  \item State the domain and range.
+\end{parts}
+\workspace{1.8in}
+\ans{(a) Up, because $a = 3$ is positive.\\
+(b) Vertex $(-1,\,-12)$.\\
+(c) $x = -1$.\\
+(d) $f(0) = 3(1)^2 - 12 = -9$, so $(0,\,-9)$.\\
+(e) The axis is $x=-1$, and $(0,-9)$ is one unit right of it, so the
+symmetric point is one unit left: $(-2,\,-9)$.\\
+(f) Domain $(-\infty,\infty)$, range $[-12,\infty)$.}
+\finalref{Final Review \#3 and \#4; SP21 \#4 and \#5.}
+\end{prob}
+
+\begin{prob}[Let $g(x) = -\tfrac{1}{2}(x-4)^2 + 5$. Answer (a)--(f) as above.]
+\workspace{1.8in}
+\ans{(a) Down, because $a = -\tfrac12$ is negative.\\
+(b) Vertex $(4,\,5)$. \quad (c) $x = 4$.\\
+(d) $g(0) = -\tfrac12(16) + 5 = -8 + 5 = -3$, so $(0,\,-3)$.\\
+(e) $(8,\,-3)$.\\
+(f) Domain $(-\infty,\infty)$, range $(-\infty,\,5]$.}
+\end{prob}
+
+\begin{prob}[A concert promoter's profit can be modeled by
+$P(n) = -0.8(n-450)^2 + 9200$ dollars, where $n$ is the number of tickets sold.]
+\begin{parts}
+  \item What is the profit from selling 400 tickets?
+  \item Find the maximum profit and the number of tickets that produces it. Answer in a sentence.
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $P(400) = -0.8(400-450)^2 + 9200 = -0.8(2500) + 9200 = -2000 +
+9200 = \$7{,}200$.\\
+(b) Maximum at the vertex, $(450,\,9200)$. The promoter's profit
+reaches a maximum of \$9,200 when 450 tickets are sold.}
+\finalref{Final Review \#28.}
+\end{prob}
+
+\begin{prob}[Average annual water use per household can be modeled by
+$W(t) = 1.4(t - 3.5)^2 + 62$ thousand gallons, $t$ years since 2010.]
+\begin{parts}
+  \item Find $W(8)$ and explain its meaning. Round to the nearest integer.
+  \item Find when the minimum water use occurred and what that minimum was.
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $W(8) = 1.4(4.5)^2 + 62 = 1.4(20.25) + 62 = 28.35 + 62 =
+90.35 \approx 90$. In 2018, average annual water use per household was
+about 90 thousand gallons.\\
+(b) Minimum at the vertex, $(3.5,\,62)$. Midway through 2013, average
+water use reached a minimum of about 62 thousand gallons.}
+\finalref{Final Review \#29. Note how ``$t = 3.5$'' becomes ``midway through 2013''
+in the sentence --- the exam expects that translation.}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 6 \quad Exponential Functions and Models}{Sections 5.1, 5.3, 5.5}{high}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Exponential models: $f(t) = a \cdot b^{\,t}$}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $a$ is the \textbf{starting amount} (the value when $t=0$).
+  \item $b$ is the \textbf{base multiplier} --- what you multiply by
+        each time period.
+  \item If $b > 1$ it is \textbf{growth}, and the growth rate is
+        $(b-1)$ written as a percent. $b = 1.043 \Rightarrow 4.3\%$ growth.
+  \item If $0 < b < 1$ it is \textbf{decay}, and the decay rate is
+        $(1-b)$ as a percent. $b = 0.86 \Rightarrow 14\%$ decay.
+  \item ``Doubles each period'' means $b = 2$. ``Triples'' means $b=3$.
+\end{itemize}
+\end{defbox}
+
+\begin{watchbox}{Solving for the exponent requires a logarithm}
+You will be asked ``when will it reach \_\_\_\,?'' --- and with only a
+scientific calculator, there is no graph to trace. Isolate $b^t$, then
+take a log of both sides:
+\[ b^t = c \quad\Longrightarrow\quad t = \frac{\ln c}{\ln b} \]
+This is Section 6.5 and we do not get there until November.
+\textbf{Flag every part (b) in this module and come back to it}
+--- these are worth real points and they are the ones students skip.
+\end{watchbox}
+
+\begin{prob}[A rumor spreads through a school. Twelve people have heard it
+today, and the total number who have heard it triples each day. Let $R(t)$
+be the number who have heard it $t$ days from today.]
+\begin{parts}
+  \item Find an equation for $R(t)$.
+  \item According to $R(t)$, how many people have heard the rumor 5 days from today?
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $R(t) = 12(3)^t$.\\
+(b) $R(5) = 12(3)^5 = 12(243) = 2{,}916$ people.}
+\finalref{Final Review \#30 and \#31; SP21 \#23 and \#24.}
+\end{prob}
+
+\begin{prob}[A car purchased for \$28,000 loses value according to
+$V(t) = 28000(0.86)^t$ dollars, $t$ years after purchase.]
+\begin{parts}
+  \item What is the car worth after 4 years? Round to the nearest cent.
+  \item According to this model, by what percent does the car lose value each year?
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $V(4) = 28000(0.86)^4 = 28000(0.54700816) \approx \$15{,}316.23$.\\
+(b) $1 - 0.86 = 0.14$, so the car loses \textbf{14\%} of its value each year.}
+\end{prob}
+
+\begin{prob}[World population can be modeled by $P(t) = 6.2(1.011)^t$ billion,
+where $t$ is years since 2000.]
+\begin{parts}
+  \item Estimate the world population in 2020.
+  \item According to this model, in what year will the population reach 9 billion? Round to the nearest year. \textbf{Show work.}
+  \item According to this model, what was the world population in 2000?
+  \item By what percent is the population growing each year?
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $t = 20$: $P(20) = 6.2(1.011)^{20} \approx 6.2(1.2446) \approx
+7.7$ billion.\\
+(b) Solve $6.2(1.011)^t = 9$:
+\[ (1.011)^t = \frac{9}{6.2} = 1.45161
+\quad\Longrightarrow\quad
+t = \frac{\ln(1.45161)}{\ln(1.011)} = \frac{0.37267}{0.010940} \approx 34.1 \]
+So about 34 years after 2000: the population reaches 9 billion in
+\textbf{2034}.\\
+(c) $P(0) = 6.2$ billion in 2000.\\
+(d) $1.011 - 1 = 0.011$, so \textbf{1.1\%} per year.}
+\finalref{Final Review \#32; SP21 \#25.}
+\end{prob}
+
+\begin{prob}[\$5,000 is deposited in an account modeled by
+$A(t) = 5000(1.043)^t$ dollars, $t$ years after the deposit.]
+\begin{parts}
+  \item How much is in the account after 12 years?
+  \item In how many years will the money double? \textbf{Show work.}
+  \item What is the earning interest rate?
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $A(12) = 5000(1.043)^{12} \approx 5000(1.65727) \approx \$8{,}286.34$.\\
+(b) Doubling means $A(t) = 10000$:
+\[ (1.043)^t = 2 \quad\Longrightarrow\quad t = \frac{\ln 2}{\ln 1.043}
+= \frac{0.69315}{0.042098} \approx 16.5 \text{ years} \]
+(c) $4.3\%$.}
+\finalref{Final Review \#33. Note that for (b) the starting amount cancels ---
+doubling time never depends on how much you started with.}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 7 \quad Inverses and Logarithms}{Sections 6.1--6.6}{highest --- work this one hardest}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Logarithms are inverses of exponentials}
+\[ \log_b(x) = y \qquad\text{means exactly}\qquad b^{\,y} = x \]
+Read $\log_b(x)$ as: \emph{``what power do I raise $b$ to, in order to
+get $x$?''} Every log evaluation is that question.\\[5pt]
+\textbf{Inverse pairs you must know:}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+$f(x)$ & $f^{-1}(x)$ & $f(x)$ & $f^{-1}(x)$\\
+\midrule
+$b^x$ & $\log_b(x)$ & $\log x$ & $10^x$\\
+$10^x$ & $\log x$ & $\ln x$ & $e^x$\\
+$mx + c$ & $\dfrac{x-c}{m}$ & $e^x$ & $\ln x$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\textbf{Properties, for writing a single logarithm:}
+\[ \log(MN) = \log M + \log N \qquad
+   \log\!\left(\tfrac{M}{N}\right) = \log M - \log N \qquad
+   \log(M^p) = p\log M \]
+\end{defbox}
+
+\begin{watchbox}{Swapping coordinates is the whole idea of an inverse}
+If $(3,\,125)$ is on $f$, then $(125,\,3)$ is on $f^{-1}$. That is
+it. The exam uses this to make you fill in an inverse table without
+doing any new computation --- just read your $f$ table backwards.\\[4pt]
+Graphically, $f$ and $f^{-1}$ are \textbf{mirror images across the
+line $y=x$.} An exponential lives in Quadrants I and II with a
+horizontal asymptote; its inverse logarithm lives in Quadrants I and
+IV with a vertical asymptote. If you are asked to sketch both, draw
+$y=x$ first and reflect.
+\end{watchbox}
+
+\begin{prob}[Given $f(x) = 5^x$.]
+\begin{parts}
+  \item Find the inverse, $f^{-1}(x)$.
+  \item Complete the $f(x)$ column, then use inverse functions to complete the last two columns.
+\end{parts}
+\vspace{4pt}
+\begin{center}
+\small
+\begin{tabular}{@{}|c|c|c|c|c|@{}}
+\hline
+\rule{0pt}{13pt}$x$ & $f(x)$ & \quad & $x$ & $f^{-1}(x)$\\
+\hline
+\rule{0pt}{13pt}$-1$ & \hspace{0.9in} & & \hspace{0.9in} & \hspace{0.9in}\\
+\hline
+\rule{0pt}{13pt}$0$ & & & & \\
+\hline
+\rule{0pt}{13pt}$1$ & & & & \\
+\hline
+\rule{0pt}{13pt}$2$ & & & & \\
+\hline
+\rule{0pt}{13pt}$3$ & & & & \\
+\hline
+\end{tabular}\normalsize
+\end{center}
+\begin{parts}
+  \setcounter{enumi}{2}
+  \item Sketch $f(x)$ and $f^{-1}(x)$ on the same axes. Include the line $y=x$. Label which graph is which, and label 6 points with exact coordinates.
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $f^{-1}(x) = \log_5(x)$.\\
+(b) $f$: $\left(-1,\tfrac15\right)$, $(0,1)$, $(1,5)$, $(2,25)$,
+$(3,125)$. \; $f^{-1}$: $\left(\tfrac15,-1\right)$, $(1,0)$, $(5,1)$,
+$(25,2)$, $(125,3)$ --- the same pairs with the coordinates swapped.\\
+(c) $f$ lies in Quadrants I and II with the $x$-axis as a horizontal
+asymptote; $f^{-1}$ lies in Quadrants I and IV with the $y$-axis as a
+vertical asymptote. They are reflections across $y = x$.}
+\finalref{Final Review \#9 and \#10; SP21 \#11--\#14.}
+\end{prob}
+
+\begin{prob}[Find the inverse of each function.]
+\begin{parts}
+  \item $f(x) = \ln x$ \qquad (b) $g(x) = 8^x$ \qquad (c) $h(x) = 4x - 9$ \qquad (d) $k(x) = -2x + 7$
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $f^{-1}(x) = e^x$. \quad (b) $g^{-1}(x) = \log_8(x)$.\\
+(c) Solve $y = 4x-9$ for $x$: \; $h^{-1}(x) = \dfrac{x+9}{4}$.\\
+(d) $k^{-1}(x) = \dfrac{7-x}{2}$.}
+\finalref{Final Review \#15.}
+\end{prob}
+
+\begin{prob}[Let $g(x) = \log_3(x)$. Evaluate each.]
+\begin{parts}
+  \item $g(81)$ \qquad (b) $g(3)$ \qquad (c) $g(1)$ \qquad (d) $g^{-1}(0)$ \qquad (e) $g^{-1}(-2)$
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $3^4 = 81$, so $g(81) = 4$. \quad (b) $1$. \quad (c) $0$.\\
+(d) $g^{-1}(x) = 3^x$, so $g^{-1}(0) = 3^0 = 1$.\\
+(e) $g^{-1}(-2) = 3^{-2} = \dfrac{1}{9}$.}
+\finalref{Final Review \#13; SP21 \#15.}
+\end{prob}
+
+\begin{prob}[Solve each equation.]
+\begin{parts}
+  \item $\log_9(x) = \tfrac12$ \qquad (b) $\log_5(x) = -2$ \qquad (c) $\log(x) = 4$ \qquad (d) $\ln(x) = 0$
+\end{parts}
+\workspace{1.6in}
+\ans{Rewrite each in exponential form.\\
+(a) $x = 9^{1/2} = 3$. \quad (b) $x = 5^{-2} = \dfrac{1}{25}$.\\
+(c) $\log$ with no base written means base 10, so $x = 10^4 = 10{,}000$.\\
+(d) $\ln$ means base $e$, so $x = e^0 = 1$.}
+\finalref{Final Review \#14; SP21 \#16.}
+\end{prob}
+
+\begin{prob}[Write each as a single logarithm with a coefficient of 1. \textbf{Show your steps.}]
+\begin{parts}
+  \item $4\log(x^3) - 3\log(2x)$
+  \item $3\log(3x^2) + 2\log(x^4)$
+  \item $\ln(4x^2) + 3\ln(y) - 2\ln(2z)$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) Move coefficients up as exponents, then subtract $\Rightarrow$ divide:
+\[ \log\!\left(x^{3}\right)^{4} - \log\!\left(2x\right)^{3}
+ = \log(x^{12}) - \log(8x^{3}) = \log\!\left(\frac{x^{12}}{8x^{3}}\right)
+ = \boxed{\log\!\left(\frac{x^{9}}{8}\right)} \]
+(b) $\log(3x^2)^3 + \log(x^4)^2 = \log(27x^6) + \log(x^8) =
+\boxed{\log(27x^{14})}$\\[4pt]
+(c) $\ln(4x^2) + \ln(y^3) - \ln(4z^2) = \ln\!\left(\dfrac{4x^2y^3}{4z^2}\right)
+= \boxed{\ln\!\left(\dfrac{x^2y^3}{z^2}\right)}$}
+\finalref{Final Review \#16; SP21 \#17.}
+\end{prob}
+
+\begin{watchbox}{The coefficient becomes an exponent on \emph{everything} inside}
+$3\log(2x)$ is $\log\!\left((2x)^3\right) = \log(8x^3)$, not
+$\nope{\log(2x^3)}$. The 2 gets cubed too. This single slip is the
+most common error on the ``write as a single logarithm'' problem, and
+it is worth checking twice because the answer still looks plausible.
+\end{watchbox}
+
+\begin{prob}[Enrollment at a college is modeled by $S(t) = 340t + 9850$
+students, where $t$ is years since 2008.]
+\begin{parts}
+  \item Find an inverse function for this model. \textbf{Show work.}
+  \item Find the year when enrollment reached 14,610 students. \textbf{Show work.}
+\end{parts}
+\workspace{1.6in}
+\ans{(a) Solve $S = 340t + 9850$ for $t$:
+\[ S - 9850 = 340t \quad\Longrightarrow\quad t(S) = \frac{S - 9850}{340} \]
+(b) $t(14610) = \dfrac{14610 - 9850}{340} = \dfrac{4760}{340} = 14$.
+Fourteen years after 2008, so enrollment reached 14,610 students in
+\textbf{2022}.}
+\finalref{Final Review \#26 and \#27; SP21 \#26. Go back and redo Module 1, P3 now.}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 8 \quad Rational Expressions}{Sections 7.1--7.4}{low --- but cheap points}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Everything here starts with factoring}
+\textbf{Domain:} set the denominator equal to zero, solve, and exclude
+those values. The domain is all real numbers \emph{except} those.\\[4pt]
+\textbf{Simplify:} factor the numerator and denominator completely,
+then cancel common \emph{factors}.\\[4pt]
+\textbf{Multiply:} factor everything, cancel across, then write what
+is left.\\[4pt]
+\textbf{Divide:} multiply by the reciprocal of the second fraction,
+then proceed as multiplication.\\[4pt]
+\textbf{Add or subtract:} factor all denominators, find the LCD, build
+each fraction up to it, combine numerators, then factor and simplify
+the result.
+\end{defbox}
+
+\begin{watchbox}{Two errors, and the second one is subtle}
+\textbf{One: you can only cancel factors, never terms.}
+$\nope{\dfrac{x+3}{x} = 3}$ is wrong --- the $x$ in the numerator is
+part of a sum, not a factor.\\[4pt]
+\textbf{Two: when subtracting, the minus sign hits every term in the
+second numerator.} $\dfrac{A}{D} - \dfrac{B+C}{D} = \dfrac{A - B -
+C}{D}$, not $\dfrac{A - B + C}{D}$. Put the second numerator in
+parentheses before you distribute, every time.
+\end{watchbox}
+
+\begin{prob}[State the domain of each function, then simplify the right side.]
+\begin{parts}
+  \item $f(x) = \dfrac{3x-9}{x^2-3x}$
+  \item $f(x) = \dfrac{5x+25}{x^2-25}$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $x^2 - 3x = x(x-3) = 0$ when $x = 0$ or $x = 3$. \textbf{Domain:
+all real numbers except 0 and 3.} Simplified:
+\[ \frac{3(x-3)}{x(x-3)} = \frac{3}{x} \]
+(b) $x^2 - 25 = (x-5)(x+5) = 0$ when $x = \pm 5$. \textbf{Domain: all
+real numbers except 5 and $-5$.} Simplified:
+\[ \frac{5(x+5)}{(x-5)(x+5)} = \frac{5}{x-5} \]}
+\finalref{Final Review \#17 and \#18; SP21 \#18.}
+\end{prob}
+
+\begin{watchbox}{Find the domain \emph{before} you simplify}
+In (a), once you cancel to $\frac{3}{x}$ it looks like only $x=0$ is
+excluded. But $x=3$ was excluded by the \emph{original} function and it
+stays excluded. \textbf{The domain always comes from the original
+denominator, never the simplified one.}
+\end{watchbox}
+
+\begin{prob}[Perform the indicated operation and simplify. \textbf{Show work.}]
+\begin{parts}
+  \item $\dfrac{y^2-16}{y^2+11y+28} - \dfrac{y-5}{y+7}$
+  \item $\dfrac{3x}{(x+3)(x-5)} + \dfrac{x}{x+3}$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) Factor the first denominator: $y^2+11y+28 = (y+4)(y+7)$. The
+LCD is $(y+4)(y+7)$, so build up the second fraction:
+\begin{align*}
+\frac{y^2-16}{(y+4)(y+7)} - \frac{(y-5)(y+4)}{(y+7)(y+4)}
+&= \frac{(y^2-16) - (y^2 - y - 20)}{(y+4)(y+7)}\\
+&= \frac{y^2 - 16 - y^2 + y + 20}{(y+4)(y+7)}
+ = \frac{y+4}{(y+4)(y+7)} = \boxed{\frac{1}{y+7}}
+\end{align*}
+(b) LCD is $(x+3)(x-5)$:
+\[ \frac{3x}{(x+3)(x-5)} + \frac{x(x-5)}{(x+3)(x-5)}
+ = \frac{3x + x^2 - 5x}{(x+3)(x-5)}
+ = \boxed{\frac{x(x-2)}{(x+3)(x-5)}} \]}
+\finalref{Final Review \#19(a) and 19(b); SP21 \#19.}
+\end{prob}
+
+\begin{prob}[Perform the indicated operation and simplify. \textbf{Show work.}]
+\begin{parts}
+  \item $\dfrac{v+3}{v^2-6v-27} \div \dfrac{v-4}{v^2-v-72}$
+  \item $\dfrac{4n+8}{n^2+7n+10} \cdot \dfrac{2n+10}{n^2+9n+20}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) Multiply by the reciprocal, then factor everything:
+\[ \frac{v+3}{(v-9)(v+3)} \cdot \frac{(v-9)(v+8)}{v-4}
+ = \boxed{\frac{v+8}{v-4}} \]
+(b) Factor everything first:
+\[ \frac{4(n+2)}{(n+2)(n+5)} \cdot \frac{2(n+5)}{(n+4)(n+5)}
+ = \frac{4}{n+5}\cdot\frac{2}{n+4}
+ = \boxed{\frac{8}{(n+4)(n+5)}} \]}
+\finalref{Final Review \#19(c) and 19(d).}
+\end{prob}
+
+%=====================================================================
+\module{MODULE 9 \quad Radical Functions and Models}{Sections 8.1, 8.2, 8.5}{moderate}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Three skills, and they are independent of each other}
+\textbf{Simplify a radical.} Split the radicand into the largest
+perfect-$n$th-power factor times whatever is left, then pull the
+perfect part out. For variables under an $n$th root, divide the
+exponent by $n$: the quotient comes out, the remainder stays in.\\[4pt]
+\textbf{Domain of a square root.} The radicand cannot be negative. Set
+radicand $\geq 0$ and solve. \emph{Cube roots have no restriction} ---
+domain is all reals.\\[4pt]
+\textbf{Solve a radical equation.} Isolate the radical, raise both
+sides to the appropriate power, solve, and \textbf{check for
+extraneous solutions.}
+\end{defbox}
+
+\begin{watchbox}{Extraneous solutions are not optional bookkeeping}
+When you square both sides, you can manufacture a solution that does
+not satisfy the original equation. The exam includes at least one of
+these on purpose. \textbf{If isolating the radical leaves it equal to a
+negative number, stop --- there is no solution}, and no amount of
+squaring will change that. Squaring anyway produces a number that
+looks like an answer and is not one.
+\end{watchbox}
+
+\begin{prob}[Simplify. Assume every variable is non-negative. Write the
+result in radical notation.]
+\begin{parts}
+  \item $\sqrt[3]{27a^4b^8}$ \qquad (b) $\sqrt{50x^7y^4z}$ \qquad (c) $\sqrt[3]{54m^5n^{12}}$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $27a^4b^8 = 27a^3b^6 \cdot ab^2$, so $\sqrt[3]{27a^4b^8} =
+\boxed{3ab^2\sqrt[3]{ab^2}}$\\[4pt]
+(b) $50x^7y^4z = 25x^6y^4 \cdot 2xz$, so $\sqrt{50x^7y^4z} =
+\boxed{5x^3y^2\sqrt{2xz}}$\\[4pt]
+(c) $54m^5n^{12} = 27m^3n^{12} \cdot 2m^2$, so $\sqrt[3]{54m^5n^{12}} =
+\boxed{3mn^4\sqrt[3]{2m^2}}$}
+\finalref{Final Review \#20; SP21 \#21.}
+\end{prob}
+
+\begin{prob}[State the domain of each function.]
+\begin{parts}
+  \item $f(x) = 3\sqrt{x-7} + 2$ \qquad (b) $g(x) = 5 - 4\sqrt{2x+9}$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $x - 7 \geq 0$, so $\boxed{x \geq 7}$.\\
+(b) $2x + 9 \geq 0$, so $2x \geq -9$ and $\boxed{x \geq -\tfrac{9}{2}}$.\\
+\textbf{Note:} the numbers outside the radical (the 3, the 2, the 5,
+the $-4$) have no effect on the domain at all.}
+\finalref{Final Review \#21; SP21 \#20.}
+\end{prob}
+
+\begin{prob}[Find $x$ such that $f(x) = 0$.]
+\begin{parts}
+  \item $f(x) = 3\sqrt{x+1} - 12$ \qquad (b) $f(x) = 6 + 2\sqrt{x-3}$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $3\sqrt{x+1} - 12 = 0 \Rightarrow \sqrt{x+1} = 4 \Rightarrow x+1
+= 16 \Rightarrow \boxed{x = 15}$. Check: $3\sqrt{16} - 12 = 12-12 = 0$. \checkmark\\[4pt]
+(b) $6 + 2\sqrt{x-3} = 0 \Rightarrow 2\sqrt{x-3} = -6 \Rightarrow
+\sqrt{x-3} = -3$. A principal square root is never negative, so there
+is \textbf{no solution}. (Squaring anyway gives $x = 12$, which is
+extraneous --- check it: $6 + 2\sqrt{9} = 12 \neq 0$.)}
+\finalref{Final Review \#22.}
+\end{prob}
+
+\begin{prob}[The speed of a tsunami depends on water depth:
+$S(d) = \sqrt{9.81d}$, where $S$ is speed in meters per second and $d$ is
+the average water depth in meters.]
+\begin{parts}
+  \item Estimate the speed of a tsunami where the average depth is 4,200 meters. Round to two decimal places. \textbf{Show work.}
+  \item A tsunami travels at 150 meters per second. Find the average depth there. Round to the nearest whole number, with units.
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $S(4200) = \sqrt{9.81(4200)} = \sqrt{41202} \approx
+\boxed{202.98 \text{ m/s}}$\\[4pt]
+(b) $\sqrt{9.81d} = 150 \Rightarrow 9.81d = 22500 \Rightarrow d =
+\dfrac{22500}{9.81} \approx \boxed{2{,}294 \text{ meters}}$}
+\finalref{Final Review \#34; SP21 \#27.}
+\end{prob}
+
+% NOTE: the optional argument is wrapped in braces because \sqrt[3] contains
+% a ']' that would otherwise close the argument early. Do this any time an
+% optional argument contains a bracket.
+\begin{prob}[{The body length of a certain mammal is modeled by
+$L(M) = 0.42\sqrt[3]{M}$ meters, where $M$ is body mass in kilograms.}]
+\begin{parts}
+  \item Estimate the body length of a mammal with mass 12 kg. Round to two decimal places.
+  \item Estimate the mass of a mammal 1.5 meters long. Round to one decimal place.
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $L(12) = 0.42\sqrt[3]{12} \approx 0.42(2.2894) \approx
+\boxed{0.96 \text{ meters}}$\\[4pt]
+(b) $0.42\sqrt[3]{M} = 1.5 \Rightarrow \sqrt[3]{M} = \dfrac{1.5}{0.42}
+\approx 3.5714 \Rightarrow M = (3.5714)^3 \approx \boxed{45.6 \text{ kg}}$}
+\finalref{Final Review \#35.}
+\end{prob}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries REFERENCE SHEET\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\say{\textbf{Instructor note.} This page is designed to be printed separately and used as a one-page review. It deliberately contains no worked examples --- it is a memory aid, not an explanation. If your department allows a formula sheet on the final, this is a reasonable candidate; if not, students should be able to reproduce it from memory by December.}
+
+\begin{defbox}{Exponent rules}
+\begin{align*}
+x^m x^n &= x^{m+n} &
+\frac{x^m}{x^n} &= x^{m-n} &
+(x^m)^n &= x^{mn} &
+(xy)^n &= x^n y^n\\[3pt]
+\left(\frac{x}{y}\right)^{\!n} &= \frac{x^n}{y^n} &
+x^{-n} &= \frac{1}{x^n} &
+x^0 &= 1 &
+x^{m/n} &= \sqrt[n]{x^m}
+\end{align*}
+\end{defbox}
+
+\begin{defbox}{Logarithm rules}
+\[ \log_b(x) = y \iff b^y = x \qquad
+   \log_b(b) = 1 \qquad \log_b(1) = 0 \]
+\[ \log(MN) = \log M + \log N \qquad
+   \log\!\left(\tfrac{M}{N}\right) = \log M - \log N \qquad
+   \log(M^p) = p\log M \]
+\[ \text{Solving for an exponent:}\quad b^t = c \;\Longrightarrow\;
+   t = \frac{\ln c}{\ln b} \]
+$\log x$ means base 10. \quad $\ln x$ means base $e$.
+\end{defbox}
+
+\begin{defbox}{The four function families}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Family} & \textbf{Form} & \textbf{Table behavior} & \textbf{Key feature}\\
+\midrule
+Linear & $f(x) = mx + b$ & constant difference & slope $m$\\
+Quadratic & $f(x) = a(x-h)^2+k$ & symmetric, turns once & vertex $(h,k)$\\
+Exponential & $f(x) = a\cdot b^{\,x}$ & constant ratio & base multiplier $b$\\
+Radical & $f(x) = a\sqrt{x-h}+k$ & one-directional, flattening & starts at $(h,k)$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Quadratics in vertex form: $f(x) = a(x-h)^2 + k$}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Opens up / down & $a>0$ up, \; $a<0$ down\\
+Vertex & $(h,\,k)$ \quad --- watch the sign of $h$\\
+Axis of symmetry & $x = h$\\
+Vertical intercept & evaluate $f(0)$, report as a point\\
+Symmetric point & same height, reflected across $x=h$\\
+Domain & $(-\infty,\infty)$, always\\
+Range & $[k,\infty)$ if up; \; $(-\infty,k]$ if down\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Finding an inverse, and reading exponential models}
+\textbf{To find an inverse:} swap the roles of input and output, then
+solve for the new output. Points swap coordinates: $(a,b)$ on $f$
+becomes $(b,a)$ on $f^{-1}$. Graphs reflect across $y = x$.\\[5pt]
+\textbf{In $f(t) = a\cdot b^{\,t}$:} \; $a$ is the starting amount;
+$b>1$ means growth at rate $(b-1)$; $0<b<1$ means decay at rate
+$(1-b)$. Convert to a percent.\\[5pt]
+\textbf{Domains:} rational $\rightarrow$ denominator $\neq 0$.
+Even root $\rightarrow$ radicand $\geq 0$. Odd root, polynomial,
+exponential $\rightarrow$ all reals. Logarithm $\rightarrow$ argument $>0$.
+\end{defbox}
+
+\begin{watchbox}{The five errors that cost the most points on this exam}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Giving a number when the question asked for a point, or a
+        point when it asked for a number.
+  \item Giving one answer when a parabola or an absolute value graph
+        crosses that height \textbf{twice}.
+  \item Stating a slope or intercept without the \textbf{sentence}
+        explaining what it means, with units.
+  \item A coefficient in front of a logarithm becoming an exponent on
+        only part of the argument instead of all of it.
+  \item Not checking for \textbf{extraneous solutions} after squaring
+        both sides of a radical equation.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Answers to every problem in this guide are released separately.\\
+Work the problem first. Looking at a solution you have not attempted
+teaches you almost nothing.
+\end{center}
+
+\end{document}

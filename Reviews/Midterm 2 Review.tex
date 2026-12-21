@@ -1,0 +1,1061 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  MIDTERM 2 STUDY GUIDE  (Chapters 4, 7, 8)
+%
+%  Identical preamble and three-part structure to the Midterm 1 guide.
+%  Drop straight into Overleaf.
+%
+%  ---------------------------------------------------------------
+%  THREE BUILDS FROM THIS ONE FILE
+%  ---------------------------------------------------------------
+%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY  -- post this
+%      \solutionstrue                        ANSWER KEY
+%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
+%          (white text, pagination identical to the key, room to work
+%           the problem preserved. Never post this build.)
+%
+%  ---------------------------------------------------------------
+%  HOW THIS ONE IS WEIGHTED -- IT IS NOT LIKE MIDTERM 1
+%  ---------------------------------------------------------------
+%  On Midterm 1, about 58% of the material came back on the final.
+%  Here it is roughly 68%, and the Part III leftovers are small
+%  scattered sections rather than whole chapters. Chapters 4, 7 and 8
+%  are simply much closer to the final than Chapters 1-3 were.
+%
+%    PART I   (Modules 1-7)  on the departmental final. The bulk.
+%    PART II  (Modules 8-9)  tools. Solving quadratics and rational
+%                            equations -- not final questions, but the
+%                            "isolate and undo" structure is exactly
+%                            what Sections 6.5-6.6 will ask for.
+%    PART III (Modules 10-12) midterm only. 4.3 quadratic models,
+%                            variation, polynomial division, complex
+%                            fractions, radical arithmetic.
+%                            NOTE: 4.7 and 8.6 are NOT covered in this
+%                            course and appear nowhere in this file.
+%
+%  SEE THE \say BLOCK after the front matter for a 75-minute
+%  blueprint AND for the one scheduling problem this midterm creates.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionstrue         % <-- \solutionstrue builds the ANSWER KEY
+
+\newif\ifkeeplayout
+\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
+
+% \ifpatter controls EVERY instructor-only annotation in this file:
+%   \say{}      teaching notes and the exam blueprint
+%   \finalref{} the blue "this is Final Review #12" cross-references
+%   \pnote{}    parenthetical margin notes
+%   \cuttable   the blue "(optional)" markers
+% When \patterfalse, all of them are OMITTED FROM THE PDF ENTIRELY --
+% not typeset in white -- so nothing is recoverable by select-all.
+% Students must never see which problems map to the departmental review.
+\newif\ifpatter
+\patterfalse            % <-- \pattertrue for YOUR copy; leave false for students
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}
+\fi
+\definecolor{warngreen}{HTML}{1B5E3A}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Midterm 2 Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Chapters 4, 7, 8}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+% Instructor note. Omitted entirely unless \pattertrue.
+% (\keeplayouttrue restores the old white-text behavior for the doc camera.)
+\newcommand{\say}[1]{%
+  \ifpatter
+    \par\vspace{6pt}{\small\itshape$\rhd$~#1}\par\vspace{6pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{6pt}{\small\itshape\color{hidden}$\rhd$~#1}\par\vspace{6pt}%
+    \fi
+  \fi}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=warngreen,coltext=warngreen,
+  colbacktitle=white,coltitle=warngreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{warngreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained macros ----------------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ study guide macros -------------------------
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+\newcommand{\module}[3]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}\hfill\weight{#3}%
+  \par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+% Cross-reference to the departmental review. INSTRUCTOR ONLY -- these
+% tell a student exactly which final-exam problem each item mirrors, which
+% is not something to hand out. Gated on \ifpatter; omitted when false.
+\newcommand{\finalref}[1]{%
+  \ifpatter
+    \par\vspace{-2pt}{\footnotesize\itshape\textcolor{optblue}{$\hookrightarrow$~#1}}\par\vspace{4pt}%
+  \fi}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+\newcommand{\parttitle}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
+  \vspace{-4pt}\hrule\vspace{4pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Midterm 2 Study Guide \quad$\bullet$\quad Chapters 4, 7, 8}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+\begin{defbox}{How this guide is organized --- and how it differs from Midterm 1}
+Same three parts as last time:\\[5pt]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Part I \; (Modules 1--7)} & Comes back on the final exam in December.\\
+\textbf{Part II \; (Modules 8--9)} & Tools --- and a pattern you will reuse in Chapter 6.\\
+\textbf{Part III \; (Modules 10--12)} & On this midterm, and then done.\\
+\bottomrule
+\end{tabular}\\[5pt]
+\textbf{But the proportions have changed.} On Midterm 1, a little over
+half the material returned on the final. Here it is closer to
+\textbf{seven-tenths}. Chapters 4, 7, and 8 sit much closer to the
+final exam than Chapters 1--3 did, and Part III has shrunk to a handful
+of scattered sections rather than whole chapters.\\[4pt]
+Practically: \textbf{studying well for this midterm is studying for the
+final}, to a degree that was not true in September. The work is not
+disposable this time.
+\end{defbox}
+
+\begin{watchbox}{Part III is still on the exam}
+Building quadratic models, variation, polynomial division, complex
+fractions, and radical arithmetic are all tested on this midterm. They
+are in Part III because they do not return in December --- not because
+they are optional now.
+\end{watchbox}
+
+\say{\textbf{Suggested 75-minute blueprint.}\\[4pt]
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Part} & \textbf{Topic (sections)} & \textbf{Share}\\
+\midrule
+I & Quadratics in vertex form; reading parabola graphs (4.1--4.2) & 18\%\\
+I & Quadratic applications: maximum and minimum (4.2) & 8\%\\
+I & Rational functions: domain and simplifying (7.1--7.2) & 9\%\\
+I & Operations with rational expressions (7.3--7.4) & 12\%\\
+I & Simplifying radicals; rational exponents (8.1) & 9\%\\
+I & Radical domains; solving radical equations (8.2, 8.5) & 9\%\\
+I & Radical models (8.1, 8.5) & 6\%\\
+\midrule
+II & Solving quadratic equations (4.4--4.6) & 12\%\\
+II & Solving rational equations (7.5) & 4\%\\
+\midrule
+III & Finding quadratic models (4.3) & 4\%\\
+III & Variation; polynomial division; complex fractions (7.1--7.2, 7.4) & 5\%\\
+III & Radical arithmetic (8.3--8.4) & 4\%\\
+\bottomrule
+\end{tabular}\\[5pt]
+\textbf{71\% Part I, 16\% Part II, 13\% Part III.} Two things worth
+making sure land on the exam, because they are exactly how the final
+asks them: at least one quadratic \emph{application} where the student
+must state the maximum or minimum \textbf{in a sentence with units and
+a year}, and at least one radical equation whose only candidate
+solution is \textbf{extraneous}. The final tests both deliberately.\\[6pt]
+\textbf{The scheduling problem this midterm creates, and it is worth
+thinking about now.} With Midterm 1 covering Chapters 1--3 and Midterm
+2 covering 4, 7, and 8, \textbf{Chapters 5 and 6 appear on no midterm
+at all} --- and together they are roughly \textbf{44\% of the
+departmental final}. Students will meet exponentials and logarithms in
+November and the first high-stakes assessment of that material will be
+the final itself.\\[4pt]
+Three ways to close that gap, cheapest first: a short cumulative quiz
+in week 12 or 13 covering 5.1--5.5 and 6.1--6.3; a third short exam
+over Chapters 5--6 before Thanksgiving; or adding a small cumulative
+block to this midterm now (slope-and-intercept sentences from 1.2--1.3,
+exponent rules from 3.1) so that at least the \emph{prerequisites} for
+Chapter 5 get retested while there is still time to remediate. The
+third is the least disruptive and the first is probably the most
+effective.}
+
+%=====================================================================
+\parttitle{PART I --- This Comes Back on the Final}{Modules 1--7. About seven-tenths of this midterm, and the single best final-exam preparation available to you.}
+
+%---------------------------------------------------------------
+\module{MODULE 1 \quad Quadratics in Vertex Form}{Sections 4.1--4.2}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Vertex form: $f(x) = a(x-h)^2 + k$}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Opens up / down & $a>0$ up, \; $a<0$ down. Say \emph{why} --- name the sign of $a$.\\
+Vertex & $(h,\,k)$ \quad --- watch the sign: $(x+4)^2$ means $h=-4$\\
+Axis of symmetry & the \textbf{line} $x = h$\\
+Vertical intercept & evaluate $f(0)$; report as a \textbf{point}\\
+Symmetric point & same height, reflected across $x=h$; if the vertical\\
+ & intercept is at $x=0$, the symmetric point is at $x = 2h$\\
+Horizontal intercepts & set $f(x)=0$ and use the square root property\\
+Domain & $(-\infty,\infty)$, always\\
+Range & $[k,\infty)$ if it opens up; \; $(-\infty,k]$ if it opens down\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{watchbox}{The sign of $h$, and point-versus-number}
+$f(x) = 2(x+4)^2 - 1$ has vertex $\nope{(4,\,-1)}$ --- it is
+$(-4,\,-1)$. Vertex form is $a(x-h)^2+k$, so $(x+4)$ is
+$\big(x-(-4)\big)$.\\[4pt]
+Separately: the axis of symmetry is an \textbf{equation of a line}
+($x = -4$), the vertex and intercepts are \textbf{points}, and $f(0)$
+is a \textbf{number}. The exam asks for each in its own form and takes
+points for the wrong one.
+\end{watchbox}
+
+\begin{prob}[Let $f(x) = 2(x-1)^2 - 8$.]
+\begin{parts}
+  \item Does the graph open up or down? Explain how you know.
+  \item What point is the vertex?
+  \item What is the equation of the axis of symmetry?
+  \item What point is the vertical intercept?
+  \item What point is symmetric to the vertical intercept?
+  \item State the domain and range.
+  \item Find the horizontal intercept(s). Record answers as points.
+\end{parts}
+\workspace{2.1in}
+\ans{(a) Up, because $a = 2$ is positive.\\
+(b) Vertex $(1,\,-8)$. \quad (c) $x = 1$.\\
+(d) $f(0) = 2(-1)^2 - 8 = 2 - 8 = -6$, so $(0,\,-6)$.\\
+(e) $(0,-6)$ is one unit left of the axis $x=1$, so the symmetric
+point is one unit right: $(2,\,-6)$.\\
+(f) Domain $(-\infty,\infty)$, range $[-8,\infty)$.\\
+(g) $2(x-1)^2 - 8 = 0 \Rightarrow (x-1)^2 = 4 \Rightarrow x - 1 = \pm 2$,
+so $x = 3$ or $x = -1$: the points $(3,\,0)$ and $(-1,\,0)$.}
+\finalref{Final Review \#3 and \#4; SP21 \#4 and \#5. This exact six-part question
+appears on the final essentially verbatim.}
+\end{prob}
+
+\begin{prob}[Let $g(x) = -3(x+4)^2 + 12$. Answer (a)--(g) as above.]
+\workspace{2.1in}
+\ans{(a) Down, because $a = -3$ is negative.\\
+(b) Vertex $(-4,\,12)$. \quad (c) $x = -4$.\\
+(d) $g(0) = -3(16) + 12 = -36$, so $(0,\,-36)$.\\
+(e) $(-8,\,-36)$.\\
+(f) Domain $(-\infty,\infty)$, range $(-\infty,\,12]$.\\
+(g) $-3(x+4)^2 = -12 \Rightarrow (x+4)^2 = 4 \Rightarrow x = -2$ or
+$x = -6$: the points $(-2,\,0)$ and $(-6,\,0)$.}
+\end{prob}
+
+\begin{prob}[A parabola has vertex $(3,\,-4)$, opens upward, and crosses the
+$x$-axis at $x = 1$ and $x = 5$. Without finding its equation, answer each.]
+\begin{parts}
+  \item Estimate $f(3)$.
+  \item Estimate the $x$-value(s) that make $f(x) = 0$.
+  \item State the horizontal intercepts as points.
+  \item State the domain and range.
+  \item What is the equation of the axis of symmetry?
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $f(3) = -4$ --- the vertex height. A \textbf{number}.\\
+(b) $x = 1$ and $x = 5$. \textbf{Two answers}; a parabola crossing the
+axis does so twice.\\
+(c) $(1,\,0)$ and $(5,\,0)$ --- \textbf{points} this time.\\
+(d) Domain $(-\infty,\infty)$, range $[-4,\infty)$.\\
+(e) $x = 3$.}
+\finalref{Final Review \#7; SP21 \#9 and \#10 ask exactly this from a printed graph.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 2 \quad Quadratic Applications: Maximum and Minimum}{Section 4.2}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Reading a vertex in context}
+When a quadratic models a real situation, the vertex $(h,k)$ answers
+``when is it biggest / smallest, and how big / small?''
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $a < 0$ --- opens down --- the vertex is a \textbf{maximum}.
+  \item $a > 0$ --- opens up --- the vertex is a \textbf{minimum}.
+  \item $h$ is \emph{when} or \emph{at what input}; $k$ is \emph{how much}.
+\end{itemize}
+\textbf{Answer in a sentence, with units.} Both numbers, both meanings.
+\end{defbox}
+
+\begin{watchbox}{A fractional $h$ is half a year, not a rounding error}
+If $t$ is years since 2010 and the vertex is at $t = 6.5$, the answer
+is ``\textbf{midway through 2016}'' --- not 2016, not 2017. The final
+tests this translation deliberately. Write the sentence out.
+\end{watchbox}
+
+\begin{prob}[Weekly revenue from a product is modeled by
+$R(n) = -2.5(n-80)^2 + 16000$ dollars, where $n$ is the number of units sold.]
+\begin{parts}
+  \item What is the weekly revenue from selling 60 units?
+  \item Find the maximum weekly revenue and how many units must be sold to reach it. Answer in a sentence.
+  \item How do you know the vertex is a maximum and not a minimum?
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $R(60) = -2.5(60-80)^2 + 16000 = -2.5(400) + 16000 = \$15{,}000$.\\
+(b) Vertex $(80,\,16000)$. Weekly revenue reaches a maximum of
+\$16,000 when 80 units are sold.\\
+(c) $a = -2.5$ is negative, so the parabola opens down and the vertex
+is the highest point.}
+\finalref{Final Review \#28.}
+\end{prob}
+
+\begin{prob}[A projectile's height is modeled by
+$h(t) = -16(t - 2.5)^2 + 100$ feet, $t$ seconds after launch.]
+\begin{parts}
+  \item Find $h(1)$ and explain its meaning.
+  \item Find the maximum height and when it occurs.
+  \item When does the projectile hit the ground?
+\end{parts}
+\workspace{1.7in}
+\ans{(a) $h(1) = -16(1.5)^2 + 100 = -36 + 100 = 64$. One second after
+launch the projectile is 64 feet high.\\
+(b) Vertex $(2.5,\,100)$: it reaches a maximum height of 100 feet at
+2.5 seconds.\\
+(c) Set $h(t) = 0$: $(t-2.5)^2 = 6.25 \Rightarrow t - 2.5 = \pm 2.5$,
+so $t = 0$ or $t = 5$. Since $t=0$ is the launch moment, it hits the
+ground at \textbf{5 seconds}.}
+\end{prob}
+
+\begin{prob}[The average retail price of a gallon of fuel is modeled by
+$F(t) = 0.18(t - 6.5)^2 + 2.40$ dollars, $t$ years since 2010.]
+\begin{parts}
+  \item Find $F(10)$ and explain its meaning. Round to the nearest cent.
+  \item Find when the minimum price occurred and what that minimum was. Answer in a sentence.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $F(10) = 0.18(3.5)^2 + 2.40 = 0.18(12.25) + 2.40 = 2.205 +
+2.40 = \$4.61$. In 2020, the average price of fuel was about \$4.61
+per gallon.\\
+(b) Vertex $(6.5,\,2.40)$. \textbf{Midway through 2016}, the average
+fuel price reached a minimum of about \$2.40 per gallon.}
+\finalref{Final Review \#29 --- same structure, same fractional vertex, same
+``midway through'' sentence.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 3 \quad Rational Functions: Domain and Simplifying}{Sections 7.1--7.2}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Two separate questions about the same expression}
+\textbf{Domain:} factor the \textbf{original} denominator, set it equal
+to zero, solve, and exclude those values. The domain is all real
+numbers except those.\\[4pt]
+\textbf{Simplify:} factor numerator and denominator completely, then
+cancel common \textbf{factors}.
+\end{defbox}
+
+\begin{watchbox}{Find the domain before you simplify, and never cancel terms}
+Once you cancel, excluded values disappear from view but \emph{not from
+the domain}. In
+$\dfrac{4x-20}{x^2-5x} = \dfrac{4}{x}$, the simplified form only shows
+$x\neq 0$ --- but $x = 5$ was excluded by the original denominator and
+stays excluded. \textbf{The domain always comes from the original.}\\[4pt]
+And $\nope{\dfrac{x+3}{x} = 3}$ is wrong: you may cancel factors, never
+terms of a sum.
+\end{watchbox}
+
+\begin{prob}[State the domain of each function, then simplify the right side.]
+\begin{parts}
+  \item $f(x) = \dfrac{4x-20}{x^2-5x}$
+  \item $f(x) = \dfrac{3x+12}{x^2-16}$
+  \item $f(x) = \dfrac{x^2-6x+9}{x^2-9}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $x^2-5x = x(x-5) = 0$ at $x=0,\,5$. \textbf{Domain: all reals
+except 0 and 5.} \; $\dfrac{4(x-5)}{x(x-5)} = \boxed{\dfrac{4}{x}}$\\[4pt]
+(b) $x^2-16 = (x-4)(x+4) = 0$ at $x = \pm 4$. \textbf{Domain: all reals
+except 4 and $-4$.} \; $\dfrac{3(x+4)}{(x-4)(x+4)} = \boxed{\dfrac{3}{x-4}}$\\[4pt]
+(c) $x^2-9 = (x-3)(x+3) = 0$ at $x = \pm 3$. \textbf{Domain: all reals
+except 3 and $-3$.} \;
+$\dfrac{(x-3)^2}{(x-3)(x+3)} = \boxed{\dfrac{x-3}{x+3}}$}
+\finalref{Final Review \#17 and \#18; SP21 \#18.}
+\end{prob}
+
+\begin{prob}[State the domain of each function. Do not simplify.]
+\begin{parts}
+  \item $g(x) = \dfrac{x+1}{x^2+5x+6}$ \qquad (b) $h(x) = \dfrac{7}{2x-9}$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $x^2+5x+6 = (x+2)(x+3) = 0$ at $x = -2,\,-3$. \textbf{All reals
+except $-2$ and $-3$.}\\
+(b) $2x - 9 = 0$ at $x = \tfrac92$. \textbf{All reals except $\tfrac92$.}}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 4 \quad Operations with Rational Expressions}{Sections 7.3--7.4}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Four operations, one first step}
+\textbf{Factor everything before you do anything else.} Then:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Multiply} --- cancel across the two fractions, write what remains.
+  \item \textbf{Divide} --- multiply by the reciprocal of the second fraction, then proceed as multiplication.
+  \item \textbf{Add or subtract} --- find the LCD, build each fraction up to it, combine numerators, then factor the result and simplify.
+\end{itemize}
+\end{defbox}
+
+\begin{watchbox}{The minus sign hits every term}
+$\dfrac{A}{D} - \dfrac{B+C}{D} = \dfrac{A-B-C}{D}$, not
+$\dfrac{A-B+C}{D}$. Put the second numerator in parentheses before you
+distribute --- every time, even when it looks short enough to do in
+your head. This is the most common error in Section 7.4 and the
+answer always looks reasonable.
+\end{watchbox}
+
+\begin{prob}[Perform the indicated operation and simplify. \textbf{Show work.}]
+\begin{parts}
+  \item $\dfrac{x^2-25}{x^2+9x+20} - \dfrac{x-6}{x+4}$
+  \item $\dfrac{5y}{(y+2)(y-6)} + \dfrac{y}{y+2}$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) Factor the first denominator: $x^2+9x+20 = (x+4)(x+5)$, so
+the LCD is $(x+4)(x+5)$:
+\begin{align*}
+\frac{x^2-25}{(x+4)(x+5)} - \frac{(x-6)(x+5)}{(x+4)(x+5)}
+&= \frac{(x^2-25) - (x^2 - x - 30)}{(x+4)(x+5)}\\
+&= \frac{x^2 - 25 - x^2 + x + 30}{(x+4)(x+5)}
+ = \frac{x+5}{(x+4)(x+5)} = \boxed{\frac{1}{x+4}}
+\end{align*}
+(b) LCD is $(y+2)(y-6)$:
+\[ \frac{5y + y(y-6)}{(y+2)(y-6)} = \frac{5y + y^2 - 6y}{(y+2)(y-6)}
+ = \boxed{\frac{y(y-1)}{(y+2)(y-6)}} \]}
+\finalref{Final Review \#19(a) and 19(b); SP21 \#19.}
+\end{prob}
+
+\begin{prob}[Perform the indicated operation and simplify. \textbf{Show work.}]
+\begin{parts}
+  \item $\dfrac{w+2}{w^2-5w-14} \div \dfrac{w-3}{w^2-4w-21}$
+  \item $\dfrac{3n+12}{n^2+10n+24} \cdot \dfrac{5n+30}{n^2+11n+30}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) Multiply by the reciprocal, then factor everything:
+\[ \frac{w+2}{(w-7)(w+2)} \cdot \frac{(w-7)(w+3)}{w-3}
+ = \boxed{\frac{w+3}{w-3}} \]
+(b) Factor first:
+\[ \frac{3(n+4)}{(n+4)(n+6)} \cdot \frac{5(n+6)}{(n+5)(n+6)}
+ = \frac{3}{n+6}\cdot\frac{5}{n+5}
+ = \boxed{\frac{15}{(n+5)(n+6)}} \]}
+\finalref{Final Review \#19(c) and 19(d).}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 5 \quad Simplifying Radicals and Rational Exponents}{Section 8.1}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Two conversions and one procedure}
+\[ x^{m/n} = \sqrt[n]{x^m} = \left(\sqrt[n]{x}\right)^m \]
+\textbf{To simplify $\sqrt[n]{\;\cdot\;}$:} split the radicand into the
+largest perfect-$n$th-power factor times whatever is left, then pull
+the perfect part out. For a variable, \textbf{divide its exponent by
+$n$}: the quotient comes out front, the remainder stays inside.\\[4pt]
+Example: in $\sqrt[3]{a^7}$, \; $7 \div 3$ is 2 remainder 1, so
+$a^2$ comes out and $a^1$ stays in: $a^2\sqrt[3]{a}$.
+\end{defbox}
+
+\begin{prob}[Simplify. Assume every variable is non-negative. Write the
+result in radical notation.]
+\begin{parts}
+  \item $\sqrt{72x^5y^8}$
+  \item $\sqrt[3]{16a^7b^3}$
+  \item $\sqrt[3]{81m^4n^9}$
+  \item $\sqrt{98p^3q^6r}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $72x^5y^8 = 36x^4y^8 \cdot 2x$, so $\boxed{6x^2y^4\sqrt{2x}}$\\[3pt]
+(b) $16a^7b^3 = 8a^6b^3 \cdot 2a$, so $\boxed{2a^2b\sqrt[3]{2a}}$\\[3pt]
+(c) $81m^4n^9 = 27m^3n^9 \cdot 3m$, so $\boxed{3mn^3\sqrt[3]{3m}}$\\[3pt]
+(d) $98p^3q^6r = 49p^2q^6 \cdot 2pr$, so $\boxed{7pq^3\sqrt{2pr}}$}
+\finalref{Final Review \#20; SP21 \#21.}
+\end{prob}
+
+\begin{prob}[Convert or evaluate as indicated.]
+\begin{parts}
+  \item Write $\sqrt[4]{x^3}$ using a rational exponent.
+  \item Write $y^{5/3}$ in radical notation.
+  \item Evaluate $125^{2/3}$ without a calculator.
+  \item Evaluate $81^{-3/4}$ without a calculator.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $x^{3/4}$. \quad (b) $\sqrt[3]{y^5}$.\\
+(c) $\left(\sqrt[3]{125}\right)^2 = 5^2 = 25$.\\
+(d) $\dfrac{1}{81^{3/4}} = \dfrac{1}{\left(\sqrt[4]{81}\right)^3}
+= \dfrac{1}{3^3} = \dfrac{1}{27}$.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 6 \quad Radical Functions: Domain and Solving}{Sections 8.2, 8.5}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Domain, and solving}
+\textbf{Domain of an even root:} the radicand cannot be negative. Set
+radicand $\geq 0$ and solve. Numbers \emph{outside} the radical have no
+effect on the domain at all.\\[3pt]
+\textbf{Domain of an odd root} (cube root, fifth root): all real
+numbers. No restriction.\\[5pt]
+\textbf{To solve:} isolate the radical, raise both sides to the
+matching power, solve, and \textbf{check every candidate in the
+original equation.}
+\end{defbox}
+
+\begin{watchbox}{Extraneous solutions are the point, not the paperwork}
+Squaring both sides can manufacture a solution that does not satisfy
+the original equation. \textbf{If isolating the radical leaves it equal
+to a negative number, stop --- there is no solution.} Squaring anyway
+produces a number that looks like an answer and is not one. The exam
+includes at least one of these on purpose.
+\end{watchbox}
+
+\begin{prob}[State the domain of each function.]
+\begin{parts}
+  \item $f(x) = 5\sqrt{x-2} + 1$ \qquad (b) $g(x) = 7 - 3\sqrt{4x+12}$ \qquad (c) $h(x) = \sqrt[3]{x-8}$
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $x - 2 \geq 0$, so $\boxed{x \geq 2}$.\\
+(b) $4x + 12 \geq 0 \Rightarrow 4x \geq -12$, so $\boxed{x \geq -3}$.
+The 7 and the $-3$ out front do not matter.\\
+(c) A cube root accepts any input: \textbf{all real numbers}.}
+\finalref{Final Review \#21; SP21 \#20.}
+\end{prob}
+
+\begin{prob}[Find $x$ such that $f(x) = 0$.]
+\begin{parts}
+  \item $f(x) = 4\sqrt{x+5} - 12$
+  \item $f(x) = 10 + 5\sqrt{x-1}$
+  \item $f(x) = 2\sqrt[3]{x+3} - 6$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $4\sqrt{x+5} = 12 \Rightarrow \sqrt{x+5} = 3 \Rightarrow x+5=9
+\Rightarrow \boxed{x = 4}$. Check: $4(3)-12 = 0$. \checkmark\\[3pt]
+(b) $5\sqrt{x-1} = -10 \Rightarrow \sqrt{x-1} = -2$. A principal square
+root is never negative, so \textbf{no solution}. (Squaring anyway gives
+$x = 5$; check it: $10 + 5\sqrt{4} = 20 \neq 0$. Extraneous.)\\[3pt]
+(c) $\sqrt[3]{x+3} = 3 \Rightarrow x + 3 = 27 \Rightarrow \boxed{x = 24}$.}
+\finalref{Final Review \#22 --- part (b) is exactly the no-solution case the final uses.}
+\end{prob}
+
+\begin{prob}[Solve $\sqrt{2x+7} = x - 4$. Check both candidates.]
+\workspace{1.8in}
+\ans{Square both sides:
+\[ 2x + 7 = x^2 - 8x + 16 \;\Longrightarrow\; 0 = x^2 - 10x + 9
+ = (x-1)(x-9) \]
+Candidates $x = 1$ and $x = 9$.\\[3pt]
+Check $x=1$: left $\sqrt{9} = 3$; right $1 - 4 = -3$. $3 \neq -3$,
+so \textbf{$x=1$ is extraneous}.\\
+Check $x=9$: left $\sqrt{25} = 5$; right $9-4 = 5$. \checkmark\\[3pt]
+\textbf{Only $x = 9$.} Both candidates came from correct algebra ---
+checking is the only thing that separates them.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 7 \quad Radical Models}{Sections 8.1, 8.5}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The two questions}
+A radical model is always asked both directions.
+\textbf{Forward:} substitute the input, evaluate, round as instructed,
+answer with units. \textbf{Backward:} set the model equal to the given
+output, isolate the radical, raise to the matching power, solve.
+\end{defbox}
+
+\begin{prob}[The period of a pendulum is modeled by $T(L) = 1.11\sqrt{L}$
+seconds, where $L$ is its length in feet.]
+\begin{parts}
+  \item Find the period of a 4-foot pendulum. \textbf{Show work.}
+  \item How long is a pendulum with a period of 2 seconds? Round to one decimal place.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $T(4) = 1.11\sqrt{4} = 1.11(2) = \boxed{2.22 \text{ seconds}}$\\[4pt]
+(b) $1.11\sqrt{L} = 2 \Rightarrow \sqrt{L} = \dfrac{2}{1.11} \approx
+1.8018 \Rightarrow L \approx (1.8018)^2 \approx \boxed{3.2 \text{ feet}}$}
+\finalref{Final Review \#34; SP21 \#27.}
+\end{prob}
+
+\begin{prob}[A vehicle's speed before braking can be estimated from the
+length of its skid marks: $S(d) = 5.5\sqrt{d}$ miles per hour, where $d$
+is the skid length in feet.]
+\begin{parts}
+  \item Estimate the speed of a car that left 120 feet of skid marks. Round to two decimal places.
+  \item A car was travelling 45 mph. How long were its skid marks? Round to one decimal place, with units.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $S(120) = 5.5\sqrt{120} \approx 5.5(10.9545) \approx
+\boxed{60.25 \text{ mph}}$\\[4pt]
+(b) $5.5\sqrt{d} = 45 \Rightarrow \sqrt{d} = \dfrac{45}{5.5} \approx
+8.1818 \Rightarrow d \approx \boxed{66.9 \text{ feet}}$}
+\end{prob}
+
+% The optional argument is braced because \sqrt[3] contains a ']' that
+% would otherwise close it early.
+\begin{prob}[{The radius of a sphere can be estimated from its volume by
+$r(V) = 0.62\sqrt[3]{V}$ centimeters, where $V$ is volume in cubic centimeters.}]
+\begin{parts}
+  \item Estimate the radius of a sphere of volume 500 cm$^3$. Round to two decimal places.
+  \item Estimate the volume of a sphere of radius 3 cm. Round to one decimal place.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $r(500) = 0.62\sqrt[3]{500} \approx 0.62(7.9370) \approx
+\boxed{4.92 \text{ cm}}$\\[4pt]
+(b) $0.62\sqrt[3]{V} = 3 \Rightarrow \sqrt[3]{V} = \dfrac{3}{0.62}
+\approx 4.8387 \Rightarrow V \approx (4.8387)^3 \approx
+\boxed{113.3 \text{ cm}^3}$}
+\finalref{Final Review \#35 --- same cube-root structure, both directions.}
+\end{prob}
+
+%=====================================================================
+\parttitle{PART II --- Tools You Will Need Later}{Modules 8--9. Never a final exam question by name. But look closely at the \emph{shape} of these procedures.}
+
+%---------------------------------------------------------------
+\module{MODULE 8 \quad Solving Quadratic Equations}{Sections 4.4--4.6}{Part II}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Three methods, and how to choose}
+\textbf{Square root property} --- use when the equation is already (or
+easily) in the form $a(x-h)^2 = c$. Isolate the squared quantity and
+take $\pm\sqrt{\;}$ of both sides. \textbf{Do not lose the $\pm$.}\\[3pt]
+\textbf{Factoring} --- use when the quadratic factors over the
+rationals. Set equal to zero, factor, and set each factor to zero.\\[3pt]
+\textbf{Quadratic formula} --- always works:
+\[ x = \frac{-b \pm \sqrt{b^2-4ac}}{2a} \]
+\textbf{Completing the square} converts standard form to vertex form,
+which is where every vertex in Module 1 came from.
+\end{defbox}
+
+\begin{watchbox}{This is the shape of Chapter 6}
+Every method here is the same move: \textbf{isolate the thing, then
+apply the operation that undoes it.} Squared $\rightarrow$ square root.
+In November you will meet $b^t = c$, where the undoing operation is a
+logarithm, and $\log_b(x) = c$, where it is an exponential. \textbf{Same
+procedure, different inverse.} Students who see the pattern here have a
+much easier Chapter 6 than students who memorize three unrelated
+recipes.
+\end{watchbox}
+
+\begin{prob}[Solve using the square root property.]
+\begin{parts}
+  \item $3(x-2)^2 - 27 = 0$ \qquad (b) $2(x+1)^2 = 50$ \qquad (c) $(x-7)^2 = 12$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $(x-2)^2 = 9 \Rightarrow x - 2 = \pm 3 \Rightarrow
+\boxed{x = 5 \text{ or } x = -1}$\\[3pt]
+(b) $(x+1)^2 = 25 \Rightarrow x + 1 = \pm 5 \Rightarrow
+\boxed{x = 4 \text{ or } x = -6}$\\[3pt]
+(c) $x - 7 = \pm\sqrt{12} = \pm 2\sqrt{3} \Rightarrow
+\boxed{x = 7 \pm 2\sqrt{3}}$ --- simplify the radical, and leave it exact.}
+\end{prob}
+
+\begin{prob}[Solve by factoring.]
+\begin{parts}
+  \item $x^2 + 2x - 15 = 0$ \qquad (b) $6x^2 = 13x - 6$
+\end{parts}
+\workspace{1.7in}
+\ans{(a) $(x+5)(x-3) = 0 \Rightarrow \boxed{x = -5 \text{ or } x = 3}$\\[3pt]
+(b) Set equal to zero first: $6x^2 - 13x + 6 = 0$. With $ac = 36$ and
+sum $-13$, use $-9$ and $-4$:
+\[ 6x^2 - 9x - 4x + 6 = 3x(2x-3) - 2(2x-3) = (2x-3)(3x-2) = 0 \]
+so $\boxed{x = \tfrac32 \text{ or } x = \tfrac23}$}
+\end{prob}
+
+\begin{prob}[Solve $2x^2 - 5x - 4 = 0$ using the quadratic formula. Then
+convert $f(x) = x^2 - 6x + 1$ to vertex form by completing the square and
+state its vertex.]
+\workspace{2.0in}
+\ans{Quadratic formula with $a=2$, $b=-5$, $c=-4$:
+\[ x = \frac{5 \pm \sqrt{25 + 32}}{4} = \boxed{\frac{5 \pm \sqrt{57}}{4}} \]
+$\sqrt{57}$ does not simplify, so leave it exact.\\[5pt]
+Completing the square: half of $-6$ is $-3$, and $(-3)^2 = 9$:
+\[ x^2 - 6x + 1 = (x^2 - 6x + 9) - 9 + 1 = \boxed{(x-3)^2 - 8} \]
+Vertex $(3,\,-8)$.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 9 \quad Solving Rational Equations}{Section 7.5}{Part II}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The procedure}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Note the excluded values first} --- the inputs that make
+        any denominator zero. Write them down before you solve.
+  \item Multiply every term by the LCD to clear all fractions.
+  \item Solve the resulting equation.
+  \item \textbf{Discard any solution that is an excluded value.} It is
+        extraneous.
+\end{enumerate}
+\end{defbox}
+
+\begin{watchbox}{Same idea as Module 6, different disguise}
+Radical equations can produce extraneous solutions because squaring
+adds solutions. Rational equations produce them because multiplying by
+the LCD can multiply by zero. \textbf{Different cause, identical
+discipline:} write down what is excluded before you start, and check
+your answer against that list when you finish.
+\end{watchbox}
+
+\begin{prob}[Solve each equation. State any excluded values first.]
+\begin{parts}
+  \item $\dfrac{3}{x} + \dfrac{1}{2} = \dfrac{7}{2x}$
+  \item $\dfrac{x}{x-3} = \dfrac{3}{x-3} + 4$
+  \item $\dfrac{2}{x+1} + \dfrac{1}{x} = \dfrac{3}{x^2+x}$
+\end{parts}
+\workspace{2.6in}
+\ans{(a) Excluded: $x \neq 0$. Multiply by $2x$:
+$6 + x = 7 \Rightarrow \boxed{x = 1}$. Not excluded, so it is valid.\\[4pt]
+(b) Excluded: $x \neq 3$. Multiply by $(x-3)$:
+\[ x = 3 + 4(x-3) \Rightarrow x = 4x - 9 \Rightarrow -3x = -9
+\Rightarrow x = 3 \]
+But $x = 3$ is \textbf{excluded}. \textbf{No solution} --- the only
+candidate is extraneous.\\[4pt]
+(c) $x^2 + x = x(x+1)$, so excluded: $x \neq 0,\,-1$. Multiply by
+$x(x+1)$:
+\[ 2x + (x+1) = 3 \Rightarrow 3x + 1 = 3 \Rightarrow
+\boxed{x = \tfrac{2}{3}} \]
+Not excluded, so it is valid.}
+\end{prob}
+
+%=====================================================================
+\parttitle{PART III --- On This Midterm}{Modules 10--12. Fully tested here. Not on the final --- but that is December's problem, not this week's.}
+
+%---------------------------------------------------------------
+\module{MODULE 10 \quad Finding Quadratic Models}{Section 4.3}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Building a quadratic model from a vertex and one point}
+When a situation has a clear maximum or minimum, that point is the
+vertex. Write $f(x) = a(x-h)^2 + k$ using the vertex, substitute the
+one other point you were given, and solve for $a$.\\[4pt]
+\textbf{Domain and range in context} are usually narrower than the
+mathematical ones. A parabola's domain is all reals, but a model only
+makes sense over the inputs the situation allows --- and the range is
+then whatever outputs those inputs actually produce.
+\end{defbox}
+
+\begin{prob}[A parabola has vertex $(2,\,-5)$ and passes through $(4,\,7)$.
+Write its equation in vertex form.]
+\workspace{1.3in}
+\ans{Start from $f(x) = a(x-2)^2 - 5$ and substitute $(4,7)$:
+\[ 7 = a(4-2)^2 - 5 \Rightarrow 7 = 4a - 5 \Rightarrow 4a = 12
+\Rightarrow a = 3 \]
+So $\boxed{f(x) = 3(x-2)^2 - 5}$.}
+\end{prob}
+
+\begin{prob}[A manufacturer's monthly profit peaks at \$18,000 when 300
+units are produced. When 250 units are produced the profit is \$13,000.]
+\begin{parts}
+  \item Write a quadratic model $P(x)$ for profit when $x$ units are produced.
+  \item Use your model to find the profit from producing 400 units.
+\end{parts}
+\workspace{1.7in}
+\ans{(a) The peak is the vertex, $(300,\,18000)$, so
+$P(x) = a(x-300)^2 + 18000$. Substitute $(250,\,13000)$:
+\[ 13000 = a(250-300)^2 + 18000 \Rightarrow 13000 = 2500a + 18000
+\Rightarrow a = -2 \]
+So $\boxed{P(x) = -2(x-300)^2 + 18000}$. Note $a<0$, which it must be
+for the vertex to be a maximum.\\[4pt]
+(b) $P(400) = -2(100)^2 + 18000 = -20000 + 18000 = -\$2{,}000$ ---
+a loss of \$2,000.}
+\end{prob}
+
+\begin{prob}[Annual rainfall in a region is modeled by
+$V(t) = -0.5(t-8)^2 + 40$ inches, $t$ years since 2000. The data were
+collected from 2000 through 2015.]
+\begin{parts}
+  \item State a reasonable domain for this model in context.
+  \item State the corresponding range. \textbf{Show your work.}
+\end{parts}
+\workspace{1.7in}
+\ans{(a) Data run from 2000 to 2015, so a reasonable domain is
+$\boxed{[\,0,\,15\,]}$ --- not all real numbers, because the model is
+only supported over the years actually measured.\\[4pt]
+(b) The vertex $(8,\,40)$ lies inside that interval and $a<0$, so 40
+is the maximum. The minimum is at whichever endpoint is farther from
+$t=8$:
+\[ V(0) = -0.5(64) + 40 = 8 \qquad V(15) = -0.5(49) + 40 = 15.5 \]
+The smaller is 8, so the range is $\boxed{[\,8,\,40\,]}$.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 11 \quad Variation, Division, and Complex Fractions}{Sections 7.1--7.2, 7.4}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Three small topics}
+\textbf{Direct variation:} $y = kx$. As $x$ grows, $y$ grows.\\
+\textbf{Inverse variation:} $y = \dfrac{k}{x}$. As $x$ grows, $y$ shrinks.\\
+Either way: use the given pair to find $k$ first, then answer the question.\\[4pt]
+\textbf{Complex fraction:} a fraction containing fractions. Multiply
+the numerator and denominator by the LCD of all the little fractions.
+\end{defbox}
+
+\begin{prob}[Variation.]
+\begin{parts}
+  \item $y$ varies directly with $x$, and $y = 18$ when $x = 4$. Find $y$ when $x = 10$.
+  \item $y$ varies inversely with $x$, and $y = 6$ when $x = 5$. Find $y$ when $x = 15$.
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $y = kx$: \; $18 = 4k \Rightarrow k = 4.5$, so $y = 4.5(10) =
+\boxed{45}$.\\[3pt]
+(b) $y = \dfrac{k}{x}$: \; $6 = \dfrac{k}{5} \Rightarrow k = 30$, so
+$y = \dfrac{30}{15} = \boxed{2}$.}
+\end{prob}
+
+\begin{prob}[Divide $2x^3 + 3x^2 - 8x + 3$ by $x+3$. Then simplify the
+complex fraction below.]
+\[ \frac{\dfrac{1}{x} + \dfrac{1}{3}}{\dfrac{1}{x} - \dfrac{1}{3}} \]
+\workspace{2.0in}
+\ans{Division (synthetic, with $-3$): coefficients $2,\;3,\;-8,\;3$
+give $2,\;-3,\;1$ with remainder 0. So
+\[ \frac{2x^3+3x^2-8x+3}{x+3} = \boxed{2x^2 - 3x + 1} \]
+Check: $(x+3)(2x^2-3x+1) = 2x^3+3x^2-8x+3$. \checkmark\\[5pt]
+Complex fraction: multiply top and bottom by the LCD, $3x$:
+\[ \frac{3x\!\left(\frac1x + \frac13\right)}{3x\!\left(\frac1x - \frac13\right)}
+ = \boxed{\frac{3+x}{3-x}} \]}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 12 \quad Radical Arithmetic}{Sections 8.3--8.4}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Combining radicals}
+\textbf{Add or subtract} radicals only when they are \emph{like} ---
+same index, same radicand. \textbf{Simplify each one first}; terms that
+looked unlike very often become like once simplified.\\[3pt]
+\textbf{Rationalize} a denominator by multiplying top and bottom by the
+radical, or by the \textbf{conjugate} when the denominator is a sum or
+difference of two terms.
+\end{defbox}
+
+\begin{prob}[Simplify.]
+\begin{parts}
+  \item $3\sqrt{12} + 5\sqrt{27}$ \qquad (b) $\sqrt{50} - \sqrt{18} + \sqrt{8}$
+  \item $(\sqrt{5}+2)(\sqrt{5}-3)$ \qquad (d) $\dfrac{4}{\sqrt{7}-\sqrt{3}}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $3(2\sqrt3) + 5(3\sqrt3) = 6\sqrt3 + 15\sqrt3 = \boxed{21\sqrt3}$\\[3pt]
+(b) $5\sqrt2 - 3\sqrt2 + 2\sqrt2 = \boxed{4\sqrt2}$\\[3pt]
+(c) $5 - 3\sqrt5 + 2\sqrt5 - 6 = \boxed{-1 - \sqrt5}$\\[3pt]
+(d) Multiply by the conjugate $\sqrt7+\sqrt3$:
+\[ \frac{4(\sqrt7+\sqrt3)}{7-3} = \frac{4(\sqrt7+\sqrt3)}{4}
+ = \boxed{\sqrt7 + \sqrt3} \]}
+\end{prob}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Quadratics}
+\[ \text{Vertex form } f(x) = a(x-h)^2+k \qquad
+   \text{From standard form, complete the square to get here} \]
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Opens up / down & $a>0$ up (vertex is a minimum); $a<0$ down (maximum)\\
+Vertex & $(h,k)$; axis of symmetry is the line $x=h$\\
+Vertical intercept & $f(0)$, written as a point\\
+Range & $[k,\infty)$ up; \; $(-\infty,k]$ down. Domain always $(-\infty,\infty)$\\
+Solving & square root property, factoring, or $x = \dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Rational expressions}
+\textbf{Factor everything first.} Domain comes from the
+\textbf{original} denominator set to zero. Cancel factors, never terms.
+Multiply across; divide by multiplying by the reciprocal; add and
+subtract over the LCD, putting the second numerator in parentheses
+before distributing a minus sign. For equations, list excluded values
+before solving and discard any solution that appears on that list.
+\end{defbox}
+
+\begin{defbox}{Radicals}
+\[ x^{m/n} = \sqrt[n]{x^m} \]
+\textbf{Simplify:} largest perfect-$n$th-power factor comes out; for a
+variable, divide the exponent by the index --- quotient out, remainder
+in.\\[3pt]
+\textbf{Domain:} even root needs radicand $\geq 0$; odd root has no
+restriction; numbers outside the radical never matter.\\[3pt]
+\textbf{Solve:} isolate, raise to the matching power, \textbf{check
+every candidate}. A radical isolated to equal a negative number means
+no solution.
+\end{defbox}
+
+\begin{watchbox}{The five errors that cost the most on this midterm}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Reading $(x+4)^2$ as vertex $h = 4$ instead of $h = -4$.
+  \item Giving a number where a point was asked for, or an equation of
+        a line where a number was asked for.
+  \item Finding a rational function's domain from the \emph{simplified}
+        expression instead of the original.
+  \item Distributing a subtraction over only the first term of the
+        second numerator.
+  \item Not checking for extraneous solutions --- after squaring a
+        radical equation, or after clearing denominators in a rational one.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Work the problem before you look at the answer.\\
+About seven-tenths of this midterm returns in December.
+\end{center}
+
+\end{document}

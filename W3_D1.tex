@@ -1,0 +1,923 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 3, Day 1 Board Notes : finish 1.4, all of 1.5, then Sections
+%  1.6 and 1.7.
+%
+%  THIS FILE ASSUMES A 60-MINUTE LESSON IN A 75-MINUTE PERIOD.
+%  The last 15 minutes are yours for the quiz. Everything below is
+%  budgeted against a 1:00 hard stop, not a 1:15 one. See the pacing
+%  box; the checkpoint times already account for the quiz.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS -- unchanged from W2_D2
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  WHERE THIS FILE PICKS UP
+%  ------------------------
+%  Last class ended after the point-slope examples, right at the
+%  parallel/perpendicular segment, which never happened. So this file
+%  owes: parallel and perpendicular (Segment 1), and every bit of
+%  Section 1.5 (Segments 2-5). Then 1.6 and 1.7.
+%
+%  IF YOU ACTUALLY GOT THROUGH PARALLEL AND PERPENDICULAR, delete
+%  Segment 1. It is self-contained and nothing later in the file
+%  depends on it. That buys you seven minutes and the whole lesson
+%  stops being tight.
+%
+%  Example numbering picks up at 22, since last class stopped after
+%  Example 21 (slope 3/4 through (8,-1)). Adjust \setcounter{exnum}
+%  if you got further or less far.
+%
+%  New macros versus W3_D1: \gdot (a plotted data point with no label)
+%  and \gseg (a plain segment, for dashed domain/range guides). The
+%  scatterplots are raw tikzpictures because the data are not on a
+%  1:1 grid -- each one carries a comment saying how the coordinates
+%  were scaled, in case you want to redraw one.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}                  % coordinate graphs and scatterplots
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS --
+% and this week that matters more than usual, since there is a quiz.
+\newif\ifsolutions
+\solutionsfalse         % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\patterfalse              % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W2\_D3}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 1.4--1.7}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{21}          % <-- last class ended at Example 21
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%---------------------------- graphs --------------------------------
+% \plane{xmin}{xmax}{ymin}{ymax}{x labels}{y labels}{body}
+\iftablet \newcommand{\gu}{0.38cm} \else \newcommand{\gu}{0.48cm} \fi
+\newcommand{\plane}[7]{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {#1,...,#2} \draw[gray!22,very thin] (\i,#3) -- (\i,#4);
+  \foreach \j in {#3,...,#4} \draw[gray!22,very thin] (#1,\j) -- (#2,\j);
+  \draw[<->,gray!70] (#1,0) -- (#2,0);
+  \draw[<->,gray!70] (0,#3) -- (0,#4);
+  \foreach \i in {#5} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j in {#6} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\j$};
+  #7
+\end{tikzpicture}
+\end{center}}
+% straight line through two points, arrows on both ends
+\newcommand{\gline}[4]{\draw[<->,\answercolor,thick] (#1,#2) -- (#3,#4);}
+% plain segment, no arrows -- for best-fit lines drawn only over the data
+\newcommand{\gseg}[4]{\draw[\answercolor,thick] (#1,#2) -- (#3,#4);}
+% plotted point with a label: \gpt{x}{y}{placement}{label}
+\newcommand{\gpt}[4]{\fill[\answercolor] (#1,#2) circle (2.1pt);
+  \node[#3,font=\scriptsize,text=\answercolor,inner sep=2.5pt] at (#1,#2) {#4};}
+% plotted data point, no label -- the scatterplot workhorse
+\newcommand{\gdot}[2]{\fill[\answercolor] (#1,#2) circle (2.0pt);}
+% floating label, no dot: \gnote{x}{y}{placement}{text}
+\newcommand{\gnote}[4]{\node[#3,font=\scriptsize,text=\answercolor,
+  inner sep=2pt] at (#1,#2) {#4};}
+% dashed vertical test line: \gvline{x}{ymin}{ymax}
+\newcommand{\gvline}[3]{\draw[\answercolor,dashed,thin] (#1,#2) -- (#1,#3);}
+% dashed horizontal guide: \ghline{y}{xmin}{xmax}
+\newcommand{\ghline}[3]{\draw[\answercolor,dashed,thin] (#2,#1) -- (#3,#1);}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 3, Day 1:} Functions, and Building a Model out of Data\\[3pt]
+  {\small Finish Section 1.4 \quad$\bullet$\quad Section 1.5 -- Functions and Function Notation \quad$\bullet$\quad Section 1.6 -- Scatterplots \quad$\bullet$\quad Section 1.7 -- Finding Linear Models}\\[3pt]
+  {\small\itshape Class length 75 min. \textbf{Lesson budgeted at 60}; the last 15 are the quiz. Core path is 47. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing, colors key, arithmetic, cut list, quiz ----
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- five clock checks, and the last one is hard}
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:07} & Done with parallel/perpendicular. Starting Segment 2 (relations).\\
+\textbf{B \; 0:18} & Starting Segment 5 (function notation).\\
+\textbf{C \; 0:26} & Starting Segment 6 --- Section 1.6.\\
+\textbf{D \; 0:42} & Starting Segment 10 --- Section 1.7.\\
+\textbf{E \; 1:00} & \textbf{Pencils down. Quiz.} This one does not move.\\
+\end{tabular}\\[4pt]
+\textbf{If you already did parallel and perpendicular on Monday,} delete
+Segment 1, shift every checkpoint 7 minutes earlier, and stop worrying.
+The rest of the file fits comfortably in 53 minutes.\\[3pt]
+\textbf{Past a checkpoint? Cut, do not accelerate.} The cut list is two
+boxes down and it is ordered. At \textbf{0:42} with 1.7 not started, cut
+the calculator walkthrough and Example \ref{ex:alpha} at once and go
+straight to Segment 11 --- the Texas model is the one thing in 1.7 that
+has to happen in front of them.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later today or on the quiz.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Eight in the lesson, none over five lines.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on 60 minutes}
+Owed material plus 1.6 plus 1.7 is about 85 minutes at Monday's pace, and
+you have 60. Four decisions make it fit. All four are already built in;
+none of them is ``talk faster.''
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Domain and range is taught once, not twice.} The book
+        does it in 1.5 for functions and again in 1.6 for models. Doing
+        both costs eight minutes and confuses them, because the 1.5
+        version has no context and the 1.6 version is the one that gets
+        assessed. So 1.5's domain-and-range segment is \emph{gone} and
+        Segment 9 does the whole job, in the setting where it means
+        something. Interval notation is introduced there, once.
+  \item \textbf{Section 1.7 is Section 1.4 wearing a lab coat.} Steps 4
+        and 5 of the modeling process are exactly what they did Monday:
+        two points, a slope, point-slope, solve for $y$. Do not re-derive
+        one line of it. Say ``you already know this step'' out loud ---
+        it is true, and it is the difference between 1.7 feeling like
+        review and feeling like a new section.
+  \item \textbf{The calculator is a demo, not a lab.} If you walk 30
+        students through STAT, WINDOW and STAT PLOT while they follow
+        along on their own machines, you will spend fifteen minutes and
+        four of them still will not have a scatterplot. Segment 10b is
+        the button sequence, it is blue, and it is the first cut. Post it
+        as a one-page handout regardless.
+  \item \textbf{One data set carries all of 1.6.} The bachelor's-degree
+        data gets a table, then a scatterplot, then a line, then a
+        prediction, then a domain and range. Draw the picture \emph{once}
+        and add to it four times. Three separate examples with three
+        separate graphs would cost nine minutes and teach the same thing.
+\end{enumerate}
+Write the five checkpoint times in the corner of the board before class,
+and circle \textbf{1:00}.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Segment 10b}, the calculator walkthrough} (4 min) --- hand it out instead. Biggest cut, and the only cost is that they meet the buttons on their own.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:alpha}}, Alphabet} (5 min) --- the synthesis problem. Painful to lose, but Segment 11 already showed the whole process. Assign it.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:units}}} in Segment 7 (2 min) --- converting thousands to millions with unity fractions. The \emph{years-since} adjustment is the one they need; the unit conversion is arithmetic they can read.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:plusminus}}} in Segment 4 (1.5 min) --- the $\pm$ non-function.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:fn2}}} in Segment 5 (1.5 min) --- the second function-notation interpretation.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:relB}}} in Segment 2 (1 min) --- but leave the set $B$ on the board; Segment 3 needs it.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:perpaxis}}} in Segment 1 (1 min) --- perpendicular to the $x$-axis.
+\end{enumerate}
+That is 16 minutes of slack. \textbf{Never cut Segment 3} (what a
+function is), \textbf{Segment 5} (function notation), \textbf{Segment 9}
+(domain, range, model breakdown --- it is now carrying 1.5's load too),
+or \textbf{Segment 11} (the worked linear model, which \emph{is} Section
+1.7).
+\end{defbox}
+
+\begin{defbox}{Protecting the quiz --- and what is safe to ask on it}
+At \textbf{1:00} you stop wherever you are. Do not finish the sentence,
+do not finish the example; say ``we will pick this up Friday'' and hand
+out the quiz. A rushed last four minutes teaches nothing and costs you
+the quiz.\\[4pt]
+\textbf{Guaranteed covered no matter what you cut:} writing the equation
+of a line from two points or from a point and a slope; parallel and
+perpendicular slopes \pnote{only if Segment 1 happened --- check before you print};
+deciding whether a relation is a function, from a set of pairs or from a
+graph; reading and evaluating $f(x)$; solving $f(x) = k$ for $x$.\\[4pt]
+\textbf{Not safe this week:} anything requiring a scatterplot to be
+built, a best-fit line to be drawn, or a domain and range of a model to
+be stated. Those land at the very end of the hour and they are the first
+things the clock eats. Put them on Friday's quiz.
+\end{defbox}
+
+\say{Opening line: ``Two loose ends from Monday, then the word this whole book is about, and then --- for the first time in this course --- we point all of it at real data that nobody has cleaned up for you. Quiz in the last fifteen minutes; it covers Monday and the first half of today, not the last half. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART 0 --- What Monday Owed You (26 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Parallel and perpendicular lines \pnote{delete if Monday got here}}{7 min}
+
+\begin{defbox}{Parallel and perpendicular lines}
+\textbf{Parallel:} two different lines are parallel exactly when their slopes are equal.
+\[
+m_1 = m_2
+\]
+\textbf{Perpendicular:} two lines meet at a right angle exactly when their slopes are opposite reciprocals.
+\[
+m_1 = -\frac{1}{m_2} \qquad\text{equivalently}\qquad m_1 \cdot m_2 = -1
+\]
+\end{defbox}
+
+\begin{talkbox}{Taking an opposite reciprocal}
+Flip it, then change the sign. Two moves, both of them. \;
+$\frac{2}{3} \rightarrow -\frac{3}{2}$. \;
+$2 = \frac{2}{1} \rightarrow -\frac{1}{2}$. \;
+$-3 \rightarrow \frac{1}{3}$. \;
+A whole number is a fraction over $1$ --- that is the step they skip.
+\end{talkbox}
+
+\say{Board the definition box, say the green one over three slopes you invent on the spot, and go. Do not draw two perpendicular lines: they have seen perpendicular since middle school and the picture costs two minutes you do not have today.}
+
+\begin{example}[Write the equation of the line through $(7,10)$ parallel to $y = 2x + 5$.]
+\ans{Parallel, so the slope is the same: $m = 2$.
+\begin{align*}
+y - 10 &= 2(x - 7)\\
+y - 10 &= 2x - 14\\
+y &= 2x - 4
+\end{align*}}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(2,6)$ perpendicular to $-3x - y = 8$.]
+\ans{%
+First get the slope of the given line --- it is not in slope-intercept form yet:
+\begin{align*}
+-3x - y &= 8\\
+-y &= 3x + 8\\
+y &= -3x - 8
+\end{align*}
+Its slope is $-3$, so the line we want has slope $m = \dfrac{1}{3}$.
+\begin{align*}
+y - 6 &= \tfrac{1}{3}(x - 2)\\
+y - 6 &= \tfrac{1}{3}x - \tfrac{2}{3}\\
+y &= \tfrac{1}{3}x - \tfrac{2}{3} + \tfrac{18}{3} && \text{\small Add } 6 = \tfrac{18}{3}.\\
+y &= \tfrac{1}{3}x + \tfrac{16}{3}
+\end{align*}}
+\say{Three skills stacked in one problem: solve for $y$, flip the slope, then point-slope. Name all three out loud \emph{before} you start --- ``this is a three-step problem and here are the three steps'' --- and they will follow it. Name none and half the room is gone by line two.}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(5,8)$ parallel to the $x$-axis.]
+\ans{The $x$-axis is horizontal, so the line is horizontal, slope $0$. It passes through a point with $y$-value $8$, so
+\[
+y = 8.
+\]}
+\end{example}
+
+\begin{optional}
+\begin{example}[Through $(5,8)$ perpendicular to the $x$-axis. \cuttable]\label{ex:perpaxis}
+\ans{Perpendicular to a horizontal line is vertical, so $x = 5$. Its slope is undefined --- which is why the opposite-reciprocal rule cannot be used here.}
+\end{example}
+\end{optional}
+
+\youtry{Through $(4,-1)$ parallel to $y = -\frac{1}{2}x + 6$: \ans{$y = -\frac{1}{2}x + 1$} \qquad
+        through $(8,3)$ perpendicular to $y = 4x - 9$: \ans{$m = -\frac{1}{4}$, \; $y = -\frac{1}{4}x + 5$}}
+
+%---------------------------------------------------------------
+\say{Transition into 1.5, and make it a real one --- this is the conceptual hinge of the course: ``Put the lines down. Every equation we have written takes something in and gives something back. There is a word for the well-behaved ones, and from here to the end of the book almost everything is that word.''}
+
+\segment{2. Relations, domain, and range}{3 min}
+
+\begin{defbox}{Relation, domain, range}
+A \textbf{relation} is any connection between a set of inputs and a set
+of outputs. It can be given as ordered pairs, a table, a graph, or an
+equation.\\[3pt]
+\textbf{Domain} $=$ the set of all inputs (the first coordinates).\\
+\textbf{Range} $=$ the set of all outputs (the second coordinates).
+\end{defbox}
+
+\begin{example}[Give the domain and range of $S = \{(1,3),\,(5,7),\,(7,9),\,(15,17)\}$.]
+\ans{Domain: $\{1,5,7,15\}$. \qquad Range: $\{3,7,9,17\}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Give the domain and range of $B = \{(2,8),\,(2,7),\,(3,16),\,(4,11)\}$. \cuttable]\label{ex:relB}
+\ans{Domain: $\{2,3,4\}$ --- list a repeated input only once. \qquad Range: $\{7,8,11,16\}$.}
+\end{example}
+\end{optional}
+
+\say{Whether or not you work $B$, \emph{write $B$ on the board and leave it there.} It is the counterexample in the next segment and you will want to point at it rather than re-copy it. This is also the only time all hour that ``domain'' means a bare list of numbers --- in forty minutes it will mean an interval, and that shift is worth one sentence when you get there.}
+
+%---------------------------------------------------------------
+\segment{3. What makes a relation a function \pnote{never cut}}{4 min}
+
+\begin{defbox}{Function}
+A \textbf{function} is a relation in which each input is related to
+\textbf{only one} output. For every input value in the domain there is
+one and only one output value in the range.
+\end{defbox}
+
+\begin{talkbox}{The one question to ask}
+``Is there an input that goes to two different places?'' If yes, not a
+function. Outputs are allowed to repeat --- two inputs may share an
+output and it is still a function. Inputs may not.
+\end{talkbox}
+
+\begin{example}[Function or not? Say why.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $S = \{(1,3),(5,7),(7,9),(15,17)\}$ \hfill \ans{Function --- every input appears once.}
+  \item $B = \{(2,8),(2,7),(3,16),(4,11)\}$ \hfill \ans{Not --- the input $2$ has outputs $8$ and $7$.}
+  \item Day of the month $\rightarrow$ height of a plant that day \hfill \ans{Function --- one height per day.}
+  \item Age of a student $\rightarrow$ their grade level \hfill \ans{Not --- 7-year-olds are in 2nd \emph{and} 3rd grade.}
+  \item Advertised prices of Sony 32-inch TVs this Sunday \hfill \ans{Not --- many stores, many prices.}
+\end{enumerate}
+\say{Do (a) and (b) yourself, naming the rule. Make them call out (c) through (e) --- do not narrate those, just write what they say. Part (d) is the one to slow down on: it is not a function even though every 7-year-old has exactly one grade, because the \emph{relation as given} sends the input $7$ to two grades. The moral, and say it in these words: a function is a property of the pairing, not of the world.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. The vertical line test}{4 min}
+
+\begin{defbox}{The vertical line test}
+If \textbf{any} vertical line intersects a graph in at most one point,
+the graph represents a function.
+\end{defbox}
+
+\say{Say why it works, in one sentence, before you use it: a vertical line is the set of all points with one particular input, so if it hits the graph twice, that input has two outputs. That sentence is the whole test, and it is the only justification they need.}
+
+\begin{example}[Do these graphs represent functions?]
+\ans{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,4} \draw[gray!22,very thin] (\i,-4) -- (\i,4);
+  \foreach \j in {-4,...,4} \draw[gray!22,very thin] (-4,\j) -- (4,\j);
+  \draw[<->,gray!70] (-4,0) -- (4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,4);
+  \draw[\answercolor,thick,smooth,samples=60,domain=-2.6:2.6]
+       plot ({\x},{\x*\x-3});
+  \gvline{-2}{-4}{4}
+  \gvline{1.4}{-4}{4}
+  \gnote{0}{-4.6}{below}{passes --- a function}
+\end{tikzpicture}
+\hspace{2em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,4} \draw[gray!22,very thin] (\i,-4) -- (\i,4);
+  \foreach \j in {-4,...,4} \draw[gray!22,very thin] (-4,\j) -- (4,\j);
+  \draw[<->,gray!70] (-4,0) -- (4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,4);
+  \draw[\answercolor,thick,smooth,samples=60,domain=-2.6:2.6,variable=\y]
+       plot ({\y*\y-3},{\y});
+  \gvline{1}{-4}{4}
+  \gnote{0}{-4.6}{below}{fails --- not a function}
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+On the left every vertical line crosses once. On the right the line at $x = 1$ crosses twice, so one input has two outputs.}
+\say{The cheapest payoff available all hour: the vertical line $x = 2$ is itself the cleanest non-function there is --- infinitely many outputs for one input. If it is still on the board from Monday, point at it and say so. Ten seconds, and it ties Monday to today.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Equation or graph, function or not? \cuttable]\label{ex:plusminus}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $P = 2.57t + 65$ \hfill \ans{Function --- linear, one output per $t$.}
+  \item $W = 2g^2 + 5g - 9$ \hfill \ans{Function --- not linear, but still one $W$ per $g$.}
+  \item $y = 2x \pm (6x - 9)$ \hfill \ans{Not a function.}
+\end{enumerate}
+\ans{For (c), take $x = 5$: \; $y = 10 \pm 21$, so $y = 31$ \emph{and} $y = -11$. One input, two outputs.}
+\say{If you keep only one line of this, keep the (b) point: ``not linear'' and ``not a function'' are different accusations. (b) is curved and perfectly fine.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Function notation \pnote{never cut}}{8 min}
+
+\begin{defbox}{Function notation}
+\[
+f(x) \quad\text{is read ``}f\text{ of }x\text{''}
+\]
+It names a function $f$ whose input is $x$. The letter inside the
+parentheses is the \textbf{input}; the value of $f(x)$ is the
+\textbf{output}. \\[3pt]
+$f(x)$ is \textbf{not} $f$ times $x$.
+\end{defbox}
+
+\say{Say the last line twice. It is the single misreading that wrecks this section, and once it takes hold it survives until Chapter 3. It also matters more today than it did in the old plan, because in twenty minutes they will see $P(t) = 0.58t + 24.68$ and have to not read that as $P$ times $t$.}
+
+\begin{example}[Interpreting the notation.] Let $G(t)$ be the number of guests at a beach resort during year $t$. Write a sentence for $G(2010) = 1600$.
+\ans{$2010$ is inside the parentheses, so it is the input: the year. $1600$ is what $G$ equals, so it is the output: guests.\\[3pt]
+\emph{In 2010 there were 1600 guests at this beach resort.}}
+\say{Make the location argument explicitly --- inside the parentheses is the input, on the other side of the equals sign is the output. That is the entire skill, and it is worth more exam points than evaluating.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Interpreting the notation. \cuttable] Let $P(b)$ be the profit, in millions of dollars, from selling $b$ boats. Write a sentence for $P(10) = 7$.\label{ex:fn2}
+\ans{The profit from the sale of 10 boats is \$7 million.}
+\end{example}
+\end{optional}
+
+\begin{example}[Evaluating.] Let $f(x) = -3x + 5$ and $h(x) = 4x^2 - 19$. Find $f(7)$ and $h(3)$.
+\ans{%
+\begin{align*}
+f(7) &= -3(7) + 5 = -21 + 5 = -16\\
+h(3) &= 4(3)^2 - 19 = 4(9) - 19 = 36 - 19 = 17
+\end{align*}}
+\say{Nothing here is new --- it is substitution, which they have done since Chapter R. Say that out loud; the notation is the only unfamiliar part. In $h(3)$, insist on the parentheses around the $3$: $4(3)^2$, not $43^2$. Exponent before multiply.}
+\end{example}
+
+\begin{example}[Going backwards.] Let $g(x) = 2.5x - 9.7$. Find $x$ such that $g(x) = 12.3$.
+\ans{%
+\begin{align*}
+12.3 &= 2.5x - 9.7 && \text{\small Set } g(x) = 12.3.\\
+22 &= 2.5x && \text{\small Add 9.7 to both sides.}\\
+8.8 &= x && \text{\small Divide both sides by 2.5.}
+\end{align*}
+Check: \; $g(8.8) = 2.5(8.8) - 9.7 = 12.3$ \checkmark}
+\say{This is the segment's real content and the likeliest quiz item, so protect the time for it. Put the two directions side by side on the board and label them: ``given the input, find the output'' is arithmetic; ``given the output, find the input'' is an equation to solve. Ask which one $f(7)$ was and which one this is.}
+\end{example}
+
+\youtry{$f(x) = -3x + 5$. \; Find $f(-2)$: \ans{$11$} \qquad and find $x$ such that $f(x) = 11$: \ans{$11 = -3x+5 \Rightarrow 6 = -3x \Rightarrow x = -2$}}
+
+\say{Those two answers are the same pair of numbers in opposite roles. If nobody notices, point it out --- it is the cleanest possible illustration of what ``backwards'' means. \textbf{Checkpoint B is here, at 0:18.}}
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 1.6, Data and Scatterplots (16 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{Framing, fifteen seconds, do not skip it: ``Everything so far in this course, somebody handed you the equation or handed you two clean points. That is not where equations come from. They come from a pile of numbers somebody measured, and the numbers do not line up perfectly. The next two sections are the whole job: take a table nobody cleaned up, and end with a function you can ask questions of.''}
+
+\segment{6. From a table to a scatterplot}{5 min}
+
+\begin{defbox}{Independent and dependent variables}
+The \textbf{independent variable} is the \textbf{input}; it goes on the
+horizontal axis.\\
+The \textbf{dependent variable} is the \textbf{output}; it goes on the
+vertical axis.\\[3pt]
+Ask: which one depends on the other? Label both axes with units.
+\end{defbox}
+
+\begin{example}[U.S. adults with a bachelor's degree or higher.] The Census Bureau reports the number of people in the United States, in thousands, with a bachelor's degree or higher. Define the variables and decide which is which.
+
+\begin{center}\small
+\begin{tabular}{@{}cc@{}}
+\toprule
+Year & Number of people (thousands)\\
+\midrule
+2010 & 62{,}566\\
+2011 & 64{,}383\\
+2012 & 66{,}216\\
+2013 & 68{,}551\\
+2014 & 70{,}068\\
+2015 & 72{,}222\\
+2016 & 75{,}159\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{$t =$ the year. \; $N(t) =$ the number of U.S. people with a bachelor's degree or higher, in thousands.\\[3pt]
+The year does not depend on the number of graduates, so $t$ is the input and $N$ is the output. $t$ goes on the horizontal axis, $N$ on the vertical.}
+\end{example}
+
+\begin{talkbox}{The trick for deciding which is which}
+It is usually easier to spot the \emph{independent} one than the
+dependent one. Time is almost always independent. And ``depends on'' is
+not ``is caused by'' --- the year does not \emph{cause} anybody to
+graduate. It is the label we look the answer up by.
+\end{talkbox}
+
+\say{Twenty seconds, and it is worth it: put the bare table up with the header ``number of people'' and ask what these people could be. Military service? Pet owners? They cannot tell. Then tell them. The point lands in one breath --- \emph{a table without definitions is not data} --- and it is why the first modeling step is defining variables rather than computing anything.}
+
+%---------------------------------------------------------------
+\segment{7. Adjusting the data \pnote{the years-since move is the keeper}}{4 min}
+
+\begin{defbox}{Adjusting data before you graph}
+Let $t$ be \textbf{time in years since} some chosen year. Subtract that
+year from every year in the table.\\[3pt]
+Pick a round year: 2000, 2010, 2020. Then $t = 0$ is that year, later
+years are positive, earlier years are negative.\\[3pt]
+Rescale the outputs too if the numbers are unwieldy. Once the variables
+are defined, stay consistent.
+\end{defbox}
+
+\begin{example}[Adjust the bachelor's-degree data to years since 2010.]
+\ans{Subtract $2010$ from each year: $2010 \rightarrow 0$, $2014 - 2010 = 4$, and $2003 \rightarrow -7$.
+\[
+t = \text{years since 2010}, \qquad N(t) = \text{number of people, in \emph{millions}}
+\]
+\begin{center}\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$t$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+$N(t)$ & 62.6 & 64.4 & 66.2 & 68.6 & 70.1 & 72.2 & 75.2\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\say{The payoff is visible and worth naming: the horizontal axis now runs from 0 to 6 instead of from 2010 to 2016, so it can start at zero and no longer needs a break. Say the word ``break'' and draw the little zigzag on an axis --- they have all seen it, most have never been told it can lie to them.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Where the millions came from. \cuttable]\label{ex:units}
+\ans{Thousands to individuals, then individuals to millions, with unity fractions:
+\begin{align*}
+62{,}566 \text{ thousand} \cdot \frac{1000}{1 \text{ thousand}} &= 62{,}566{,}000\\[3pt]
+62{,}566{,}000 \cdot \frac{1 \text{ million}}{1{,}000{,}000} &= 62.566 \text{ million}
+\end{align*}
+Round to one or two decimals for graphing by hand; keep full precision on a calculator.}
+\end{example}
+\end{optional}
+
+\begin{talkbox}{Why a break in an axis is not innocent}
+A break makes a graph easier to draw, but a break on the vertical axis
+makes values look closer to zero than they are, and a break on the
+horizontal axis puts the vertical intercept somewhere it is not.
+Adjusting the data fixes both, which is the real reason we do it.
+\end{talkbox}
+
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% SCALING: horizontal is t itself (-3 to 11). Vertical is Y = (N-56)/2,
+% so Y=2 is N=60, Y=4 is N=64, ... Y=12 is N=80.
+  \foreach \i in {-3,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,14);
+  \foreach \j in {0,2,...,14} \draw[gray!22,very thin] (-3,\j) -- (11,\j);
+  \draw[<->,gray!70] (-3,0) -- (11.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,14.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/60,4/64,6/68,8/72,10/76,12/80} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \node[font=\tiny,text=black!70,below] at (5.5,-1.4) {$t$, years since 2010};
+  \node[font=\tiny,text=black!70,rotate=90] at (-2.6,8) {$N$, millions};
+  \gdot{0}{3.3} \gdot{1}{4.2} \gdot{2}{5.1} \gdot{3}{6.3}
+  \gdot{4}{7.05} \gdot{5}{8.1} \gdot{6}{9.6}
+\end{tikzpicture}
+\end{center}
+
+\say{\textbf{Draw this graph once and do not erase it.} It grows three more times in the next eight minutes --- a line, then a prediction, then a domain and a range. If you redraw it each time you will spend four minutes drawing axes.}
+
+%---------------------------------------------------------------
+\segment{8. The eyeball best-fit line and extrapolation}{3 min}
+
+\begin{talkbox}{Drawing an eyeball best-fit line}
+Use a clear ruler. Get the line as close to \emph{all} the points as you
+can. It does not have to hit any of them. The points it misses should be
+balanced --- about as many above the line as below, and by about as much.
+\end{talkbox}
+
+\begin{defbox}{Model and extrapolation}
+A line drawn through a scatterplot is a \textbf{graphical model} of the
+data.\\[3pt]
+Using a model to predict \emph{outside} the data you were given is
+called \textbf{extrapolation}.
+\end{defbox}
+
+\begin{example}[Draw the best-fit line, then predict the 2020 figure.]
+\ans{The year 2020 is $t = 10$. Go up from $10$ on the horizontal axis to the line and read across: about $82$.\\[3pt]
+In 2020, about $82$ million people in the United States will have a bachelor's degree or higher.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% same scaling as the previous plot: Y = (N-56)/2
+  \foreach \i in {-3,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,14);
+  \foreach \j in {0,2,...,14} \draw[gray!22,very thin] (-3,\j) -- (11,\j);
+  \draw[<->,gray!70] (-3,0) -- (11.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,14.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/60,4/64,6/68,8/72,10/76,12/80} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \gseg{-2}{1.2}{10.5}{13.7}
+  \gdot{0}{3.3} \gdot{1}{4.2} \gdot{2}{5.1} \gdot{3}{6.3}
+  \gdot{4}{7.05} \gdot{5}{8.1} \gdot{6}{9.6}
+  \gvline{10}{0}{13.0}
+  \ghline{13.0}{0}{10}
+  \gnote{5.0}{13.8}{above}{$N \approx 82$ when $t = 10$}
+\end{tikzpicture}
+\end{center}}
+\say{Two sentences while you draw. First: ``I am not hitting the points, I am splitting them'' --- count the ones above and below out loud. Second, and this is the one that sticks: ``That 82 is a \emph{prediction from a picture}, so two of us would get 81 and 83. In ten minutes we will get an equation that gives the same answer to two decimals every time. That is why 1.7 exists.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. Domain, range, model breakdown \pnote{never cut}}{4 min}
+
+\begin{defbox}{Domain and range of a model; model breakdown}
+The \textbf{domain of a model} is the set of inputs that give reasonable
+outputs. Extend it a little past the data, in both directions.\\[3pt]
+The \textbf{range of a model} is the set of outputs those inputs
+produce.\\[3pt]
+\textbf{Model breakdown} happens when an input gives an output that makes
+no sense in the situation --- a negative number of people, a percentage
+over 100\%.\\[3pt]
+Write both in interval notation: $[-2,\,9]$, or as $-2 \le t \le 9$.
+\end{defbox}
+
+\say{Introduce interval notation as notation only: ``$[-2,9]$ is how this book writes \emph{everything from $-2$ to $9$}.'' Resist teaching brackets versus parentheses today. That is a Chapter 2 conversation and it will eat four minutes you do not have.}
+
+\begin{example}[A reasonable domain and range for the degree model.]
+\ans{The data run from $t = 0$ to $t = 6$. Nothing on the graph breaks down --- no negative numbers of people --- so extend a little each way: \textbf{domain} $[-2,\,9]$, or $-2 \le t \le 9$.\\[3pt]
+Read the outputs at the two ends off the line: lowest is about $58$ million at $t = -2$, highest about $81$ million at $t = 9$. \textbf{Range} $[58,\,81]$, or $58 \le N \le 81$.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% same scaling again: Y = (N-56)/2. N=58 -> Y=1, N=81 -> Y=12.5
+  \foreach \i in {-3,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,14);
+  \foreach \j in {0,2,...,14} \draw[gray!22,very thin] (-3,\j) -- (11,\j);
+  \draw[<->,gray!70] (-3,0) -- (11.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,14.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/60,4/64,6/68,8/72,10/76,12/80} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \gseg{-2}{1.2}{9}{12.5}
+  \gdot{0}{3.3} \gdot{1}{4.2} \gdot{2}{5.1} \gdot{3}{6.3}
+  \gdot{4}{7.05} \gdot{5}{8.1} \gdot{6}{9.6}
+  \gvline{-2}{0}{1.2} \gvline{9}{0}{12.5}
+  \ghline{1.2}{-2}{0} \ghline{12.5}{0}{9}
+  \gnote{-2}{-0.8}{below}{$t=-2$} \gnote{9}{-0.8}{below}{$t=9$}
+  \gnote{4.5}{13.6}{above}{domain $[-2,9]$, \; range $[58,81]$}
+\end{tikzpicture}
+\end{center}}
+\say{Two things to say here, both short. One: the domain is a \emph{choice}, not a computation --- another instructor would pick $[-1,8]$ and be equally right, and there is a defensible range of answers. Two, and this is where 1.5's loose end gets tied: ``Two weeks ago domain was a list, $\{1,5,7\}$. Now it is an interval. Same idea --- the set of legal inputs --- but a line has infinitely many, so we describe the ends instead of listing them.'' \textbf{Checkpoint D is here, at 0:42.}}
+\end{example}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 1.7, Finding Linear Models (16 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{``Reading 82 off a picture is fine until somebody asks for 2031, or asks two of you and gets two answers. We want the equation. And here is the good news, which you should say in exactly these words: \emph{you already know how to find it.} Two points, a slope, point-slope. Monday's work. The only new thing in this section is choosing \emph{which} two points.''}
+
+\segment{10. The modeling steps \pnote{board the six steps; the calculator is 10b}}{5 min}
+
+\begin{defbox}{Modeling steps}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Define the variables and adjust the data if needed.
+  \item Create a scatterplot.
+  \item Select a model type.
+  \item \emph{Linear:} pick two points on the eyeball best-fit line and find the equation of the line.
+  \item Write the model using function notation.
+  \item Check by graphing the model with the scatterplot.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Choosing the two points}
+Lay the ruler down first and pick two points that the best-fit line
+passes through or nearly through. Avoid the first and last points ---
+the ends of a data set wander. And the two points do \emph{not} have to
+be data points; any two points on your line will do.
+\end{talkbox}
+
+\say{Steps 1, 2 and 3 are the last twelve minutes; steps 4 and 5 are Monday. So the only genuinely new instruction in Section 1.7 is the green box you just said. Say that out loud too --- ``there is one new idea in this section and I just told it to you'' --- because the six-step box looks intimidating and it is 85\% review.}
+
+\begin{optional}
+\segment{10b. Scatterplots on the TI \pnote{first thing to cut --- hand it out}}{4 min}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Clear every equation in \textsf{Y=}.
+  \item \textsf{STAT} $\rightarrow$ \textsf{1:Edit}. Inputs into \textsf{L1}, outputs into \textsf{L2}. \textsf{ENTER} after each; the right-arrow moves you to \textsf{L2}.
+  \item \textsf{WINDOW}. Set \textsf{Xmin} a little below the smallest input, \textsf{Xmax} a little above the largest, and the same for \textsf{Ymin} and \textsf{Ymax} with the outputs.
+  \item \textsf{2nd} $\rightarrow$ \textsf{Y=} (\textsf{STAT PLOT}) $\rightarrow$ \textsf{1:Plot1}. Turn it \textsf{On}, choose the first \textsf{Type} (scatter), \textsf{Xlist:\,L1}, \textsf{Ylist:\,L2}, and a \textsf{Mark} you can actually see --- the square or the plus, not the dot.
+  \item \textsf{GRAPH}.
+  \item To check a model later: type it into \textsf{Y=} using the \textsf{X,T,$\theta$,n} button for the input, then \textsf{GRAPH} again. Line and points appear together.
+\end{enumerate}
+
+\say{If you do run this live, run it \emph{yourself} on the projector at full speed while they watch, then give them ninety seconds to catch up and walk the room. Do not narrate it keystroke by keystroke for thirty people --- that is the fifteen-minute version and it is how this lesson dies. The one error that eats everybody's time: a leftover equation in \textsf{Y=}, or a window that does not contain the data, giving a blank screen. Say both out loud before they start.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. Finding a linear model \pnote{never cut --- this is Section 1.7}}{6 min}
+
+\begin{example}[Population of Texas.] The Texas State Data Center reports the population of Texas, in millions, for 2012 through 2020. Find a linear model.
+
+\begin{center}\small
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Year & 2012 & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2020\\
+Pop. (millions) & 26.1 & 26.5 & 27.0 & 27.5 & 28.2 & 28.8 & 29.4 & 29.9 & 30.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{%
+\textbf{Step 1.} \; $t =$ years since 2010, \; $P(t) =$ population of Texas in millions. So the inputs become $t = 2,3,\dots,10$.\\[3pt]
+\textbf{Steps 2 and 3.} \; Plot the points. They rise in a nearly straight path, so a linear model is reasonable.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% SCALING: horizontal is t (0 to 11.5). Vertical is Y = 2(P-25),
+% so Y=2 is P=26, Y=4 is P=27, ... Y=12 is P=31.
+  \foreach \i in {0,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,13);
+  \foreach \j in {0,2,...,12} \draw[gray!22,very thin] (0,\j) -- (11,\j);
+  \draw[<->,gray!70] (0,0) -- (11.8,0);
+  \draw[<->,gray!70] (0,0) -- (0,13.6);
+  \foreach \i in {2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/26,4/27,6/28,8/29,10/30,12/31} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \node[font=\tiny,text=black!70,below] at (5.5,-1.4) {$t$, years since 2010};
+  \node[font=\tiny,text=black!70,rotate=90] at (-1.9,7) {$P$, millions};
+  \gseg{1}{0.52}{11}{12.12}
+  \gdot{2}{2.2} \gdot{3}{3.0} \gdot{4}{4.0} \gdot{5}{5.0} \gdot{6}{6.4}
+  \gdot{7}{7.6} \gdot{8}{8.8} \gdot{9}{9.8} \gdot{10}{11.0}
+  \gnote{4}{4.0}{above left}{$(4,27)$}
+  \gnote{9}{9.8}{below right}{$(9,29.9)$}
+\end{tikzpicture}
+\end{center}
+\textbf{Step 4.} \; The third point and the second-to-last point sit well on the ruler. Use $(4,\,27)$ and $(9,\,29.9)$:
+\begin{align*}
+m &= \frac{29.9 - 27}{9 - 4} = \frac{2.9}{5} = 0.58\\[4pt]
+P - 27 &= 0.58(t - 4) && \text{\small Point-slope.}\\
+P - 27 &= 0.58t - 2.32 && \text{\small Distribute.}\\
+P &= 0.58t + 24.68 && \text{\small Add 27 to both sides.}
+\end{align*}
+\textbf{Step 5.} \; $P(t) = 0.58t + 24.68$\\[3pt]
+\textbf{Step 6.} \; Graph it with the points. The line splits them, with misses balanced above and below, so it fits.}
+\say{Three things, in this order, and none of them takes longer than fifteen seconds.\\
+(1) When you pick the two points, say why you skipped the first and last. Then say the thing that defuses the whole section: \emph{their} two points may differ from yours, so their model may be $P(t) = 0.6t + 24.4$, and that is not wrong. A model is a choice with a defense, not an answer key. If you skip this, you will get eleven emails.\\
+(2) At step 4, stop and point: ``Which part of this is new?'' None of it. Let them say so.\\
+(3) The data have one decimal, so keep two in the slope. Say it once; do not run a rounding lecture.}
+\end{example}
+
+\say{Round-off is also the honest reason to like the equation better than the picture: $P(20) = 0.58(20) + 24.68 = 36.28$, and every student in the room gets $36.28$. Nobody gets $36.28$ off a ruler.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{12. Using a model to answer questions \pnote{cut second if the clock beats you}}{5 min}
+
+\begin{example}[Employees at Alphabet.] Alphabet, Google's parent company, reported these employee counts.\label{ex:alpha}
+
+\begin{center}\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Year & 2009 & 2010 & 2011 & 2012 & 2013 & 2014 & 2015\\
+Employees & 19{,}835 & 24{,}400 & 32{,}467 & 37{,}544 & 43{,}862 & 53{,}600 & 61{,}814\\
+\bottomrule
+\end{tabular}
+\end{center}
+(a) Find a model. \; (b) Give a reasonable domain and range. \; (c) Estimate the 2019 head count. \; (d) Interpret the slope.
+
+\ans{%
+\textbf{(a)} \; $t =$ years since 2010, \; $E(t) =$ employees in thousands. Inputs become $-1,0,1,2,3,4,5$.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% SCALING: horizontal is t (-3 to 7). Vertical is Y = E/6, so each
+% 2 units of Y is 12 thousand employees.
+  \foreach \i in {-3,...,7} \draw[gray!22,very thin] (\i,0) -- (\i,13);
+  \foreach \j in {0,2,...,12} \draw[gray!22,very thin] (-3,\j) -- (7,\j);
+  \draw[<->,gray!70] (-3,0) -- (7.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,13.6);
+  \foreach \i in {-2,2,4,6} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/12,4/24,6/36,8/48,10/60,12/72} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \node[font=\tiny,text=black!70,below] at (2.5,-1.4) {$t$, years since 2010};
+  \node[font=\tiny,text=black!70,rotate=90] at (-2.6,7) {$E$, thousands};
+  \gseg{-3}{0.42}{7}{12.58}
+  \gdot{-1}{3.31} \gdot{0}{4.07} \gdot{1}{5.41} \gdot{2}{6.26}
+  \gdot{3}{7.31} \gdot{4}{8.93} \gdot{5}{10.30}
+\end{tikzpicture}
+\end{center}
+Use $(0,\,24.4)$ and $(4,\,53.6)$: \; $m = \dfrac{53.6 - 24.4}{4 - 0} = \dfrac{29.2}{4} = 7.3$.\\[3pt]
+The point $(0,24.4)$ \emph{is} the vertical intercept, so $b = 24.4$ with no work at all:
+\[
+E(t) = 7.3t + 24.4
+\]
+\textbf{(b)} \; Data run from $t = -1$ to $t = 5$; extend a bit: domain $[-3,\,7]$. Then
+$E(-3) = 7.3(-3) + 24.4 = 2.5$ and $E(7) = 7.3(7) + 24.4 = 75.5$, so range $[2.5,\,75.5]$.\\[3pt]
+\textbf{(c)} \; 2019 is $t = 9$: \; $E(9) = 7.3(9) + 24.4 = 90.1$, about $90{,}100$ employees.\\[3pt]
+\textbf{(d)} \; $m = \dfrac{7.3}{1} = \dfrac{7.3 \text{ thousand employees}}{1 \text{ year}}$. The number of employees at Alphabet is increasing by about $7.3$ thousand per year.}
+\say{The reason to keep this example if you can: it is the only place all hour where choosing the intercept as one of your two points collapses steps 4 and 5 into nothing. Point at it --- ``I picked $(0, 24.4)$ on purpose'' --- and they will start hunting for that point on every future problem, which is exactly the habit you want.\\[3pt]
+And be honest about part (c): $t = 9$ is \emph{outside} the domain you just wrote in part (b). The book does this without comment; do not. Either widen the domain or say plainly, ``I am extrapolating four years past my own domain, so treat 90.1 as a rough number.'' They are watching for whether the rules are real, and this is the moment they find out.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{13. Close, then the quiz}{2 min}
+
+\begin{talkbox}{The four sentences of today}
+A function gives exactly one output for each input; a vertical line
+through the graph is how you check. \; $f(x)$ is a name for the output,
+not a multiplication. \; A scatterplot needs its variables defined
+first, and time is almost always the input. \; To model data: pick two
+points on your best-fit line, and then do exactly what you did Monday.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where each already lives. Do not write them --- they are written, several times over, in the worked examples.}
+
+\say{Closing line, then hand out the quiz: ``The quiz is Monday's material and the first half of today --- lines, functions, and function notation. Not the scatterplots; we just met those. Fifteen minutes.''}
+
+\say{\textbf{If you are ahead of schedule} --- possible only if Segment 1 was already done Monday --- do not start 1.8. Spend the extra minutes on Segment 5 in the backwards direction: you invent $f(x) = $ something and an output, they find the input, out loud, as fast as they can. That is the bottleneck skill for the rest of the semester and repetitions there are never wasted.}
+
+\say{\textbf{Bridge to Day 4, ten seconds before the quiz if you have them:} ``Every model we built today, somebody had to eyeball. Next class the calculator finds the best line for us, and it does not eyeball anything.''}
+
+\end{document}

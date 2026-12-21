@@ -1,0 +1,859 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  MIDTERM 1 STUDY GUIDE  (Chapters 1-3)
+%
+%  ---------------------------------------------------------------
+%  THREE BUILDS FROM THIS ONE FILE
+%  ---------------------------------------------------------------
+%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY
+%          Answers omitted entirely; \workspace opens blank room to
+%          work each problem. Post this one.
+%
+%      \solutionstrue                        ANSWER KEY
+%          Answers in dark red. Your copy.
+%
+%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
+%          Answers typeset in WHITE so the page is identical to the
+%          key and the room to work the problem live is preserved.
+%          White text is still text; select-all recovers it.
+%          Never post this build.
+%
+%  ---------------------------------------------------------------
+%  ORGANIZATION
+%  ---------------------------------------------------------------
+%    PART I  (Modules 1-5)  -- returns on the departmental final.
+%    PART II (Modules 6-7)  -- tool skills needed later.
+%    PART III (Modules 8-10) -- midterm-only material.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionstrue         % <-- \solutionstrue builds the ANSWER KEY
+
+% White-text behavior: answers invisible but the page layout identical
+% to the key. Only has any effect when \solutionsfalse.
+% Never post a \keeplayouttrue PDF.
+\newif\ifkeeplayout
+\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse hides instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{hidden}{HTML}{FFFFFF}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Midterm 1 Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Chapters 1--3}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+% Blank work room. Suppressed when the whited-out answer already holds
+% the space open, so the two builds stay the same length.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2--3.5 ---------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ study guide macros -------------------------
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+\newcommand{\module}[3]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}\hfill\weight{#3}%
+  \par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+\newcommand{\parttitle}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
+  \vspace{-4pt}\hrule\vspace{4pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Midterm 1 Study Guide \quad$\bullet$\quad Chapters 1--3}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+\begin{defbox}{How this guide is organized}
+\textbf{All three parts are on the midterm.} 
+\begin{itemize}
+    \item Part I (Modules 1--5) comes back on the final exam
+    \item Part II (Modules 6--7) covers tools you will need later in the course
+    \item Part III (Modules 8--10) is tested on this midterm only.
+\end{itemize}
+ 
+\end{defbox}
+
+%=====================================================================
+\parttitle{PART I}
+
+%---------------------------------------------------------------
+\module{MODULE 1 \quad Slope, Intercepts, and What They Mean}{Sections 1.2--1.4}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The two sentences}
+Given a linear model in context, the exam will ask for the slope and
+the vertical intercept \textbf{and what each one means}. A complete
+answer has all three pieces:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Slope sentence:} what is changing, whether it rises or
+        falls, and by how much per what unit of time.
+  \item \textbf{Intercept:} state it as a \textbf{point} $(0, b)$, then
+        say what the starting year or condition was and what the
+        starting amount was, with units.
+\end{itemize}
+\textbf{Building a model from two data points:} write the points as
+$(t, \text{value})$, compute $m = \dfrac{y_2-y_1}{x_2-x_1}$, then
+substitute one point back to find $b$. Show the slope calculation.
+\end{defbox}
+
+\begin{prob}[The number of households, $H$ (in thousands), in a county
+with broadband service $t$ years since 2005 can be modeled by $H = 9.6t + 42$.]
+\begin{parts}
+  \item Give the slope and write a sentence explaining its meaning.
+  \item Give the $H$-intercept as a point and write a sentence explaining its meaning.
+\end{parts}
+\workspace{1.4in}
+\ans{(a) The slope is $9.6$. The number of households with broadband
+service is increasing by 9.6 thousand households per year.\\
+(b) The $H$-intercept is $(0,\,42)$. In 2005, 42 thousand households
+in the county had broadband service.}
+\end{prob}
+
+\begin{prob}[Find the slope of the line through $(-3,\,8)$ and $(5,\,-4)$.
+Then find both intercepts of $4x - 5y = 20$ and record each as a point.]
+\workspace{1.5in}
+\ans{Slope: $m = \dfrac{-4-8}{5-(-3)} = \dfrac{-12}{8} = -\dfrac{3}{2}$.\\[4pt]
+Intercepts of $4x-5y=20$: set $y=0 \Rightarrow 4x = 20 \Rightarrow x=5$,
+giving $(5,\,0)$. Set $x=0 \Rightarrow -5y = 20 \Rightarrow y = -4$,
+giving $(0,\,-4)$.}
+\end{prob}
+
+\begin{prob}[In 2014 a town had 12,400 residents. In 2019 it had 14,900.
+Assume the growth is linear.]
+\begin{parts}
+  \item Write a linear model $R(t)$ for the population $t$ years since 2010. \textbf{Show the slope calculation.}
+  \item Predict the population in 2024. Answer in a sentence.
+\end{parts}
+\workspace{1.8in}
+\ans{(a) The points are $(4,\,12400)$ and $(9,\,14900)$.
+\[ m = \frac{14900 - 12400}{9-4} = \frac{2500}{5} = 500 \]
+Using $(4,12400)$: $12400 = 500(4) + b$, so $b = 10400$.
+\[ R(t) = 500t + 10400 \]
+(b) $R(14) = 500(14) + 10400 = 17{,}400$. According to the model, the
+town had about 17,400 residents in 2024.}
+\end{prob}
+
+\begin{prob}[A candle is 9.5 inches tall after burning for 2 hours and
+6.5 inches tall after 6 hours.]
+\begin{parts}
+  \item Write a linear model $L(t)$ for the height after $t$ hours.
+  \item What was the candle's original height?
+  \item After how many hours does the candle burn out?
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $m = \dfrac{6.5-9.5}{6-2} = \dfrac{-3}{4} = -0.75$. Using
+$(2,\,9.5)$: $9.5 = -0.75(2) + b$, so $b = 11$.
+\[ L(t) = -0.75t + 11 \]
+(b) The vertical intercept is $(0,\,11)$: the candle was 11 inches tall.\\
+(c) Set $L(t) = 0$: \; $0 = -0.75t + 11 \Rightarrow t = \dfrac{11}{0.75}
+\approx 14.7$ hours.}
+\end{prob}
+
+\begin{watchbox}{$t$ years since 2010 is not the year}
+If $t$ is years since 2010, then 2014 is $t=4$, not $t=2014$ and not
+$t=14$. Read the phrase ``years since'' every single time and write
+the points down before computing anything. Getting this wrong makes
+every later part of the problem wrong while the algebra looks perfect.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 2 \quad Function Notation, Domain, and Range}{Section 1.5}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{What the notation asks}
+$f(3)$ means \textbf{substitute 3 for $x$ and compute}. The answer is a
+number.\\[3pt]
+$f(x) = 3$ means \textbf{solve} --- find the input that produces an
+output of 3. The answer is an $x$-value, and there may be more than one.\\[4pt]
+\textbf{Function or not?} A relation is a function when every input has
+exactly one output. From a set of points: no $x$-value repeats with a
+different $y$. From a graph: the \textbf{vertical line test}.\\[4pt]
+\textbf{Domain} is the set of allowed inputs, \textbf{range} the set of
+resulting outputs. Both are written in interval notation.
+\end{defbox}
+
+\begin{prob}[Let $f(x) = 2x^2 - 5x + 1$. Evaluate each.]
+\begin{parts}
+  \item $f(0)$ \qquad (b) $f(-3)$ \qquad (c) $f\!\left(\tfrac12\right)$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $f(0) = 1$.\\
+(b) $f(-3) = 2(9) - 5(-3) + 1 = 18 + 15 + 1 = 34$.\\
+(c) $f\!\left(\tfrac12\right) = 2\!\left(\tfrac14\right) - \tfrac52 + 1
+= \tfrac12 - \tfrac52 + 1 = -1$.}
+\end{prob}
+
+\begin{prob}[Let $g(x) = 4x - 11$. Solve $g(x) = 9$. Then explain in one
+sentence how this question differs from ``find $g(9)$.'']
+\workspace{1.2in}
+\ans{$4x - 11 = 9 \Rightarrow 4x = 20 \Rightarrow x = 5$.\\
+$g(x) = 9$ gives you the output and asks for the input, so you solve.
+$g(9)$ gives you the input and asks for the output, so you substitute:
+$g(9) = 36-11 = 25$. Different questions, different answers.}
+\end{prob}
+
+\begin{prob}[Determine whether each relation is a function. Explain.]
+\begin{parts}
+  \item $\{(1,3),\ (2,5),\ (1,7)\}$
+  \item $\{(0,4),\ (1,4),\ (2,4)\}$
+\end{parts}
+\workspace{1.1in}
+\ans{(a) \textbf{Not a function.} The input 1 has two different outputs
+(3 and 7).\\
+(b) \textbf{Is a function.} Every input has exactly one output.
+Repeated \emph{outputs} are fine --- only repeated inputs with
+different outputs break it.}
+\end{prob}
+
+\begin{watchbox}{Range is the one being tested}
+For most graphs in this course the domain is $(-\infty,\infty)$ and it
+is nearly free. \textbf{The range is where the points are}, and it is
+where the bracket-versus-parenthesis decision lives: a value the graph
+actually reaches gets a square bracket, a value it only approaches
+gets a parenthesis. You will meet this again in Chapters 4, 5, and 8,
+so get the habit now.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 3 \quad Identifying Function Type from Data}{Sections 1.6--1.7}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The test, from a table}
+As $x$ increases by 1 each step:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Linear} --- outputs change by the same amount. That
+        constant difference is $m$.
+  \item \textbf{Exponential} --- outputs are multiplied by the same
+        number. That multiplier is $b$. Find it by dividing consecutive outputs.
+  \item \textbf{Quadratic} --- outputs rise then fall (or fall then
+        rise) symmetrically. The turning point is the vertex.
+\end{itemize}
+\textbf{Check differences first. If they are not constant, check
+ratios. Only then consider quadratic.}
+\end{defbox}
+
+\begin{prob}[For each table, identify the function as linear, exponential,
+or quadratic. If linear give $m$; if exponential give $b$; if quadratic
+give the vertex.]
+
+\vspace{4pt}
+\begin{center}
+\small
+\begin{tabular}{@{}cc@{\qquad\qquad}cc@{\qquad\qquad}cc@{}}
+\toprule
+$x$ & $f(x)$ & $x$ & $g(x)$ & $x$ & $h(x)$\\
+\midrule
+0 & 7   & 0 & $-4$ & 0 & 1\\
+1 & 21  & 1 & 2    & 1 & 6\\
+2 & 63  & 2 & 8    & 2 & 9\\
+3 & 189 & 3 & 14   & 3 & 10\\
+4 & 567 & 4 & 20   & 4 & 9\\
+5 & 1701& 5 & 26   & 5 & 6\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\workspace{1.5in}
+\ans{$f$ is \textbf{exponential}, $b = 3$ ($21/7 = 3$, $63/21 = 3$, and so on).\\
+$g$ is \textbf{linear}, $m = 6$ (each output is 6 more than the one before).\\
+$h$ is \textbf{quadratic}, vertex $(3,\,10)$ (outputs climb to 10 then
+fall symmetrically --- 9 appears at both $x=2$ and $x=4$, 6 at both
+$x=1$ and $x=5$).}
+\end{prob}
+
+\begin{prob}[A company's sales, $S$ (in millions of dollars), $t$ years
+since 2000 are recorded below. The data are approximately linear.]
+\vspace{2pt}
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$t$ & 2 & 5 & 8 & 11\\
+$S$ & 34 & 49 & 63 & 79\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\begin{parts}
+  \item Choose two points and find a linear model $S(t)$. State which points you used.
+  \item Use your model to estimate sales in 2015.
+\end{parts}
+\workspace{1.6in}
+\ans{(a) Answers vary with the points chosen. Using $(2,34)$ and $(11,79)$:
+\[ m = \frac{79-34}{11-2} = \frac{45}{9} = 5 \]
+$34 = 5(2) + b \Rightarrow b = 24$, so $S(t) = 5t + 24$.\\
+(b) $S(15) = 75 + 24 = \$99$ million.\\
+\textbf{Any reasonable pair of points is acceptable} as long as the
+work is shown --- the model will differ slightly and that is expected
+when fitting a line to data that is only approximately linear.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 4 \quad Absolute Value Equations}{Section 2.5}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The procedure, in order}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Isolate the absolute value bars} on one side. Do this first, always.
+  \item If the other side is \textbf{negative}, stop: \textbf{no solution}.
+  \item Otherwise split into two equations --- one equal to the positive
+        value, one equal to the negative --- and solve both.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[Solve each equation.]
+\begin{parts}
+  \item $|2x - 5| = 13$
+  \item $4|w + 1| - 7 = 9$
+  \item $|3p - 2| + 10 = 6$
+  \item $0 = 5|k - 6| - 20$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $2x-5 = 13$ or $2x-5 = -13$, giving $x = 9$ or $x = -4$.\\
+(b) Isolate: $4|w+1| = 16 \Rightarrow |w+1| = 4$. Then $w+1 = 4$ or
+$w+1 = -4$, giving $w = 3$ or $w = -5$.\\
+(c) Isolate: $|3p-2| = -4$. \textbf{No solution} --- an absolute value
+is never negative.\\
+(d) Isolate: $5|k-6| = 20 \Rightarrow |k-6| = 4$. Then $k = 10$ or $k = 2$.}
+\end{prob}
+
+\begin{watchbox}{Isolate before you split}
+For (b), splitting before isolating gives
+$\nope{4(w+1)-7 = 9 \text{ or } 4(w+1)-7 = -9}$, which is wrong. The
+bars must be alone first. And always check for a negative on the other
+side \emph{before} doing any more work --- (c) is finished in one step
+if you look.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 5 \quad Exponent Rules and Rational Exponents}{Section 3.1}{Part I}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The rules}
+\begin{align*}
+x^m x^n &= x^{m+n} &
+\frac{x^m}{x^n} &= x^{m-n} &
+(x^m)^n &= x^{mn} &
+(xy)^n &= x^ny^n\\[3pt]
+\left(\frac{x}{y}\right)^{\!n} &= \frac{x^n}{y^n} &
+x^{-n} &= \frac{1}{x^n} &
+x^0 &= 1 \;(x\neq 0) &
+x^{m/n} &= \sqrt[n]{x^m}
+\end{align*}
+\textbf{Order of operations for a messy expression:} simplify inside
+the parentheses first, then apply the outside exponent, then clear
+negative exponents last.
+\end{defbox}
+
+\begin{prob}[Simplify. Write all answers without negative exponents.]
+\begin{parts}
+  \item $\left(3x^4y^{-2}\right)^3$
+  \item $\dfrac{12a^5b^{-3}}{4a^{-2}b}$
+  \item $\left(\dfrac{2m^{-3}n^4}{6m^2n^{-1}}\right)^{-2}$
+  \item $\left(\dfrac{7x^3y^{-8}z^2}{2w^5}\right)^{0}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $27x^{12}y^{-6} = \boxed{\dfrac{27x^{12}}{y^6}}$\\[4pt]
+(b) $3a^{5-(-2)}b^{-3-1} = 3a^7b^{-4} = \boxed{\dfrac{3a^7}{b^4}}$\\[4pt]
+(c) Inside: $\dfrac{2m^{-3}n^4}{6m^2n^{-1}} = \dfrac{1}{3}m^{-5}n^{5}
+= \dfrac{n^5}{3m^5}$. Then raise to $-2$:
+$\left(\dfrac{3m^5}{n^5}\right)^{2} = \boxed{\dfrac{9m^{10}}{n^{10}}}$\\[4pt]
+(d) $\boxed{1}$ --- stop as soon as you see the zero exponent.}
+\end{prob}
+
+\begin{prob}[Evaluate without a calculator.]
+\begin{parts}
+  \item $64^{2/3}$ \qquad (b) $32^{1/5}$ \qquad (c) $27^{-1/3}$ \qquad (d) $16^{3/4}$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $\left(\sqrt[3]{64}\right)^2 = 4^2 = 16$. \quad
+(b) $\sqrt[5]{32} = 2$. \quad
+(c) $\dfrac{1}{27^{1/3}} = \dfrac{1}{3}$. \quad
+(d) $\left(\sqrt[4]{16}\right)^3 = 2^3 = 8$.}
+\end{prob}
+
+\begin{watchbox}{A negative exponent is not a negative number}
+$x^{-3}$ means $\dfrac{1}{x^3}$. It does \textbf{not} mean $-x^3$ and
+it does not make the answer negative:
+$\nope{(2x)^{-3} = -8x^3}$ --- the correct value is $\dfrac{1}{8x^3}$.
+This single error costs more points in Section 3.1 than everything
+else combined.
+\end{watchbox}
+\newpage
+%=====================================================================
+\parttitle{PART II}
+
+%---------------------------------------------------------------
+\module{MODULE 6 \quad Solving Linear and Literal Equations}{Section 1.1}{Part II}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Two kinds of solving}
+\textbf{A linear equation} has one variable and you isolate it:
+distribute, combine like terms, get variables on one side, divide.
+Clear fractions early by multiplying both sides by the LCD.\\[4pt]
+\textbf{A literal equation} has several variables and you solve for a
+named one. \textbf{Same steps, and the other letters just ride along
+as if they were numbers.}
+\end{defbox}
+
+\begin{watchbox}{Literal equations are inverse functions in disguise}
+Solving $3x - 4y = 12$ for $y$ is mechanically identical to finding an
+inverse function in Section 6.1, which is worth several points on the
+final. Students who can do this cleanly in September have a
+noticeably easier November. \textbf{If this section feels pointless,
+that is the reason to take it seriously anyway.}
+\end{watchbox}
+
+\begin{prob}[Solve each equation.]
+\begin{parts}
+  \item $5(x-3) + 2 = 3x + 7$
+  \item $\dfrac{2}{3}x - 4 = \dfrac{1}{6}x + 1$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $5x - 15 + 2 = 3x + 7 \Rightarrow 5x - 13 = 3x + 7 \Rightarrow
+2x = 20 \Rightarrow \boxed{x = 10}$\\[4pt]
+(b) Multiply both sides by the LCD, 6:
+$4x - 24 = x + 6 \Rightarrow 3x = 30 \Rightarrow \boxed{x = 10}$}
+\end{prob}
+
+\begin{prob}[Solve each for the indicated variable.]
+\begin{parts}
+  \item $A = \tfrac12 bh$ \; for $h$
+  \item $3x - 4y = 12$ \; for $y$
+  \item $C = 2\pi r$ \; for $r$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $2A = bh \Rightarrow \boxed{h = \dfrac{2A}{b}}$\\[4pt]
+(b) $-4y = 12 - 3x \Rightarrow \boxed{y = \dfrac{3x-12}{4}}$
+\; (equivalently $y = \tfrac34 x - 3$)\\[4pt]
+(c) $\boxed{r = \dfrac{C}{2\pi}}$}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 7 \quad Factoring}{Sections 3.4--3.5}{Part II}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The decision tree}
+\textbf{Always factor out the GCF first.} Then count the terms.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{2 terms} & Difference of squares: $a^2-b^2 = (a+b)(a-b)$\\
+ & Sum/difference of cubes: \soap\\
+ & Sum of squares $a^2+b^2$: \textbf{prime}, does not factor\\
+\textbf{3 terms} & Perfect square trinomial, if it fits exactly\\
+ & Otherwise the AC method or trial and error\\
+\textbf{4 terms} & Grouping\\
+\midrule
+\textbf{Always last} & Multiply back out to check, and check whether\\
+ & each resulting factor can still be factored further.\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\end{defbox}
+
+\begin{watchbox}{Every wrong answer here still looks factored}
+That is what makes factoring errors dangerous. $x^2+49 = (x+7)(x-7)$
+is wrong and does not look wrong. A multistep problem stopped one step
+early reads as finished. \textbf{Multiplying back out is not the last
+step of the hard problems --- it is the last step of every problem},
+including the ones that felt obvious.
+\end{watchbox}
+
+\begin{prob}[Factor completely.]
+\begin{parts}
+  \item $12x^3 - 18x^2$
+  \item $3y^2 - 6y + 5y - 10$
+  \item $x^2 + 3x - 28$
+  \item $6x^2 - 7x - 20$
+  \item $9x^2 - 30x + 25$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) GCF is $6x^2$: \; $\boxed{6x^2(2x-3)}$\\[3pt]
+(b) Four terms, so group:
+$3y(y-2) + 5(y-2) = \boxed{(y-2)(3y+5)}$\\[3pt]
+(c) $a=1$: factors of $-28$ summing to 3 are $7$ and $-4$:
+$\boxed{(x+7)(x-4)}$\\[3pt]
+(d) $ac = 6(-20) = -120$; factors summing to $-7$ are $-15$ and $8$:
+\[ 6x^2 - 15x + 8x - 20 = 3x(2x-5) + 4(2x-5) = \boxed{(2x-5)(3x+4)} \]
+(e) Perfect square trinomial: $(3x)^2$, $5^2$, and $-2(3x)(5) = -30x$.
+\checkmark \; $\boxed{(3x-5)^2}$}
+\end{prob}
+
+\begin{prob}[Factor completely.]
+\begin{parts}
+  \item $49m^2 - 64n^2$
+  \item $x^2 + 16$
+  \item $8a^3 + 27$
+  \item $5x^4 - 80$
+  \item $2t^6 - 5t^3 - 3$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) Difference of squares: $\boxed{(7m-8n)(7m+8n)}$\\[3pt]
+(b) \textbf{Sum} of squares with no common factor. $\boxed{\text{Prime}}$\\[3pt]
+(c) Sum of cubes, $(2a)^3 + 3^3$, with \soap:
+$\boxed{(2a+3)(4a^2-6a+9)}$\\[3pt]
+(d) GCF first, then difference of squares twice:
+\[ 5x^4-80 = 5(x^4-16) = 5(x^2+4)(x^2-4) = \boxed{5(x^2+4)(x+2)(x-2)} \]
+\textbf{Note:} $(x^2+4)$ is a sum of squares and stops there, but
+$(x^2-4)$ had to be factored again.\\[3pt]
+(e) Quadratic form. Let $u = t^3$:
+\[ 2u^2 - 5u - 3 = (2u+1)(u-3) \;\Longrightarrow\;
+\boxed{(2t^3+1)(t^3-3)} \]
+Do not leave the answer in terms of $u$.}
+\end{prob}
+
+\begin{prob}[\textbf{This is the problem factoring exists for.} Factor the
+numerator and denominator completely, then simplify.]
+\[ \frac{x^2-9}{x^2+7x+12} \]
+\workspace{1.3in}
+\ans{\[ \frac{(x-3)(x+3)}{(x+3)(x+4)} = \boxed{\frac{x-3}{x+4}} \]}
+\end{prob}
+\newpage
+%=====================================================================
+\parttitle{PART III}
+
+%---------------------------------------------------------------
+\module{MODULE 8 \quad Systems of Linear Equations}{Sections 2.1--2.3}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Two methods and three outcomes}
+\textbf{Substitution} works well when one equation is already solved
+for a variable. \textbf{Elimination} works well when adding or
+subtracting the equations cancels a variable.\\[4pt]
+\textbf{One solution} --- the lines cross; answer is a point.\\
+\textbf{No solution} (inconsistent) --- variables cancel and you are
+left with a false statement like $4 = 10$; the lines are parallel.\\
+\textbf{Infinitely many} (dependent) --- variables cancel and you are
+left with a true statement like $0 = 0$; it is the same line twice.
+\end{defbox}
+
+\begin{prob}[Solve each system. State whether it has one solution, no
+solution, or infinitely many.]
+\begin{parts}
+  \item $y = 2x - 1$ \; and \; $3x + y = 9$
+  \item $2x + 3y = 12$ \; and \; $4x - 3y = 6$
+  \item $y = 3x + 2$ \; and \; $-6x + 2y = 10$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) Substitution: $3x + (2x-1) = 9 \Rightarrow 5x = 10 \Rightarrow
+x = 2$, then $y = 3$. \textbf{One solution, $(2,\,3)$.}\\[3pt]
+(b) Elimination: adding the equations gives $6x = 18 \Rightarrow x = 3$,
+then $6 + 3y = 12 \Rightarrow y = 2$. \textbf{One solution, $(3,\,2)$.}\\[3pt]
+(c) Substitution: $-6x + 2(3x+2) = 10 \Rightarrow -6x + 6x + 4 = 10
+\Rightarrow 4 = 10$, which is false. \textbf{No solution; the system is
+inconsistent} (the lines are parallel).}
+\end{prob}
+
+\begin{prob}[A theater sold 180 tickets and collected \$1,760. Adult
+tickets cost \$12 and child tickets cost \$7. How many of each were sold?]
+\workspace{1.8in}
+\ans{Let $a$ be adult tickets and $c$ child tickets.
+\[ a + c = 180 \qquad 12a + 7c = 1760 \]
+Substituting $c = 180 - a$:
+\[ 12a + 7(180-a) = 1760 \Rightarrow 12a + 1260 - 7a = 1760
+\Rightarrow 5a = 500 \Rightarrow a = 100 \]
+So $c = 80$. \textbf{100 adult tickets and 80 child tickets.}}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 9 \quad Linear and Compound Inequalities}{Section 2.4}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{One rule that differs from equations}
+Solve inequalities exactly as you solve equations, with one exception:
+\textbf{multiplying or dividing both sides by a negative number
+reverses the inequality symbol.}\\[4pt]
+Write answers in \textbf{interval notation}. A strict inequality
+($<$, $>$) gets a parenthesis; an inclusive one ($\leq$, $\geq$) gets
+a square bracket. Infinity always gets a parenthesis.
+\end{defbox}
+
+\begin{prob}[Solve. Write each answer in interval notation.]
+\begin{parts}
+  \item $-3x + 7 > 22$
+  \item $5(x-2) \leq 3x + 4$
+  \item $4 \leq 2x - 6 < 14$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $-3x > 15 \Rightarrow x < -5$ --- \textbf{the symbol flips}
+because we divided by $-3$. Interval: $\boxed{(-\infty,\,-5)}$\\[3pt]
+(b) $5x - 10 \leq 3x + 4 \Rightarrow 2x \leq 14 \Rightarrow x \leq 7$.
+Interval: $\boxed{(-\infty,\,7\,]}$\\[3pt]
+(c) Work on all three parts at once: add 6 throughout to get
+$10 \leq 2x < 20$, then divide by 2: $5 \leq x < 10$.
+Interval: $\boxed{[\,5,\,10)}$ --- note the bracket on one end and the
+parenthesis on the other.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 10 \quad Combining and Composing Functions}{Sections 3.2--3.3}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Combining versus composing}
+\textbf{Combining} means arithmetic on outputs:
+$(f+g)(x) = f(x) + g(x)$, and likewise for $-$ and $\cdot$.\\[4pt]
+\textbf{Composing} means feeding one function into the other:
+$\co{f}{g}(x) = f\big(g(x)\big)$ --- do $g$ first, then put the whole
+result into $f$.
+\end{defbox}
+
+\begin{watchbox}{Order matters, and the inside one goes first}
+$\co{f}{g}$ and $\co{g}{f}$ are usually different functions. And in
+$\co{f}{g}(x) = f(g(x))$, the function written \emph{second} is the one
+you evaluate \emph{first}. Read it inside-out.
+\end{watchbox}
+
+\begin{prob}[Let $f(x) = x^2 - 3$ and $g(x) = 2x + 1$. Find each.]
+\begin{parts}
+  \item $(f+g)(x)$
+  \item $(f-g)(x)$
+  \item $(fg)(x)$
+  \item $\co{f}{g}(x)$
+  \item $\co{g}{f}(x)$
+  \item $\co{f}{g}(2)$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $(x^2-3) + (2x+1) = \boxed{x^2 + 2x - 2}$\\[3pt]
+(b) $(x^2-3) - (2x+1) = \boxed{x^2 - 2x - 4}$ \; --- the minus sign hits
+\emph{both} terms.\\[3pt]
+(c) $(x^2-3)(2x+1) = \boxed{2x^3 + x^2 - 6x - 3}$\\[3pt]
+(d) $f(2x+1) = (2x+1)^2 - 3 = 4x^2+4x+1-3 = \boxed{4x^2 + 4x - 2}$\\[3pt]
+(e) $g(x^2-3) = 2(x^2-3) + 1 = \boxed{2x^2 - 5}$ \; --- different from (d).\\[3pt]
+(f) Two ways, same answer. Substitute into (d):
+$4(4)+4(2)-2 = 22$. Or work inside-out: $g(2) = 5$, then $f(5) = 25-3 = 22$.
+$\boxed{22}$}
+\end{prob}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Exponent rules}
+\begin{align*}
+x^m x^n &= x^{m+n} &
+\frac{x^m}{x^n} &= x^{m-n} &
+(x^m)^n &= x^{mn} &
+(xy)^n &= x^n y^n\\[3pt]
+\left(\frac{x}{y}\right)^{\!n} &= \frac{x^n}{y^n} &
+x^{-n} &= \frac{1}{x^n} &
+x^0 &= 1 &
+x^{m/n} &= \sqrt[n]{x^m}
+\end{align*}
+\end{defbox}
+
+\begin{defbox}{Factoring decision tree}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Always first} & Factor out the GCF\\
+\textbf{2 terms} & $a^2-b^2 = (a+b)(a-b)$; \; cubes via \soap; \; $a^2+b^2$ is prime\\
+\textbf{3 terms} & Perfect square if it fits; otherwise AC method or trial and error\\
+\textbf{4 terms} & Grouping\\
+\textbf{Always last} & Multiply back out; check each factor for further factoring\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Lines and models}
+\[ m = \frac{y_2-y_1}{x_2-x_1} \qquad y = mx + b \qquad
+   \text{$x$-intercept: set } y = 0 \qquad \text{$y$-intercept: set } x = 0 \]
+\textbf{From two data points:} write them as ordered pairs, compute
+$m$, substitute one point to find $b$. \textbf{Then interpret:} the
+slope is a rate of change with units; the vertical intercept is the
+starting value.
+\end{defbox}
+
+\begin{defbox}{Identifying a function from a table}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Family} & \textbf{Pattern in outputs} & \textbf{Report}\\
+\midrule
+Linear & constant difference & slope $m$\\
+Exponential & constant ratio & base multiplier $b$\\
+Quadratic & symmetric rise then fall & vertex $(h,k)$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{watchbox}{The five errors that cost the most on this midterm}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Treating ``$t$ years since 2010'' as the actual year.
+  \item Stating a slope or intercept without the \textbf{sentence}
+        interpreting it, with units.
+  \item Splitting an absolute value equation before isolating the bars
+        --- or missing that a negative on the other side means no solution.
+  \item Reading $x^{-3}$ as a negative number rather than a reciprocal.
+  \item Stopping a factoring problem one step early, when a resulting
+        factor could still be factored.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Work the problem before you look at the answer.\\
+Part I is the part you will still need in December.
+\end{center}
+
+\end{document}

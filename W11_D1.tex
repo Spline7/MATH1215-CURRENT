@@ -1,0 +1,905 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Board Notes : Section 4.2 (Graphing Quadratic Functions from Vertex
+%  Form) and Section 4.3 (Finding Quadratic Models).
+%
+%  THIS FILE IS BUILT FOR A 75-MINUTE CLASS.
+%  Lesson is written to 69 minutes against a 1:15 hard stop. Core path
+%  is 56. The thirteen minutes between core and budget are blue
+%  (optional) material, listed in cut order below. The last six minutes
+%  are margin, not material. If you get some of them back, the surplus
+%  goes into Segment 8(c) (range of a model) and Segment 3 (graphing by
+%  hand) -- not into the optional problems, which are already written
+%  to be cut first.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  Shipped with \pattertrue (full teaching copy). Flip to \patterfalse
+%  for the document-camera copy; nothing moves on the page.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, two sections, and two decks of 33 slides each.
+%  At slide pace that is two days. It fits at board pace only because the
+%  two sections are ONE FORM READ IN TWO DIRECTIONS:
+%      f(x) = a(x - h)^2 + k.
+%  4.2 goes from the equation to the picture: read a, h, k, draw the
+%  parabola, read off the range. 4.3 goes from the picture to the
+%  equation: pick (h, k) off a scatterplot, use one more point to get a,
+%  and let the scatterplot judge the result. Every new idea today is a
+%  consequence of the vertex and of the axis of symmetry x = h.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Vertex form hands you the vertex
+%  (h, k) -- h with its sign flipped -- and the axis x = h; every point
+%  has a twin the same distance across that axis, and the range stops
+%  at k. To go backward from data, pick the vertex, use one more point
+%  to find a, and let the scatterplot judge the model -- trust it only
+%  near the data." Say the first sentence in Segment 2 and the second in
+%  Segment 7, and say both, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- Section 4.1: what a parabola is; the vertex as the maximum or
+%       minimum point; reading a vertex off a graph
+%    -- function notation and evaluating f(x) for a number
+%    -- order of operations, in particular: exponent BEFORE multiplying
+%       by a, and (-6)^2 = 36
+%    -- the linear modeling steps of Chapters 1-2: define variables,
+%       adjust the data, scatterplot, eyeball best-fit, model breakdown
+%    -- domain and range of a linear model, and interval notation
+%       (brackets for included endpoints)
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in both decks was
+%  recomputed: f(0)=92, f(4)=12, a=-2.3125, T(9)=49.8, T(2)=1.5,
+%  a=-91/9, B(12)=9267.56, B(5)=9055.25, B(16)=8944.04 -- all right.
+%  Two SENTENCES are not right, and both are in the 4.3 deck:
+%    -- 4.3 SLIDE 25 says the first data point (7, 9217) is chosen
+%       "because it is farther away from the vertex." It is 3 units from
+%       the vertex (10, 9308). The last point, (15, 9082), is 5 units
+%       away. The choice is fine; the stated reason is false. The board
+%       says the true reason (any reasonable point works; Step 7, the
+%       check, is the judge) and shows that the model misses the right
+%       side of the data. Segment 8, note (2).
+%    -- 4.3 SLIDE 14 says "the average temperature in Anchorage during
+%       September IS 49.8 F." That is the model's estimate. Two slides
+%       later part (d) gives the actual value, 48 F. The board says "the
+%       model estimates" every time. Segment 7, note (3).
+%  Five things the decks leave out, flagged in green where they come up:
+%    -- THE 4.2 DECK GRAPHS ONLY ONE PARABOLA BY HAND, and it opens UP
+%       with h POSITIVE. A student who learns from the deck has never
+%       drawn a downward parabola or read a vertex with x + 3 in it.
+%       Board Example 4 (not in the deck) is both. Never cut it.
+%    -- 4.2 slide 26 says that in context "only half of the parabola"
+%       may make sense, with the vertex as an endpoint of the domain,
+%       and shows no example. Board Example 6 is one (the hard call).
+%    -- 4.3 slides 16-17 describe adjusting a, h, k for a better fit
+%       and show no adjustment. Talk only; Segment 8, note (2).
+%    -- 4.2 slide 9 says |a| < 1 is "wider" and |a| > 1 is "narrow"
+%       without saying wider THAN WHAT (than y = x^2), and the table has
+%       no column for |a| = 1. Board Example 1(b) has a = -1.
+%    -- Rounding. 4.3 Example 1 rounds a = -2.3125 to -2.3; Example 3
+%       keeps a = -10.11. Neither says why. The board gives one rule:
+%       keep two decimals in a, round only the final answers.
+%       (Example 1 keeps the deck's -2.3 so the board matches slide 13.)
+%  One thing that is not an error but will mislead: the 4.3 slide 6 bar
+%  chart spaces August and October one bar apart. September is missing,
+%  and the bar chart hides the gap. The scatterplot (m = 8, then m = 10)
+%  shows it. Point at it.
+%  The deck numbers skip: 4.2 shows Examples 1 and 5, 4.3 shows 1 and 3.
+%  The skipped ones are where the missing material was.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct; these descriptions are not:
+%    -- 4.2 slide 26: the range box is read as "(negative infinity, k)"
+%       and "(k, infinity)" -- open intervals. The image has [ and ].
+%       Read literally, the vertex is excluded from the range.
+%    -- 4.3 slide 32: the table is read with 9388 at X = 10. The image
+%       shows 9308.
+%    -- 4.3 slides 24, 28, 30: "There are 7 solid dots" and then six
+%       coordinates; (15, 9082) is dropped.
+%  Three, and the first two change the mathematics.
+%
+%  EXAMPLE NUMBERING. *** SET THIS BEFORE YOU COMPILE. *** \lastexprev
+%  below is the number of the last example in the previous day's notes.
+%  Today's examples start at \lastexprev + 1. At the shipped value 0 they
+%  print as Examples 1-8. Every cross-reference below uses \ref.
+%  Also set \daylabel (the header) below.
+%
+%  New macros versus W9_D3
+%  -----------------------
+%      parsketch   pgfplots style: hand-graph axes through the origin,
+%                  colored as an answer (vanishes with \solutionsfalse).
+%      datasketch  pgfplots style: scatterplot axes along the left and
+%                  bottom, for data that sit far from the origin.
+%      \twin{a}{b} the symmetric-point arrow  (a) <-> (b).
+%  RETAINED: everything from W9_D3, so the preamble compiles the same.
+%  Unused today: \formone, \reject, \divout, \rem, \domainline,
+%  \excluded, radsketch, excont, excarry, polynom.
+%  REMOVED versus W9_D3: nothing.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}              % <-- Times text + math, single package.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{polynom}               % retained from W8_D1; unused today
+\usepackage{pgfplots}              % USED TODAY: graphs and scatterplots
+\pgfplotsset{compat=1.16}
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space. The
+% graphs inside answers go white too, axes and tick labels included.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+% *** SET ME: the day label printed in the header.
+\newcommand{\daylabel}{W11\_D1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\daylabel}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 4.2, 4.3}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+% *** SET ME: the number of the previous day's last example.
+% At 0, today's examples print as 1-8.
+\newcommand{\lastexprev}{0}
+\setcounter{exnum}{\lastexprev}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% An example planned for a previous day and taught today. Unused today.
+\newenvironment{excarry}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1} {\small(from previous day).}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2 -- 3.5 --------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ retained from 7.1 -- 8.5 --------------------
+% All unused today; kept so the preamble matches the rest of the term.
+\newcommand{\divout}[1]{\cancel{#1}}
+\newcommand{\rem}[1]{\boxed{#1}}
+\newcommand{\formone}[1]{\dfrac{#1}{#1}}
+\newcommand{\excluded}[1]{\fbox{\textbf{Excluded:}~$#1$}}
+\newcommand{\reject}[1]{{\color{\answercolor}\xcancel{#1}\,\textup{\scriptsize(extraneous)}}}
+\newcommand{\domainline}[1]{\fbox{\textbf{Domain:}~$#1$}}
+\pgfplotsset{radsketch/.style={%
+  width=0.46\linewidth,height=3.9cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor!60!black}}}
+
+%------------------------ NEW today -----------------------------------
+% Hand-graph axes through the origin. Everything takes \answercolor, so
+% the whole picture vanishes with \solutionsfalse.
+\pgfplotsset{parsketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny,color=\answercolor},
+  label style={color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  clip=false}}
+% Scatterplot axes along the left and bottom: data far from the origin.
+\pgfplotsset{datasketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=left,
+  tick label style={font=\tiny,color=\answercolor},
+  label style={font=\scriptsize,color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/1000 sep={}}}}
+% A symmetric pair: (a) <-> (b).
+\newcommand{\twin}[2]{(#1)\;\longleftrightarrow\;(#2)}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries \daylabel:} Graphing from Vertex Form; Finding Quadratic Models\\[3pt]
+  {\small Section 4.2 -- Graphing Quadratic Functions from Vertex Form \quad$\bullet$\quad Section 4.3 -- Finding Quadratic Models}\\[3pt]
+  {\small\itshape Class period 75 min, clock starting at the start of class. \textbf{Lesson budgeted at 69}; the last 6 are margin, not material. Core path is 56. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: contingency, pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Before the clock starts: what this file assumes}
+\small
+\textbf{Section 4.1 is finished}: parabola, vertex, maximum and minimum,
+reading a vertex off a graph. If last class stopped short of
+\emph{vertex as a maximum or minimum}, say it in thirty seconds at the top
+of Segment 1 --- ``the vertex is the turning point; it is the highest point
+if the parabola opens down, the lowest if it opens up'' --- and pay with
+cut-list item 1.\\[4pt]
+\textbf{Calculators.} Both decks lean on TI-84 screens: window settings,
+\texttt{TABLE}, and the model graphed over the scatterplot. \textbf{The
+board does none of that.} Tables are three lines by hand; scatterplots are
+dots on a grid. If students have calculators out, let them check a
+number --- do not teach keystrokes. That is what keeps 4.3 inside 30
+minutes.\\[4pt]
+\textbf{Bring a grid.} Segments 3, 4, 7, and 8 each need a sketch. A
+pre-drawn grid (or a gridded transparency under the document camera) saves
+two minutes per graph. The axes in Segments 3 and 8 are scaled
+differently in $x$ and $y$; draw the scale before the dots.\\[4pt]
+\textbf{Assignment carry-over.} None assumed. If the previous day left
+4.1 exercises unassigned, put them on top of whichever stopping point
+below you reach.
+\end{defbox}
+
+\begin{defbox}{Pacing plan --- four clock checks (from the start of class)}
+\small
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.78\linewidth}@{}}
+\textbf{A \; 0:13} & Starting Segment 3, the first graph.\\
+\textbf{B \; 0:31} & Starting Segment 5, domain and range. \quad(0:27 if both blue items before it were cut.)\\
+\textbf{C \; 0:39} & Starting Segment 6. \textbf{You are in Section 4.3.}\\
+\textbf{D \; 1:06} & Close.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint C is the one that matters, and 0:43 is a hard floor.}
+From the start of Segment 6 the core path to the end of the close is 26
+minutes. If it is 0:43 and you are still in Section 4.2, \textbf{finish
+the part on the board, skip whatever is left of Segment 5, and start
+Segment 6 anyway.} Segment 8(c) states the range rule again, in context,
+with the vertex inside the domain; that is the version the homework
+tests. A 4.3 that is not reached is a 4.3 the students learn from the
+calculator screens, and the screens never show a model failing.\\[3pt]
+\textbf{Checkpoint A is the one that slips.} Example~\ref{ex:read} is easy
+and the room likes it, so it runs. If it is 0:14 and you are still in
+Segment 2, \textbf{skip the You try} and start Segment 3.\\[3pt]
+\textbf{The early decision is at 0:36, not at a checkpoint.}
+Example~\ref{ex:drop}, the dropped stone, is the hard call. \textbf{If you
+start it by 0:36, do it. If it is 0:37 or later, skip it} and say so. Do
+not decide by how the room feels.\\[3pt]
+\textbf{The late decision is at 1:04.} The You try at the end of Segment 8
+happens only if part (e) is done by 1:04.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board, graphs included.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are six.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are eight today. None of them is
+the decks'; the decks' two wrong sentences are handled in green.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 75-minute day}
+At slide pace this is two days. The two decks are 66 slides; the 4.2 deck
+spends nine slides on one graph, and the 4.3 deck runs every step through
+a calculator screen. It fits only because both sections are one form,
+$f(x)=a(x-h)^2+k$, read in two directions. Six decisions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Reading the vertex is drilled first, with the sign trap.}
+        Four functions in five minutes (Example~\ref{ex:read}). Every later
+        step --- the graph, the range, the model --- starts by reading
+        $(h,k)$, so a sign error there poisons everything after it.
+  \item \textbf{Symmetry gets its own segment}, not a remark. ``Every point
+        has a twin across $x=h$'' halves the work of every graph, and it is
+        why Segment 8(d) has two answers.
+  \item \textbf{4.2 gets a board-only graph} (Example~\ref{ex:down}) that
+        opens downward with $h$ negative --- because the deck graphs only
+        one parabola by hand and it is neither.
+  \item \textbf{Tables and scatterplots are by hand}, three evaluations
+        each, not calculator screens.
+  \item \textbf{Every model is checked against the data out loud}, and
+        Example~\ref{ex:lib} is allowed to look bad on the right side.
+        The deck's ``farther away'' sentence is corrected there.
+  \item \textbf{The dropped stone is the hard call}, decided by the clock
+        at 0:36 --- read the cut list before class.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before class,
+and circle \textbf{0:43}. \textbf{Plan the board:} two corner lines go up
+before Segment 1 and stay all hour --- ``\emph{vertex} $(h,k)$: $h$ flips
+its sign, $k$ does not'' and ``\emph{twin}: $d$ left of $x=h$
+$\leftrightarrow$ $d$ right of $x=h$.'' The \emph{Steps to graph} box
+(Segment 3) must survive until the end of Segment 4. The \emph{Domain and
+range} box (Segment 5) must survive until Segment 8(c). The \emph{Steps to
+a model} box (Segment 6) must survive until the close.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:read}(d)}, $k=0$} (2 min) --- (c) already does ``a missing letter is zero.''
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 2}} (2 min) --- cuttable standing at the board.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:dr}(c)}} (2 min) --- (a) and (b) already do up and down.
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 8}} (2 min) --- only if (e) is done by 1:04.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:temp}(e)}, domain and range of the temperature model} (2 min) --- the best illustration of slide 20, but Example~\ref{ex:lib}(c) is the one the homework copies. Cut it late.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:drop}}, the dropped stone} (3 min) --- \textbf{the hard call. Read it below.}
+\end{enumerate}
+That is 13 minutes of slack: 9 in 4.2, 4 in 4.3.\\[4pt]
+\textbf{Never cut} Example~\ref{ex:read}(a)--(c) \emph{including} the sign
+error, \textbf{Example~\ref{ex:twin}}, \textbf{Segment 3 in full} (the
+steps box, the order-of-operations error, the graph),
+\textbf{Example~\ref{ex:down} in full}, \textbf{Example~\ref{ex:dr}(a),
+(b)} with the $y\geq6$ error, \textbf{Example~\ref{ex:temp}(a)--(d)}
+\emph{including} the sign-of-$a$ error, \textbf{Example~\ref{ex:lib}(a)--(e)}
+\emph{including} the range-from-the-ends error, and \textbf{the close}.\\[4pt]
+\textbf{The one hard call.} Example~\ref{ex:drop} is the only example of
+slide 26's first sentence --- in context only half the parabola makes
+sense, and the vertex is an endpoint of the domain. But Example~\ref{ex:lib}(c)
+also does domain and range in context, and the half-parabola case is
+rarer in the exercises. So the rule is mechanical: \textbf{started by
+0:36, do it; otherwise skip it.} If you skip it, \textbf{say so out loud}
+and say slide 26's sentence in one breath: ``In a story, the part of the
+parabola before or after the vertex may be meaningless --- then the
+vertex is where the domain starts or stops.''
+\end{defbox}
+
+\begin{defbox}{Four honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to.\\[4pt]
+\textbf{End of Segment 4} \pnote{about 0:31 --- only if something went badly wrong}\\
+Assign: the 4.2 exercises that read a vertex, axis, and direction, and
+graph from vertex form. \emph{Not} domain and range. \emph{Nothing} from
+4.3. Say it out loud.\\[3pt]
+\textbf{End of Segment 5} \pnote{about 0:39 --- 4.2 done, 4.3 not started}\\
+Assign: all of 4.2. \emph{Nothing} from 4.3 --- a student who meets 4.3
+from the deck learns to trust the calculator's picture and never sees a
+model miss.\\[3pt]
+\textbf{End of Segment 7} \pnote{about 0:53 --- one model done, domain and range of a model not}\\
+Assign: all of 4.2, and the 4.3 exercises that find a model and use it to
+predict. \emph{Not} the ones asking for a domain and range of a model.\\[3pt]
+\textbf{End of Segment 8} \pnote{about 1:06 --- you had a clean run}\\
+Assign: everything in 4.2 and 4.3.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Four specific
+traps today, and \textbf{all four produce an answer that looks finished}.
+A student who does not flip the sign writes the vertex of
+$-(x+2)^2+4$ as $(2,4)$.
+A student who multiplies before squaring writes $2.5(0-6)^2+2=227$.
+A student who reads the range off the wrong coordinate writes $y\geq6$
+for $2.5(x-6)^2+2$.
+A student who reads a model's range off the ends of the domain misses the
+vertex entirely.
+\textbf{None of the four trips an alarm by itself.} \textbf{Plugging the
+vertex's $x$ into the function catches the first} --- it must give back
+$k$. \textbf{A graph catches the other three}: a point far above the
+others, a range starting at a number that is not a height, a range that
+stops below the top of the hill. Say ``sketch it, even roughly'' in
+Segment 8.
+\end{defbox}
+
+\begin{talkbox}{Board numbers versus slide numbers}
+If you project the Cengage decks, their example numbers will not match the
+board. \textbf{Both decks have an Example~1, and they are different
+problems.}
+Example~\ref{ex:read} is \textbf{not in the deck} (slides 6--9 describe it);
+Example~\ref{ex:twin} $=$ 4.2 slides 11--13 (an unnumbered illustration);
+Example~\ref{ex:graph} $=$ 4.2 Ex~1 (slides 15--23);
+Example~\ref{ex:down} is \textbf{not in the deck};
+Example~\ref{ex:dr} $=$ 4.2 Ex~5 (slides 27--33);
+Example~\ref{ex:drop} is \textbf{not in the deck} (slide 26 describes it).
+Example~\ref{ex:temp} $=$ 4.3 Ex~1 (slides 6--15), (e) is \textbf{not in
+the deck};
+Example~\ref{ex:lib} $=$ 4.3 Ex~3 (slides 21--33).
+Say once: ``the slides number their own way --- copy the board's numbers.''
+\end{talkbox}
+
+\say{Opening line: ``Last time we met the parabola. Today one formula, $a(x-h)^2+k$, does two jobs. First half: you are given the formula and you draw the picture. Second half: you are given the data and you write the formula. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 4.2, Graphing from Vertex Form (39 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Before Segment 1}, fifteen seconds: write the two corner lines (front matter, ``Plan the board''). Leave the second one half-written --- ``\emph{twin}:'' --- and finish it in Segment 2.}
+
+\segment{1. Reading vertex form \pnote{never cut (a)--(c), sign error included; (d) optional; not in the deck}}{7 min}
+
+\begin{defbox}{Vertex form}
+\[ f(x)=a(x-h)^2+k \qquad\text{vertex } (h,k) \qquad\text{axis of symmetry } x=h \]
+\textbf{$a>0$}: opens up, vertex is the minimum. \quad \textbf{$a<0$}: opens down, vertex is the maximum.\\[2pt]
+\textbf{$|a|>1$}: narrower than $y=x^2$. \quad \textbf{$|a|<1$}: wider than $y=x^2$. \quad \textbf{$|a|=1$}: same width.\\[2pt]
+\textbf{$h$ is the number that makes the parenthesis zero} --- so $x-5$ means $h=5$, and $x+2$ means $h=-2$.
+\end{defbox}
+
+\begin{example}[Give the vertex, the axis of symmetry, the direction, and the width compared with $y=x^2$. \pnote{board only --- slides 6--9 state the rules, then go straight to a full graph}]\label{ex:read}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=3(x-5)^2-7$ \qquad (b) \; $g(x)=-(x+2)^2+4$ \qquad (c) \; $p(x)=0.4x^2-6$ \qquad (d) \; $q(x)=-2(x-1.5)^2$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Vertex $(5,-7)$; \; axis $x=5$; \; $a=3>0$: up; \; $|a|>1$: narrower.\\[3pt]
+\textbf{(b)} \; $x+2=x-(-2)$, so $h=-2$. \; Vertex $(-2,4)$; \; axis $x=-2$; \; $a=-1$: down; \; $|a|=1$: same width.\\[3pt]
+\textbf{(c)} \; No parenthesis means $h=0$: $0.4(x-0)^2-6$. \; Vertex $(0,-6)$; \; axis $x=0$ (the $y$-axis); \; up; \; wider.}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; No $k$ written means $k=0$. \; Vertex $(1.5,0)$; \; axis $x=1.5$; \; down; \; narrower.}
+\end{optional}
+\say{\textbf{Three notes; the first is why this example exists.}\\
+(1) \textbf{The error to write and cross out is the sign of $h$}, in (b):
+\[ \nope{\text{vertex }(2,4)} \]
+\textbf{Check by plugging in}: the vertex's $x$ must give back $k$. \; $g(2)=-(4)^2+4=-12$, not $4$. \; $g(-2)=-(0)^2+4=4$. \checkmark\ Slide 5 says ``$h$ appears to have the opposite sign'' and moves on. Give them the test instead of the warning: \textbf{$h$ is whatever makes the parenthesis zero.} Point at the first corner line.\\
+(2) \textbf{(b) has $|a|=1$}, which the slide 9 table has no column for. And say what ``wider'' is wider \emph{than}: the basic parabola $y=x^2$. The deck never says.\\
+(3) \textbf{(c) and (d) are ``a missing letter is zero.''} Students who see $0.4x^2-6$ often say ``no vertex form, no vertex.'' It is vertex form with $h=0$. Ten seconds each.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The axis of symmetry and twin points \pnote{never cut; You try optional}}{6 min}
+
+\begin{defbox}{Symmetric points}
+The parabola is a mirror image of itself across the vertical line $x=h$.\\[2pt]
+If a point is $d$ units \textbf{left} of $x=h$, its twin is $d$ units \textbf{right}, at the \textbf{same height}:
+\[ \twin{h-d,\;y}{h+d,\;y} \]
+\end{defbox}
+
+\begin{example}[For $f(x)=(x-4)^2-5$, find $f(3)$ and $f(0)$, and use symmetry to find two more points without evaluating. \pnote{4.2 slides 11--13}]\label{ex:twin}
+\ans{%
+Vertex $(4,-5)$, axis $x=4$.\\[3pt]
+$f(3)=(3-4)^2-5=1-5=-4$. \; $3$ is $1$ left of $4$, so the twin is $1$ right: \quad $\twin{3,-4}{5,-4}$\\[3pt]
+$f(0)=(0-4)^2-5=16-5=11$. \; $0$ is $4$ left of $4$, so the twin is $4$ right: \quad $\twin{0,11}{8,11}$}
+\say{\textbf{Two notes; the second is the first half of the central fact.}\\
+(1) \textbf{The error to write and cross out is mirroring across the wrong line} --- the $y$-axis, out of habit:
+\[ \nope{\twin{3,-4}{-3,-4}} \]
+\textbf{Check}: $f(-3)=(-7)^2-5=44$, not $-4$. The mirror is $x=4$, not $x=0$. Count: ``three is one step left of four; one step right of four is five.'' Finish the second corner line now.\\
+(2) \textbf{Say the central sentence now}: ``Vertex form hands you the vertex $(h,k)$ --- $h$ with its sign flipped --- and the axis $x=h$. Every point has a twin the same distance across that axis, and the range stops at $k$.'' Point at the two corner lines. The last clause waits for Segment 5.}
+\end{example}
+
+\begin{optional}
+\youtry{For $f(x)=-2(x+1)^2+6$, the point $(1,-2)$ is on the graph. Find its twin. \ans{Axis $x=-1$. \; $1$ is $2$ right of $-1$, so the twin is $2$ left: $(-3,-2)$. \; Check: $f(-3)=-2(-2)^2+6=-8+6=-2$ \checkmark}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Graphing from vertex form \pnote{never cut}}{11 min}
+
+\begin{defbox}{Steps to graph from vertex form \quad(4.2 slide 14)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Up or down?} Sign of $a$.
+  \item \textbf{Vertex} $(h,k)$ and \textbf{axis} $x=h$.
+  \item \textbf{Vertical intercept}: $f(0)$.
+  \item \textbf{One extra point} on one side of the axis.
+  \item \textbf{Plot, then plot the twins.} Smooth curve through all of them.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Sketch the graph. Label and scale the axes. \pnote{4.2 Example 1, slides 15--23}]\label{ex:graph}
+\[ f(x)=2.5(x-6)^2+2 \]
+\ans{%
+\textbf{Step 1} \; $a=2.5>0$: up; $|a|>1$: narrow.\\[2pt]
+\textbf{Step 2} \; Vertex $(6,2)$; \; axis $x=6$.\\[2pt]
+\textbf{Step 3} \; $f(0)=2.5(0-6)^2+2=2.5(36)+2=90+2=92$. \quad $(0,92)$\\[2pt]
+\textbf{Step 4} \; $x=4$: \; $f(4)=2.5(-2)^2+2=2.5(4)+2=12$. \quad $(4,12)$\\[2pt]
+\textbf{Step 5} \; Twins: \; $\twin{4,12}{8,12}$ \;(2 left, 2 right); \quad $\twin{0,92}{12,92}$ \;(6 left, 6 right).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[parsketch,
+  xmin=-1,xmax=13.5,ymin=-6,ymax=105,
+  xtick={2,4,6,8,10,12},ytick={20,40,60,80,100}]
+  \addplot[domain=-0.15:12.15,samples=80,thick]{2.5*(x-6)^2+2};
+  \addplot[dashed] coordinates {(6,-4)(6,100)};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,92)(4,12)(6,2)(8,12)(12,92)};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:0.3,92) {$(0,92)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:11.7,92) {$(12,92)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:3.8,14) {$(4,12)$};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:8.2,14) {$(8,12)$};
+  \node[font=\tiny,text=\answercolor,anchor=north west] at (axis cs:6.2,1) {vertex $(6,2)$};
+  \node[font=\tiny,text=\answercolor,anchor=south] at (axis cs:6,100) {$x=6$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is multiplying before squaring}, in Step 3:
+\[ \nope{f(0)=\bigl(2.5(-6)\bigr)^2+2=(-15)^2+2=227} \]
+\textbf{Check}: the exponent belongs to the parenthesis only; $a$ multiplies \emph{after}. And the picture objects: $(0,227)$ would be more than twice as high as any other point at the same distance from the axis. Slide 17's ``use the order-of-operations agreement'' is right; say which order: \textbf{inside, square, times $a$, plus $k$.}\\
+(2) \textbf{Scale the axes before plotting.} $x$ runs $0$ to $12$; $y$ runs $2$ to $92$. Slide 21 says ``scale the axes differently'' --- show it: $x$ by 2's, $y$ by 20's. A student with equal scales draws a spike.\\
+(3) \textbf{Count the twins out loud}, pointing at the axis: ``four is two left of six; two right of six is eight.'' Five points, three evaluations. That is what symmetry buys. \textbf{Leave the steps box up}; Segment 4 uses it again.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Opening downward, $h$ negative \pnote{never cut; not in the deck}}{7 min}
+
+\begin{example}[Sketch the graph. Label and scale the axes. \pnote{board only --- the deck graphs only one parabola by hand, opening up with $h>0$}]\label{ex:down}
+\[ f(x)=-0.5(x+3)^2+8 \]
+\ans{%
+\textbf{Step 1} \; $a=-0.5<0$: down; $|a|<1$: wider.\\[2pt]
+\textbf{Step 2} \; $x+3=0$ at $x=-3$: \; vertex $(-3,8)$, the maximum; \; axis $x=-3$.\\[2pt]
+\textbf{Step 3} \; $f(0)=-0.5(3)^2+8=-0.5(9)+8=-4.5+8=3.5$. \quad $(0,3.5)$\\[2pt]
+\textbf{Step 4} \; $x=1$: \; $f(1)=-0.5(4)^2+8=-8+8=0$. \quad $(1,0)$ --- a horizontal intercept, as a bonus.\\[2pt]
+\textbf{Step 5} \; Twins across $x=-3$: \; $\twin{0,\,3.5}{-6,\,3.5}$ \;(3 right, 3 left); \quad $\twin{1,0}{-7,0}$ \;(4 right, 4 left).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[parsketch,
+  xmin=-8.5,xmax=2.5,ymin=-2.5,ymax=10,
+  xtick={-7,-6,-5,-4,-3,-2,-1,1,2},ytick={2,4,6,8}]
+  \addplot[domain=-7.6:1.6,samples=80,thick]{-0.5*(x+3)^2+8};
+  \addplot[dashed] coordinates {(-3,-2)(-3,9.5)};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-7,0)(-6,3.5)(-3,8)(0,3.5)(1,0)};
+  \node[font=\tiny,text=\answercolor,anchor=south west] at (axis cs:-2.9,8.1) {vertex $(-3,8)$};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:0.2,3.7) {$(0,3.5)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:-6.2,3.7) {$(-6,3.5)$};
+  \node[font=\tiny,text=\answercolor,anchor=south west] at (axis cs:1.05,0.1) {$(1,0)$};
+  \node[font=\tiny,text=\answercolor,anchor=south east] at (axis cs:-7.05,0.1) {$(-7,0)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is losing the minus on $a$}, in Step 3:
+\[ \nope{f(0)=0.5(3)^2+8=12.5} \]
+\textbf{Check against Step 1}: the parabola opens down, so the vertex is the \emph{highest} point. A point at height $12.5$ is above the maximum, $8$. \textbf{No point on a downward parabola is above $k$} --- that test costs nothing and catches every dropped sign.\\
+(2) \textbf{Step 2 is Example~\ref{ex:read}(b) again}: $x+3$, so $h=-3$. Point at the corner line, do not re-explain.\\
+(3) \textbf{Step 4 picked $x=1$ on purpose}: the output came out $0$, so the graph crosses the $x$-axis there and at the twin, $-7$. ``Pick a point where the square is easy'' --- $(1+3)^2=16$ and $0.5\cdot16$ is whole. The deck's slide 18 picks $x=4$ for the same reason and never says so.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Domain and range \pnote{never cut (a), (b); Example \ref{ex:dr}(c) optional; Example \ref{ex:drop} is the hard call}}{8 min}
+
+\begin{defbox}{Domain and range of a quadratic function \quad(no context)}
+\textbf{Domain}: all real numbers, $(-\infty,\infty)$.\\[2pt]
+\textbf{Range}: read off $k$, the \textbf{height} of the vertex. \quad Opens up: $[k,\infty)$, \; $y\geq k$. \quad Opens down: $(-\infty,k]$, \; $y\leq k$.\\[2pt]
+\textbf{Square bracket at $k$}: the vertex is on the graph.
+\end{defbox}
+
+\begin{example}[Give the domain and range. \pnote{4.2 Example 5, slides 27--33}]\label{ex:dr}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=2.5(x-6)^2+2$ \qquad (b) \; $f(x)=-0.25(x+8)^2+10$ \qquad (c) \; $g(x)=(x-3)^2-5$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Example~\ref{ex:graph}'s graph. Up, vertex height $2$. \quad Domain $(-\infty,\infty)$; \; Range $[2,\infty)$, \; $y\geq2$.\\[3pt]
+\textbf{(b)} \; Down, vertex $(-8,10)$. \quad Domain $(-\infty,\infty)$; \; Range $(-\infty,10]$, \; $y\leq10$.}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; Up, vertex $(3,-5)$. \quad Domain $(-\infty,\infty)$; \; Range $[-5,\infty)$, \; $y\geq-5$.}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is reading the range off the wrong coordinate}, in (a):
+\[ \nope{\text{Range: } y\geq6} \]
+\textbf{Check on the graph}: point at Example~\ref{ex:graph}. The lowest \emph{height} is $2$; $6$ is where it sits left-to-right. ``Range is heights. The vertex's height is $k$.'' That is the last clause of the central sentence --- ``the range stops at $k$'' --- say it now.\\
+(2) \textbf{Brackets.} $[2,\infty)$, not $(2,\infty)$: the vertex is a point of the graph. (If you post the deck, its slide 26 alt text reads the brackets as parentheses; the image is right.)\\
+(3) \textbf{(b) without a graph}: say ``down, so the vertex is the top, so everything is at or below ten.'' The deck draws it (slide 30); the board does not need to.}
+\end{example}
+
+\begin{optional}
+\begin{example}[\pnote{board only; slide 26 describes this and shows nothing --- the hard call: started by 0:36, do it; otherwise skip and say slide 26's sentence}]\label{ex:drop}
+A stone is dropped from the top of a 144-foot cliff. Its height after $t$ seconds is $h(t)=-16t^2+144$ feet. Give a reasonable domain and range.
+\ans{%
+Vertex form: $h(t)=-16(t-0)^2+144$. \; Vertex $(0,144)$ --- the moment it is dropped, at the top.\\[2pt]
+Ground is height $0$: \; $h(3)=-16(9)+144=0$. \; The stone lands at $t=3$.\\[2pt]
+\textbf{Domain} $[0,3]$; \quad \textbf{Range} $[0,144]$. \quad Only the right half of the parabola: the vertex starts the domain.}
+\say{\textbf{The error to write and cross out is the no-context answer}:
+\[ \nope{\text{Domain: all real numbers}} \]
+Negative $t$ is before the stone was dropped, and $t>3$ is underground --- model breakdown on both sides. ``The box above is for a formula with no story. A story cuts the parabola.'' The range is now a closed interval with \emph{both} ends from the story: $0$ at the ground, $144$ at the vertex. Example~\ref{ex:lib}(c) is the same idea with data.}
+\end{example}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 4.3, Finding Quadratic Models (30 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``So far we were handed $a$, $h$, and $k$ and drew the picture. Now we are handed the picture --- data --- and we find $a$, $h$, and $k$. Same formula, read backward.''}
+
+\segment{6. Steps to a quadratic model \pnote{never cut}}{2 min}
+
+\begin{defbox}{Steps to a quadratic model \quad(4.3 slide 5)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Define the variables}, with units; adjust the data if needed.
+  \item \textbf{Scatterplot.} \quad 3. \textbf{Shape}: a line, or a parabola?
+  \setcounter{enumi}{3}
+  \item \textbf{Pick a vertex} from the data: it is $h$ and $k$.
+  \item \textbf{Pick one more point}; substitute it and solve for $a$.
+  \item \textbf{Write the model} in function notation.
+  \item \textbf{Check}: graph the model over the scatterplot.
+\end{enumerate}
+\end{defbox}
+
+\say{One sentence, pointing at Steps 1--3: ``These are the linear-model steps from Chapter 2. Steps 4 and 5 are the only new ones, and they are vertex form read backward.'' Do not elaborate; Example~\ref{ex:temp} does.}
+
+%---------------------------------------------------------------
+\segment{7. A first model \pnote{never cut (a)--(d); (e) optional}}{12 min}
+
+\begin{example}[Average monthly temperature in Anchorage, Alaska. \pnote{4.3 Example 1, slides 6--15}]\label{ex:temp}
+\begin{center}
+\small
+\begin{tabular}{@{}l*{8}{c}@{}}
+\toprule
+Month & Mar & Apr & May & Jun & Jul & Aug & Oct & Nov\\
+Temp ($^\circ$F) & 25 & 36 & 47 & 55 & 59 & 57 & 35 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Linear or quadratic? Why?
+  \item Find a model.
+  \item Estimate the average temperature in September and in February.
+  \item The actual averages are $48^\circ$F (September) and $18^\circ$F (February). How good are the estimates?
+  \item Give a reasonable domain and range for the model. \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Quadratic: up, a peak, down --- a parabola opening downward.\\[3pt]
+\textbf{(b)} \; \textbf{Step 1} \; $m=$ month of the year ($m=3$ is March); \; $T(m)=$ average temperature, $^\circ$F.\\[2pt]
+\hspace*{1em}\textbf{Step 2--3} \; Points $(3,25),(4,36),(5,47),(6,55),(7,59),(8,57),(10,35),(11,22)$; downward parabola.\\[2pt]
+\hspace*{1em}\textbf{Step 4} \; Highest point as vertex: $(7,59)$. \quad $T(m)=a(m-7)^2+59$\\[2pt]
+\hspace*{1em}\textbf{Step 5} \; Other point $(11,22)$:
+\[ 22=a(11-7)^2+59 \;\Rightarrow\; 22=16a+59 \;\Rightarrow\; -37=16a \;\Rightarrow\; a=-2.3125\approx-2.3 \]
+\hspace*{1em}\textbf{Step 6} \; $T(m)=-2.3(m-7)^2+59$\\[2pt]
+\hspace*{1em}\textbf{Step 7} \; Graph over the data: close everywhere; a little low at $m=3$, a little high at $m=4$ and $m=10$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.55\linewidth,height=4.6cm,
+  xmin=1.5,xmax=12.5,ymin=15,ymax=65,
+  xtick={2,3,4,5,6,7,8,9,10,11,12},ytick={20,30,40,50,60},
+  xlabel={$m$},ylabel={$T$}]
+  \addplot[domain=2.6:11.4,samples=60,thick]{-2.3*(x-7)^2+59};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(3,25)(4,36)(5,47)(6,55)(7,59)(8,57)(10,35)(11,22)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(c)} \; September, $m=9$: \; $T(9)=-2.3(2)^2+59=-9.2+59=49.8$.\\[2pt]
+\hspace*{1em}February, $m=2$: \; $T(2)=-2.3(-5)^2+59=-57.5+59=1.5$.\\[2pt]
+\hspace*{1em}The model \textbf{estimates} about $50^\circ$F in September and $1.5^\circ$F in February.\\[3pt]
+\textbf{(d)} \; September: off by $1.8^\circ$ --- good. \; February: off by $16.5^\circ$ --- model breakdown.\\[2pt]
+\hspace*{1em}September is \emph{inside} the data (between $m=8$ and $m=10$); February is \emph{outside} it.}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; The data run March to November; stay there. \; \textbf{Domain} $[3,11]$.\\[2pt]
+\hspace*{1em}$T(3)=T(11)=-2.3(16)+59=22.2$ --- twins. The top is the vertex, $59$. \; \textbf{Range} $[22.2,\,59]$.}
+\end{optional}
+\say{\textbf{Four notes; the fourth is the second half of the central fact.}\\
+(1) \textbf{The error to write and cross out is a sign slip solving for $a$}, in Step 5:
+\[ \nope{22=16a+59\;\Rightarrow\;81=16a\;\Rightarrow\;a\approx5.06} \]
+\textbf{Check against the scatterplot before going on}: $a>0$ opens \emph{up}, and these data open down. \textbf{The sign of $a$ must match the shape} --- a five-second test, and it catches the mistake slide 16 says ``many students make.''\\
+(2) \textbf{Point at the gap.} The deck's bar chart (slide 6) puts August and October side by side; the scatterplot puts a hole at $m=9$. That missing month is part (c)'s question. Step 1 --- turning months into numbers --- is what reveals it.\\
+(3) \textbf{The deck says ``the average temperature in September \emph{is} $49.8^\circ$F''} (slide 14). It is the model's estimate; part (d) gives the real number. Say ``the model estimates'' every time, and say it is the reason (d) can happen. And (d)'s reason is the useful one: \textbf{inside the data, trust it; outside, be suspicious.}\\
+(4) \textbf{Say the second half of the central sentence now}: ``To go backward from data, pick the vertex, use one more point to find $a$, and let the scatterplot judge the model --- trust it only near the data.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{8. Domain and range of a model \pnote{never cut (a)--(e); You try optional}}{13 min}
+
+\begin{example}[Public branch libraries in the United States. \pnote{4.3 Example 3, slides 21--33}]\label{ex:lib}
+\begin{center}
+\small
+\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+Year & 2007 & 2008 & 2009 & 2010 & 2011 & 2013 & 2015\\
+Branches & 9217 & 9259 & 9299 & 9308 & 9291 & 9150 & 9082\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Find a model.
+  \item Estimate the number of branches in 2012.
+  \item Give a reasonable domain and range.
+  \item Estimate the year(s) with 9300 branches.
+  \item Is library science likely to be a growing career in the near future?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $t=$ years since 2000; \; $B(t)=$ number of branch libraries. \; Data: $t=7,8,9,10,11,13,15$.\\[2pt]
+\hspace*{1em}Vertex $(10,9308)$: \; $B(t)=a(t-10)^2+9308$. \; Other point $(7,9217)$:
+\[ 9217=a(-3)^2+9308 \;\Rightarrow\; -91=9a \;\Rightarrow\; a\approx-10.11 \qquad B(t)=-10.11(t-10)^2+9308 \]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.58\linewidth,height=4.8cm,
+  xmin=4.5,xmax=16.5,ymin=8920,ymax=9340,
+  xtick={5,6,7,8,9,10,11,12,13,14,15,16},ytick={8950,9050,9150,9250},
+  xlabel={$t$},ylabel={$B$}]
+  \addplot[domain=5:16,samples=60,thick]{-10.11*(x-10)^2+9308};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(7,9217)(8,9259)(9,9299)(10,9308)(11,9291)(13,9150)(15,9082)};
+  \addplot[dotted] coordinates {(5,9308)(16,9308)};
+  \addplot[dotted] coordinates {(5,8944)(16,8944)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; $B(12)=-10.11(2)^2+9308=-40.44+9308=9267.56$. \quad About $9268$ branches in 2012.\\[4pt]
+\textbf{(c)} \; Branches still falling; extend a little each way. \; \textbf{Domain} $[5,16]$.\\[2pt]
+\hspace*{1em}The vertex, $t=10$, is \emph{inside} the domain: it is the top, $9308$.\\[2pt]
+\hspace*{1em}The bottom is at an end: \; $B(5)=9055.25$, \; $B(16)=-10.11(36)+9308\approx8944$. \; Lower is $8944$.\\[2pt]
+\hspace*{1em}\textbf{Range} $[8944,\,9308]$, \; $8944\leq B\leq9308$.\\[4pt]
+\textbf{(d)} \; $B(9)=B(11)=-10.11+9308\approx9298$ --- twins across $t=10$. \; About 9300 in \textbf{2009 and again in 2011}.\\[4pt]
+\textbf{(e)} \; The model is falling after 2010. Fewer branches suggests the field is not growing.}
+\say{\textbf{Four notes; the first is why this example is on the board.}\\
+(1) \textbf{The error to write and cross out is reading the range off the ends of the domain}, in (c) --- the linear-model habit:
+\[ \nope{\text{Range }[8944,\;9055.25]} \]
+\textbf{Check on the sketch}: the top of the hill is $9308$, at $t=10$, inside the domain. Slide 20's warning: \textbf{with a parabola, the vertex is a candidate whenever it is inside the domain.} The range is the lowest height to the highest height, low number first --- point at the Segment 5 box.\\
+(2) \textbf{The deck's reason in Step 5 is false.} Slide 25 picks $(7,9217)$ ``because it is farther away from the vertex.'' It is 3 units away; $(15,9082)$ is 5. Say it plainly: any reasonable point works, and \textbf{Step 7 is the judge}. Then judge: the model fits the left side and misses 2013 by about $67$ (model $9217$, actual $9150$). Slides 16--17 say you may adjust $a$, $h$, $k$ by eye; this is where you would --- the data fall faster on the right than they rise on the left, so no single symmetric parabola fits both sides perfectly. Do not adjust it on the board; say that the check is what tells you to.\\
+(3) \textbf{(d) is Segment 2 paying off.} ``Why two answers? Because $9$ and $11$ are twins across $t=10$.'' The calculator table (slide 32) never shows exactly $9300$; the model hits $9300$ near $t\approx9.1$ and $10.9$, so ``about 2009 and 2011'' is an estimate --- an honest one.\\
+(4) \textbf{Rounding rule}, ten seconds: keep two decimals in $a$, round only the final answer. Example~\ref{ex:temp} rounded $a$ to one decimal because the deck did; with $a=-2.3125$, February comes out $1.2^\circ$ instead of $1.5^\circ$ --- same verdict.}
+\end{example}
+
+\begin{optional}
+\youtry{Use the model to estimate when there were 9217 branches. \ans{$t=7$ is on the model ($B(7)\approx9217$). Its twin across $t=10$ is $t=13$: 2007 and 2013. \; Actual 2013: $9150$ --- the misfit from note (2), seen from the other side.}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{9. Close}{3 min}
+
+\begin{defbox}{Today on one board}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Read} & $a(x-h)^2+k$: vertex $(h,k)$, $h$ makes the parenthesis zero. Sign of $a$: up or down.\\
+\textbf{Twin} & $d$ left of $x=h$ matches $d$ right, same height.\\
+\midrule
+\textbf{Graph} & Vertex, $f(0)$, one more point, then their twins. Square before multiplying by $a$.\\
+\textbf{Range} & Heights. Up: $[k,\infty)$. Down: $(-\infty,k]$. In context: check the vertex \emph{and} the ends.\\
+\midrule
+\textbf{Model} & Vertex from the data gives $h,k$; one more point gives $a$; sign of $a$ matches the shape.\\
+\textbf{Trust} & Graph it over the data. Near the data, trust it; far away, model breakdown.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+Vertex form hands you the vertex $(h,k)$ --- $h$ with its sign flipped ---
+and the axis $x=h$; every point has a twin the same distance across that
+axis, and the range stops at $k$. \;
+Graphing is three evaluations and their twins, with the square done
+before the $a$. \;
+To go backward from data, pick the vertex, use one more point to find
+$a$, and let the scatterplot judge the model --- trust it only near the
+data.
+\end{talkbox}
+
+\say{Say those three while pointing at the summary box. Do not rewrite anything. \textbf{If you are short, say the first and the third and stop} --- the third is the one the calculator screens will not say for you.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the four cases. Say it out loud \emph{and} write it on the board. If you cut Example~\ref{ex:drop}, say that half-parabola domains are on the homework anyway: the vertex starts or ends the domain.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``A parabola has vertex $(4,10)$ and passes through $(1,1)$. Where else does it pass at height $1$? Does it open up or down?'' Let the room work it. Someone computes $a$. Then: ``Did you need to?'' $(7,1)$ by symmetry; down, because $1<10$. \textbf{The students who answered without solving for $a$ have understood Segment 2.}}
+
+\end{document}

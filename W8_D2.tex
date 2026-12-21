@@ -1,0 +1,900 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 8, Day 2 Board Notes : finish Section 7.2 (Example 7(b) onward),
+%  then Section 7.3 (Multiplying and Dividing Rational Expressions) and
+%  Section 7.4 (Adding and Subtracting Rational Expressions).
+%
+%  THIS FILE IS BUILT FOR A 75-MINUTE WORKING PERIOD.
+%  Lesson is written to 71 minutes against a 1:15 hard stop. Core path
+%  is 59. The twelve minutes between core and budget are blue
+%  (optional) material, listed in cut order below. The last four
+%  minutes are margin, not material. If you get some of them back, the
+%  surplus goes into Segment 10 (subtracting -- the distributed
+%  negative) and Segment 11 (complex fractions) -- not into the
+%  optional problems, which are already written to be cut first.
+%
+%  WHERE THIS PICKS UP. W8_D1 stopped after Example 7(a): synthetic
+%  division was introduced (Segment 10) and run once on a problem with
+%  no missing terms. Everything from Example 7(b) onward is today's.
+%  The mapping table in the front matter says where each unfinished
+%  piece of W8_D1 landed. Example 7(b) is the missing-term zero -- the
+%  single most common synthetic-division error -- so it opens the day
+%  rather than being quietly dropped.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  Shipped with \pattertrue (full teaching copy). Flip to \patterfalse
+%  for the document-camera copy; nothing moves on the page.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, the tail of 7.2 and two full sections, and one
+%  contrast that runs under both sections: multiplying and dividing
+%  rational expressions need NO common denominator, while adding and
+%  subtracting need nothing else. Section 7.3 is W8_D1's simplifying
+%  with a second fraction attached -- factor everything, divide out,
+%  done. Section 7.4 is numeric fraction addition with polynomials:
+%  find the LCD, rewrite, combine the numerators, and only then factor
+%  and reduce. Complex fractions close the day by using both: the LCD
+%  from 7.4 to clear the small fractions, the factoring from 7.3 to
+%  reduce what is left.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Multiply and divide: factor
+%  everything and divide out BEFORE you multiply. Add and subtract:
+%  build the LCD and combine the numerators FIRST -- you may not divide
+%  anything out until the numerator is one factored polynomial." Say it
+%  in Segment 4, say it again in Segment 9 with both step boxes side by
+%  side on the board, and say it exactly the same way both times. It is
+%  W8_D1's "factor first" sentence, sharpened: what you do after you
+%  factor depends on the operation.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- simplifying a rational expression by factoring (W8_D1, 7.2)
+%    -- factoring trinomials, including a != 1 (W6_D1, 3.4--3.5)
+%    -- multiplying binomials (FOIL / distributing) -- 7.4 needs it a lot
+%    -- the quotient rule for exponents, a^5/a^3 = a^2 (Example 11(b))
+%    -- numeric fraction arithmetic -- every section today opens on it
+%  If the room is rusty on a != 1 trinomials, the detour goes in
+%  Segment 8, right before Example 13(b) (2x^2+9x+9) -- not earlier.
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked solution in both decks
+%  was checked; there are NO math errors to correct on the projector.
+%  Two things to know anyway, both flagged in green where they come up:
+%    -- The decks number their own examples (7.3: Ex 1, 3; 7.4: Ex 2,
+%       3, 5, 6). Board numbers differ -- see the map in front matter.
+%    -- Two images have WRONG ALT TEXT (only matters to a student using
+%       a screen reader on the posted deck): 7.3 slide 12 reads
+%       8b^3 as 2*2*5*b^3, and 7.4 slide 12 reads 84x as 84. The images
+%       themselves are correct. Worth one email to whoever posts decks.
+%  And one gap: the 7.3 deck has no example that factors a trinomial
+%  (it jumps from its Example 1 to its Example 3). Segments 5 and 7 are
+%  board-only problems written to fill that gap; they are the bridge
+%  from W8_D1.
+%
+%  EXAMPLE NUMBERING. *** SET THIS BEFORE YOU COMPILE. *** W8_D1 was
+%  compiled with its counter at the placeholder 0, so its synthetic
+%  division example printed as Example 7 and division-to-factor as
+%  Example 8. \lastexD below is the number Example 7 printed as on
+%  W8_D1; today's file continues it with \excont and then numbers
+%  Example 8 onward from there. If you reset W8_D1's counter to W7's
+%  last example and recompiled, change \lastexD to whatever ex:synth
+%  printed as and nothing else breaks: every cross-reference below
+%  uses \ref.
+%
+%  New macros versus W8_D1
+%  -----------------------
+%      \formone{..}   typesets (..)/(..): the "form of 1" a fraction is
+%                     multiplied by to reach the LCD (Segments 8--11).
+%  RETAINED: everything from W8_D1 -- \divout (single-slash dividing
+%  out), \nope (X-cancel for wrong answers), \rem (boxed synthetic
+%  remainder), \un, \co, \fnbox, \soap, \attempt. polynom and pgfplots
+%  stay loaded so the preamble is identical to W8_D1; neither is used
+%  today.
+%  REMOVED versus W8_D1: nothing.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}              % <-- Times text + math, single package.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{polynom}               % retained from W8_D1; unused today
+\usepackage{pgfplots}              % retained from W8_D1; unused today
+\pgfplotsset{compat=1.16}
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W8\_D2}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 7.2 (end), 7.3--7.4}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+% *** SET ME: the number W8_D1's synthetic-division example (ex:synth)
+% printed as. With W8_D1's counter left at its placeholder 0, that is 7.
+\newcommand{\lastexD}{7}
+\setcounter{exnum}{\lastexD}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2 -- 3.5 --------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%------------------------ retained from 7.1 / 7.2 ---------------------
+% Dividing out a common factor: single slash, NOT the X of \nope.
+\newcommand{\divout}[1]{\cancel{#1}}
+% Boxed remainder in synthetic division.
+\newcommand{\rem}[1]{\boxed{#1}}
+
+%------------------------ new for 7.3 / 7.4 ---------------------------
+% The "form of 1" that moves a fraction onto the LCD.
+\newcommand{\formone}[1]{\dfrac{#1}{#1}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 8, Day 2:} Finishing Division; Multiplying, Dividing, Adding, and Subtracting Rational Expressions\\[3pt]
+  {\small Section 7.2 (from Example~\lastexD(b)) \quad$\bullet$\quad Section 7.3 -- Multiplying and Dividing \quad$\bullet$\quad Section 7.4 -- Adding and Subtracting}\\[3pt]
+  {\small\itshape Working period 75 min. \textbf{Lesson budgeted at 71}; the last 4 are margin, not material. Core path is 59. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: mapping, pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Where W8\_D1's unfinished material went}
+\small
+\begin{tabular}{@{}p{0.40\linewidth}p{0.53\linewidth}@{}}
+\toprule
+\textbf{W8\_D1} & \textbf{W8\_D2 (today)}\\
+\midrule
+Segment 10, synthetic division, and Example~\lastexD(a) --- \emph{done} &
+Segment 1: re-entry. The 7(a) table goes back on the board as the warm-up; no new teaching.\\
+Segment 11, Example~\lastexD(b) --- the missing-term zero &
+Segment 2, \textbf{never cut}. Taught exactly as W8\_D1 wrote it, wrong version first.\\
+Segment 12, Example~\ref{ex:divfactor} --- division to factor &
+Segment 3. \textbf{Still the hard call}, now decided by the clock at 0:08.\\
+Segment 13, close (summary box, three sentences) &
+Superseded by today's close (Segment 12), whose summary table keeps W8\_D1's \emph{Divide} and \emph{Check} rows.\\
+Segment 13, the ``same function?'' question &
+Moved to the green box in Segment 7, where it has a new job: the extra excluded value in a division.\\
+\bottomrule
+\end{tabular}\normalsize\\[4pt]
+\textbf{Assignment gap from W8\_D1.} Stopping after Example~\lastexD(a) is not one of
+W8\_D1's three stopping points. If you assigned by its \emph{End of Segment 9}
+rule (no synthetic division), today's assignment is where synthetic division
+gets assigned --- the stopping-points box below includes it at every stop.
+\end{defbox}
+
+\begin{defbox}{Pacing plan --- four clock checks}
+\small
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:01} & Framing done. Starting Segment 1. \textbf{You are finishing Section 7.2.}\\
+\textbf{B \; 0:12} & Starting Segment 4. \textbf{You are in Section 7.3.}\\
+ & \quad(0:08 if Segment 3 was cut.)\\
+\textbf{C \; 0:33} & Starting Segment 8. \textbf{You are in Section 7.4.}\\
+\textbf{D \; 1:08} & Close.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint C is the one that matters, and 0:36 is a hard floor.}
+Section 7.4 is the heaviest half of the day --- 35 minutes of LCDs,
+distributed negatives, and complex fractions --- and it cannot be
+compressed, because every step of every 7.4 problem is a place to make a
+sign or factoring error. If it is 0:36 and you are still in Section 7.3,
+\textbf{finish the problem on the board, skip the \emph{You try}, and start
+Segment 8 anyway.} Section 7.3 is short in the book and reads well from
+the slides; subtracting rational expressions does not.\\[3pt]
+\textbf{The early decision is at 0:08, not at a checkpoint.} Segment 3
+(division to factor) is the hard call, and it comes up first. \textbf{If
+Example~\lastexD(b) is finished by 0:08, do Segment 3. If it is 0:09 or
+later, skip it} and say so. Do not decide by how the room feels.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are eight (one of them, in Segment 3, is blue).\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are six today.\\[2pt]
+\textbf{$\cancel{\text{Single slash}}$} $=$ a factor being \emph{divided out}
+--- correct work, not an error. Same convention as W8\_D1; repeat it once in
+Segment 4, the first time both appear today.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 75-minute day}
+The tail of 7.2 plus two sections at the book's pace is about
+ninety-five minutes: 7.4 alone has four multi-part examples and the
+longest single computation in the chapter (Example~\ref{ex:sub}(b)). Four
+decisions bring it to 71.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{One contrast covers both sections.} Multiply and divide:
+        factor everything and divide out before you multiply. Add and
+        subtract: build the LCD and combine the numerators first. Say
+        it in Segment 4, say it again in Segment 9 with both step boxes
+        on the board, and 7.3 and 7.4 become one idea with two branches.
+  \item \textbf{7.3 is taught as W8\_D1 with a second fraction.} Nothing
+        in 7.3 is new except the reciprocal. It gets 21 minutes, and the
+        two board-only trinomial problems (Examples~\ref{ex:multfac}
+        and~\ref{ex:divfac}) are where those minutes go --- not the
+        monomial examples, which students do correctly on their own.
+  \item \textbf{The numeric version of each operation is said, not
+        taught.} Every section opens with a number fraction
+        ($\frac{3}{10}\cdot\frac47$, $\frac23\div\frac57$). Thirty seconds
+        each, as an anchor; one of them is optional.
+  \item \textbf{Segment 3 is the hard call, and it is decided by the
+        clock at 0:08} --- read the cut list before class so you are
+        not deciding it while the 7(b) table is still wet.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before
+class, and circle \textbf{0:36}. \textbf{Plan the board:} the
+\emph{Steps to multiply} box (Segment 4) must survive until Segment 9,
+where the \emph{Steps to add} box is written right next to it. That
+side-by-side is the central fact of the day; put Segment 4's box on a
+panel you will not need to erase.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:complex}(b)}, the two-variable complex fraction} (3 min) --- (a) already teaches multiply-by-the-LCD; (b) is the same move with monomials.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:div}(a)}, $\frac23\div\frac57$} (1 min) --- say ``flip the second, multiply'' and go straight to (b).
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:add}(b)}, same denominator} (1 min) --- they can add over a common denominator cold.
+  \item \textcolor{optblue}{\textbf{Example~\ref{ex:multfac}(b)}, the product that equals 1} (1 min) --- a payoff from Segment 3, not new technique.
+  \item \textcolor{optblue}{\textbf{Both \emph{You try} items}} (2 min total) --- cuttable standing at the board.
+  \item \textcolor{optblue}{\textbf{Segment 3}, division to factor} (4 min) --- \textbf{last in cut order, first on the clock. Read the hard call below.}
+\end{enumerate}
+That is 12 minutes of slack: 4 in the 7.2 tail, 4 in 7.3, 4 in 7.4.\\[4pt]
+\textbf{Never cut Segment 1} (re-entry), \textbf{Example~\lastexD(b)}
+(the missing zero), \textbf{Example~\ref{ex:mult}} (all three parts),
+\textbf{Example~\ref{ex:multfac}(a)} (the first trinomial product),
+\textbf{Example~\ref{ex:div}(b)--(c)},
+\textbf{Example~\ref{ex:divfac}} \emph{including} its green box,
+\textbf{Segment 8 in full} (the LCD), \textbf{Example~\ref{ex:add}(a)
+and (c)}, \textbf{Segment 10 in full} (subtraction --- the distributed
+negative), \textbf{Example~\ref{ex:complex}(a)}, and \textbf{the close}.\\[4pt]
+\textbf{The one hard call.} Segment 3 --- Example~\ref{ex:divfactor},
+using a remainder of zero to write a factorization --- is the only
+place in Chapter 7 that answers \emph{why do we care whether the
+remainder is zero?} and it sets up Example~\ref{ex:multfac}(b). But
+it falls at 0:08, before you know how 7.4 will go, so the rule is
+mechanical: \textbf{7(b) done by 0:08, do it; otherwise skip it.} If
+you skip it, \textbf{say so out loud} --- do not assign ``use division
+to factor'' problems cold --- and if you still do
+Example~\ref{ex:multfac}(b), factor $2x^2-7x-4$ by the AC method
+instead.
+\end{defbox}
+
+\begin{defbox}{Three honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to.\\[4pt]
+\textbf{End of Segment 7} \pnote{about 0:33 --- means 7(b) and 7.3 ran long; it happens when the reciprocal turns into a discussion}\\
+Assign: the rest of 7.2 (synthetic division; ``use division to
+factor'' only if you did Segment 3), and all of 7.3. \emph{Nothing}
+from 7.4. Say out loud that you are not assigning it.\\[3pt]
+\textbf{End of Segment 10} \pnote{about 0:57 --- the subtraction example ran long, which is normal}\\
+Assign: the 7.2 tail, all of 7.3, and 7.4 LCD, adding, and
+subtracting. \emph{Not} complex fractions --- a student who has not
+seen ``multiply top and bottom by the LCD'' will try to add the small
+fractions first and drown.\\[3pt]
+\textbf{End of Segment 11} \pnote{about 1:08 --- you had a clean run}\\
+Assign: everything from Example~\lastexD(b) through the end of 7.4.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Four
+specific traps today, and \textbf{all four produce an answer that looks
+finished}. A student who flips the \emph{first} fraction gets exactly
+the upside-down answer. A student who adds denominators writes
+$\frac{5}{7x^2}+\frac{12}{5x}=\frac{17}{7x^2+5x}$ --- one tidy fraction,
+wrong. A student who does not distribute the negative gets a clean
+$\frac{-4}{x+8}$ instead of $\frac{14}{x+8}$. A student who clears a
+complex fraction but forgets to multiply the whole-number term by the
+LCD gets a smaller, neater, wrong answer. \textbf{None of the four trips
+an alarm}, and \textbf{one check catches all four}: \emph{plug a test
+value into the original and the answer}. It worked for W8\_D1's
+simplifying, and it works for every problem today.
+\end{defbox}
+
+\begin{talkbox}{Board numbers versus slide numbers}
+If you project the Cengage decks, their example numbers will not match the board.
+Board Example~\ref{ex:mult} $=$ 7.3 slide Ex 1; Example~\ref{ex:div} $=$ 7.3 slide Ex 3;
+Examples~\ref{ex:multfac} and~\ref{ex:divfac} are board-only (the deck has no trinomial example).
+Example~\ref{ex:lcd} $=$ 7.4 slide Ex 2; Example~\ref{ex:add} $=$ Ex 3;
+Example~\ref{ex:sub} $=$ Ex 5; Example~\ref{ex:complex} $=$ Ex 6. Say once:
+``the slides number their own way --- copy the board's numbers.''
+\end{talkbox}
+
+\say{Opening line: ``Last time we simplified one rational expression at a time. Today we do arithmetic with them --- multiply, divide, add, subtract --- and the whole day turns on one difference you already know from numbers: to multiply $\frac23\cdot\frac57$ you do not need a common denominator, and to add $\frac23+\frac57$ you need nothing else. First, one piece of unfinished business from last time. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART 0 --- Finishing Section 7.2 (11 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Re-entry: synthetic division \pnote{never cut}}{2 min}
+
+\ans{%
+\textbf{From W8\_D1, Example~\lastexD(a):} \; $(3x^3-10x^2-13x+20)\div(x-4)$, \; $c=4$.
+\[
+\begin{array}{r|rrrr}
+4 & 3 & -10 & -13 & 20\\
+  &   & 12 & 8 & -20\\ \cline{2-5}
+\multicolumn{1}{r}{} & 3 & 2 & -5 & \rem{0}
+\end{array}
+\qquad\Longrightarrow\qquad 3x^2+2x-5,\; \text{remainder } 0.
+\]}
+
+\say{\textbf{Two minutes, and the room does it.} Write the dividend and the box, and have them call out every number: ``bring down, multiply by $c$, add.'' \textbf{Ask two questions before moving on}: why is $c=4$ and not $-4$? (The divisor is $x-c$.) And why does the quotient start at $x^2$? (Degree 3 divided by degree 1.) The second question is the whole of Example~\lastexD(b); you are planting it.}
+
+%---------------------------------------------------------------
+\segment{2. The missing-term zero \pnote{never cut}}{5 min}
+
+\begin{excont}{\lastexD}{Use synthetic division.}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,start=2]
+  \item Divide $5x^4+2x^3-x-50$ by $x+2$.
+\end{enumerate}
+\ans{%
+\textbf{(b)} \; $x+2 = x-(-2)$, so $c=-2$. \textbf{There is no $x^2$ term --- write a 0 in its place.} Coefficients: $5,\,2,\,0,\,-1,\,-50$.
+\[
+\begin{array}{r|rrrrr}
+-2 & 5 & 2 & 0 & -1 & -50\\
+   &   & -10 & 16 & -32 & 66\\ \cline{2-6}
+\multicolumn{1}{r}{} & 5 & -8 & 16 & -33 & \rem{16}
+\end{array}
+\]
+The dividend is degree 4, so the quotient starts at degree 3. The remainder is 16.
+\[ \frac{5x^4+2x^3-x-50}{x+2} = 5x^3-8x^2+16x-33+\frac{16}{x+2} \]}
+\say{\textbf{This is W8\_D1's Example~\lastexD(b), unchanged. Two notes.}\\
+(1) \textbf{Write the wrong version first, with the zero missing}, run it, and cross it out:
+\[
+\nope{\begin{array}{r|rrrr} -2 & 5 & 2 & -1 & -50\\ & & -10 & 16 & -30\\ \cline{2-5} \multicolumn{1}{r}{} & 5 & -8 & 15 & -80\end{array}}
+\]
+It produces a clean, believable answer, $5x^2-8x+15-\frac{80}{x+2}$ --- \textbf{degree 2, when dividing a degree-4 polynomial by a degree-1 polynomial must give degree 3.} Counting degrees is the fastest alarm for a missing zero.\\
+(2) \textbf{Sign of $c$:} $x+2$ means $c=-2$. Using $+2$ is the other common error, and it also produces a tidy wrong answer. Both errors are why ``multiply back out'' is still the last step, even for a shortcut.}
+\end{excont}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{3. Division and factoring \pnote{the hard call --- 7(b) done by 0:08, do it; otherwise skip}}{4 min}
+
+\begin{defbox}{Division with remainder zero gives a factorization}
+\begin{gather*}
+\frac{\text{dividend}}{\text{divisor}} = \text{quotient} + \frac{\text{remainder}}{\text{divisor}}\\[2pt]
+\big\downarrow\;\text{\small remainder} = 0\\[2pt]
+\text{dividend} = (\text{divisor})(\text{quotient})
+\end{gather*}
+\end{defbox}
+
+\begin{example}[Use division to factor.]\label{ex:divfactor}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Divide $\dfrac{2x^2-7x-4}{x-4}$.
+  \item Write the factorization of $2x^2-7x-4$.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; By synthetic division with $c=4$:
+\[
+\begin{array}{r|rrr}
+4 & 2 & -7 & -4\\
+  &   & 8 & 4\\ \cline{2-4}
+\multicolumn{1}{r}{} & 2 & 1 & \rem{0}
+\end{array}
+\qquad\Longrightarrow\qquad \frac{2x^2-7x-4}{x-4} = 2x+1.
+\]
+\textbf{(b)} \; Multiply both sides by $(x-4)$ to solve for the dividend:
+\[ (x-4)\cdot\frac{2x^2-7x-4}{\divout{x-4}} = (2x+1)(x-4) \]
+\[ 2x^2-7x-4 = (2x+1)(x-4) \]}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The slides do (a) by long division; synthetic is faster and the divisor is $x-c$, so use it.} Either is correct.\\
+(2) \textbf{The payoff, if you have forty seconds:} point back at the Segment 1 table. Remainder zero, so $3x^3-10x^2-13x+20=(x-4)(3x^2+2x-5)$ --- and the quadratic factors by W6's AC method into $(3x+5)(x-1)$. \textbf{Division just factored a cubic completely.} That is the answer to ``why do we care whether the remainder is zero?'' \textbf{Leave (b)'s factorization on the board}; Example~\ref{ex:multfac}(b) uses it in fifteen minutes.}
+\end{example}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 7.3, Multiplying and Dividing (21 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{4. Multiplying rational expressions \pnote{never cut}}{5 min}
+
+\begin{defbox}{Steps to multiply rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Factor the numerator and denominator of each fraction (if possible).
+  \item Divide out any common factors --- top of either fraction against bottom of either fraction.
+  \item Rewrite as a single fraction.
+  \item Leave in factored form.
+\end{enumerate}
+\textbf{No common denominator is needed to multiply.}
+\end{defbox}
+
+\begin{example}[Multiply.]\label{ex:mult}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{3}{10}\cdot\dfrac{4}{7}$
+  \item $\dfrac{20x}{18y^2}\cdot\dfrac{6xy}{10}$
+  \item $\dfrac{x+5}{x-3}\cdot\dfrac{x+2}{x+7}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Factor, divide out, multiply what is left.
+\[ \frac{3}{\divout{2}\cdot 5}\cdot\frac{\divout{2}\cdot 2}{7} = \frac{6}{35} \]
+\textbf{(b)} \; Factor every number and variable into primes.
+\[ \frac{20x}{18y^2}\cdot\frac{6xy}{10}
+ = \frac{\divout{2}\cdot 2\cdot\divout{5}\cdot x}{\divout{2}\cdot\divout{3}\cdot 3\cdot\divout{y}\cdot y}\cdot\frac{\divout{2}\cdot\divout{3}\cdot x\cdot\divout{y}}{\divout{2}\cdot\divout{5}}
+ = \frac{2x^2}{3y} \]
+\textbf{(c)} \; Nothing factors further and no factor appears top and bottom. Rewrite as a single fraction:
+\[ \frac{x+5}{x-3}\cdot\frac{x+2}{x+7} = \frac{(x+5)(x+2)}{(x-3)(x+7)} \]}
+\say{\textbf{Three notes; the third is the central fact of the day.}\\
+(1) \textbf{(a) is thirty seconds}, and the question to ask is ``could I have multiplied first, $\frac{12}{70}$, and reduced after?'' Yes --- and for numbers it does not matter. \textbf{For polynomials it does}: once you multiply out, the factors are hidden inside a trinomial and you have to find them again. \textbf{So divide out first.} Same single-slash convention as W8\_D1: slash means divided out, X means wrong.\\
+(2) \textbf{(c) is ``done'' and students will not believe it.} Leave it factored; multiplying it out gains nothing and hides the factors. There are no common factors because the $x$'s are inside \emph{terms} --- W8\_D1's factors-versus-terms rule, again.\\
+(3) \textbf{Say the first half of today's sentence now}: ``Multiply and divide: factor everything and divide out \emph{before} you multiply.'' The second half arrives in Segment 9.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Multiplying when you have to factor first \pnote{never cut (a); (b) optional}}{5 min}
+
+\begin{example}[Multiply. \pnote{board only --- not in the slides}]\label{ex:multfac}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x^2+2x-15}{x^2-4}\cdot\dfrac{x+2}{x+5}$
+  \item $\dfrac{2x^2-7x-4}{x^2-16}\cdot\dfrac{x+4}{2x+1}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Factor both trinomials, then divide out across the product.
+\[ \frac{x^2+2x-15}{x^2-4}\cdot\frac{x+2}{x+5}
+ = \frac{\divout{(x+5)}(x-3)}{(x-2)\divout{(x+2)}}\cdot\frac{\divout{(x+2)}}{\divout{(x+5)}}
+ = \frac{x-3}{x-2} \]}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; The numerator was factored in Segment 3 (or by AC): $2x^2-7x-4=(2x+1)(x-4)$.
+\[ \frac{\divout{(2x+1)}\divout{(x-4)}}{\divout{(x-4)}\divout{(x+4)}}\cdot\frac{\divout{(x+4)}}{\divout{(2x+1)}} = 1 \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is cancelling terms before factoring:} $\nope{\frac{x^2+2x-15}{x^2-4}}$ with the two $x^2$'s ``cancelled.'' It is W8\_D1's trap with a bigger expression. \textbf{The $x^2$'s are terms; the things you may divide out are the factors you get after factoring.}\\
+(2) \textbf{Check (a) with a test value}, the way W8\_D1 did: $x=1$ gives $\frac{-12}{-3}\cdot\frac{3}{6}=2$ in the original and $\frac{-2}{-1}=2$ in the answer. Pick a value that is not excluded; $x=\pm2$ and $x=-5$ are.\\
+(3) \textbf{If you keep (b):} every factor divides out and the answer is $1$, not $0$ --- same as W8\_D1's $\frac{2x(x+7)}{x+7}$, where dividing out left a 1 behind. And that $2x^2-7x-4$ was factored by \emph{division}: the 7.2 tail just paid for itself.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Dividing rational expressions \pnote{never cut (b)--(c); (a) optional}}{6 min}
+
+\begin{defbox}{Steps to divide rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Multiply by the \textbf{reciprocal of the second fraction}. (Flip the fraction you are dividing by, and multiply.)
+  \item Factor the numerator and denominator of each fraction (if possible).
+  \item Divide out any common factors.
+  \item Rewrite as a single fraction; leave in factored form.
+\end{enumerate}
+\textbf{Flip first, then divide out.} Never divide out across a $\div$ sign.
+\end{defbox}
+
+\begin{example}[Divide.]\label{ex:div}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{2}{3}\div\dfrac{5}{7}$ \cuttable
+  \item $\dfrac{3a^5}{8b^3}\div\dfrac{6a^3}{4b^6}$
+  \item $\dfrac{x+3}{x-7}\div\dfrac{x-4}{x-7}$
+\end{enumerate}
+\begin{optional}
+\ans{%
+\textbf{(a)} \; $\dfrac{2}{3}\div\dfrac{5}{7} = \dfrac{2}{3}\cdot\dfrac{7}{5} = \dfrac{14}{15}$}
+\end{optional}
+\ans{%
+\textbf{(b)} \; Flip the second fraction, then factor and divide out.
+\[ \frac{3a^5}{8b^3}\div\frac{6a^3}{4b^6}
+ = \frac{3a^5}{8b^3}\cdot\frac{4b^6}{6a^3}
+ = \frac{\divout{3}\,a^5}{\divout{2}\cdot\divout{2}\cdot 2\cdot b^3}\cdot\frac{\divout{2}\cdot\divout{2}\cdot b^6}{2\cdot\divout{3}\cdot a^3}
+ = \frac{a^5b^6}{4a^3b^3} = \frac{a^2b^3}{4} \]
+\textbf{(c)} \; Flip the second fraction; $(x-7)$ now appears top and bottom.
+\[ \frac{x+3}{x-7}\div\frac{x-4}{x-7}
+ = \frac{x+3}{\divout{x-7}}\cdot\frac{\divout{x-7}}{x-4}
+ = \frac{x+3}{x-4} \]}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is flipping the wrong fraction}, in (b):
+\[ \nope{\frac{8b^3}{3a^5}\cdot\frac{6a^3}{4b^6}=\frac{4}{a^2b^3}} \]
+\textbf{Look at what it gives: exactly the right answer, upside down.} That is not a coincidence --- flipping the first fraction instead of the second computes the reciprocal of the quotient. ``The one you divide \emph{by} gets flipped.''\\
+(2) \textbf{The slides jump from the factored line straight to $\frac{a^2b^3}{4}$.} On the board, write the middle line, $\frac{a^5b^6}{4a^3b^3}$, and say the quotient rule out loud: $a^5$ over $a^3$ is $a^2$, subtract the exponents. Students who are shaky on it are lost exactly here and never ask.\\
+(3) \textbf{(c) is the one to slow down on.} Both $(x-7)$'s were on the bottom before the flip; one moves to the top \emph{because} of the flip. \textbf{That is why you flip first}: until you do, you cannot see which factors are actually top-against-bottom.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Dividing when you have to factor first \pnote{never cut, green box included; You try optional}}{5 min}
+
+\begin{example}[Divide. \pnote{board only --- not in the slides}]\label{ex:divfac}
+\[ \frac{x^2-x-12}{x^2-1}\div\frac{x-4}{x+1} \]
+\ans{%
+Flip, factor, divide out:
+\[ \frac{x^2-x-12}{x^2-1}\cdot\frac{x+1}{x-4}
+ = \frac{\divout{(x-4)}(x+3)}{(x-1)\divout{(x+1)}}\cdot\frac{\divout{(x+1)}}{\divout{(x-4)}}
+ = \frac{x+3}{x-1} \]}
+\say{\textbf{One note: this is the whole of 7.3 in one problem} --- flip (7.3), factor two trinomials (W6), divide out (W8\_D1). If the room does it with you, 7.3 is done. Ask them to factor $x^2-1$ themselves; it is the difference of squares, and someone will try $(x-1)^2$.}
+\end{example}
+
+\begin{talkbox}{The extra excluded value in a division --- W8\_D1's ``same function?'' question}
+W8\_D1 ended on a question: are $\frac{x^2-4}{x-2}$ and $x+2$ the same
+function? No --- they differ at $x=2$. The same thing happens here, with
+a twist. The original problem is undefined at $x=\pm1$ (its
+denominators) \textbf{and at $x=4$}: at $x=4$ the second fraction is
+$\frac{0}{5}=0$, and you cannot divide by zero. The answer
+$\frac{x+3}{x-1}$ is perfectly happy at $x=4$. \textbf{In a division,
+the numerator of the fraction you divide by is also a forbidden
+value}, because flipping puts it in the denominator. Say this once; the
+book does not ask for restrictions on these problems, so do not assess
+it --- but it is the reason ``read the domain off the original'' is
+still the rule.
+\end{talkbox}
+
+\youtry{Divide $\dfrac{x^2-25}{3x}\div\dfrac{x+5}{6x^2}$. \cuttable\ \ans{$\dfrac{(x-5)\divout{(x+5)}}{\divout{3x}}\cdot\dfrac{\divout{3x}\cdot 2x}{\divout{(x+5)}} = 2x(x-5)$}}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 7.4, Adding and Subtracting (35 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``Everything so far skipped the common denominator. Now we need one. Adding $\frac23+\frac57$ means rewriting both over 21 first --- and with polynomials, finding that 21 is most of the work.''}
+
+\segment{8. The least common denominator \pnote{never cut}}{7 min}
+
+\begin{defbox}{Least common denominator (LCD); rewriting in terms of the LCD}
+\textbf{The LCD} is the product of every factor that appears in any
+denominator, each raised to the \textbf{highest power} it appears.
+Factor the denominators first.\\[3pt]
+\textbf{To write a fraction in terms of the LCD:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Find the LCD.
+  \item Determine which factors of the LCD the fraction's denominator is \textbf{missing}.
+  \item Multiply the numerator \emph{and} denominator by the missing factors.
+\end{enumerate}
+Leave polynomial denominators factored; multiply out monomial factors.
+\end{defbox}
+
+\begin{example}[Find the LCD. Write each fraction in terms of the LCD.]\label{ex:lcd}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x+5}{x-6}, \quad \dfrac{x+2}{x+7}$
+  \item $\dfrac{5x+7}{x^2+5x+6}, \quad \dfrac{3x-8}{2x^2+9x+9}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Already factored. \; \textbf{LCD $=(x-6)(x+7)$.} Each denominator is missing the other's factor:
+\[ \formone{(x+7)}\cdot\frac{x+5}{x-6} = \frac{(x+7)(x+5)}{(x-6)(x+7)}, \qquad
+   \frac{x+2}{x+7}\cdot\formone{(x-6)} = \frac{(x+2)(x-6)}{(x-6)(x+7)} \]
+\textbf{(b)} \; Factor the denominators first:
+\[ \frac{5x+7}{(x+3)(x+2)}, \qquad \frac{3x-8}{(2x+3)(x+3)} \]
+$(x+3)$ is shared; $(x+2)$ and $(2x+3)$ are not. \; \textbf{LCD $=(x+3)(x+2)(2x+3)$.}
+\[ \formone{(2x+3)}\cdot\frac{5x+7}{(x+3)(x+2)} = \frac{(2x+3)(5x+7)}{(x+3)(x+2)(2x+3)} \]
+\[ \frac{3x-8}{(2x+3)(x+3)}\cdot\formone{(x+2)} = \frac{(3x-8)(x+2)}{(x+3)(x+2)(2x+3)} \]}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Anchor on numbers first, ten seconds:} the LCD of $\frac{1}{12}$ and $\frac{1}{18}$ is not $12\cdot18=216$; it is $2^2\cdot3^2=36$, because the shared 6 is only counted once. \textbf{(b) is the same idea}: $(x+3)$ is in both denominators and goes into the LCD once.\\
+(2) \textbf{(b) is the place for the $a\neq1$ factoring refresher} if the room needs it: $2x^2+9x+9$, AC $=18$, two numbers that multiply to 18 and add to 9, so $6$ and $3$. Do it here, not later; Segments 9--11 lean on it.\\
+(3) \textbf{Multiplying by $\frac{x+7}{x+7}$ is multiplying by 1.} Say it, because the question underneath every LCD problem is ``how am I allowed to change the fraction?'' --- you are not changing its value, only its look.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. Adding rational expressions \pnote{never cut (a), (c); (b) optional}}{7 min}
+
+\begin{defbox}{Steps to add rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Rewrite all fractions using the least common denominator.
+  \item Add the numerators and keep the denominator the same.
+  \item Simplify and factor the numerator. Reduce if possible.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{The central fact --- point at both step boxes}
+With \emph{Steps to multiply} (Segment 4) and \emph{Steps to add} side by
+side: \textbf{``Multiply and divide: factor everything and divide out
+before you multiply. Add and subtract: build the LCD and combine the
+numerators first --- you may not divide anything out until the numerator
+is one factored polynomial.''} The first step of multiplying is
+factoring; the first step of adding is the LCD. Same sentence as Segment
+4, finished.
+\end{talkbox}
+
+\begin{example}[Add.]\label{ex:add}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{5}{7x^2}+\dfrac{12}{5x}$
+  \item $\dfrac{x+2}{x-3}+\dfrac{x-7}{x-3}$ \cuttable
+  \item $x+\dfrac{7}{x+3}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; \textbf{LCD $=35x^2$.} The first fraction is missing 5; the second is missing $7x$.
+\[ \formone{5}\cdot\frac{5}{7x^2}+\frac{12}{5x}\cdot\formone{7x}
+ = \frac{25}{35x^2}+\frac{84x}{35x^2}
+ = \frac{84x+25}{35x^2} \]
+The numerator terms are not like terms; nothing factors or reduces.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Same denominator already; add the numerators.
+\[ \frac{(x+2)+(x-7)}{x-3} = \frac{2x-5}{x-3} \]}
+\end{optional}
+\ans{%
+\textbf{(c)} \; Write $x$ as $\frac{x}{1}$. \textbf{LCD $=x+3$.}
+\[ \formone{(x+3)}\cdot\frac{x}{1}+\frac{7}{x+3}
+ = \frac{x^2+3x}{x+3}+\frac{7}{x+3}
+ = \frac{x^2+3x+7}{x+3} \]
+$x^2+3x+7$ does not factor (no two integers multiply to 7 and add to 3), so this is simplified.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is adding across}:
+\[ \nope{\frac{5}{7x^2}+\frac{12}{5x}=\frac{17}{7x^2+5x}} \] \textbf{Check it with $x=1$}: the original is $\frac57+\frac{12}{5}=\frac{109}{35}$; the wrong answer is $\frac{17}{12}$. That one check is the argument for the LCD.\\
+(2) \textbf{In (a), multiply out the monomials but not the polynomials} --- the note at the bottom of the Segment 8 box. $35x^2$ gets multiplied out; $(x-6)(x+7)$ does not.\\
+(3) \textbf{(c) is the one students get stuck starting.} A whole expression has denominator 1. Once you write $\frac{x}{1}$, it is an ordinary LCD problem. Note that here we \emph{do} multiply out the numerator $(x+3)x$ --- you must, to add it to 7. \textbf{Numerators get multiplied out so they can be combined; denominators stay factored so they can be reduced.}}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Subtracting rational expressions \pnote{never cut, (b) especially; You try optional}}{10 min}
+
+\begin{defbox}{Steps to subtract rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Rewrite all fractions using the least common denominator.
+  \item Subtract the numerators and keep the denominator the same.
+  \item Factor the numerator and reduce (if possible).
+\end{enumerate}
+\textbf{Caution:} put the second numerator in parentheses and
+\textbf{distribute the negative sign to the entire numerator} of the
+second fraction.
+\end{defbox}
+
+\begin{example}[Subtract.]\label{ex:sub}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x+5}{x+8}-\dfrac{x-9}{x+8}$
+  \item $\dfrac{3x+2}{(x-5)(x+2)}-\dfrac{2x+7}{x^2-2x-15}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Same denominator. Parentheses around the second numerator, then distribute.
+\[ \frac{(x+5)-(x-9)}{x+8} = \frac{x+5-x+9}{x+8} = \frac{14}{x+8} \]
+\textbf{(b)} \; Factor the second denominator: $x^2-2x-15=(x-5)(x+3)$.
+\[ \frac{3x+2}{(x-5)(x+2)}-\frac{2x+7}{(x-5)(x+3)} \]
+\textbf{LCD $=(x-5)(x+2)(x+3)$.} The first is missing $(x+3)$; the second is missing $(x+2)$.
+\[ \formone{(x+3)}\cdot\frac{3x+2}{(x-5)(x+2)}-\frac{2x+7}{(x-5)(x+3)}\cdot\formone{(x+2)} \]
+Multiply out the numerators:
+\[ = \frac{3x^2+11x+6}{(x-5)(x+2)(x+3)}-\frac{2x^2+11x+14}{(x-5)(x+2)(x+3)} \]
+Subtract the numerators --- parentheses, then distribute:
+\[ = \frac{(3x^2+11x+6)-(2x^2+11x+14)}{(x-5)(x+2)(x+3)}
+   = \frac{3x^2+11x+6-2x^2-11x-14}{(x-5)(x+2)(x+3)} \]
+\[ = \frac{x^2-8}{(x-5)(x+2)(x+3)} \]
+$x^2-8$ does not factor over the integers, so nothing reduces.}
+\say{\textbf{Three notes; the first is the reason this segment is never cut.}\\
+(1) \textbf{The error to write and cross out is the undistributed negative}, on (a):
+\[ \nope{\frac{x+5-x-9}{x+8}=\frac{-4}{x+8}} \] \textbf{Check with $x=0$}: the original is $\frac58-\frac{-9}{8}=\frac{14}{8}$; the wrong answer is $-\frac48$. The minus sign in front of a fraction belongs to its \emph{whole} numerator --- that is what the parentheses are for. \textbf{Make writing the parentheses a non-negotiable step}, not a reminder.\\
+(2) \textbf{(b) is the longest computation of the day, and it is three things they already know}: factor a denominator (W6), find the LCD (Segment 8), FOIL twice. Let the room do the two FOILs; you do the subtraction, out loud, term by term: ``minus $2x^2$, minus $11x$, minus 14.'' The $11x$'s cancelling is a good moment --- students think they made a mistake.\\
+(3) \textbf{Check (b) with $x=0$}, all the way through: original $\frac{2}{-10}-\frac{7}{-15}=-\frac15+\frac{7}{15}=\frac{4}{15}$; answer $\frac{-8}{(-5)(2)(3)}=\frac{-8}{-30}=\frac{4}{15}$. \checkmark\ \textbf{A two-minute problem with a twenty-second check} --- that ratio is the sales pitch for checking.}
+\end{example}
+
+\youtry{Subtract $\dfrac{3}{x-2}-\dfrac{x+4}{x^2-4}$. \cuttable\ \ans{LCD $(x-2)(x+2)$:
+\[ \frac{3(x+2)-(x+4)}{(x-2)(x+2)}=\frac{3x+6-x-4}{(x-2)(x+2)}=\frac{2(x+1)}{(x-2)(x+2)} \]}}
+
+%---------------------------------------------------------------
+\segment{11. Complex fractions \pnote{never cut (a); (b) optional}}{11 min}
+
+\begin{defbox}{Steps to simplify a complex fraction}
+A \textbf{complex fraction} has fractions in its numerator, its
+denominator, or both.
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Find the LCD of \textbf{all} the small fractions, top and bottom.
+  \item Multiply the numerator and denominator of the big fraction by that LCD --- \textbf{distribute it to every term}.
+  \item Factor and reduce (if possible).
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:complex}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{\;5+\dfrac{2}{x+7}\;}{\dfrac{3}{x+2}}$
+  \item $\dfrac{\;\dfrac{2}{x}+\dfrac{7}{y^2}\;}{\;\dfrac{3}{x^3}-\dfrac{4}{y}\;}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The small denominators are $x+7$ and $x+2$. \textbf{LCD $=(x+7)(x+2)$.}
+\[ \frac{5+\frac{2}{x+7}}{\frac{3}{x+2}}\cdot\formone{(x+7)(x+2)}
+ = \frac{5(x+7)(x+2)+\frac{2}{\divout{x+7}}\,\divout{(x+7)}(x+2)}{\frac{3}{\divout{x+2}}\,(x+7)\divout{(x+2)}} \]
+\[ = \frac{5(x^2+9x+14)+2(x+2)}{3(x+7)}
+   = \frac{5x^2+45x+70+2x+4}{3(x+7)}
+   = \frac{5x^2+47x+74}{3(x+7)} \]
+Factor the numerator (AC $=370$; $37$ and $10$):
+\[ = \frac{(5x+37)(x+2)}{3(x+7)} \]
+No common factor; this is simplified.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Small denominators $x$, $y^2$, $x^3$, $y$. \; \textbf{LCD $=x^3y^2$} (highest power of each).
+\[ \frac{\frac{2}{x}\cdot x^3y^2+\frac{7}{y^2}\cdot x^3y^2}{\frac{3}{x^3}\cdot x^3y^2-\frac{4}{y}\cdot x^3y^2}
+ = \frac{2x^2y^2+7x^3}{3y^2-4x^3y}
+ = \frac{x^2(2y^2+7x)}{y(3y-4x^3)} \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is skipping the whole-number term}: multiplying only the fractions by the LCD and leaving the 5 alone gives
+\[ \nope{\frac{5+2(x+2)}{3(x+7)}=\frac{2x+9}{3(x+7)}} \] \textbf{``Distribute the LCD to every term'' means the 5 too.} Check with $x=0$: the original is $\frac{5+\frac27}{\frac32}=\frac{74}{21}$; the wrong answer is $\frac{9}{21}$; the right one is $\frac{37\cdot2}{3\cdot7}=\frac{74}{21}$. \checkmark\\
+(2) \textbf{Why this works, in one sentence}: multiplying top and bottom by the same thing is multiplying by 1 --- Segment 8's form of 1, just applied to the big fraction instead of a small one. \textbf{Every small denominator divides out}, which is the point: the LCD is chosen so that it will.\\
+(3) \textbf{This is the whole day in one problem} --- 7.4's LCD to clear the fractions, then 7.3's factor-and-reduce on what is left. If you keep (b), note that its final step is factoring a GCF out of top and bottom, and that nothing divides out: $(2y^2+7x)$ and $(3y-4x^3)$ share nothing.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{12. Close}{3 min}
+
+\begin{defbox}{Today on one board}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}@{}}
+\toprule
+\textbf{Divide (7.2)} & Synthetic for $x-c$: \textbf{0 for every missing power}; quotient one degree lower.\\
+\midrule
+\textbf{Multiply} & Factor all; divide out top-against-bottom; leave factored.\\
+\textbf{Divide} & Flip the \textbf{second} fraction, then multiply. Never divide out across $\div$.\\
+\midrule
+\textbf{LCD} & Every factor of every denominator, highest power, counted once.\\
+\textbf{Add / subtract} & Rewrite over the LCD; combine numerators; \textbf{distribute the minus}; then factor and reduce.\\
+\textbf{Complex fraction} & Multiply top and bottom by the LCD of all small fractions --- every term.\\
+\midrule
+\textbf{Check} & Plug one test value into the original and the answer. Dividing: (divisor)(quotient) $+$ remainder.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+Multiplying and dividing never need a common denominator: factor
+everything, flip the divisor, and divide out before you multiply. \;
+Adding and subtracting need nothing \emph{but} a common denominator:
+build the LCD, combine the numerators --- distributing the minus --- and
+only then factor and reduce. \; And every wrong answer today still
+looks finished --- the flipped quotient, the added denominators, the
+lost minus sign --- so one test value, plugged into the original and
+the answer, is the last step of every problem.
+\end{talkbox}
+
+\say{Say those three while pointing at the summary box. Do not rewrite anything. \textbf{If you are short, say the first two and stop} --- the contrast between them is the sentence the rest of Chapter 7 is built on.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the three cases. Say it out loud \emph{and} write it on the board. If you cut Segment 3, say that ``use division to factor'' problems are not assigned.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``Is $\frac{1}{x}+\frac{1}{x}$ equal to $\frac{2}{2x}$, or to $\frac{2}{x}$?'' Let someone defend $\frac{2}{2x}$ --- it is the added-denominators trap in its smallest form, and $\frac{2}{2x}=\frac1x$ means they just claimed $\frac1x+\frac1x=\frac1x$. \textbf{The students who see why that is absurd have understood Segment 9.}}
+
+\say{\textbf{Bridge to next class, ten seconds:} ``Today the LCD was for rewriting fractions. Next section, we use it to get rid of them --- solving rational \emph{equations} --- and it is the same move as today's complex fractions: multiply everything by the LCD.''}
+
+\end{document}

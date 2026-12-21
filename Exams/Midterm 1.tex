@@ -1,0 +1,391 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  MIDTERM 1 : Chapters 1-3                  (100 pts + 10 extra credit)
+%  Thursday, October 1, 2026
+%
+%  * Six pages = three sheets printed double-sided.
+%  * Same skeleton as Quiz 4: \key toggle, zero-height answer overlay,
+%    \work{} spacing in inches, same fonts and name line.
+%  * Problems run in textbook order. [Q#] = repeats a quiz problem;
+%    [SG] = taken word for word from the Midterm 1 Study Guide.
+%    Both are on purpose.
+%
+%  CONTENTS                                                     pts
+%  --------
+%   Page 1   1  Literal equation (1.1)  [SG]                      6
+%            2  Interpret slope and intercept (1.2)  [Q1]        10
+%            3  Linear model from two data points (1.4, 1.7)     10
+%   Page 2      (3b continues)
+%            4  Function notation, domain and range (1.5) [Q2]   10
+%   Page 3   5  System by elimination (2.3)  [Q3]                10
+%            6  Linear inequality, interval notation (2.4) [SG]   5
+%            7  Absolute value equations (2.5)  [SG]              8
+%   Page 4   8  Reading a graph (1.5, 2.5) -- grid provided      10
+%   Page 5   9  Exponent rules (3.1)  [Q4]                        9
+%           10  Subtract polynomials (3.2)  [Q4]                  6
+%           11  Combining and composing functions (3.2, 3.3)      6
+%   Page 6  12  Factoring (3.4)  [SG]                            10
+%           EC1 Is it a function? (1.5)                          +3
+%           EC2 Exponent rules [Q4 spare]                        +3
+%           EC3 Why no solution? (2.5)                           +3
+%           EC4 True/false, difference of cubes (3.5)            +1
+%
+%  THE TOGGLE
+%  ----------
+%      \keyfalse  -> student copy (default)
+%      \keytrue   -> same six pages with answers in dark red
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Lower \workscale (e.g. 0.9) to shrink every work space at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+
+%---------------------------- toggle ---------------------------------
+\newif\ifkey
+\keytrue         % <-- \keytrue prints the answer key
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215: Intermediate Algebra}}
+\rhead{\footnotesize Page \thepage\ of 6}
+\lfoot{\footnotesize \textbf{October 1, 2026}}
+\rfoot{\footnotesize Chapters 1--3}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+
+%---------------------------- commands -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
+
+% Extra-credit problem: its own counter, prints (+n pts).
+\newcounter{ecprob}
+\newcommand{\ecprob}[2][3]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
+  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
+
+% Lettered part: \sub{a}{text}{pts}
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
+
+% Blank work space, in inches.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \else
+    % empty zero-height box: keeps page breaks identical to the key
+    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
+  \fi}
+
+% \blk[width]{answer}: rule on the student copy, answer on the key.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\color{solred}#2\else\rule{#1}{0.4pt}\fi}}
+
+% \yesno{yes} or \yesno{no} gives the correct answer (from Quiz 4).
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \fcolorbox{solred}{white}{\textcolor{solred}{#2}}%
+    \else #2\fi
+    \else #2\fi}}
+\newcommand{\yesno}[1]{%
+  \def\ynarg{#1}\def\ynyes{yes}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\ynarg\ynyes \ynbox{1}{Yes}\ynbox{0}{No}%
+    \else            \ynbox{0}{Yes}\ynbox{1}{No}\fi}%
+  \ignorespaces}
+
+% \truefalse{true} or \truefalse{false}: same look as \yesno.
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+
+% Indent used for key text so it sits under the parts.
+\newcommand{\ki}{\hspace*{3.0em}}
+
+%---------------------------- grid -----------------------------------
+% \cgrid{extra tikz}: -8..8 coordinate plane, integer grid, ticks
+% labeled every 2. Anything in the argument is drawn on top in grid
+% coordinates.
+\newcommand{\gridunit}{0.25in}
+\newcommand{\cgrid}[1]{%
+  \begin{tikzpicture}[x=\gridunit,y=\gridunit,>=stealth]
+    \draw[gray!55, line width=0.35pt] (-8,-8) grid[step={(1,1)}] (8,8);
+    \draw[->, line width=0.7pt] (-8.6,0) -- (8.7,0) node[right] {\small $x$};
+    \draw[->, line width=0.7pt] (0,-8.6) -- (0,8.7) node[above] {\small $y$};
+    \foreach \t in {-8,-6,-4,-2,2,4,6,8} {
+      \node[font=\scriptsize, below] at (\t,-0.15) {$\t$};
+      \node[font=\scriptsize, left] at (-0.1,\t) {$\t$};
+    }
+    #1
+  \end{tikzpicture}}
+
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%=====================================================================
+\begin{document}
+
+%----------------------------- HEADER --------------------------------
+\begin{center}
+  {\LARGE\bfseries Midterm 1}\\[3pt]
+\end{center}
+
+\vspace{8pt}
+\noindent
+\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/100}
+
+\vspace{6pt}
+{\small Show your work. Unless a problem asks for an estimate, give exact answers
+in completely reduced form.}
+
+%=========================  PAGE 1  ==================================
+
+% [SG] Module 6, P2(b)
+\prob[6]{Solve \; $3x - 4y = 12$ \; for $y$.}
+\key{\ki$-4y = 12 - 3x \;\Rightarrow\; \mathbf{y = \dfrac{3}{4}x - 3}$ \;
+(equivalently $y = \dfrac{3x - 12}{4}$)}
+\work{1.6}
+
+% [Q1]
+\prob[10]{For tax purposes, the value of a delivery van is modeled by
+$V = -2450a + 27500$, where $V$ is the value in dollars and $a$ is the age of
+the van in years.}
+\sub{a}{Give the slope, and write a sentence explaining its meaning.}{5}
+\key{\ki Slope $= -2450$. \; \textit{The value of the van decreases by \$2450 per year.}}
+\work{1.4}
+\sub{b}{Give the $V$-intercept as a point, and write a sentence explaining its meaning.}{5}
+\key{\ki $V$-intercept $(0,\,27500)$. \; \textit{When the van was new (0 years old), it was worth \$27,500.}}
+\work{1.4}
+
+\prob[10]{In 2012, a monthly gym membership cost \$20. In 2018, it cost \$32.}
+\hspace*{1.2em}The cost has increased approximately linearly.\par
+\sub{a}{Write a linear model for the monthly cost, $C$ dollars, $t$ years since 2010.}{6}
+\key{\ki Points $(2,\,20)$ and $(8,\,32)$. \;
+$m = \dfrac{32 - 20}{8 - 2} = \dfrac{12}{6} = 2$\\[3pt]
+\ki $20 = 2(2) + b \;\Rightarrow\; b = 16$. \qquad $\mathbf{C = 2t + 16}$}
+\work{2.4}
+
+\newpage
+%=========================  PAGE 2  ==================================
+
+\noindent\textbf{3.} \textit{(continued)} \quad The model from part (a) is
+$C = $ \rule{1.0in}{0.4pt}\,, where $t$ is years since 2010.
+\sub{b}{Use your model to predict the monthly cost in 2028. Answer in a complete sentence.}{4}
+\key{\ki $t = 18$: \; $C = 2(18) + 16 = 36 + 16 = 52$. \;
+\textit{In 2028, a monthly gym membership will cost \$52.}}
+\work{2.2}
+
+% [Q2]
+\prob[10]{Consider the function \quad $g(x) = 5x + 11$.}
+\sub{a}{Find $g(6)$.}{2}
+\key{\ki $5(6) + 11 = \mathbf{41}$}
+\work{1.2}
+\sub{b}{Find $g(-9)$.}{2}
+\key{\ki $5(-9) + 11 = -45 + 11 = \mathbf{-34}$}
+\work{1.2}
+\sub{c}{Find $x$ such that $g(x) = -4$.}{3}
+\key{\ki $5x + 11 = -4 \;\Rightarrow\; 5x = -15 \;\Rightarrow\; \mathbf{x = -3}$}
+\work{1.5}
+\sub{d}{Give the domain and range of $g$ in interval notation.}{3}
+\vspace{10pt}
+\hspace*{3.0em}Domain: \blk[1.3in]{$(-\infty,\infty)$} \hspace{0.5in}
+Range: \blk[1.3in]{$(-\infty,\infty)$}
+
+\newpage
+%=========================  PAGE 3  ==================================
+
+% [Q3]
+\prob[10]{Consider the system \quad
+$\begin{aligned}[t] 2x + 3y &= 12\\ x - 3y &= -3 \end{aligned}$}
+\sub{a}{Solve the system by elimination. Write the solution as a point.}{8}
+\key{\ki Add the equations: $3x = 9 \Rightarrow x = 3$. \quad
+Then $2(3) + 3y = 12 \Rightarrow 3y = 6 \Rightarrow y = 2$. \quad Solution $\mathbf{(3,\,2)}$\\[2pt]
+\ki \textit{Check:} $3 - 3(2) = -3$ \checkmark}
+\work{2.8}
+\sub{b}{The system is: \quad \ifkey\fcolorbox{solred}{white}{\textcolor{solred}{consistent}}\else consistent\fi \;\;/\;\; inconsistent \quad (circle one).}{2}
+
+\vspace{6pt}
+% [SG] Module 9, P1(a)
+\prob[5]{Solve the inequality. Write the solution set in interval notation.
+\quad $-3x + 7 > 22$}
+\key{\ki$-3x > 15$. Divide by $-3$ and \textbf{reverse the inequality}: $x < -5$.
+\quad Solution set $\mathbf{(-\infty,\,-5)}$}
+\work{1.7}
+\hfill Solution set: \blk[1.3in]{$(-\infty,\,-5)$}\hspace*{0.3in}
+
+% [SG] Module 4, P1(a) and P1(b)
+\prob[8]{Solve each absolute value equation.}
+\sub{a}{$|2x - 5| = 13$}{4}
+\key{\ki $2x - 5 = 13$ or $2x - 5 = -13$, \; so $\mathbf{x = 9}$ or $\mathbf{x = -4}$}
+\work{1.7}
+\sub{b}{$4|w + 1| - 7 = 9$}{4}
+\key{\ki Isolate first: $4|w+1| = 16 \Rightarrow |w + 1| = 4$. \;
+$w + 1 = 4$ or $w + 1 = -4$, \; so $\mathbf{w = 3}$ or $\mathbf{w = -5}$}
+\work{1.4}
+
+\newpage
+%=========================  PAGE 4  ==================================
+
+\prob[10]{Use the graph of $f(x)$ below to answer each question.}
+
+\vspace{6pt}
+\begin{center}
+\cgrid{%
+  \draw[<->, line width=1.1pt] (-6,4) -- (2,-4) -- (8,2);
+  \fill (2,-4) circle (2.5pt);
+  \node[font=\small, below] at (2,-4.1) {$(2,-4)$};
+  \node[font=\small] at (7.0,3.4) {$f(x)$};
+  \ifkey
+    \fill[solred] (-2,0) circle (2.6pt);
+    \fill[solred] (6,0) circle (2.6pt);
+    \fill[solred] (5,-1) circle (2.6pt);
+    \fill[solred] (-3,1) circle (2.6pt);
+    \fill[solred] (7,1) circle (2.6pt);
+  \fi
+}
+\end{center}
+
+\vspace{4pt}
+\sub{a}{Estimate $f(5)$.}{2}
+\vspace{4pt}\hspace*{3.0em}$f(5) =$ \blk[1.0in]{$-1$}
+\vspace{10pt}
+\sub{b}{Estimate the $x$-value(s) that make $f(x) = 1$.}{2}
+\vspace{4pt}\hspace*{3.0em}$x =$ \blk[1.4in]{$-3$ and $7$}
+\vspace{10pt}
+\sub{c}{Estimate the horizontal intercept(s). Write your answers as points.}{2}
+\vspace{4pt}\hspace*{3.0em}\blk[1.8in]{$(-2,\,0)$ and $(6,\,0)$}
+\vspace{10pt}
+\sub{d}{What point is the vertical intercept?}{2}
+\vspace{4pt}\hspace*{3.0em}\blk[1.4in]{$(0,\,-2)$}
+\vspace{10pt}
+\sub{e}{State the domain and range of $f(x)$ in interval notation.}{2}
+\vspace{6pt}
+\hspace*{3.0em}Domain: \blk[1.3in]{$(-\infty,\infty)$} \hspace{0.5in}
+Range: \blk[1.3in]{$[-4,\infty)$}
+
+\vspace{16pt}
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+\textbf{HINT:} You do \textbf{NOT} need the equation of $f(x)$.
+The picture has all of the information you need.}}
+\end{center}
+
+\newpage
+%=========================  PAGE 5  ==================================
+
+% [Q4] 1(a), 1(b), 1(c)
+\prob[9]{Simplify each expression. Write your answer without negative exponents.
+(Assume no division by zero.)}
+\sub{a}{$\left(\dfrac{3}{4}\right)^{-2}$}{3}
+\key{\ki Flip the fraction: $\left(\dfrac{4}{3}\right)^{2} = \mathbf{\dfrac{16}{9}}$}
+\work{1.1}
+\sub{b}{$\left(5x^{4}yz^{3}\right)^{-1}$}{3}
+\key{\ki A power of $-1$ flips the expression: $\mathbf{\dfrac{1}{5x^{4}yz^{3}}}$}
+\work{1.1}
+\sub{c}{$\left(\dfrac{9a^{3}b^{8}c}{36ab^{5}c^{7}}\right)^{0}$}{3}
+\key{\ki Any nonzero expression raised to the zero power is $1$: \; $\mathbf{1}$}
+\work{1.0}
+
+% [Q4] Problem 5
+\prob[6]{Simplify \quad $(12x^{2} - 3x - 8) - (-9x^{2} - 5x + 14)$}
+\key{\ki Distribute the minus sign: $12x^{2} - 3x - 8 + 9x^{2} + 5x - 14
+= \mathbf{21x^{2} + 2x - 22}$}
+\work{1.6}
+
+\prob[8]{Let \; $f(x) = 2x + 1$ \; and \; $g(x) = x^{2} - 3$.}
+\sub{a}{Find $(g - f)(2)$.}{4}
+\key{\ki $g(2) = 4 - 3 = 1$ \; and \; $f(2) = 5$, \; so $(g - f)(2) = 1 - 5 = \mathbf{-4}$}
+\work{1.35}
+\sub{b}{Find $(f \circ g)(x)$ and simplify.}{4}
+\key{\ki $f(g(x)) = 2(x^{2} - 3) + 1 = 2x^{2} - 6 + 1 = \mathbf{2x^{2} - 5}$}
+\work{1.35}
+
+\newpage
+%=========================  PAGE 6  ==================================
+
+% [SG] Module 7, P1(c) and P2(a)
+\prob[8]{Factor completely.}
+\sub{a}{$x^{2} + 3x - 28$}{4}
+\key{\ki Two numbers that multiply to $-28$ and add to $3$: $7$ and $-4$. \;
+$\mathbf{(x + 7)(x - 4)}$}
+\work{1.35}
+\sub{b}{$49m^{2} - 64n^{2}$}{4}
+\key{\ki Difference of squares, $(7m)^{2} - (8n)^{2}$: \; $\mathbf{(7m + 8n)(7m - 8n)}$}
+\work{1.35}
+
+\vspace{2pt}
+\begin{center}
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\large\bfseries Extra Credit} \quad {\small(up to 10 points)}\\[-2pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\ecprob[3]{Determine whether each relation is a function. Circle \textbf{Yes} or \textbf{No}.}
+\begin{enumerate}[label=(\alph*),itemsep=5pt,topsep=4pt]
+  \item $\{(1,\,4),\ (2,\,5),\ (3,\,4)\}$ \yesno{yes}
+  \item $\{(2,\,3),\ (2,\,-1),\ (5,\,0)\}$ \yesno{no}
+  \item $\{(-1,\,7),\ (0,\,7),\ (6,\,7)\}$ \yesno{yes}
+\end{enumerate}
+\key{\ki (b) is not a function: the input $2$ goes to two different outputs.}
+\work{0.35}
+
+% [Q4 spare bank]
+\ecprob[3]{Simplify. Write your answer without negative exponents.
+\quad $\dfrac{(2x^{3})^{2}\,x^{-4}}{8x^{5}}$}
+\key{\ki $\dfrac{4x^{6}\,x^{-4}}{8x^{5}} = \dfrac{4x^{2}}{8x^{5}} = \mathbf{\dfrac{1}{2x^{3}}}$}
+\work{1.05}
+
+\ecprob[3]{Explain, in a complete sentence, why the equation \; $|x - 3| + 5 = 1$ \;
+has no solution.}
+\key{\ki Subtracting 5 gives $|x - 3| = -4$. \textit{An absolute value is a distance, so it
+can never be negative; no value of $x$ works.}}
+\work{1.35}
+
+\ecprob[1]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
+\vspace{5pt}
+\hspace*{1.2em}$x^{3} - 8 = (x - 2)(x^{2} + 2x + 4)$ \truefalse{true}
+\key{\ki $x^{3} + 2x^{2} + 4x - 2x^{2} - 4x - 8 = x^{3} - 8$ \checkmark \;
+(To make it False instead, change the $+2x$ to $-2x$.)}
+
+\end{document}

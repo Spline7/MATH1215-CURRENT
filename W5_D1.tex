@@ -1,0 +1,984 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 5, Day 1 Board Notes : Section 3.1 (Rules for Exponents) and
+%  Section 3.2 (Combining Functions).
+%
+%  THIS FILE IS BUILT FOR A 75-MINUTE WORKING PERIOD.
+%  Lesson is written to 68 minutes against a 1:15 hard stop. Core path
+%  is 50. The extra seven are margin, not material. If your period is
+%  really 75 and you get all of it, the surplus goes into Segment 4
+%  (negative exponents) and Segment 9 (the subtraction sign) -- not
+%  into scientific notation and not into the applications.
+%
+%  ONE FILE, TWO LAYOUTS  -- unchanged from W4_D1 and W4_D2
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS -- unchanged
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Two sections, one period, and they are not equally expensive. 3.1 is
+%  six rules and one genuinely new idea. 3.2 is vocabulary, notation,
+%  and two pieces of algebra they have done since Chapter 1. The whole
+%  trick to the hour is refusing to spend on 3.1 what 3.1 does not need:
+%      -- five of the six exponent rules are bookkeeping and can be
+%         written at speed, almost silently
+%      -- the negative exponent is the one that costs, and it costs
+%         nine minutes, and it is worth all nine
+%      -- scientific notation is an objective, not a prerequisite. It
+%         is the cheapest thing in the file to move to the homework.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. Section 3.2 depends on Section
+%  3.1 through exactly one rule: the product rule, which you need the
+%  moment you multiply two binomials in Segment 11. Nothing in 3.2
+%  needs negative exponents, and nothing in 3.2 needs scientific
+%  notation. That is unusual and you should exploit it. If the clock
+%  goes bad in Part I, you can cut deep into the back half of 3.1 --
+%  Segments 6 and 7 -- and Part II still lands intact. What you cannot
+%  do is run 3.1 long and leave 3.2 to the reading, because the one
+%  error that defines this section (dropping the negative across the
+%  second function) is invisible to the student making it. Their first
+%  term is always right.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- function notation, and evaluating f(a) by substitution
+%    -- combining like terms, distributing, and multiplying binomials
+%    -- the distributive property applied to a leading negative
+%  The load-bearing one is function notation. Everything in Part II is
+%  notation wearing a costume. If your last meeting with this class was
+%  the Chapter 2 exam rather than a working day, add thirty seconds at
+%  the top of Segment 9 and read "f of x" out loud twice before you use
+%  it in a sentence.
+%
+%  EXAMPLE NUMBERING. W4_D2 ended at Example 63, so the counter is set
+%  to 63 and this file runs 64 through 73. If you spent a day on 2.6 or
+%  on review and burned numbers, change \setcounter{exnum} and nothing
+%  else in the file breaks. The textbook restarts its own numbering
+%  every section; yours does not, and the students' notebooks follow
+%  yours.
+%
+%  New macros versus W4_D2
+%  -----------------------
+%      \sn{a}{n}     "$a \times 10^{n}$" in math mode. Use it everywhere
+%                    in Segments 6 and 7 so the multiplication sign is
+%                    the same symbol every time. Students read a raised
+%                    dot here as a variable.
+%      \un{word}     upright unit text inside math, for the unit
+%                    cancellation lines in Segment 10
+%      \nope{...}    the WRONG version, typeset with an X through it, in
+%                    answer color. USE IT INSIDE MATH MODE: $\nope{...}$.
+%                    Five of these in the file. They are
+%                    meant to be written on the board and crossed out in
+%                    front of the room, not skipped.
+%  New package: cancel (for \nope and for the cancelled x's in Segment
+%  4). Nothing else in the preamble moved.
+%
+%  REMOVED versus W4_D2: the \plane and \numline families. Nothing
+%  today is a picture on an axis. If you want one -- a supply curve in
+%  Segment 12, say -- paste the whole graphs-and-number-lines block
+%  back in from W4_D2 unchanged; no other part of this preamble was
+%  touched, so it will drop straight in.
+%  RETAINED but unused: \excont, in case today ends mid-example. It
+%  resumes an example on a later day without advancing the counter.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}      % NEW: \cancel and \xcancel
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\patterfalse             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W5\_D1}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 3.1--3.2}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{63}          % <-- W4_D2 ended at Example 63
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+% Unused today; kept so a ragged stop costs you nothing next time.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ new for 3.1 / 3.2 -------------------------
+% scientific notation -- one symbol for "times ten to the", every time
+\newcommand{\sn}[2]{#1\times 10^{#2}}
+% upright unit text inside math
+\newcommand{\un}[1]{\text{#1}}
+% the WRONG version, to be written and crossed out in front of them
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 5, Day 1:} Counting Factors, Combining Functions\\[3pt]
+  {\small Section 3.1 -- Rules for Exponents \quad$\bullet$\quad Section 3.2 -- Combining Functions}\\[3pt]
+  {\small\itshape Working period 75 min. \textbf{Lesson budgeted at 68}; the last 7 are margin, not material. Core path is 50. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- four clock checks}
+\small
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:01} & Framing done. Starting Segment 1. \textbf{You are in Section 3.1.}\\
+\textbf{B \; 0:18} & Starting Segment 4. \textbf{Negative exponents --- the only new idea in 3.1.}\\
+\textbf{C \; 0:38} & Starting Segment 8. \textbf{You are in Section 3.2.}\\
+\textbf{D \; 1:05} & Close.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint C is the one that matters, and it is a hard floor.}
+If it is 0:45 and you are still in Section 3.1, \textbf{stop wherever you
+are, cut the rest of 3.1, and start Segment 8.} You do not need to
+finish 3.1 to teach 3.2 --- the only thing Part II borrows from Part I
+is the product rule, which they will have had for thirty-five minutes by
+then. Scientific notation left undone is a homework problem. Section 3.2
+left undone is a week of subtraction errors, because the student who
+drops the negative across the second function gets the first term right
+every single time and therefore never suspects anything.\\[3pt]
+\textbf{The margin is seven minutes and two of them are already spoken
+for.} Somebody will ask whether $x^{-2}$ is negative, and that question
+deserves its full ninety seconds in Segment 4 rather than a deflection.
+Do not spend the other five in advance.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are eight, and six of
+them are single lines of the same running list --- see the board
+management note at the end of Segment 1.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are five. Seeing the error once,
+killed, beats three warnings.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 75-minute day}
+Two sections at the decks' pace is about 100 minutes. Four decisions
+bring it to 68.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{3.1 is one idea, not six rules.} An exponent counts
+        factors. Multiply, and you add the counts. Divide, and you
+        subtract them. Raise a power to a power, and you multiply them.
+        Write $x^7x^2$ out as nine $x$'s \emph{once}, at the top, and
+        every rule after that is a consequence they can watch you
+        derive in four seconds. Students who memorize six rules are
+        adding when they should multiply by Thursday. Students who
+        count factors regenerate all six.
+  \item \textbf{Exactly one thing in 3.1 is new, and it is the negative
+        exponent.} Everything else they have seen in arithmetic since
+        middle school. So the segment lengths are lopsided on purpose:
+        nine minutes on Segment 4 and seven across Segments 2 and 3
+        combined. Resist evening them out.
+  \item \textbf{3.2 has no new algebra in it at all.} Adding functions
+        is combining like terms. Subtracting is distributing a
+        negative. Multiplying is the distributive property. Dividing
+        is writing a fraction and stopping. What is new is
+        \emph{notation} --- $(h-g)(x)$ --- and \emph{units}. Put the
+        minutes there.
+  \item \textbf{Scientific notation is an objective, not a
+        prerequisite.} Nothing later in the chapter stands on it. It is
+        the first thing to go and it goes without guilt.
+\end{enumerate}
+One application, not three. Write the four checkpoint times in the
+corner of the board before class, and circle \textbf{0:45}.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Segment 7}, operations in scientific notation} (3 min) --- assign it. If you cut it, spend ten seconds on one sentence only: exponent rules apply to multiplying and dividing, and \emph{not} to adding. That sentence is the part of Segment 7 that they cannot get from the book without getting it wrong first.
+  \item \textcolor{optblue}{\textbf{Part (e) of Example 66}} (1 min) and \textcolor{optblue}{\textbf{two parts of Example 67}} (2 min) --- the big ugly ones. In Example 67, cut from (d) and (e); \textbf{never cut (b) or (c)}, which are the two that carry the segment.
+  \item \textcolor{optblue}{\textbf{Segment 12}, the revenue application} (4 min) --- it is Example 72(a) with a story attached, and the algebra is distribution they will have just done.
+  \item \textcolor{optblue}{\textbf{Half of Segment 6}} (3 min) --- do parts (a) and (d) of Example 68 only. One conversion each direction, one big number and one small one, is the whole lesson; (b) and (c) are practice.
+  \item \textcolor{optblue}{\textbf{The \emph{You try} in Segment 3}} (1 min) --- cuttable standing at the board.
+  \item \textcolor{optblue}{\textbf{Segment 10}, units and function notation in context} (5 min) --- last, and read the hard call first.
+\end{enumerate}
+That is about 19 minutes of slack, which is comfortable, and it is
+comfortable because almost all of it sits in the back half of Section
+3.1.\\[4pt]
+\textbf{Never cut Segment 2} (product and quotient rules ---
+everything, including Part II, leans on the product rule),
+\textbf{Segment 3} (the power rules, and the one place all day you say
+that exponents do \emph{not} distribute over addition),
+\textbf{Segment 4} (negative exponents), \textbf{Segment 9} (the
+subtraction sign), or \textbf{Segment 11} (products and quotients of
+functions).\\[4pt]
+\textbf{The one hard call.} If exactly one application survives, keep
+\textbf{Segment 10} and cut the revenue problem, even though revenue is
+the better algebra. Reason: Segment 10 is the only place all day where a
+student turns an English sentence --- ``the number of part-time
+students'' --- into a combination of functions they were handed, and
+decides \emph{which operation} by asking what the units do. Every other
+application in this section arrives with the combination already
+chosen. Picking the operation is the transferable skill, and it is what
+the word problems on the exam are asking for.
+\end{defbox}
+
+\begin{defbox}{Three honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to.\\[4pt]
+\textbf{End of Segment 5} \pnote{about 0:29 --- means the exponent rules ate the period, which happens when the room is shaky on fractions}\\
+Assign: 3.1 exponent rules only. \emph{Nothing} with scientific
+notation, \emph{nothing} from 3.2.\\[3pt]
+\textbf{End of Segment 9} \pnote{about 0:49}\\
+Assign: 3.1, plus 3.2 addition and subtraction of functions only. Not
+products, not quotients. Say out loud that you are not assigning them.\\[3pt]
+\textbf{End of Segment 11} \pnote{about 1:01 --- the most likely landing spot, and a good day}\\
+Assign: all of 3.1 you covered and all of 3.2's algebra. Add the
+application problems only if you reached Segment 10 or 12.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Three
+specific traps today, all silent. A student who missed Segment 3 writes
+$(x+y)^2 = x^2+y^2$ and gets a plausible-looking wrong answer. A student
+who missed Segment 4 writes $x^{-2} = -x^2$ and it will look fine to
+them until an exam. A student who missed Segment 9 subtracts two
+functions, distributes the negative onto the first term of the second
+function and no further, and \textbf{gets a correct-looking expression
+every time}. That third one does not announce itself and it does not
+self-correct.
+\end{defbox}
+
+\say{Opening line: ``Chapter 3 is about functions that are not lines, and before we can build them we need two pieces of housekeeping. The first is exponents --- six rules, and five of them you already know even if you do not know that you know them. The second is what happens when you add, subtract, multiply, or divide two functions, which turns out to be things you have been doing since Chapter 1 with new notation on top. There is exactly one genuinely new idea in the whole period and I will tell you when we get to it. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 3.1, Rules for Exponents (37 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. An exponent counts factors}{2 min}
+
+\begin{defbox}{Base and exponent}
+A natural number exponent means \textbf{repeated multiplication}. In
+$5^3$, the \textbf{base} is the number being multiplied and the
+\textbf{exponent} is how many of them there are.\\[3pt]
+$2\cdot2\cdot2\cdot2\cdot2\cdot2 = 2^6 = 64$
+\qquad $x\,x\,x\,x\,x = x^5$
+\qquad $x\,x\,x\,y\,y = x^3y^2$\\[3pt]
+Throughout this section, assume every variable is \textbf{not zero}.
+That rules out division by zero.
+\end{defbox}
+
+\begin{talkbox}{The sentence the whole section runs on}
+Say \textbf{``an exponent counts factors''} and then say it again at
+each of the next three rules, in those words, so it is audibly the same
+sentence and not four sentences. The rules in this section are not six
+facts; they are one fact and five pieces of bookkeeping. A student who
+believes they are six facts will add exponents where they should
+multiply them, because there is nothing in their head making one
+choice more natural than the other. A student who can write $x^7x^2$ as
+nine $x$'s in a row has the product rule permanently and can rebuild
+the rest in four seconds at the top of an exam.
+\end{talkbox}
+
+\say{\textbf{Board management, and it pays off in the close.} Reserve a clean column --- far right if your board allows --- and write the header now: \textbf{An exponent counts factors.} Six lines will go under it, one per rule, across Segments 2 through 5. Leave the empty space visible. Students watch a list fill and start anticipating the next line, which is free attention you are not paying for.}
+
+%---------------------------------------------------------------
+\segment{2. Multiplying and dividing: add and subtract the counts \pnote{never cut --- Part II needs the product rule}}{8 min}
+
+\say{Do the expansion before the rule, and do it once: ``Seven $x$'s, then two more $x$'s. How many $x$'s?'' Write $x^7x^2 = \underbrace{x\,x\,x\,x\,x\,x\,x}\,\underbrace{x\,x} = x^9$ and let somebody say ``nine'' out loud before you write the rule. Then the rule is a summary of something they just did, not an announcement.}
+
+\begin{defbox}{The product rule for exponents}
+$x^m x^n = x^{m+n}$\\[3pt]
+When multiplying exponential expressions \textbf{with the same base},
+\textbf{add} the exponents. \qquad $x^5x^3 = x^8$\\[3pt]
+With more than one base, rearrange first (commutative and associative
+properties), then add exponents base by base and multiply the
+coefficients.
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:product}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^5x^2x^3$
+  \item $(3f^4g^5)(7f^2g^7)$
+  \item $(a^2b^5c)(a^3b^4c^3)$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x^5x^2x^3 = x^{5+2+3} = x^{10}$ \hfill {\small Add the exponents.}\\[6pt]
+\textbf{(b)}
+\begin{align*}
+(3f^4g^5)(7f^2g^7) &= 3\cdot 7\cdot f^4f^2\cdot g^5g^7 && \text{\small Rearrange: coefficients together, like bases together.}\\
+&= 21f^6g^{12} && \text{\small Multiply coefficients, add exponents.}
+\end{align*}
+\textbf{(c)}
+\begin{align*}
+(a^2b^5c)(a^3b^4c^3) &= a^2a^3\cdot b^5b^4\cdot c\,c^3 && \text{\small Rearrange the bases.}\\
+&= a^5b^9c^4 && \text{\small Add the exponents of like bases.}
+\end{align*}}
+\say{Two things and then move.\\
+(1) In (c) the lone $c$ is the whole point of part (c). \textbf{Write $c = c^1$ above it} rather than saying it --- the invisible exponent of 1 is where this part goes wrong, and it goes wrong silently.\\
+(2) \textbf{Do not let (b) become a coefficient lesson.} $3\cdot7 = 21$ is multiplication, and the exponents add; that asymmetry looks arbitrary and someone will ask. One sentence: the 3 and the 7 are not powers of anything, they are just factors, so they just multiply.}
+\end{example}
+
+\begin{defbox}{The quotient rule for exponents}
+$\dfrac{x^m}{x^n} = x^{m-n}$\\[3pt]
+When dividing exponential expressions with the same base,
+\textbf{subtract} the exponents --- \textbf{top minus bottom}, in that
+order. \qquad $\dfrac{x^7}{x^3} = x^4$
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:quotient}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x^{12}}{x^5}$
+  \item $\dfrac{a^5b^3c^4}{a^3b^2c}$
+  \item $\dfrac{35m^2n^4}{7mn}$
+  \item $\dfrac{10k^7p^3}{8k^4p}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\dfrac{x^{12}}{x^5} = x^{12-5} = x^7$\\[6pt]
+\textbf{(b)} \; $\dfrac{a^5b^3c^4}{a^3b^2c} = a^{5-3}b^{3-2}c^{4-1} = a^2bc^3$ \hfill {\small Subtract exponents of like bases.}\\[6pt]
+\textbf{(c)} \; $\dfrac{35m^2n^4}{7mn} = 5m^{2-1}n^{4-1} = 5mn^3$ \hfill {\small Subtract the exponents; reduce the coefficients.}\\[6pt]
+\textbf{(d)} \; $\dfrac{10k^7p^3}{8k^4p} = \dfrac{5k^3p^2}{4} = \dfrac{5}{4}k^3p^2$ \hfill {\small The coefficients reduce; they do not subtract.}}
+\say{\textbf{The error to prevent is in (c) and (d), and it is not about exponents.} Somebody will write $\frac{35}{7} = 5$ and then, one problem later, write $\frac{10}{8} = 2$ by subtracting. \textbf{Say ``top minus bottom'' for the exponents and ``reduce'' for the coefficients, in the same breath, twice.} Coefficients divide; exponents subtract. Those are different operations happening in the same fraction and that is genuinely confusing for about a third of the room.}
+\end{example}
+
+\youtry{$(4x^3y^5)(6x^2y)$ \; and \; $\dfrac{24a^6b^4}{18a^2b}$. \ans{$24x^5y^6$ \; and \; $\dfrac{4}{3}a^4b^3$.}}
+
+%---------------------------------------------------------------
+\segment{3. Raising a power to a power \pnote{never cut --- the non-distribution warning lives here}}{7 min}
+
+\begin{defbox}{The power rule for exponents}
+$(x^m)^n = x^{mn}$\\[3pt]
+When raising an exponential expression to another power,
+\textbf{multiply} the exponents. \qquad $(x^4)^7 = x^{28}$
+\end{defbox}
+
+\begin{defbox}{Powers of products and quotients}
+$(xy)^m = x^my^m$ \qquad\qquad $\left(\dfrac{x}{y}\right)^{\!m} = \dfrac{x^m}{y^m}$\\[3pt]
+A power applies across \textbf{multiplication and division} ---
+and across the coefficient too.
+\qquad $(xy)^5 = x^5y^5$ \qquad $\left(\dfrac{x}{y}\right)^{\!4} = \dfrac{x^4}{y^4}$\\[5pt]
+\textbf{A power does NOT apply across addition or subtraction.}\\[3pt]
+In general \; $\nope{(x+y)^2 = x^2 + y^2}$ \qquad
+Correct: \; $(x+y)^2 = (x+y)(x+y) = x^2+2xy+y^2$
+\end{defbox}
+
+\begin{talkbox}{Kill it with numbers, not with a rule}
+Do not argue this one symbolically --- they will nod and then do it
+anyway on the homework, because $x^2+y^2$ looks like what a distributed
+exponent ought to produce. Argue it with arithmetic, on the board, in
+fifteen seconds: $(3+4)^2 = 7^2 = 49$, and $3^2+4^2 = 9+16 = 25$. Then
+say the only sentence that generalizes: \textbf{exponents distribute
+over times and divide, never over plus and minus.} Come back to this
+in Segment 11, when they multiply $(5x+6)(2x-9)$ and see where the
+middle term actually comes from --- $2xy$ and $-33x$ are the same
+missing piece.
+\end{talkbox}
+
+\begin{example}[Simplify.]\label{ex:power}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $(w^3)^5$
+  \item $(a^3b^2c)^3$
+  \item $(5m^5n^3)^2$
+  \item $\left(\dfrac{m^2}{n^4}\right)^{\!3}$
+  \item $\left(\dfrac{2xy^2}{3z^5}\right)^{\!4}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $(w^3)^5 = w^{15}$ \hfill {\small Multiply the exponents.}\\[6pt]
+\textbf{(b)} \; $(a^3b^2c)^3 = (a^3)^3(b^2)^3(c)^3 = a^9b^6c^3$ \hfill {\small Apply the exponent to each base, then multiply.}\\[6pt]
+\textbf{(c)} \; $(5m^5n^3)^2 = (5)^2(m^5)^2(n^3)^2 = 25m^{10}n^6$ \hfill {\small The coefficient gets the exponent too.}\\[6pt]
+\textbf{(d)} \; $\left(\dfrac{m^2}{n^4}\right)^{\!3} = \dfrac{(m^2)^3}{(n^4)^3} = \dfrac{m^6}{n^{12}}$\\[6pt]
+\textbf{(e)} \; $\left(\dfrac{2xy^2}{3z^5}\right)^{\!4}
+= \dfrac{2^4x^4(y^2)^4}{3^4(z^5)^4} = \dfrac{16x^4y^8}{81z^{20}}$}
+\say{\textbf{(c) is the one to slow down on for ten seconds.} The most common wrong answer is $5m^{10}n^6$ --- exponent applied to the variables, coefficient left alone. Write $\nope{(5m^5n^3)^2 = 5m^{10}n^6}$, cross it out, and ask what the 5 did wrong to be left out. Then $5^2 = 25$, not $5\cdot 2 = 10$, which is the second half of the same mistake and worth naming in the same breath.\\[3pt]
+\textbf{(a), (b), and (d) get written fast and almost silently.} They are three applications of one rule and the room does not need narration for all three. If you are behind at this point, this is where you buy the time back --- not by cutting, by not talking.}
+\end{example}
+
+\youtry{$(2x^4y)^3$. \cuttable\ \ans{$2^3(x^4)^3y^3 = 8x^{12}y^3$.}}
+
+%---------------------------------------------------------------
+\segment{4. Negative exponents \pnote{never cut --- this is the only new idea in 3.1}}{9 min}
+
+\say{Frame it as a problem the rules created, not as a new rule: ``The quotient rule says subtract. Nothing stops the answer from coming out negative. So what on earth would $x^{-2}$ mean? We are going to make the rules answer that question themselves.''}
+
+\ans{%
+Two ways to do the same division:
+\[
+\frac{x^3}{x^5}
+= \frac{\cancel{x}\,\cancel{x}\,\cancel{x}}{\cancel{x}\,\cancel{x}\,\cancel{x}\,x\,x}
+= \frac{1}{x^2}
+\qquad\text{and}\qquad
+\frac{x^3}{x^5} = x^{3-5} = x^{-2}
+\]
+Both are correct, so they must be the same thing:
+\[
+x^{-2} = \frac{1}{x^2}
+\]}
+
+\begin{defbox}{Negative exponents}
+$x^{-n} = \dfrac{1}{x^{n}}$\\[3pt]
+A negative exponent means the \textbf{reciprocal of the base}, raised to
+the \emph{positive} version of that exponent.\\[3pt]
+$x^{-3} = \dfrac{1}{x^3}$ \qquad
+$\left(\dfrac{1}{2}\right)^{\!-1} = 2$ \qquad
+$\dfrac{2}{x^{-4}} = 2x^4$\\[5pt]
+A base with a negative exponent in the \textbf{denominator} moves to the
+\textbf{numerator}, for the same reason.\\[3pt]
+\textbf{Write all final answers without negative exponents.}
+\end{defbox}
+
+\begin{talkbox}{The misreading that survives to the final exam}
+A negative exponent \textbf{moves the base. It does not make the base
+negative.} Say that sentence, then prove it with a number, because the
+sentence alone does not stick: $2^{-3} = \frac{1}{8}$, which is small
+and positive --- it is not $-8$ and it is not $-\frac{1}{8}$. The
+exponent is a set of instructions about \emph{where the base goes}, and
+the sign of the answer has nothing to do with it. This is the
+misreading that shows up on the final in April, so spend the ninety
+seconds here rather than re-teaching it in Segment 11 when it is
+someone else's problem.
+\end{talkbox}
+
+\begin{example}[Simplify. Write all answers without negative exponents.]\label{ex:negexp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^{-5}y^2$
+  \item $\dfrac{a^5b}{a^3b^4}$
+  \item $-2x^{-4}$
+  \item $\dfrac{21m^3n^{-2}}{7m^{-5}n^3}$ \cuttable
+  \item $\dfrac{25a^3b^{-7}c^{-2}}{15a^8b^3c^5}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x^{-5}y^2 = \dfrac{y^2}{x^5}$ \hfill {\small Only the $x$ has a negative exponent, so only the $x$ moves.}\\[6pt]
+\textbf{(b)}
+\begin{align*}
+\frac{a^5b}{a^3b^4} &= a^{5-3}b^{1-4} = a^2b^{-3} && \text{\small Subtract first. Everything lands on top.}\\
+&= \frac{a^2}{b^3} && \text{\small Then move what has a negative exponent.}
+\end{align*}
+\textbf{(c)} \; $-2x^{-4} = \dfrac{-2}{x^4}$ \hfill {\small The $-2$ stays put --- it has no negative \emph{exponent}.}\\[6pt]
+\textbf{(d)}
+\begin{align*}
+\frac{21m^3n^{-2}}{7m^{-5}n^3} &= 3m^{3-(-5)}n^{-2-3} = 3m^8n^{-5} && \text{\small Watch the signs. Results go on top.}\\
+&= \frac{3m^8}{n^5}
+\end{align*}
+\textbf{(e)}
+\begin{align*}
+\frac{25a^3b^{-7}c^{-2}}{15a^8b^3c^5} &= \frac{5a^{-5}b^{-10}c^{-7}}{3} && \text{\small Subtract exponents; reduce } \tfrac{25}{15}.\\
+&= \frac{5}{3a^5b^{10}c^7} && \text{\small Move every negative exponent down.}
+\end{align*}}
+\say{\textbf{The order of operations inside this example is the whole segment.} There are two moves and students try to do them at once.\\
+(1) \textbf{Subtract first. Move second.} In (b), write $a^2b^{-3}$ and \emph{leave it there} for a beat before rewriting. Students who try to decide where each base is going while they are still subtracting exponents get the sign of the exponent wrong roughly half the time. Say: ``every answer lands on the top line first, and then we clean up.''\\
+(2) \textbf{(c) is not a throwaway.} $\nope{-2x^{-4} = \frac{1}{-2x^4}}$ is the wrong answer worth writing and crossing out. Ask which thing has the negative exponent. The $-2$ does not, so it does not move. This is the same misreading as the talkbox, arriving in disguise.\\
+(3) \textbf{(d) has $3 - (-5)$ in it and that is why (d) is in the file.} Say the subtraction out loud as ``three minus negative five.'' If you are cutting, cut (e) before (d).}
+\end{example}
+
+\youtry{$\dfrac{12x^{-3}y^5}{18x^2y^{-1}}$ \ans{$= \dfrac{2}{3}x^{-5}y^6 = \dfrac{2y^6}{3x^5}$.}}
+
+%---------------------------------------------------------------
+\segment{5. Zero as an exponent}{2 min}
+
+\ans{%
+\[
+\frac{x^5}{x^5} = 1 \qquad\text{and}\qquad \frac{x^5}{x^5} = x^{5-5} = x^0
+\qquad\Longrightarrow\qquad x^0 = 1
+\]}
+
+\begin{defbox}{Zero as an exponent}
+$x^0 = 1$, \quad $x \neq 0$.\\[3pt]
+Any nonzero base raised to the zero power equals 1.
+\qquad $25^0 = 1$ \qquad $(-17.4)^0 = 1$\\[3pt]
+$0^0$ is undefined.
+\end{defbox}
+
+\say{Two minutes, and most of it is the derivation above --- which is the same derivation as Segment 4 with different numbers, so \textbf{say that it is}: ``same move, and this time the answer is 1 instead of a reciprocal.'' \textbf{Then write the sixth and last line of the running list} and step back from it. That column is now the whole of Section 3.1 and it is the thing you will point at in the close. Do not re-read it now.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{6. Scientific notation \pnote{cut fourth --- or cut in half}}{6 min}
+
+\begin{defbox}{Scientific notation}
+A number written as \; $\sn{a}{n}$, \; where $1 \le |a| < 10$ and $n$ is
+an integer, is in \textbf{scientific notation}.\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Standard notation} & \textbf{Scientific notation}\\
+\midrule
+$0.000000001$ meter (one nanometer) & $\sn{1}{-9}$ meter\\
+$400{,}000{,}000{,}000$ (400 billion stars) & $\sn{4}{11}$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{defbox}{Converting, both directions}
+\textbf{Standard $\rightarrow$ scientific.} Move the decimal point until
+it sits just to the right of the first nonzero digit. Count the places
+moved; call it $n$.\\[2pt]
+\hspace*{1em} Number bigger than 1 (moved \emph{left}): exponent is $+n$.\\
+\hspace*{1em} Number between 0 and 1 (moved \emph{right}): exponent is $-n$.\\[4pt]
+\textbf{Scientific $\rightarrow$ standard.} Positive exponent $n$: move
+the decimal $n$ places \emph{right}. Negative exponent: move $|n|$
+places \emph{left}.
+\end{defbox}
+
+\begin{example}[Convert as indicated.]\label{ex:convert}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item To scientific notation: one light year is about 5.878 trillion miles.
+  \item To standard notation: a national debt of $\$\sn{1.9940}{13}$. \cuttable
+  \item To scientific notation: a monarch butterfly weighs about $0.0095$ oz. \cuttable
+  \item To standard notation: a mustard seed weighs about $\sn{2.0}{-6}$ kg.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $5.878$ trillion $= 5{,}878{,}000{,}000{,}000 = \sn{5.878}{12}$ miles. \hfill {\small Decimal moved 12 places left.}\\[6pt]
+\textbf{(b)} \; $\$\sn{1.9940}{13} = \$19{,}940{,}000{,}000{,}000$. \hfill {\small Decimal moved 13 places right.}\\[6pt]
+\textbf{(c)} \; $0.0095 = \sn{9.5}{-3}$ ounces. \hfill {\small Moved 3 places right, so the exponent is negative.}\\[6pt]
+\textbf{(d)} \; $\sn{2.0}{-6} = 0.000002$ kg. \hfill {\small Moved 6 places left.}}
+\say{\textbf{Do not teach a left-right rule. Teach a size check.} The rule about which way the decimal moves is the part they will invert under pressure, and it is also the part they do not need: a negative exponent means a small number, a positive exponent means a big one, and that is checkable in one glance at the answer. Ask it out loud on every part --- ``is this a big number or a small one?'' --- and the direction takes care of itself.\\[3pt]
+\textbf{The other thing to say once:} $\sn{62}{4}$ is not in scientific notation, and neither is $\sn{0.4}{7}$. The front number has to sit between 1 and 10. They will produce both of these in Segment 7 as intermediate steps, which is fine --- but they are not finished answers.\\[3pt]
+If you are cutting this segment in half, \textbf{do (a) and (d)}: one direction each, one big number and one small one.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{7. Operations in scientific notation \pnote{cut first}}{3 min}
+
+\begin{defbox}{Multiplying and dividing numbers in scientific notation}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Multiply or divide the \textbf{coefficients}.
+  \item Use the exponent rules on the \textbf{powers of 10}.
+  \item \textbf{Adjust} so the coefficient sits between 1 and 10 again.
+\end{enumerate}
+\vspace{3pt}
+Addition and subtraction are different: \textbf{exponent rules do not
+apply}. Convert to standard form, add, convert back.
+\end{defbox}
+
+\begin{example}[Perform the operations. Write each answer in scientific notation.]\label{ex:snops}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $80\,(\sn{4.53}{5})$
+  \item $\dfrac{\sn{6.22}{-4}}{20}$
+  \item $(\sn{3.1}{5}) + (\sn{2.4}{4})$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+80\,(\sn{4.53}{5}) &= \sn{362.4}{5} && \text{\small Multiply the coefficient by 80.}\\
+&= \sn{3.624}{7} && \text{\small Decimal 2 places left, so the exponent goes up by 2.}
+\end{align*}
+\textbf{(b)}
+\begin{align*}
+\frac{\sn{6.22}{-4}}{20} &= \sn{0.311}{-4} && \text{\small Divide the coefficient by 20.}\\
+&= \sn{3.11}{-5} && \text{\small Decimal 1 place right, so the exponent goes down by 1.}
+\end{align*}
+\textbf{(c)} \; This is addition, so the exponent rules do not apply.
+\begin{align*}
+(\sn{3.1}{5}) + (\sn{2.4}{4}) &= 310{,}000 + 24{,}000 && \text{\small Write both in standard form.}\\
+&= 334{,}000 = \sn{3.34}{5} && \text{\small Add, then convert back.}
+\end{align*}}
+\say{\textbf{Part (c) is the reason this segment exists.} If you are cutting the segment, keep ten seconds and say its sentence anyway while you erase: exponent rules are rules about multiplying and dividing, and there is no rule for adding them. The instinct to add the exponents in (c) is very strong and completely wrong, and every student who has one will find out on the homework at 11pm.\\[3pt]
+In (a) and (b), \textbf{say the trade out loud}: every place the decimal moves left, the exponent goes up one; every place right, down one. The total value is not changing, so one has to pay for the other.}
+\end{example}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 3.2, Combining Functions (31 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{Transition, and say the promise plainly: ``Second half. Two functions go in, one function comes out. Here is the promise: there is no new algebra in the next half hour. You will add like terms, distribute a negative, and multiply two binomials --- all things you did in Chapter 1. What is new is the notation for it, and one question you have never had to ask before, which is whether combining two particular functions means anything at all.''}
+
+\segment{8. Polynomials, and what degree means}{5 min}
+
+\begin{defbox}{Term, coefficient, polynomial}
+A \textbf{term} is a constant, a variable, or any product of constants
+and variables, including variables raised to exponents.
+\qquad $12$, \; $-3x$, \; $5xy^2$\\[3pt]
+The \textbf{coefficient} is the constant part of a term, \emph{including
+its sign}.\\[3pt]
+A \textbf{polynomial} is any combination of terms added together, where
+every variable exponent is a \textbf{whole number}.\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Polynomial} & \textbf{Not a polynomial}\\
+\midrule
+$5x^2y$ & $\dfrac{3}{x}$ \quad (that is $3x^{-1}$)\\[5pt]
+$3m^2 + 2m - 7$ & $3x^2 + \dfrac{5}{x} - 4$\\[5pt]
+& $3\sqrt{x} + 5$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{defbox}{Degree}
+The \textbf{degree of a term} is the \emph{sum} of the exponents on its
+variables.\\[3pt]
+\hspace*{1em} $20x^2$ has degree 2. \qquad $16x^3y^2$ has degree $3+2 = 5$.\\[4pt]
+The \textbf{degree of a polynomial} is the degree of its
+highest-degree term.\\[3pt]
+\hspace*{1em} $12x^3 + 7x^2 - 8$ has degree 3. \qquad
+$7x^4y + 2x^3y^8 + 5$ has degree $3+8 = 11$.
+\end{defbox}
+
+\begin{talkbox}{Why the non-examples are worth thirty seconds}
+The three non-polynomials are not trivia --- they are Segment 4 coming
+back. $\frac{3}{x}$ is $3x^{-1}$ and $3\sqrt{x}$ is $3x^{1/2}$, and the
+reason neither is a polynomial is that $-1$ and $\frac{1}{2}$ are not
+whole numbers. Say exactly that, and you have made the first half of
+the period pay for the second. It also answers the question nobody
+asks out loud: why does anyone care what counts as a polynomial?
+Because the whole rest of this chapter is about that family, and the
+membership rule is a rule about exponents.
+\end{talkbox}
+
+\say{\textbf{Run this as a sort, not a lecture.} Put four things on the board --- $5x^2y$, \; $3m^2+2m-7$, \; $3x^2+\frac{5}{x}-4$, \; $3\sqrt{x}+5$ --- and ask for in or out on each. It takes ninety seconds, it is the only participation in Part II before Segment 10, and it is a cheap way to find out whether Segment 4 landed.\\[3pt]
+\textbf{On degree, the second example is the one that teaches.} $2x^3y^8$ having degree 11 surprises people; they expect 8, the biggest exponent in sight. Add the exponents, out loud, in front of them.}
+
+%---------------------------------------------------------------
+\segment{9. Adding and subtracting functions \pnote{never cut --- the sign error lives here}}{6 min}
+
+\begin{defbox}{Adding and subtracting functions}
+To add or subtract terms they must be \textbf{like terms}: the same
+variables with the same exponents.\\[4pt]
+$(f+g)(x) = f(x) + g(x)$ \qquad\qquad $(f-g)(x) = f(x) - g(x)$\\[3pt]
+Both notations mean the same thing. \textbf{When subtracting, distribute
+the negative through \emph{every} term of the second function.}
+\end{defbox}
+
+\begin{example}[Combine, given $f(x) = 5x+6$, \; $g(x) = 2x-9$, \; $h(x) = 3x+4$.]\label{ex:addsub}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x) + g(x)$
+  \item $g(x) - f(x)$
+  \item $(h-g)(x)$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+f(x) + g(x) &= (5x+6) + (2x-9) && \text{\small Substitute both functions.}\\
+&= 7x - 3 && \text{\small Combine like terms.}
+\end{align*}
+\textbf{(b)}
+\begin{align*}
+g(x) - f(x) &= (2x-9) - (5x+6)\\
+&= 2x - 9 - 5x - 6 && \text{\small Distribute the negative through \emph{both} terms.}\\
+&= -3x - 15 && \text{\small Combine like terms.}
+\end{align*}
+\textbf{(c)} \; Same operation, different notation: $(h-g)(x)$ \emph{is} $h(x) - g(x)$.
+\begin{align*}
+(h-g)(x) &= (3x+4) - (2x-9)\\
+&= 3x + 4 - 2x + 9 && \text{\small Distribute: } -(-9) = +9.\\
+&= x + 13
+\end{align*}}
+\say{\textbf{This is the segment the whole section is graded on. Three notes and the first one gets half the time.}\\
+(1) \textbf{Write the wrong version of (b) first and cross it out:} $\nope{g(x)-f(x) = 2x-9-5x+6}$. That is the error --- negative applied to the $5x$ and not to the $6$ --- and it is the single most common mistake in Section 3.2. \textbf{Say why it is dangerous rather than just wrong:} the $x$ term is correct, the answer looks like an answer, and nothing about it feels off. There is no self-check. The only defense is the habit of writing the parentheses in the first line and distributing on a separate line, which is why the worked solution above has that step on its own line. Do not skip it to save room.\\
+(2) \textbf{In (b), point out the order.} $g - f$ is not $f - g$. Ask what $f(x) - g(x)$ would have been ($3x+15$) and let them see that it is the opposite of everything.\\
+(3) \textbf{(c) is thirty seconds and it is pure notation.} ``$(h-g)(x)$ is one function, named $h-g$, evaluated at $x$. The parentheses are not multiplication.'' Then work it and move; they already know the algebra.}
+\end{example}
+
+\youtry{With the same $f$ and $h$: find $(f-h)(x)$. \ans{$(5x+6)-(3x+4) = 5x+6-3x-4 = 2x+2$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{10. Which operation? Ask the units \pnote{cut last --- see the hard call}}{5 min}
+
+\begin{defbox}{Combining functions in applications}
+\textbf{Addition and subtraction:} the two functions must have the same
+\textbf{input units} \emph{and} the same \textbf{output units}.\\[4pt]
+\textbf{Multiplication and division:} same input units, and the output
+units must \textbf{make sense together} when combined:\\[3pt]
+\hspace*{1em} $\un{feet}\cdot\un{feet} = \un{square feet}$\\[2pt]
+\hspace*{1em} $\cancel{\un{lb}}\cdot\dfrac{\un{dollars}}{\cancel{\un{lb}}} = \un{dollars}$\\[2pt]
+\hspace*{1em} $\cancel{\un{hr}}\cdot\dfrac{\un{mi}}{\cancel{\un{hr}}} = \un{mi}$\\[2pt]
+\hspace*{1em} $\dfrac{\un{dollars}}{\un{people}} = \un{dollars per person}$
+\end{defbox}
+
+\begin{example}[Write each requested function in function notation.]\label{ex:context}
+Given:\\[3pt]
+\begin{tabular}{@{}ll@{}}
+$S(t)$ & total students at Clark State University, $t$ years since 2000\\
+$F(t)$ & full-time students at Clark State University, $t$ years since 2000\\
+$B(c)$ & average dollars a student pays for textbooks when taking $c$ credits\\
+$T(c)$ & average dollars a student pays for tuition and fees when taking $c$ credits\\
+$U(t)$ & population of the United States, $t$ years since 1900\\
+$W(t)$ & number of women in the United States, $t$ years since 1900\\
+$D(t)$ & U.S. national debt in dollars, $t$ years since 1900\\
+$A(t)$ & average dollars spent per person on dining out, $t$ years since 1900\\
+\end{tabular}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Average total a student pays for textbooks, tuition, and fees at $c$ credits.
+  \item Number of part-time students at Clark State, $t$ years since 2000.
+  \item Total spent by Americans on dining out, $t$ years since 1900.
+  \item Number of men in the United States, $t$ years since 1900.
+  \item Average amount each American would contribute to pay off the debt.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $B(c) + T(c)$ \hfill {\small Same input $c$; both outputs in dollars, so adding is legal and means something.}\\[5pt]
+\textbf{(b)} \; $S(t) - F(t)$ \hfill {\small Everybody, minus the full-timers, is the part-timers.}\\[5pt]
+\textbf{(c)} \; $U(t)\cdot A(t)$ \hfill {\small $\un{people}\cdot\dfrac{\un{dollars}}{\un{person}} = \un{dollars}$.}\\[5pt]
+\textbf{(d)} \; $U(t) - W(t)$ \hfill {\small Everybody, minus the women.}\\[5pt]
+\textbf{(e)} \; $\dfrac{D(t)}{U(t)}$ \hfill {\small $\dfrac{\un{dollars}}{\un{people}} = \un{dollars per person}$.}}
+\say{\textbf{Ask the units question out loud on every part, in the same four words: ``what would that mean?''} That is the entire segment. The algebra is zero and the reading comprehension is everything.\\[3pt]
+\textbf{The best thirty seconds here is a combination that is illegal.} Ask what $S(t) + B(c)$ would be. Students, adding students to dollars, indexed by two different inputs --- it is not wrong arithmetic, it is not arithmetic at all. That non-example does more for the units rule than the five correct answers do, because it is the only place the rule has teeth.\\[3pt]
+\textbf{In (c), read the multiplication backwards once:} dollars per person times people. The word ``per'' is a division sign that has been hiding in an English sentence, and spotting it is most of what these problems ask.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. Multiplying and dividing functions \pnote{never cut}}{7 min}
+
+\begin{defbox}{Multiplying and dividing functions}
+$(fg)(x) = f(x)\cdot g(x)$ \qquad\qquad
+$\left(\dfrac{f}{g}\right)\!(x) = \dfrac{f(x)}{g(x)}$\\[4pt]
+To multiply, use the \textbf{distributive property} --- every term of
+the first times every term of the second --- then combine like terms.\\[3pt]
+To divide, \textbf{write the quotient as a fraction}. If nothing
+factors out, that fraction is the answer.
+\end{defbox}
+
+\begin{example}[Combine, given $f(x) = 5x+6$, \; $g(x) = 2x-9$, \; $h(x) = 3x+4$.]\label{ex:muldiv}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)\,g(x)$
+  \item $\dfrac{g(x)}{h(x)}$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+f(x)\,g(x) &= (5x+6)(2x-9)\\
+&= 10x^2 - 45x + 12x - 54 && \text{\small Each term of the first times each term of the second.}\\
+&= 10x^2 - 33x - 54 && \text{\small Combine like terms.}
+\end{align*}
+\textbf{(b)} \; $\dfrac{g(x)}{h(x)} = \dfrac{2x-9}{3x+4}$ \hfill {\small Nothing cancels. That is the answer.}}
+\say{\textbf{Three notes, and the third is the one they will argue with.}\\
+(1) \textbf{The product rule from Segment 2 is what makes $5x\cdot 2x = 10x^2$}, not $10x$. Say it and point at the running list. It is the only place all period where the first half is literally used by the second half, so do not let it pass silently.\\
+(2) \textbf{The middle term is where Segment 3's warning comes home.} Ask what would have happened if exponents and products distributed the lazy way --- they would have gotten $10x^2 - 54$ and lost $-33x$ entirely. Same missing middle term as $(x+y)^2$. One sentence, and the callback is worth more than the sentence.\\
+(3) \textbf{(b) will feel like a trick.} They will want to cancel the $x$'s, or cancel something, because a fraction that just sits there does not feel like an answer. Write $\nope{\frac{2x-9}{3x+4} = \frac{2-9}{3+4}}$, cross it out, and say the rule: you cancel \emph{factors}, never \emph{terms}. Then say plainly that ``write it as a fraction'' really is the whole instruction here.\\[3pt]
+\textbf{If you have a spare thirty seconds and only if you do:} $x = -\frac{4}{3}$ breaks part (b), because the denominator is zero there. Say it once as a remark and do not open the domain conversation --- that is Chapter 4, and it will eat four minutes you do not have today.}
+\end{example}
+
+\youtry{$h(x)f(x)$. \ans{$(3x+4)(5x+6) = 15x^2 + 18x + 20x + 24 = 15x^2 + 38x + 24$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{12. An application: supply and revenue \pnote{cut third}}{4 min}
+
+\begin{example}[Portable speakers.]\label{ex:revenue} How willing producers are to make portable speakers depends on the price they can get. The situation is modeled by
+\[
+S(p) = 0.015p^2 - 1.5p + 80
+\]
+where $S(p)$ is the supply in \emph{thousands} of speakers at a price of $p$ dollars, for $p > 50$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item How many speakers will producers supply at a price of \$100?
+  \item Find a function for projected revenue if everything supplied sells at price $p$.
+  \item Estimate the projected revenue at a price of \$150.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $S(100) = 0.015(10{,}000) - 1.5(100) + 80 = 150 - 150 + 80 = 80$.\\
+Producers will supply \textbf{80 thousand speakers} at \$100 each.\\[6pt]
+\textbf{(b)} \; Revenue is price times quantity sold, and $S(p)$ \emph{is} the quantity sold.
+\begin{align*}
+R(p) &= p\cdot S(p)\\
+&= p\,(0.015p^2 - 1.5p + 80) && \text{\small Multiply the function by the price.}\\
+&= 0.015p^3 - 1.5p^2 + 80p && \text{\small Distribute. Add the exponents.}
+\end{align*}
+$R(p)$ is revenue in \textbf{thousands of dollars} at price $p$.\\[6pt]
+\textbf{(c)} \; $R(150) = 0.015(3{,}375{,}000) - 1.5(22{,}500) + 80(150) = 50{,}625 - 33{,}750 + 12{,}000 = 28{,}875$.\\
+Revenue is about \textbf{\$28,875 thousand}, or about \textbf{\$28.9 million}, at \$150 per speaker.}
+\say{\textbf{Part (b) is why this problem is in the file} --- it is the only place today where the student has to \emph{choose} the combination rather than being handed it. Ask ``how do you get revenue?'' and wait for ``price times how many.'' Then the whole problem is $p\cdot S(p)$, and it is a one-line multiplication.\\[3pt]
+\textbf{The exponent moment in (b) is free and you should take it:} $p\cdot p^2 = p^3$, product rule, thirty-five minutes after you wrote it on the running list.\\[3pt]
+\textbf{The units answer in (c) is the honest headache and it is worth naming.} $S$ was in thousands, so $R$ is in thousands of dollars, so the answer is 28,875 \emph{thousand} dollars. Convert it to \$28.9 million out loud. An answer of ``28,875'' with no unit attached is the most common way to lose this problem on an exam, and this is a good, cheap place to say that units are part of the answer and not decoration.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{13. Close}{3 min}
+
+\begin{defbox}{An exponent counts factors}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Rule} & \textbf{Says} & \textbf{Because}\\
+\midrule
+$x^mx^n = x^{m+n}$ & multiply $\rightarrow$ add the counts & the factors pile up\\
+$\dfrac{x^m}{x^n} = x^{m-n}$ & divide $\rightarrow$ subtract the counts & the factors cancel\\[4pt]
+$(x^m)^n = x^{mn}$ & power of a power $\rightarrow$ multiply & $n$ copies of $m$ factors\\
+$(xy)^m = x^my^m$ & spreads over $\times$ and $\div$ \textbf{only} & never over $+$ or $-$\\
+$x^{-n} = \dfrac{1}{x^n}$ & negative $\rightarrow$ reciprocal & \emph{not} a negative number\\[4pt]
+$x^0 = 1$ \; $(x\neq 0)$ & anything over itself & is 1\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{defbox}{Combining two functions}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$(f+g)(x)$ & combine like terms\\
+$(f-g)(x)$ & \textbf{distribute the negative through every term}, then combine\\
+$(fg)(x)$ & distribute --- each term times each term\\
+$\left(\dfrac{f}{g}\right)(x)$ & write the fraction; cancel factors, never terms\\
+\bottomrule
+\end{tabular}\\[4pt]
+And before you combine anything in an application: \textbf{do the units
+make sense?}
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+An exponent counts factors, so every rule in 3.1 is bookkeeping on a
+count --- and the one genuinely new idea was that a negative exponent
+moves the base to the other side of the fraction bar without making
+anything negative. \; Combining functions introduced no new algebra at
+all: adding is like terms, multiplying is distributing, dividing is
+writing a fraction. \; The only new \emph{risk} is the minus sign, and
+it lands on every term of the second function, every time.
+\end{talkbox}
+
+\say{Say those three while pointing at the running list you built in the first half hour. Do not rewrite it. \textbf{If you are short, say the third one and stop} --- the sign rule is the one that costs them points this week, and the exponent rules are the ones they can look up.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the three cases. Say it out loud \emph{and} write it on the board.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``$f(x) = 5x+6$ and $g(x) = 2x-9$. What is the degree of $(f+g)(x)$? What is the degree of $(fg)(x)$?'' One and two. Then the follow-up that actually teaches: ``could adding two degree-one functions ever give you something that is \emph{not} degree one?'' Yes --- $f(x) = 5x+6$ and $g(x) = -5x+1$ add to $7$. Adding can destroy the leading term; multiplying never can. They can reason this out from what is already on the board and they will enjoy getting there.}
+
+\say{\textbf{Bridge to next class, ten seconds:} ``Today you multiplied two functions and got a squared term out of two linear ones. Next time we look at what those squared functions actually do --- they are the parabolas, and they are the reason this chapter exists.''}
+
+\end{document}

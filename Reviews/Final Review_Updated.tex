@@ -1,0 +1,1184 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  FINAL EXAM STUDY GUIDE  (organized by concept)
+%
+%  Same preamble, fonts, geometry, tablet toggle and tcolorbox
+%  vocabulary as the Midterm 1 and Midterm 2 guides.
+%
+%  ---------------------------------------------------------------
+%  THREE BUILDS FROM THIS ONE FILE
+%  ---------------------------------------------------------------
+%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY  -- post this
+%      \solutionstrue                        ANSWER KEY
+%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
+%          (white text, pagination identical to the key. White text
+%           is still text; select-all recovers it. Never post it.)
+%
+%  ---------------------------------------------------------------
+%  ORGANIZATION
+%  ---------------------------------------------------------------
+%  Nine concept modules. No Parts, no section numbers, no
+%  "returns on the final" labels, and no textbook-section line in the
+%  module headers: \module now takes {title}{one-line description}
+%  instead of {title}{sections}{weight}.
+%
+%  INSTRUCTOR NOTES: \say and \pnote are OMITTED FROM THE PDF ENTIRELY
+%  when \patterfalse (the Midterm 2 behavior, not the white-text
+%  behavior), so nothing is recoverable by select-all.
+%
+%  New package: pgfplots, for the graph-reading problems, so the guide
+%  is self-contained and does not point at any outside document.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionsfalse        % <-- \solutionstrue builds the ANSWER KEY
+
+\newif\ifkeeplayout
+\keeplayoutfalse       % <-- \keeplayouttrue for the document camera
+
+\newif\ifpatter
+\patterfalse           % <-- \pattertrue for YOUR copy; leave false for students
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\definecolor{fblue}{HTML}{1F4FBF}
+\definecolor{finvpink}{HTML}{C2189B}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}
+\fi
+\definecolor{warngreen}{HTML}{1B5E3A}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Final Exam Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Final Exam Preparation}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+% Instructor note. Omitted entirely unless \pattertrue.
+\newcommand{\say}[1]{%
+  \ifpatter
+    \par\vspace{6pt}{\small\itshape$\rhd$~#1}\par\vspace{6pt}%
+  \fi}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=warngreen,coltext=warngreen,
+  colbacktitle=white,coltitle=warngreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{warngreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained macros ----------------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+
+%------------------------ study guide macros -------------------------
+% Module header: title and a one-line plain-language description.
+% (No textbook sections, no weight badge.)
+\newcommand{\module}[2]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}%
+  \par\nobreak\vspace{1pt}{\small\itshape #2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+% Select-one-option lists, with empty check boxes.
+\newenvironment{choices}{\begin{itemize}[label=$\square$,leftmargin=2.4em,itemsep=1pt,topsep=3pt]}%
+  {\end{itemize}}
+
+% Common axis style for graph-reading problems.
+\pgfplotsset{gridgraph/.style={
+  axis lines=middle, grid=both,
+  major grid style={gray!35}, minor grid style={gray!15},
+  minor tick num=1,
+  tick label style={font=\tiny},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={font=\small}, ylabel style={font=\small},
+  clip=true}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Final Exam Study Guide}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}\\[3pt]
+  {\small\itshape Organized by idea, not by chapter.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+\begin{defbox}{How to use this guide}
+The final is cumulative. This guide is organized around the
+\textbf{big ideas} of the course rather than the order of the textbook,
+because that is how the final asks questions: it does not tell you
+which chapter a problem came from.\\[4pt]
+Three things to know about the exam itself:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Only a scientific calculator is allowed.} No graphing
+        calculator, no phone, no notes. Everything here can be done
+        with a scientific calculator.
+  \item \textbf{Exact answers in completely reduced form}, unless the
+        problem says ``estimate'' or gives a rounding instruction.
+        Follow the rounding instruction you are given --- nearest
+        whole number and one decimal place are different answers.
+  \item \textbf{Units, sentences, and ``show your work'' count.} When
+        a problem is about a real situation, the answer is a sentence
+        with units. When a problem says to show work, a correct answer
+        with no work does not earn the points.
+\end{itemize}
+Many problems below use the same \textbf{select-one-option} format you
+will see on the exam. Work the problem first, \emph{then} pick the
+option. Do not reason backward from the choices.
+\end{defbox}
+
+\begin{watchbox}{Before you write any answer, ask: number, point, line, or sentence?}
+$f(3)$ is a \textbf{number}. An intercept or a vertex is a
+\textbf{point}, written $(a,\,b)$. An axis of symmetry is the
+\textbf{equation of a line}, like $x = -2$. A question about a real
+situation wants a \textbf{sentence with units}. The exam asks for each
+in its own form and takes points for the wrong one --- even when the
+math is right.
+\end{watchbox}
+
+\begin{watchbox}{Spend your time where the exam is heavy}
+Exponential functions, inverses, and logarithms make up a large share
+of the final. They are also the most recent material, which means they
+have had the least time to settle. \textbf{Modules 6 and 7 deserve more
+of your time than any other two modules in this guide.}
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 1 \quad Linear Models and What They Mean}{Slope as a rate of change, the vertical intercept as a starting value, building a model from two data points.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The two sentences, and the four steps}
+\textbf{Slope sentence:} \emph{what} is changing, whether it goes
+\emph{up or down}, and \emph{by how much per what}.\\
+\textbf{Intercept:} state it as a \textbf{point} $(0,\,b)$, then name
+the \emph{starting year or condition} and the \emph{starting amount},
+with units.\\[4pt]
+\textbf{Building a model from two data points:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Convert each year to $t$ and write the two points.
+  \item Compute $m = \dfrac{y_2-y_1}{x_2-x_1}$. Show this calculation.
+  \item Substitute one point into $y = mt + b$ and solve for $b$.
+  \item Write the model, then use it.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[The number of public charging ports, $C$ (in thousands), in
+a state $t$ years since 2015 can be modeled by $C = 3.6t + 28$.]
+\begin{parts}
+  \item What is the slope? Write a sentence that explains its meaning in this situation.
+  \item What point is the $C$-intercept? Write a sentence that explains its meaning in this situation.
+\end{parts}
+\workspace{1.4in}
+\ans{(a) The slope is $3.6$. The number of public charging ports in
+the state is increasing by 3.6 thousand ports per year.\\
+(b) The $C$-intercept is $(0,\,28)$. In 2015, there were 28 thousand
+public charging ports in the state.}
+\end{prob}
+
+\begin{prob}[The number of households with a landline, $L$ (in millions),
+$t$ years since 2000 can be modeled by $L = -2.4t + 96$.]
+\begin{parts}
+  \item What is the slope? Write a sentence that explains its meaning.
+  \item What point is the $L$-intercept? Write a sentence that explains its meaning.
+\end{parts}
+\workspace{1.4in}
+\ans{(a) The slope is $-2.4$. The number of households with a landline
+is \textbf{decreasing} by 2.4 million households per year.\\
+(b) The $L$-intercept is $(0,\,96)$. In 2000, 96 million households had
+a landline.}
+\end{prob}
+
+\begin{prob}[The number of families served each week by a food bank has
+increased approximately linearly. In 2013 it served 54 families per
+week. In 2017 it served 82 families per week.]
+\begin{parts}
+  \item Write a linear equation that models the number of families, $N$, served $t$ years since 2010. \textbf{Show work.}
+  \item Use your model to predict the number of families served per week in 2030. \textbf{Show work.}\\
+        Answer: In 2030, the food bank served \underline{\hspace{1in}} families per week.
+\end{parts}
+\workspace{1.9in}
+\ans{(a) Since 2013 is $t = 3$ and 2017 is $t = 7$, the points are
+$(3,\,54)$ and $(7,\,82)$.
+\[ m = \frac{82-54}{7-3} = \frac{28}{4} = 7 \]
+Using $(3,\,54)$: \; $54 = 7(3) + b \Rightarrow b = 33$.
+\qquad $\boxed{N = 7t + 33}$\\[4pt]
+(b) 2030 is $t = 20$: \; $N = 7(20) + 33 = 173$. In 2030, the food bank
+served \textbf{173} families per week.}
+\end{prob}
+
+\begin{prob}[A lake was frozen over for 98 days in the winter of 2014
+and 80 days in the winter of 2020. Assume the change is linear.]
+\begin{parts}
+  \item Write a linear model $D$ for the number of days of ice cover $t$ years since 2010. \textbf{Show work.}
+  \item Predict the number of days of ice cover in 2032. Answer in a sentence.
+\end{parts}
+\workspace{1.9in}
+\ans{(a) Points $(4,\,98)$ and $(10,\,80)$:
+\[ m = \frac{80-98}{10-4} = \frac{-18}{6} = -3 \]
+Using $(4,\,98)$: \; $98 = -3(4) + b \Rightarrow b = 110$.
+\qquad $\boxed{D = -3t + 110}$\\[4pt]
+(b) $t = 22$: \; $D = -3(22) + 110 = 44$. According to the model, the
+lake will be frozen over for about 44 days in 2032.}
+\end{prob}
+
+\begin{watchbox}{``Years since'' is not the year}
+If $t$ is years since 2010, then 2013 is $t = 3$ --- not 2013, and not
+13. Write the two points down \emph{before} computing anything. One
+wrong $t$ makes every later part wrong while the algebra still looks
+perfect. And when predicting, convert the target year the same way:
+2030 is $t = 20$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 2 \quad Which Kind of Function Is This?}{Telling linear, exponential, and quadratic functions apart from a table of values.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The test, in order}
+As $x$ increases by 1 each step, look at the outputs:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Subtract} consecutive outputs. Same difference every
+        time? \textbf{Linear}, and that difference is the slope $m$.
+  \item If not, \textbf{divide} consecutive outputs. Same ratio every
+        time? \textbf{Exponential}, and that ratio is the base
+        multiplier $b$.
+  \item If neither, but the outputs rise then fall (or fall then rise)
+        \textbf{symmetrically}: \textbf{quadratic}. The turning point
+        is the vertex --- report it as a \textbf{point}.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[For each table, identify the function as linear, exponential,
+or quadratic. If linear, find the slope $m$. If exponential, find the base
+multiplier $b$. If quadratic, find the vertex.]
+
+\vspace{4pt}
+\begin{center}
+\small
+\begin{tabular}{@{}cc@{\qquad\qquad}cc@{\qquad\qquad}cc@{}}
+\toprule
+$x$ & $f(x)$ & $x$ & $g(x)$ & $x$ & $h(x)$\\
+\midrule
+0 & 3    & 0 & 40 & 0 & $-10$\\
+1 & 15   & 1 & 33 & 1 & 2\\
+2 & 75   & 2 & 26 & 2 & 6\\
+3 & 375  & 3 & 19 & 3 & 2\\
+4 & 1875 & 4 & 12 & 4 & $-10$\\
+5 & 9375 & 5 & 5  & 5 & $-30$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\workspace{1.5in}
+\ans{$f$ is \textbf{exponential}, $b = 5$ \; ($15/3 = 5$, $75/15 = 5$, \ldots).\\
+$g$ is \textbf{linear}, $m = -7$ \; (each output is 7 less than the one before).\\
+$h$ is \textbf{quadratic}, vertex $(2,\,6)$ \; (2 appears at $x=1$ and
+$x=3$, $-10$ at $x=0$ and $x=4$, symmetric about $x = 2$).}
+\end{prob}
+
+\begin{prob}[Same instructions. Watch the order of the tables.]
+
+\vspace{4pt}
+\begin{center}
+\small
+\begin{tabular}{@{}cc@{\qquad\qquad}cc@{\qquad\qquad}cc@{}}
+\toprule
+$x$ & $p(x)$ & $x$ & $q(x)$ & $x$ & $r(x)$\\
+\midrule
+0 & 12 & 0 & 486 & 0 & 7\\
+1 & 3  & 1 & 162 & 1 & 7.5\\
+2 & 0  & 2 & 54  & 2 & 8\\
+3 & 3  & 3 & 18  & 3 & 8.5\\
+4 & 12 & 4 & 6   & 4 & 9\\
+5 & 27 & 5 & 2   & 5 & 9.5\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\workspace{1.5in}
+\ans{$p$ is \textbf{quadratic}, vertex $(2,\,0)$ (falls to 0, then rises
+symmetrically).\\
+$q$ is \textbf{exponential}, $b = \tfrac13$ \; ($162/486 = \tfrac13$).
+A base between 0 and 1 is still exponential --- it is decay.\\
+$r$ is \textbf{linear}, $m = 0.5$.}
+\end{prob}
+
+\begin{watchbox}{Divide before you decide ``quadratic''}
+$6, 18, 54, 162$ has differences $12, 36, 108$ --- not constant --- but
+ratios $3, 3, 3$. It is exponential. The most common mistake here is
+skipping the ratio check. And the vertex of a quadratic is a
+\textbf{point}: write $(2,\,6)$, not just $6$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 3 \quad Quadratics in Vertex Form}{Reading every feature of a parabola straight from $f(x) = a(x-h)^2 + k$.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Vertex form: $f(x) = a(x-h)^2 + k$}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Opens up / down & $a>0$ up, \; $a<0$ down. Explain by naming the sign of $a$.\\
+Vertex & the point $(h,\,k)$ \quad --- watch the sign: $(x+3)^2$ means $h=-3$\\
+Axis of symmetry & the \textbf{line} $x = h$\\
+Vertical intercept & evaluate $f(0)$; report as the point $(0,\,f(0))$\\
+Symmetric points & any two points at the \textbf{same height}, the same\\
+ & distance left and right of $x = h$\\
+Domain & $(-\infty,\infty)$, always\\
+Range & $[k,\infty)$ if it opens up; \; $(-\infty,k]$ if it opens down\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Fastest pair of symmetric points}
+Use the vertical intercept. If it is $(0,\,c)$ and the axis is
+$x = h$, then $0$ is $|h|$ units from the axis, so its partner is at
+$x = 2h$: \; $(0,\,c)$ and $(2h,\,c)$.
+\end{defbox}
+
+\begin{prob}[Let $f(x) = 2(x+3)^2 + 5$. You may sketch a graph to help.]
+\begin{parts}
+  \item Does the graph open up or down? Explain how you know.
+  \item What point is the vertex?
+  \item What is the equation of the axis of symmetry?
+  \item What point is the vertical intercept?
+  \item List a pair of symmetric points.
+  \item Select one option for the domain and range:
+  \begin{choices}
+    \item Domain: $(0,\infty)$ and Range: $(-\infty,\,5)$
+    \item Domain: $(-\infty,\infty)$ and Range: $[5,\infty)$
+    \item Domain: $[-3,\infty)$ and Range: $[5,\infty)$
+    \item Domain: $(-\infty,\infty)$ and Range: $[-3,\infty)$
+    \item None
+  \end{choices}
+\end{parts}
+\workspace{1.9in}
+\ans{(a) Up, because $a = 2$ is positive.\\
+(b) $(-3,\,5)$. \quad (c) $x = -3$.\\
+(d) $f(0) = 2(3)^2 + 5 = 23$, so $(0,\,23)$.\\
+(e) $(0,\,23)$ and $(-6,\,23)$. (Any correct pair works, e.g. $(-2,\,7)$
+and $(-4,\,7)$.)\\
+(f) Domain $(-\infty,\infty)$ and Range $[5,\infty)$.}
+\end{prob}
+
+\begin{prob}[Let $g(x) = -4(x-1)^2 + 3$. Answer (a)--(e) as above, then
+state the domain and range in interval notation.]
+\workspace{1.8in}
+\ans{(a) Down, because $a = -4$ is negative.\\
+(b) $(1,\,3)$. \quad (c) $x = 1$.\\
+(d) $g(0) = -4(1) + 3 = -1$, so $(0,\,-1)$.\\
+(e) $(0,\,-1)$ and $(2,\,-1)$.\\
+(f) Domain $(-\infty,\infty)$, range $(-\infty,\,3]$.}
+\end{prob}
+
+\begin{prob}[Let $k(x) = \tfrac12(x-4)^2 - 2$.]
+\begin{parts}
+  \item Up or down, and how do you know?
+  \item Vertex, axis of symmetry, and vertical intercept.
+  \item List \textbf{two different} pairs of symmetric points.
+  \item Domain and range.
+\end{parts}
+\workspace{1.8in}
+\ans{(a) Up, because $a = \tfrac12$ is positive.\\
+(b) Vertex $(4,\,-2)$; axis $x = 4$; $k(0) = \tfrac12(16) - 2 = 6$, so
+$(0,\,6)$.\\
+(c) $(0,\,6)$ and $(8,\,6)$. Also $k(2) = \tfrac12(4) - 2 = 0$, so
+$(2,\,0)$ and $(6,\,0)$.\\
+(d) Domain $(-\infty,\infty)$, range $[-2,\infty)$.}
+\end{prob}
+
+\begin{watchbox}{The sign of $h$, every time}
+For $f(x) = 2(x+3)^2 + 5$ the vertex is $\nope{(3,\,5)}$ --- it is
+$(-3,\,5)$, because $(x+3)$ is $\big(x-(-3)\big)$. The sign of $k$ does
+\emph{not} flip: $+5$ means $k = 5$. And the range uses $k$, not $h$:
+an option reading ``Range: $[-3,\infty)$'' has mixed them up.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 4 \quad Reading a Graph}{Estimating outputs, inputs, intercepts, domain and range from a picture.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Four questions you can be asked about any graph}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Estimate $f(a)$.} Start at $x = a$, move to the curve,
+        read the height. A \textbf{number}.
+  \item \textbf{Estimate the $x$-value(s) that make $f(x) = c$.} Start
+        at height $c$, move across to the curve, read straight down.
+        A parabola usually gives \textbf{two} answers.
+  \item \textbf{Horizontal intercepts.} Where the graph crosses the
+        $x$-axis. Record as \textbf{points} $(x,\,0)$.
+  \item \textbf{Domain and range.} For a parabola the domain is all
+        reals; the range starts or stops at the vertex height, with a
+        \textbf{square bracket} because the vertex is on the graph.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[Use the graph of $f(x)$ below.]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[gridgraph, width=0.62\linewidth, height=0.62\linewidth,
+  xmin=-3.5, xmax=5.5, ymin=-7.5, ymax=5.5,
+  xtick={-3,...,5}, ytick={-7,...,5}]
+\addplot[very thick, fblue, <->, domain=-2.15:4.15, samples=120] {4-(x-1)^2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{parts}
+  \item Estimate $f(2)$.
+  \item Estimate the $x$-value(s) that make $f(x) = -5$.
+  \item Estimate the horizontal intercept(s). Record answers as points.
+  \item Select one option for the domain and range:
+  \begin{choices}
+    \item Domain: $(-\infty,\infty)$ and Range: $[4,\infty)$
+    \item Domain: $[1,\infty)$ and Range: $(-\infty,\,4]$
+    \item Domain: $(-\infty,\infty)$ and Range: $(-\infty,\,4]$
+    \item Domain: $(-\infty,\infty)$ and Range: $(-\infty,\infty)$
+    \item None
+  \end{choices}
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $f(2) \approx 3$. \quad (b) $x \approx -2$ and $x \approx 4$
+--- \textbf{two answers}.\\
+(c) $(-1,\,0)$ and $(3,\,0)$.\\
+(d) Domain $(-\infty,\infty)$ and Range $(-\infty,\,4]$. The arrows
+mean the graph keeps going down forever and keeps going left and right
+forever.}
+\end{prob}
+
+\begin{prob}[Use the graph of $g(x)$ below.]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[gridgraph, width=0.62\linewidth, height=0.62\linewidth,
+  xmin=-7.5, xmax=3.5, ymin=-9.5, ymax=6.5,
+  xtick={-7,...,3}, ytick={-9,...,6}]
+\addplot[very thick, fblue, <->, domain=-7.3:3.3, samples=120] {0.5*(x+2)^2-8};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{parts}
+  \item Estimate $g(-4)$.
+  \item Estimate the $x$-value(s) that make $g(x) = -6$.
+  \item Estimate the horizontal intercept(s). Record answers as points.
+  \item What point is the vertical intercept?
+  \item State the domain and range.
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $g(-4) \approx -6$. \quad (b) $x \approx -4$ and $x \approx 0$.\\
+(c) $(-6,\,0)$ and $(2,\,0)$. \quad (d) $(0,\,-6)$.\\
+(e) Domain $(-\infty,\infty)$, range $[-8,\infty)$.\\
+Notice that (a) and (b) are reverse questions: (a) gives an input and
+asks for one output; (b) gives an output and asks for every input.}
+\end{prob}
+
+\begin{watchbox}{Two ways graph questions lose points}
+\textbf{One:} answering ``estimate $f(2)$'' with a point, or ``record
+the intercepts as points'' with bare numbers. Reread the question.\\
+\textbf{Two:} giving one answer for ``the $x$-value(s) that make
+$f(x)=c$'' when a horizontal line at height $c$ crosses the parabola
+twice. Draw that horizontal line on the graph and count crossings.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 5 \quad Absolute Value Equations}{Isolate, check the sign, then split.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{The procedure, in order}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Isolate the absolute value} on one side. Undo addition
+        and subtraction first, then multiplication.
+  \item If the other side is \textbf{negative}, stop: \textbf{no solution}.
+  \item Otherwise split into two equations --- one equal to the
+        positive value, one to the negative --- and solve both.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[Solve. \textbf{Show work.}]
+\begin{parts}
+  \item $|x - 4| + 6 = 15$
+  \item $|w + 5| - 3 = 8$
+  \item $2|k + 3| - 1 = 13$
+  \item $3|p - 1| + 10 = 4$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $|x-4| = 9$, so $x - 4 = 9$ or $x - 4 = -9$: \; $\boxed{x = 13 \text{ or } x = -5}$\\[3pt]
+(b) $|w+5| = 11$, so $w + 5 = 11$ or $w + 5 = -11$: \; $\boxed{w = 6 \text{ or } w = -16}$\\[3pt]
+(c) $2|k+3| = 14 \Rightarrow |k+3| = 7$, so $\boxed{k = 4 \text{ or } k = -10}$\\[3pt]
+(d) $3|p-1| = -6 \Rightarrow |p-1| = -2$. \textbf{No solution} --- an
+absolute value is never negative.}
+\end{prob}
+
+\begin{watchbox}{Isolate before you split}
+In (a), splitting first gives $\nope{x-4+6 = 15 \text{ or } x-4+6 = -15}$,
+which produces a wrong second answer. Get the bars alone first. Then
+\textbf{check both answers} by substituting back --- it takes ten
+seconds.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 6 \quad Exponential Functions and Models}{Starting amount, base multiplier, percent growth or decay, and ``when will it reach\ldots?''}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Exponential models: $f(t) = a \cdot b^{\,t}$}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $a$ is the \textbf{starting amount}, the value at $t = 0$.
+  \item $b$ is the \textbf{base multiplier}: what you multiply by each
+        time period. ``Doubles'' means $b = 2$; ``triples'' means $b = 3$.
+  \item $b > 1$: growth at rate $(b-1)$ as a percent.
+        \; $b = 1.06 \Rightarrow 6\%$ per period.
+  \item $0 < b < 1$: decay at rate $(1-b)$ as a percent.
+        \; $b = 0.88 \Rightarrow 12\%$ per period.
+\end{itemize}
+\textbf{Solving for $t$} (uses logarithms from Module 7 --- come back
+to these parts after it):
+\[ a\cdot b^{\,t} = c \;\Longrightarrow\; b^{\,t} = \frac{c}{a}
+   \;\Longrightarrow\; t = \frac{\ln\!\left(c/a\right)}{\ln b} \]
+Divide by $a$ \textbf{first}. Then take the log.
+\end{defbox}
+
+\begin{prob}[Under ideal conditions a certain cell culture doubles every
+hour. A sample of 9 cells is allowed to grow.]
+\begin{parts}
+  \item Find an equation for the number of cells $B$ after $h$ hours. Select one option:
+  \begin{choices}
+    \item $B(h) = 9(h)^2$
+    \item $B(h) = 2(9)^h$
+    \item $B(h) = 9(2)^h$
+    \item $B(h) = 2h + 9$
+    \item $B(h) = 9h + 2$
+    \item None
+  \end{choices}
+  \item Estimate the number of cells after 7 hours. Select one option:
+  \begin{choices}
+    \item 23 cells \qquad $\square$~441 cells \qquad $\square$~1152 cells
+    \qquad $\square$~9,565,938 cells \qquad $\square$~None
+  \end{choices}
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $B(h) = 9(2)^h$: start at 9, multiply by 2 each hour.\\
+(b) $B(7) = 9(2)^7 = 9(128) = 1152$ cells. (Each wrong option comes
+from one of the wrong models in part (a).)}
+\end{prob}
+
+\begin{prob}[A video has 25 views today, and the total number of views
+triples each day. Let $V(t)$ be the total views $t$ days from today.]
+\begin{parts}
+  \item Find an equation for $V(t)$.
+  \item How many views will the video have 6 days from today?
+\end{parts}
+\workspace{1.0in}
+\ans{(a) $V(t) = 25(3)^t$. \quad (b) $V(6) = 25(729) = 18{,}225$ views.}
+\end{prob}
+
+\begin{prob}[The number of fish in a protected lake $t$ years since 1990
+can be modeled by $P(t) = 320(1.06)^t$.]
+\begin{parts}
+  \item According to this model, how many fish were in the lake in 1990?
+  \item Estimate the number of fish in 2000. Round to the nearest whole fish.
+  \item In what year will the fish population reach 2,000? Round to the nearest year. \textbf{Show work.}
+  \item By what percent is the population growing each year?
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $P(0) = 320$ fish.\\
+(b) $P(10) = 320(1.06)^{10} \approx 320(1.790848) \approx 573$ fish.\\
+(c) Divide first, then take the log:
+\[ 320(1.06)^t = 2000 \;\Rightarrow\; (1.06)^t = 6.25
+\;\Rightarrow\; t = \frac{\ln 6.25}{\ln 1.06} \approx \frac{1.83258}{0.05827}
+\approx 31.45 \]
+$t \approx 31$, so the population reaches 2,000 in \textbf{2021}.\\
+(d) $1.06 - 1 = 0.06$: \textbf{6\%} per year.}
+\end{prob}
+
+\begin{prob}[A population of birds $t$ years since 1975 can be modeled by
+$Q(t) = 55(1.087)^t$.]
+\begin{parts}
+  \item What was the population in 1975?
+  \item In what year did the population reach 1,500? Round to the nearest year. \textbf{Show work.}
+  \item By what percent is the population growing each year?
+\end{parts}
+\workspace{1.8in}
+\ans{(a) 55 birds.\\
+(b) \[ (1.087)^t = \frac{1500}{55} \approx 27.2727
+\;\Rightarrow\; t = \frac{\ln 27.2727}{\ln 1.087} \approx
+\frac{3.30589}{0.08342} \approx 39.6 \]
+$39.6$ rounds to $40$, so the population reached 1,500 in
+\textbf{2015} (not 2014).\\
+(c) \textbf{8.7\%} per year.}
+\end{prob}
+
+\begin{prob}[A car's value is modeled by $V(t) = 24000(0.88)^t$ dollars,
+$t$ years after purchase.]
+\begin{parts}
+  \item What did the car cost?
+  \item By what percent does the car lose value each year?
+  \item After how many years is the car worth \$10,000? Round to one decimal place. \textbf{Show work.}
+\end{parts}
+\workspace{1.6in}
+\ans{(a) \$24,000. \quad (b) $1 - 0.88 = 0.12$: \textbf{12\%} per year.\\
+(c) \[ (0.88)^t = \frac{10000}{24000} \approx 0.416667
+\;\Rightarrow\; t = \frac{\ln 0.416667}{\ln 0.88} \approx
+\frac{-0.87547}{-0.12783} \approx 6.8 \text{ years} \]}
+\end{prob}
+
+\begin{watchbox}{Three ways to lose these points}
+\textbf{One:} taking the log before dividing by $a$.
+$\nope{t = \dfrac{\ln 2000}{\ln (320\cdot 1.06)}}$ is wrong ---
+$320(1.06)^t$ is \emph{not} $(320\cdot 1.06)^t$.\\
+\textbf{Two:} stopping at $t$. The question asked for a \emph{year}:
+round $t$ to the nearest whole number as instructed, then add it to the
+starting year.\\
+\textbf{Three:} writing the growth rate as $1.06\%$ or $106\%$. The
+rate is $b - 1 = 0.06$, which is $6\%$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 7 \quad Inverse Functions and Logarithms}{Undoing a function: swapping coordinates, reading logs as exponents, and inverting a linear model.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{A logarithm is an exponent}
+\[ \log_b(x) = y \qquad\text{means exactly}\qquad b^{\,y} = x \]
+Read $\log_b(x)$ as \emph{``what power of $b$ gives $x$?''} \;
+$\log x$ with no base written means base 10. \; $\ln x$ means base $e$.\\[5pt]
+\textbf{Inverses:} the inverse of $b^x$ is $\log_b(x)$, and the inverse
+of $\log_b(x)$ is $b^x$. If $(a,\,c)$ is on $f$, then $(c,\,a)$ is on
+$f^{-1}$. The graphs are mirror images across the line $y = x$.\\[5pt]
+\textbf{Properties, for writing a single logarithm:}
+\[ \log(MN) = \log M + \log N \qquad
+   \log\!\left(\tfrac{M}{N}\right) = \log M - \log N \qquad
+   p\log M = \log(M^p) \]
+\end{defbox}
+
+\begin{prob}[Let $f(x) = 6^x$.]
+\begin{parts}
+  \item Find the inverse, $f^{-1}(x)$. Select one option:
+  \begin{choices}
+    \item $f^{-1}(x) = 6x$ \qquad $\square$~$f^{-1}(x) = \log(x)$ \qquad
+          $\square$~$f^{-1}(x) = x^6$
+    \item $f^{-1}(x) = \log_6(x)$ \qquad $\square$~$f^{-1}(x) = \dfrac{x}{6}$
+          \qquad $\square$~None
+  \end{choices}
+  \item Evaluate $f(-1)$, $f(0)$, $f(1)$, and $f(2)$.
+  \item Using part (b), which four points lie on the graph of $f^{-1}(x)$? Select one option:
+  \begin{choices}
+    \item $\left(-1,\tfrac16\right)$, $(0,\,1)$, $(1,\,6)$, $(2,\,36)$
+    \item $\left(\tfrac16,-1\right)$, $(1,\,0)$, $(6,\,1)$, $(36,\,2)$
+    \item $(-6,\,-1)$, $(1,\,1)$, $(6,\,1)$, $(36,\,2)$
+    \item None
+  \end{choices}
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $f^{-1}(x) = \log_6(x)$.\\
+(b) $f(-1) = \tfrac16$, \; $f(0) = 1$, \; $f(1) = 6$, \; $f(2) = 36$.\\
+(c) $\left(\tfrac16,-1\right)$, $(1,\,0)$, $(6,\,1)$, $(36,\,2)$ --- the
+points from (b) with the coordinates swapped. The first option is just
+$f$ itself.}
+\end{prob}
+
+\begin{prob}[Which graph shows $f(x) = 6^x$ together with $f^{-1}(x)$?
+Select one option.]
+\begin{center}
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[gridgraph, width=\linewidth, height=\linewidth,
+  xmin=-4.5, xmax=6.5, ymin=-4.5, ymax=6.5, xtick={-4,-2,...,6}, ytick={-4,-2,...,6},
+  minor tick num=1, xlabel={}, ylabel={}]
+\addplot[thick, fblue, ->, domain=-4.4:1.0, samples=100] {6^x};
+\addplot[thick, finvpink, ->, domain=0.0016:6.4, samples=200] {ln(x)/ln(6)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+$\square$~Option A
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[gridgraph, width=\linewidth, height=\linewidth,
+  xmin=-4.5, xmax=6.5, ymin=-4.5, ymax=6.5, xtick={-4,-2,...,6}, ytick={-4,-2,...,6},
+  minor tick num=1, xlabel={}, ylabel={}]
+\addplot[thick, fblue, <->, domain=-4.4:6.4] {x};
+\addplot[thick, finvpink, <->, domain=-4.4:4.4] {-x};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+$\square$~Option B
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[gridgraph, width=\linewidth, height=\linewidth,
+  xmin=-4.5, xmax=6.5, ymin=-4.5, ymax=6.5, xtick={-4,-2,...,6}, ytick={-4,-2,...,6},
+  minor tick num=1, xlabel={}, ylabel={}]
+\addplot[thick, fblue, ->, domain=-4.4:1.0, samples=100] {6^x};
+\addplot[thick, finvpink, <-, domain=-1.0:4.4, samples=100] {6^(-x)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+$\square$~Option C
+\end{minipage}
+\end{center}
+\vspace{2pt}
+\hspace*{1.1em}$\square$~None
+\workspace{0.6in}
+\ans{\textbf{Option A.} The exponential (through $(0,1)$, flat toward
+the $x$-axis on the left) and the logarithm (through $(1,0)$, plunging
+toward the $y$-axis) are mirror images across the line $y = x$.
+Option B is two lines. Option C reflects $6^x$ across the
+\emph{$y$-axis}, not across $y = x$.}
+\end{prob}
+
+\begin{prob}[Let $g(x) = \log_4(x)$. Evaluate each.]
+\begin{parts}
+  \item $g(16)$ \qquad (b) $g(1)$ \qquad (c) $g(4)$ \qquad
+        (d) $g^{-1}(0)$ \qquad (e) $g^{-1}(-1)$ \qquad (f) $g^{-1}(3)$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $4^2 = 16$, so $2$. \quad (b) $4^0 = 1$, so $0$. \quad (c) $1$.\\
+For the inverse, $g^{-1}(x) = 4^x$: \;
+(d) $4^0 = 1$. \quad (e) $4^{-1} = \tfrac14$. \quad (f) $4^3 = 64$.}
+\end{prob}
+
+\begin{prob}[Solve each equation. Simplify the solution to lowest form
+\textbf{without exponents}.]
+\begin{parts}
+  \item $\log(x) = 2$ \qquad (b) $\log(x) = 5$ \qquad (c) $\log_{25}(x) = \tfrac12$
+  \item[(d)] $\log_{8}(x) = \tfrac13$ \qquad (e) $\log_{3}(x) = -2$ \qquad (f) $\log_{36}(x) = \tfrac12$
+\end{parts}
+\workspace{1.5in}
+\ans{Rewrite each in exponential form.\\
+(a) $x = 10^2 = 100$. \quad (b) $x = 10^5 = 100{,}000$ (write the number,
+not $10^5$).\\
+(c) $x = 25^{1/2} = \sqrt{25} = 5$. \quad (d) $x = 8^{1/3} = \sqrt[3]{8} = 2$.\\
+(e) $x = 3^{-2} = \tfrac19$. \quad (f) $x = 36^{1/2} = 6$.}
+\end{prob}
+
+\begin{prob}[Write as a single logarithm with a coefficient of 1.
+\textbf{Show your work.}]
+\begin{parts}
+  \item $2\log(5x^3) - 3\log(y)$
+  \item $3\log(2x^2) - 2\log(y)$
+  \item $4\log(x) + 2\log(3y)$
+  \item $2\log(6x^5) - 4\log(y)$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $\log\!\big((5x^3)^2\big) - \log(y^3) = \log(25x^6) - \log(y^3)
+= \boxed{\log\!\left(\dfrac{25x^6}{y^3}\right)}$\\[4pt]
+(b) $\log(8x^6) - \log(y^2) = \boxed{\log\!\left(\dfrac{8x^6}{y^2}\right)}$\\[4pt]
+(c) $\log(x^4) + \log(9y^2) = \boxed{\log(9x^4y^2)}$\\[4pt]
+(d) $\log(36x^{10}) - \log(y^4) = \boxed{\log\!\left(\dfrac{36x^{10}}{y^4}\right)}$}
+\end{prob}
+
+\begin{watchbox}{The coefficient becomes an exponent on \emph{everything} inside}
+$2\log(5x^3) = \log\!\big((5x^3)^2\big) = \log(25x^6)$, not
+$\nope{\log(5x^6)}$ and not $\nope{\log(10x^6)}$. The 5 gets squared
+too. This is the most common error on this problem type, and the wrong
+answer looks completely reasonable.
+\end{watchbox}
+
+\begin{prob}[The function $S(t) = 250t + 7200$ represents the enrollment,
+$S$ students, at a college $t$ years since 2012.]
+\begin{parts}
+  \item Find an inverse function for this model. Leave the answer in fraction form. \textbf{Show work.}
+  \item Find the year when enrollment reached 12,700 students. \textbf{Show work.}
+  \item Find the year when enrollment reached 11,300 students. \textbf{Show work.}
+\end{parts}
+\workspace{2.0in}
+\ans{(a) Solve $S = 250t + 7200$ for $t$:
+\[ S - 7200 = 250t \quad\Longrightarrow\quad t(S) = \frac{S - 7200}{250} \]
+(b) $t(12700) = \dfrac{5500}{250} = 22$. Twenty-two years after 2012:
+\textbf{2034}.\\
+(c) $t(11300) = \dfrac{4100}{250} = 16.4$. That is partway through the
+17th year after 2012, i.e.\ during \textbf{2028}. The answer will not
+always be a whole number --- convert it to a year anyway.}
+\end{prob}
+
+\begin{prob}[Daily riders on a bus line are modeled by $R(t) = 150t + 4800$,
+$t$ years since 2016.]
+\begin{parts}
+  \item Find an inverse function for this model. \textbf{Show work.}
+  \item In what year did daily ridership reach 9,300? \textbf{Show work.}
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $t(R) = \dfrac{R - 4800}{150}$.\\
+(b) $t(9300) = \dfrac{4500}{150} = 30$, so \textbf{2046}.}
+\end{prob}
+
+\begin{watchbox}{The inverse answers the backward question}
+$S(t)$ takes a year and gives enrollment. Its inverse $t(S)$ takes an
+enrollment and gives the year. When a problem says ``find the year
+when enrollment reached\ldots'', \textbf{substitute into the inverse
+you just found} --- that is why part (a) is there. And remember the
+last step: $t = 22$ is not the answer; 2034 is.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 8 \quad Rational Expressions}{Domain from the denominator; combining fractions over a common denominator.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Everything here starts with factoring}
+\textbf{Domain:} factor the denominator, set it equal to zero, solve,
+and exclude those values. ``All real numbers except \ldots''\\[4pt]
+\textbf{Add or subtract:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Factor every denominator and find the LCD.
+  \item Build each fraction up to the LCD --- multiply top \emph{and} bottom by the missing factor.
+  \item Combine the numerators. \textbf{Put the second numerator in parentheses if subtracting.}
+  \item Simplify the numerator, \textbf{factor it}, and cancel any common factor with the denominator.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[State the domain of each function. \textbf{Show work.}]
+\begin{parts}
+  \item $f(x) = \dfrac{4x-3}{x^2-8x}$ \qquad (b) $f(x) = \dfrac{x+6}{x^2-5x}$
+  \item[(c)] $f(x) = \dfrac{2x+1}{x^2-49}$ \qquad (d) $f(x) = \dfrac{x-2}{x^2+3x-10}$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $x^2 - 8x = x(x-8) = 0$ at $x = 0,\,8$. \textbf{All real numbers
+except 0 and 8.}\\
+(b) $x(x-5) = 0$ at $x = 0,\,5$. \textbf{All real numbers except 0 and 5.}\\
+(c) $(x-7)(x+7) = 0$ at $x = \pm 7$. \textbf{All real numbers except 7
+and $-7$.}\\
+(d) $(x+5)(x-2) = 0$ at $x = -5,\,2$. \textbf{All real numbers except
+$-5$ and 2} --- even though $x - 2$ would cancel if you simplified.
+The numerator never affects the domain.}
+\end{prob}
+
+\begin{prob}[Perform the indicated operation and simplify. \textbf{Show work.}]
+\begin{parts}
+  \item $\dfrac{5x+1}{(x-4)(x+3)} - \dfrac{2}{x+3}$
+  \item $\dfrac{7x-1}{(x-3)(x+2)} - \dfrac{4}{x-3}$
+  \item $\dfrac{2x-7}{(x+1)(x+4)} + \dfrac{3}{x+1}$
+\end{parts}
+\workspace{2.6in}
+\ans{(a) LCD $(x-4)(x+3)$; the second fraction needs $(x-4)$:
+\[ \frac{(5x+1) - 2(x-4)}{(x-4)(x+3)} = \frac{5x + 1 - 2x + 8}{(x-4)(x+3)}
+= \frac{3x+9}{(x-4)(x+3)} = \frac{3(x+3)}{(x-4)(x+3)} = \boxed{\frac{3}{x-4}} \]
+(b) The second fraction needs $(x+2)$:
+\[ \frac{(7x-1) - 4(x+2)}{(x-3)(x+2)} = \frac{3x - 9}{(x-3)(x+2)}
+= \frac{3(x-3)}{(x-3)(x+2)} = \boxed{\frac{3}{x+2}} \]
+(c) The second fraction needs $(x+4)$:
+\[ \frac{(2x-7) + 3(x+4)}{(x+1)(x+4)} = \frac{5x+5}{(x+1)(x+4)}
+= \frac{5(x+1)}{(x+1)(x+4)} = \boxed{\frac{5}{x+4}} \]}
+\end{prob}
+
+\begin{prob}[Perform the indicated operation and simplify. \textbf{Show work.}]
+\[ \frac{x^2-9}{x^2+5x+6} - \frac{x-4}{x+2} \]
+\workspace{2.0in}
+\ans{Factor first: $x^2 + 5x + 6 = (x+2)(x+3)$. The second fraction
+needs $(x+3)$:
+\begin{align*}
+\frac{(x^2-9) - (x-4)(x+3)}{(x+2)(x+3)}
+&= \frac{x^2 - 9 - (x^2 - x - 12)}{(x+2)(x+3)}\\
+&= \frac{x+3}{(x+2)(x+3)} = \boxed{\frac{1}{x+2}}
+\end{align*}}
+\end{prob}
+
+\begin{watchbox}{The minus sign hits every term, and the last step is factoring}
+In P2(a), $-2(x-4)$ is $-2x + 8$, not $\nope{-2x - 8}$. Write the
+parentheses, then distribute.\\[4pt]
+After combining, \textbf{always factor the numerator and look for a
+match with the denominator.} An answer of $\dfrac{3x+9}{(x-4)(x+3)}$ is
+not completely reduced --- the $3x+9$ is hiding a factor of $(x+3)$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 9 \quad Radical Functions and Models}{Domain of a square root, simplifying roots, and using a square root model in both directions.}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Three independent skills}
+\textbf{Domain of a square root function:} the expression under the
+root cannot be negative. Set radicand $\geq 0$ and solve. Numbers
+outside the root have no effect.\\[4pt]
+\textbf{Simplify $\sqrt[n]{\;\cdot\;}$:} pull out the largest perfect
+$n$th power. For a variable, \textbf{divide the exponent by $n$}: the
+quotient comes out, the remainder stays in. \;
+$\sqrt[3]{b^{14}}$: \; $14 \div 3 = 4$ R $2$, so $b^4\sqrt[3]{b^2}$.\\[4pt]
+\textbf{Radical model, backward:} isolate the root by
+\emph{dividing}, then square both sides:
+\[ c\sqrt{x} = V \;\Longrightarrow\; \sqrt{x} = \frac{V}{c}
+\;\Longrightarrow\; x = \left(\frac{V}{c}\right)^{2} \]
+Perfect cubes to know: $8 = 2^3$, \; $27 = 3^3$, \; $64 = 4^3$, \; $125 = 5^3$.
+\end{defbox}
+
+\begin{prob}[State the domain of each function. \textbf{Show work.}]
+\begin{parts}
+  \item $g(x) = 9 - 4\sqrt{x-6}$ \qquad (b) $f(x) = 2 + 5\sqrt{x+3}$
+  \item[(c)] $h(x) = 1 - \sqrt{2x-8}$ \qquad (d) $k(x) = 6\sqrt{x} - 1$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $x - 6 \geq 0 \Rightarrow \boxed{x \geq 6}$, i.e.\ $[6,\infty)$.\\
+(b) $x + 3 \geq 0 \Rightarrow \boxed{x \geq -3}$, i.e.\ $[-3,\infty)$.\\
+(c) $2x - 8 \geq 0 \Rightarrow 2x \geq 8 \Rightarrow \boxed{x \geq 4}$.\\
+(d) $\boxed{x \geq 0}$.\\
+The 9, $-4$, 2, 5, 1, 6 and $-1$ outside the roots never matter.}
+\end{prob}
+
+\begin{prob}[Simplify. Assume each variable is non-negative. Write the
+result in radical notation.]
+\begin{parts}
+  \item $\sqrt[3]{40a^9b^{13}}$ \qquad (b) $\sqrt[3]{54a^{14}b^6}$ \qquad
+        (c) $\sqrt[3]{16a^{10}b^{20}}$
+  \item[(d)] $\sqrt[3]{81a^6b^7}$ \qquad (e) $\sqrt{48x^7y^{10}}$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $40 = 8\cdot 5$; $9\div3 = 3$; $13\div3 = 4$ R 1: \;
+$\boxed{2a^3b^4\sqrt[3]{5b}}$\\[3pt]
+(b) $54 = 27\cdot 2$; $14\div3 = 4$ R 2; $6\div3 = 2$: \;
+$\boxed{3a^4b^2\sqrt[3]{2a^2}}$\\[3pt]
+(c) $16 = 8\cdot 2$; $10\div3 = 3$ R 1; $20\div3 = 6$ R 2: \;
+$\boxed{2a^3b^6\sqrt[3]{2ab^2}}$\\[3pt]
+(d) $81 = 27\cdot 3$: \; $\boxed{3a^2b^2\sqrt[3]{3b}}$\\[3pt]
+(e) $48 = 16\cdot 3$; $7\div2 = 3$ R 1; $10\div2 = 5$: \;
+$\boxed{4x^3y^5\sqrt{3x}}$}
+\end{prob}
+
+\begin{prob}[The speed of a falling object after it has dropped $d$ feet
+is modeled by $v = 8\sqrt{d}$ feet per second.]
+\begin{parts}
+  \item Find the speed after the object falls 150 feet. Round to the nearest whole number. Include units. \textbf{Show work.}
+  \item If the speed is 56 feet per second, how far has the object fallen? Include units. \textbf{Show work.}
+  \item If the speed is 90 feet per second, how far has the object fallen? Round to one decimal place. Include units. \textbf{Show work.}
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $v = 8\sqrt{150} \approx 8(12.2474) \approx 97.98$, so
+$\boxed{98 \text{ ft/s}}$.\\[3pt]
+(b) $8\sqrt{d} = 56 \Rightarrow \sqrt{d} = 7 \Rightarrow \boxed{d = 49 \text{ feet}}$\\[3pt]
+(c) $8\sqrt{d} = 90 \Rightarrow \sqrt{d} = 11.25 \Rightarrow
+d = 126.5625 \approx \boxed{126.6 \text{ feet}}$}
+\end{prob}
+
+\begin{prob}[A car's speed before braking can be estimated from its skid
+marks by $S = 5.5\sqrt{d}$ miles per hour, where $d$ is the length of
+the skid marks in feet.]
+\begin{parts}
+  \item Estimate the speed of a car that left 210 feet of skid marks. Round to the nearest whole number. Include units.
+  \item A car was traveling 66 mph. How long were its skid marks? Include units.
+  \item A car was traveling 50 mph. How long were its skid marks? Round to one decimal place. Include units.
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $S = 5.5\sqrt{210} \approx 5.5(14.4914) \approx 79.70$, so
+$\boxed{80 \text{ mph}}$.\\[3pt]
+(b) $\sqrt{d} = \dfrac{66}{5.5} = 12 \Rightarrow \boxed{d = 144 \text{ feet}}$\\[3pt]
+(c) $\sqrt{d} = \dfrac{50}{5.5} \approx 9.0909 \Rightarrow
+d \approx 82.6446 \approx \boxed{82.6 \text{ feet}}$}
+\end{prob}
+
+\begin{watchbox}{Divide, then square --- and keep the decimals until the end}
+To undo $5.5\sqrt{d} = 50$, divide by 5.5 \emph{first}, then square.
+Squaring first gives $\nope{30.25d = 2500}$ only if you remember to
+square the 5.5 too, and most people do not. Also, do not round
+$\tfrac{50}{5.5}$ to $9.1$ before squaring: $9.1^2 = 82.81$, which
+rounds to the wrong final answer. Keep every digit your calculator
+gives you until the last step.
+\end{watchbox}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Lines and models}
+\[ m = \frac{y_2-y_1}{x_2-x_1} \qquad y = mt + b \qquad
+   \text{intercept: the point } (0,\,b) \]
+\textbf{From two data points:} convert years to $t$, compute $m$,
+substitute one point to find $b$. \textbf{Interpret:} slope is a rate
+with units (up or down, how much per what); the intercept is the
+starting year and starting amount.
+\end{defbox}
+
+\begin{defbox}{Identifying a function from a table}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Family} & \textbf{Pattern in outputs} & \textbf{Report}\\
+\midrule
+Linear & constant difference & slope $m$\\
+Exponential & constant ratio & base multiplier $b$\\
+Quadratic & symmetric rise-then-fall or fall-then-rise & vertex $(h,k)$ as a point\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Quadratics in vertex form: $f(x) = a(x-h)^2 + k$}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Opens up / down & $a>0$ up, \; $a<0$ down --- name the sign of $a$\\
+Vertex; axis & the point $(h,\,k)$; the line $x = h$ \; (watch the sign of $h$)\\
+Vertical intercept & $(0,\,f(0))$; its symmetric partner is $(2h,\,f(0))$\\
+Domain; range & $(-\infty,\infty)$; \; $[k,\infty)$ up, $(-\infty,k]$ down\\
+\bottomrule
+\end{tabular}\normalsize
+\end{defbox}
+
+\begin{defbox}{Exponentials, inverses, logarithms}
+$f(t) = a\cdot b^{\,t}$: \; $a$ = starting amount; growth rate $b-1$;
+decay rate $1-b$, as percents.\\[3pt]
+$\log_b(x) = y \iff b^y = x$. \quad $\log x$ is base 10. \quad
+$\log_b(1) = 0$, \; $\log_b(b) = 1$.\\[3pt]
+$p\log M = \log(M^p)$ \; (the exponent hits everything in $M$); \;
+sum $\to$ product; \; difference $\to$ quotient.\\[3pt]
+Solving: $a\cdot b^{\,t} = c \Rightarrow t = \dfrac{\ln(c/a)}{\ln b}$,
+then round and add to the starting year.\\[3pt]
+Inverse: points swap $(a,c)\to(c,a)$; graphs reflect across $y = x$;
+for $S = mt + c$, \; $t = \dfrac{S - c}{m}$.
+\end{defbox}
+
+\begin{defbox}{Rational expressions, radicals, absolute value}
+\textbf{Rational domain:} denominator $\neq 0$ --- factor and solve.
+\textbf{Subtracting:} parentheses, distribute, then factor the
+numerator and cancel.\\[3pt]
+\textbf{Square root domain:} radicand $\geq 0$. \; \textbf{Simplify:}
+exponent $\div$ index, quotient out, remainder in.
+\textbf{Model backward:} divide, then square.\\[3pt]
+\textbf{Absolute value:} isolate, check for a negative, then split.
+\end{defbox}
+
+\begin{watchbox}{The five errors that cost the most points}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Giving a number where a point was asked for, or a point where a
+        number was asked for.
+  \item Giving one answer when a parabola reaches that height \textbf{twice}.
+  \item A slope or intercept without the \textbf{sentence}, with units.
+  \item A log coefficient becoming an exponent on only \emph{part} of
+        the argument.
+  \item Distributing a subtraction over only the first term --- or not
+        factoring the final numerator to finish simplifying.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Work the problem before you look at the answer.\\
+Looking at a solution you have not attempted teaches you almost nothing.
+\end{center}
+
+\end{document}

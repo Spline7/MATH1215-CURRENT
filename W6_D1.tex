@@ -1,0 +1,934 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 6, Day 1 Board Notes : Section 3.4 (Factoring Polynomials) and
+%  Section 3.5 (Special Factoring Techniques).
+%
+%  THIS FILE IS BUILT FOR A 75-MINUTE WORKING PERIOD.
+%  Lesson is written to 71 minutes against a 1:15 hard stop. Core path
+%  is 56. The extra fifteen are margin, not material. If you get all
+%  of them, the surplus goes into Segment 4 (the AC method, first
+%  worked example) and Segment 9 (the sum-of-squares warning) -- not
+%  into the two hardest optional problems, which are already written
+%  to be cut first.
+%
+%  WHERE THIS PICKS UP. Week 5 closed with composing functions
+%  (Sections 3.2-3.3). This file is a clean start: two new sections,
+%  one new skill -- factoring -- built from nothing. There is no
+%  mapping table this week because nothing here continues a previous
+%  day's unfinished segment.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX -- say it, point at it, do not write it out.
+%
+%  Shipped with \pattertrue (full teaching copy). Flip to \patterfalse
+%  for the document-camera copy; nothing moves on the page.
+%
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, two sections, and one idea that runs under
+%  both of them: factoring is multiplication, undone. Section 3.4
+%  builds the general toolkit -- GCF, grouping, and the two ways to
+%  break down a trinomial (the AC method and trial and error). Section
+%  3.5 is not a new toolkit; it is four shortcuts for patterns that
+%  show up constantly and are slow to factor the general way: perfect
+%  square trinomials, difference of squares, sum and difference of
+%  cubes, and trinomials in disguise (quadratic form). The two
+%  sections are not sequential topics so much as one skill taught at
+%  two speeds -- slow and general, then fast and specific.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. Every method taught today,
+%  general or shortcut, starts the same way: factor out the GCF first,
+%  then count the terms. Two terms means look for a difference of
+%  squares or a sum/difference of cubes. Three terms means a perfect
+%  square trinomial if it fits the pattern, otherwise the AC method or
+%  trial and error. Four terms means grouping. This sentence is the
+%  only thing standing between a student and a blank page when they
+%  open the homework and do not know which of today's six techniques
+%  to reach for. Say it more than once. Say it exactly this way both
+%  times, because the two sections will otherwise feel like six
+%  unrelated tricks instead of one decision tree.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- multiplying two binomials (FOIL), from Section 3.2
+%    -- the distributive property, including a leading negative
+%    -- combining like terms and exponent rules (product of powers)
+%    -- evaluating and simplifying signed integers, cold, both ways
+%  There is no load-bearing prerequisite the way substitution was for
+%  composition -- today's whole prerequisite is arithmetic with signs,
+%  and it is load-bearing in literally every segment. If the room is
+%  shaky on negative-times-negative, that is a two-minute detour worth
+%  taking in Segment 2, before the sign errors start compounding.
+%
+%  EXAMPLE NUMBERING. Week 5 closed at Example 76 (W5\_D2, Section
+%  3.3), so the counter is set to 76 and this file runs 77 onward. IF
+%  YOU ACTUALLY LANDED SOMEWHERE ELSE, change \setcounter{exnum} and
+%  nothing else in the file breaks.
+%
+%  New macros versus W5\_D2
+%  ------------------------
+%      \soap         a small formatted reminder of the sign pattern
+%                     for sum/difference of cubes: Same, Opposite,
+%                     Always Positive. Used once, in Segment 10, and
+%                     then left on the board for the rest of the day.
+%      \attempt{n}    a label for one guess-and-check pass in the
+%                     trial-and-error segment, so four wrong attempts
+%                     in a row read as a numbered sequence and not as
+%                     one long run-on board.
+%  RETAINED: \nope (crossed-out wrong answers), \un (units -- unused
+%  today, kept for continuity), \co and \fnbox (composition notation
+%  from 3.3 -- unused today, kept in case a student asks how today
+%  connects back).
+%  REMOVED versus W5\_D2: nothing removed; this is a fresh topic and
+%  the whole macro set carries over cleanly.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}              % <-- Times text + math, single package.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+
+%---------------------------- toggles -------------------------------
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse blanks the instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W6\_D1}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 3.4--3.5}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{76}          % <-- W5_D2 ended at Example 76
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% Resume an example from a previous day WITHOUT advancing the counter.
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%------------------------ retained from 3.2 / 3.3 --------------------
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+
+%------------------------ new for 3.4 / 3.5 ---------------------------
+% Same, Opposite, Always Positive -- the cubes sign mnemonic.
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+% One labeled guess-and-check pass in trial and error.
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 6, Day 1:} Factoring Polynomials, Special Factoring Techniques\\[3pt]
+  {\small Section 3.4 -- Factoring Polynomials \quad$\bullet$\quad Section 3.5 -- Special Factoring Techniques}\\[3pt]
+  {\small\itshape Working period 75 min. \textbf{Lesson budgeted at 71}; the last 4 are margin, not material. Core path is 56. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing, colors key, arithmetic, cut list, stopping ----
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- four clock checks}
+\small
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:01} & Framing done. Starting Segment 1. \textbf{You are opening Section 3.4.}\\
+\textbf{B \; 0:02} & Starting Segment 2. \textbf{The GCF --- the step every method below starts with.}\\
+\textbf{C \; 0:38} & Starting Segment 8. \textbf{You are in Section 3.5.}\\
+\textbf{D \; 1:08} & Close.\\
+\textbf{E \; 1:15} & Hard stop.\\
+\end{tabular}\normalsize\\[4pt]
+\textbf{Checkpoint C is the one that matters, and 0:40 is a hard floor.}
+If it is 0:40 and you are still finishing Section 3.4, \textbf{cut
+whatever is left of Segment 6 or 7, start Segment 8 anyway, and let
+trial-and-error's hardest case go.} 3.5 does not need trial and error
+at all --- it needs GCF, it needs the idea of a pattern-matching check,
+and it needs the AC method only as a fallback for Example 4(b). A
+factoring method left half-taught is a homework problem. Running out
+of clock before Section 3.5 even opens is the whole second section,
+and it is the section with four shortcuts a student cannot derive on
+their own by staring at the general method longer.\\[3pt]
+\textbf{The margin is fifteen minutes and about half of it is already
+spoken for.} Sign errors will eat time in Segment 2 and Segment 6 no
+matter how well you plan --- budget for that rather than being
+surprised by it.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in the hour.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} There are nine.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.\\[3pt]
+\textbf{$\xcancel{\text{Crossed out}}$} $=$ the wrong version, and it is
+there on purpose. Write it, let them look at it, then cross it out and
+write the right one underneath. There are six today, and every one of
+them is a factoring error that still looks like a factored answer ---
+the FOIL check is what catches it, not intuition.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on a 75-minute day}
+Two full sections at the book's pace is close to two hours. Four
+decisions bring it to 71.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{One decision tree covers both sections.} GCF first,
+        always. Then count the terms: two means squares or cubes,
+        three means a perfect-square check or the AC
+        method/trial-and-error, four means grouping. Teach the tree
+        once, explicitly, and every example for the rest of the day is
+        an instance of it rather than a new thing to memorize.
+  \item \textbf{Section 3.4 is general-purpose and slow; Section 3.5
+        is four shortcuts for patterns that show up constantly.} Do
+        not apologize for how mechanical 3.4 feels --- the AC method
+        and trial and error are supposed to work on anything, which is
+        why they take six steps or four guesses. 3.5 is fast precisely
+        because it gives up generality for speed on a narrow pattern.
+  \item \textbf{Trial and error is a skill that costs real minutes to
+        build and it is the easiest place to run over.} Example 6(d)
+        takes four honest guesses to land, on the board, in front of
+        them. That is the point --- persistence is the content --- but
+        it is also the single most expensive five minutes in Section
+        3.4, and it is written to be cut first if the clock demands it.
+  \item \textbf{Multistep factoring (Segment 11) is today's hardest
+        idea and it is a review, not new content.} It is nothing but
+        ``keep going until nothing factors further,'' using tools from
+        earlier in the same 75 minutes. Treat it as a capstone, not a
+        new topic, and it will feel like less work than it looks.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before
+class, and circle \textbf{0:40}.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example 6(d)}, the four-attempt trial-and-error case} (3 min) --- the concept is already established by 6(a)--(c); this is stamina, not a new idea.
+  \item \textcolor{optblue}{\textbf{Example 3(c)}, the two-variable AC method problem} (2 min) --- (a) and (b) already show a positive and a negative $ac$; (c) only adds a second variable riding along.
+  \item \textcolor{optblue}{\textbf{Example 1(c) and (d)}, perfect square trinomials with a leading coefficient} (2 min) --- (a) and (b) establish the pattern cleanly; (c)--(d) are more of the same pattern with busier numbers.
+  \item \textcolor{optblue}{\textbf{Example 5(b)}, the second quadratic-form trinomial} (3 min) --- \textbf{read the hard call below before you cut this one.}
+  \item \textcolor{optblue}{\textbf{All \emph{You try} items}} (2 min total) --- cuttable standing at the board.
+\end{enumerate}
+That is about 12 minutes of slack, distributed across both sections
+rather than concentrated in one, because both sections have a genuine
+hard case worth protecting.\\[4pt]
+\textbf{Never cut Segment 2} (GCF --- everything below assumes it),
+\textbf{Segment 3} (grouping --- needed again in Segment 11),
+\textbf{Segment 4} (the AC method's first worked example),
+\textbf{Example 6(a)--(c)} (trial and error, established), \textbf{Segment 7}
+(prime polynomials --- knowing when to stop), \textbf{Example 1(a)--(b)}
+and \textbf{Segment 9 in full} (difference of squares, \emph{including
+the sum-of-squares warning} --- this is the single most common
+false-factorization in the chapter), \textbf{Segment 10 in full}
+(sum/difference of cubes), and \textbf{Example 4(a)} (multistep,
+difference of squares applied twice).\\[4pt]
+\textbf{The one hard call.} Example 5(b) --- $12w^4+52w^2+35$ --- is
+three minutes and the least essential of today's ``never cut'' near-
+misses. Cut it only if the alternative is finishing without Segment
+12(a) at all. It earns its three minutes because it is the only place
+today where the substitution variable is squared rather than cubed,
+and a student who has only seen $u = a^3$ will not automatically see
+that $u = w^2$ works the same way. \textbf{If you do cut it, say so out
+loud} --- do not assign a second quadratic-form problem cold.
+\end{defbox}
+
+\begin{defbox}{Three honest stopping points, and what to assign at each}
+Pick the assignment to match where you actually stopped, not where you
+meant to.\\[4pt]
+\textbf{End of Segment 7} \pnote{about 0:38 --- means Section 3.4 ate the period, which happens when trial and error runs long; it usually does}\\
+Assign: Section 3.4 only --- GCF, grouping, the AC method, trial and
+error, and recognizing a prime polynomial. \emph{Nothing} from 3.5.
+Say out loud that you are not assigning it.\\[3pt]
+\textbf{End of Segment 10} \pnote{about 0:56 --- the most likely landing spot, and a good day}\\
+Assign: all of 3.4, plus perfect square trinomials, difference of
+squares, and sum/difference of cubes from 3.5. Not multistep, not
+quadratic form.\\[3pt]
+\textbf{End of Segment 12} \pnote{about 1:08 --- you had a clean run}\\
+Assign: all of 3.4 and all of 3.5, multistep and quadratic form
+included.\\[4pt]
+\textbf{The one rule:} do not assign what you did not reach. Three
+specific traps today, and \textbf{all three produce an answer that
+still looks factored} --- this is the common thread of the whole
+period. A student who skips checking whether $x$ is genuinely common to
+every term factors it out anyway and gets a wrong ``factored'' form
+that still multiplies back to something plausible-looking if they do
+not check carefully. A student who has not internalized the
+sum-of-squares warning will confidently write
+$x^2+49=(x+7)(x-7)$ --- wrong, and it does not look wrong. A student
+doing multistep who stops after one factoring step, when a factor
+could still be broken down further, turns in a correct-but-incomplete
+answer that reads as finished. \textbf{None of the three trips an
+alarm}, which is exactly why the check --- multiply the factored form
+back out --- is not optional today. It is the last step of every
+single example.
+\end{defbox}
+
+\say{Opening line: ``Today we start something genuinely new: factoring. Everything we have done with polynomials so far has been building them up --- adding, multiplying, composing. Today we take them apart. And there is a single sentence that will get you through the entire homework if you remember it: factor out the GCF first, then count the terms. Two terms, three terms, four terms --- each one tells you which tool to reach for. Copy the board, not the slides.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 3.4, Factoring Polynomials (38 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. What factoring undoes}{2 min}
+
+\begin{defbox}{Factoring, defined}
+We multiply polynomials using the distributive property:
+\[
+a(x+y) = ax + ay
+\]
+\textbf{Factoring} reverses this: it rewrites a polynomial that is
+terms \emph{added} together as factors \emph{multiplied} together.
+\[
+ax + ay \;=\; a(x+y)
+\]
+When the factored form is multiplied back out, it returns to the
+original polynomial. \textbf{That is also how you check every answer
+today.}
+\end{defbox}
+
+\say{\textbf{Two minutes, and the framing carries the whole day.} Write $a(x+y)=ax+ay$, then erase the equals sign's direction in words: ``we spent weeks going this way; today we go backwards.'' Say plainly that factoring has no new arithmetic in it --- it is entirely about \emph{recognizing} structure you already know how to build. \textbf{Name the check now, because you will invoke it in every example}: multiply the factored form back out; if you do not get the original polynomial, something is wrong, and it is wrong in a way that will not announce itself unless you check.}
+
+%---------------------------------------------------------------
+\segment{2. Factoring out the GCF \pnote{never cut --- every later method assumes this step happens first}}{7 min}
+
+\begin{defbox}{The greatest common factor (GCF)}
+The \textbf{GCF} of a polynomial's terms is the largest expression ---
+constant, variable, or both --- that divides every term.\\[4pt]
+\textbf{Always factor out the GCF first, before trying anything else.}
+When a common factor is removed from a term, it does not vanish: it
+becomes part of the factor in front, and whatever is \emph{left} of
+that term stays behind, including a bare $1$ if the entire term was
+the common factor.
+\end{defbox}
+
+\begin{example}[Factor out the greatest common factor.]\label{ex:gcf}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $5x^2 + 20x$
+  \item $15w^3z - 9w^2z^2$
+  \item $2x^2 + 6x - 4$
+  \item $5x(x-8) + 2(x-8)$
+  \item $3z(z-5) - (z-5)$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Both terms have at least one $x$ and are divisible by 5.
+\[ 5x^2 + 20x = 5x(x+4) \]
+\textbf{(b)} \; Both terms have $w^2$, have a $z$, and are divisible by 3.
+\[ 15w^3z - 9w^2z^2 = 3w^2z(5w - 3z) \]
+\textbf{(c)} \; All terms are divisible by 2, but the last term has no $x$, so $x$ is \emph{not} common.
+\[ 2x^2 + 6x - 4 = 2(x^2 + 3x - 2) \]
+\textbf{(d)} \; Both terms contain the expression $(x-8)$.
+\[ 5x(x-8) + 2(x-8) = (x-8)(5x+2) \]
+\textbf{(e)} \; Both terms contain $(z-5)$. Note the \emph{hidden} coefficient of $-1$ on the second term.
+\[ 3z(z-5) - (z-5) = (z-5)(3z - 1) \]}
+\say{\textbf{Four notes, and the third and fourth are the ones that lose points later.}\\
+(1) \textbf{In (a), narrate what is left behind.} $5x^2$ had two factors of $x$; one is factored out, leaving a single $x$ --- not a $1$, not nothing. Point at it explicitly: \emph{something is always left in each term, even if that something is just a $1$.}\\
+(2) \textbf{In (c), the wrong instinct is worth writing and crossing out:} $\nope{2x^2+6x-4 = 2x(x+3-4)}$. $x$ is not a factor of every term because the last term has no $x$ in it at all. \textbf{The GCF is only common if it divides \emph{every single term}}, no exceptions.\\
+(3) \textbf{(d) and (e) are the pattern that matters most for today}, because Segment 3 (grouping) and Segment 11 (multistep) are both just this idea repeated: when two terms share an entire \emph{expression} in parentheses, that expression factors out exactly like a single variable would.\\
+(4) \textbf{(e) is the one to slow down on.} $-(z-5)$ is really $-1\cdot(z-5)$. Write $\nope{3z(z-5)-(z-5) = (z-5)(3z)}$ and cross it out --- the second term did not disappear, it left a $-1$ behind. This exact error (dropping the implied $-1$) is the single most common GCF mistake in the section.}
+\end{example}
+
+\youtry{Factor out the GCF: $8x^3 - 12x^2$. \cuttable\ \ans{$4x^2(2x-3)$.}}
+
+%---------------------------------------------------------------
+\segment{3. Factoring by grouping \pnote{never cut --- needed again in Segment 11}}{6 min}
+
+\begin{defbox}{Factoring by grouping}
+When a polynomial has \textbf{four terms} and nothing is common to all
+four, try \textbf{grouping}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Group the first two terms and the last two terms.
+  \item Factor the GCF out of each group separately.
+  \item If both groups now share a common \emph{binomial} factor,
+        factor that binomial out.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Factor by grouping.]\label{ex:grouping}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $2x^2 - 8x + 7x - 28$
+  \item $6a^2 + 8ab + 15a + 20b$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+2x^2 - 8x + 7x - 28 &= (2x^2 - 8x) + (7x - 28) && \text{\small Group first two, last two.}\\
+&= 2x(x-4) + 7(x-4) && \text{\small Factor the GCF from each group.}\\
+&= (x-4)(2x+7) && \text{\small Factor out the common binomial.}
+\end{align*}
+\textbf{Check:} $(x-4)(2x+7) = 2x^2+7x-8x-28 = 2x^2-x-28$ -- matches after combining, confirming the factorization.\\[6pt]
+\textbf{(b)}
+\begin{align*}
+6a^2 + 8ab + 15a + 20b &= (6a^2+8ab) + (15a+20b)\\
+&= 2a(3a+4b) + 5(3a+4b) && \text{\small GCF of each group: $2a$ and $5$.}\\
+&= (3a+4b)(2a+5) && \text{\small Factor out $(3a+4b)$.}
+\end{align*}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The two groups must produce the \emph{same} binomial}, or grouping has failed. Show the failure mode: if you grouped (a) as $(2x^2+7x)$ and $(-8x-28)$ instead, you would get $x(2x+7) - 4(2x+7)$, which \emph{also} works here --- both valid groupings exist for this problem, and that is worth saying, because students expect exactly one correct order and panic when their grouping differs from the board's.\\
+(2) \textbf{If the binomials do not match after grouping, the fix is almost always a sign.} Point back at Example 1(e): a bare minus sign in front of the second group behaves exactly like the hidden $-1$ from GCF.\\
+(3) \textbf{Say the connecting sentence explicitly:} ``this is the exact same move as Example 1(d) and (e) --- factoring a shared binomial out of two terms --- just with two \emph{new} terms manufactured first by splitting the original four apart into two groups.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. The AC method: first worked example \pnote{never cut}}{8 min}
+
+\begin{defbox}{Factoring a quadratic: the AC method}
+For a quadratic in standard form $ax^2+bx+c$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Factor out the GCF, if any.
+  \item Multiply $a$ and $c$ together to get $ac$. (Do this in the margin.)
+  \item Find two factors of $ac$ that \textbf{sum to $b$}. List both
+        positive and negative factor pairs.
+  \item Rewrite the middle ($bx$) term using those two factors.
+  \item Factor the resulting four-term expression \textbf{by grouping}.
+  \item Check by multiplying the result back out.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Factor using the AC method: $x^2+8x+15$.]\label{ex:ac1}
+\ans{%
+\textbf{Step 1.} No GCF.\\[3pt]
+\textbf{Step 2.} $a=1$, $c=15$, so $ac = 1(15) = 15$.\\[3pt]
+\textbf{Step 3.} List factors of 15 and their sums; we need a sum of $b=8$.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Factors of 15 & Sum & \\
+\midrule
+$1,\ 15$ & $16$ & Not equal to $b$.\\
+$-1,\ -15$ & $-16$ & Not equal to $b$.\\
+$3,\ 5$ & $8$ & \textbf{Equal to $b$.}\\
+$-3,\ -5$ & $-8$ & Not equal to $b$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Step 4.} Rewrite $8x$ using $3$ and $5$:
+\[ x^2 + 8x + 15 = x^2 + 3x + 5x + 15 \]
+\textbf{Step 5.} Factor by grouping:
+\begin{align*}
+x^2+3x+5x+15 &= x(x+3) + 5(x+3)\\
+&= (x+3)(x+5)
+\end{align*}
+\textbf{Step 6.} Check: $(x+3)(x+5) = x^2+5x+3x+15 = x^2+8x+15$. \checkmark}
+\end{example}
+\say{\textbf{Slow down here; this is the reference example for the rest of the day.}\\
+(1) \textbf{Steps 2 and 3 happen off to the side}, in the margin, never inline with the main work --- say this out loud and physically move to a different part of the board to do them. It keeps the main solution readable and mirrors exactly what you want them doing on paper.\\
+(2) \textbf{List all four sign combinations in Step 3, not just the one that works.} Seeing $1,15$ fail and $-3,-5$ fail is what makes the method feel like search rather than magic, and it is what they need to actually reproduce this alone on the homework.\\
+(3) \textbf{Point out that Step 5 is Segment 3, verbatim.} The entire reason the AC method rewrites the middle term into two terms is to manufacture a four-term expression that grouping already knows how to handle. \textbf{The AC method has no new algebra in it} --- it is grouping, with one clever preliminary step.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. The AC method: negative $ac$, and two variables \pnote{(b) matters, (c) cuttable}}{6 min}
+
+\begin{example}[Factor using the AC method.]\label{ex:ac2}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $6x^2+x-35$
+  \item $4x^2+7xy+3y^2$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a=6$, $c=-35$, so $ac = 6(-35) = -210$. We need factors
+of $-210$ summing to $b=1$: since the product is negative, one factor
+is positive and one is negative.
+\[ -14 \text{ and } 15: \qquad -14+15 = 1. \; \checkmark \]
+\begin{align*}
+6x^2+x-35 &= 6x^2 - 14x + 15x - 35\\
+&= 2x(3x-7) + 5(3x-7) && \text{\small GCF of each group: $2x$ and $5$.}\\
+&= (3x-7)(2x+5)
+\end{align*}
+\textbf{Check:} $(3x-7)(2x+5) = 6x^2+15x-14x-35 = 6x^2+x-35$. \checkmark\\[6pt]
+\textbf{(b)} \; Two variables, but treat $x$ as the variable to solve for
+and let $y$ ride along. $a=4$, $c=3$, so $ac=12$; we need factors of
+$12$ summing to $b=7$: \textbf{3 and 4.}
+\begin{align*}
+4x^2+7xy+3y^2 &= 4x^2 + 4xy + 3xy + 3y^2\\
+&= 4x(x+y) + 3y(x+y) && \text{\small GCF of each group: $4x$ and $3y$.}\\
+&= (x+y)(4x+3y)
+\end{align*}}
+\say{\textbf{Two notes.}\\
+(1) \textbf{In (a), the sign hunt is the whole difficulty.} $ac$ negative means the two factors have opposite signs, always. Write the short version of the rule: \emph{same sign as $c$ when $c$ is positive, opposite signs when $c$ is negative} --- and if you have a spare fifteen seconds, connect it back to $-14+15=1$: a small negative and a larger positive, because $b$ came out positive.\\
+(2) \textbf{(b) is not a new method}, it is (a) with a $y$ tagging along on every term that would otherwise have a lone constant. Say that explicitly before starting, or the second variable will read as new content instead of decoration.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Trial and error \pnote{never cut (a)--(c); (d) is the hard call}}{7 min}
+
+\begin{defbox}{Factoring by trial and error}
+After factoring out the GCF, \textbf{guess} a factored form using
+factors of $a$ and $c$, then \textbf{check it with FOIL}.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $a=1$: only the factors of $c$ matter. \quad $(x+\_)(x+\_)$
+  \item If $a\neq 1$: consider factors of \emph{both} $a$ and $c$.
+        \quad $(\_x+\_)(\_x+\_)$
+\end{itemize}
+If the last two terms of the original polynomial are both positive,
+both signs in the factored form are positive. If there is a negative
+sign anywhere, at least one factor's sign is negative. \textbf{Do not
+try to memorize every sign case --- guess, check with FOIL, and try
+again.}
+\end{defbox}
+
+\begin{example}[Factor using trial and error.]\label{ex:trial}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2+7x+6$
+  \item $x^2-4x-12$
+  \item $2x^2+9x+4$
+  \item $24x^2-2x-15$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a=1$: consider only factors of $c=6$: $1,6$ or $2,3$.
+Since $1+6=7=b$:
+\[ x^2+7x+6 = (x+6)(x+1) \]
+\textbf{(b)} \; $a=1$: factors of $c=-12$: $1,12$; $2,6$; $3,4$, with
+one negative. $2$ and $-6$ give $2+(-6)=-4=b$:
+\[ x^2-4x-12 = (x-6)(x+2) \]
+\textbf{(c)} \; $a\neq 1$: factors of $a=2$ are $1,2$; factors of $c=4$
+are $1,4$ or $2,2$:
+\[ 2x^2+9x+4 = (2x+1)(x+4) \]
+\textbf{(d)} \; $a\neq 1$: factors of $a=24$ are many; factors of $c=-15$
+are $1,15$ or $3,5$, with one negative.}
+\say{\textbf{(a)--(c): three quick notes, then slow all the way down for (d).}\\
+(1) \textbf{(a) and (b) are the same problem with different signs} --- point that out, then let (c) show what changes when $a\neq 1$: now \emph{both} factorizations of $a$ and both of $c$ are candidates, which is why trial and error gets slower as $a$ grows.\\
+(2) \textbf{Check every attempt with FOIL, out loud, every time}, even the ones that work on the first try --- the habit is the content, not the answer.\\[6pt]
+\textbf{(d) is where trial and error earns its name, and it is worth doing live even though it is optional.} Do not shortcut to the answer.}
+\ans{%
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\attempt{1}: $(2x+5)(12x-3) = 24x^2+54x-15$ & \textbf{Wrong middle term.}\\
+\attempt{2}: $(3x+5)(8x-3) = 24x^2+31x-15$ & \textbf{Wrong middle term.}\\
+\attempt{3}: $(4x+1)(6x-15) = 24x^2-54x-15$ & \textbf{Wrong middle term.}\\
+\attempt{4}: $(4x+3)(6x-5) = 24x^2-2x-15$ & \textbf{This one works.}
+\end{tabular}
+\end{center}
+\[ 24x^2-2x-15 = (4x+3)(6x-5) \]}
+\say{\textbf{If you keep (d): three notes, and the third is the actual lesson.}\\
+(1) \textbf{Write all four attempts on the board, including the three wrong ones}, and FOIL each one out fully before crossing it out. Do not skip to the answer --- the wrong attempts are the content here, not noise on the way to it.\\
+(2) \textbf{Ask, after Attempt 2, what changed for Attempt 3.} The middle term flipped from too positive to too negative, which is a clue about which factor pairing to try next --- trial and error is not \emph{random} guessing, it responds to what the last wrong answer told you.\\
+(3) \textbf{Say plainly, at the end:} ``four attempts, and the AC method would have found this in one pass through the factor list of $ac = 24(-15) = -360$. Trial and error is faster when $a$ and $c$ are small and have few factors. When they do not, reach for the AC method instead.'' \textbf{That sentence is the actual point of showing (d) at all} --- it is not really an example, it is the argument for why both methods exist.}
+\end{example}
+
+\youtry{$3x^2-2x-8$. \cuttable\ \ans{$(3x+4)(x-2)$.}}
+
+%---------------------------------------------------------------
+\segment{7. Prime polynomials \pnote{never cut --- knowing when to stop}}{2 min}
+
+\begin{defbox}{Prime polynomials}
+A polynomial that \textbf{cannot} be factored using rational numbers is
+called \textbf{prime}. Using the AC method: if no pair of factors of
+$ac$ sums to $b$, the polynomial is prime. Using trial and error: if no
+combination of factors and signs checks out, the polynomial is prime.
+\end{defbox}
+
+\begin{example}[Is $6x^2+10x+5$ prime?]\label{ex:prime}
+\ans{%
+$a=6$, $c=5$, $ac=30$. List all factor pairs of $30$ and their sums; we need a sum of $b=10$.
+\begin{center}
+\begin{tabular}{@{}cc@{\qquad}cc@{}}
+\toprule
+Factors & Sum & Factors & Sum\\
+\midrule
+$1,\ 30$ & $31$ & $-1,\ -30$ & $-31$\\
+$2,\ 15$ & $17$ & $-2,\ -15$ & $-17$\\
+$3,\ 10$ & $13$ & $-3,\ -10$ & $-13$\\
+$5,\ 6$ & $11$ & $-5,\ -6$ & $-11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{No pair sums to 10. \; $6x^2+10x+5$ is prime.}}
+\end{example}
+\say{\textbf{Two minutes, and the point is permission, not despair.} Some polynomials genuinely do not factor over the rationals, and the only way to know is to run the method to its end and watch it fail completely. \textbf{Say explicitly:} ``prime is a legitimate answer. It is not you doing the method wrong --- it is the method telling you there is nothing here.'' A student who does not hear this sentence today will spend twenty minutes on a homework problem hunting for a factorization that does not exist.}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 3.5, Special Factoring Techniques (30 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{\textbf{Transition.} ``Everything in the last thirty-eight minutes works on \emph{any} quadratic. What follows is not a new method so much as four shortcuts: patterns common enough that it is faster to recognize them by shape than to run the AC method every time. Same decision tree as before --- GCF first, then count the terms --- these just add a pattern-check before you fall back to the slow way.''}
+
+\segment{8. Perfect square trinomials \pnote{never cut (a)--(b); (c)--(d) optional}}{6 min}
+
+\begin{defbox}{Perfect square trinomials}
+Squaring a binomial produces a recognizable trinomial pattern:
+\[
+a^2+2ab+b^2 = (a+b)^2 \qquad\qquad a^2-2ab+b^2 = (a-b)^2
+\]
+\textbf{Recognize it:} the first and last terms are perfect squares,
+and the middle term is $\pm$ twice the product of their square roots.
+\end{defbox}
+
+\begin{example}[Factor.]\label{ex:pst}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2+6x+9$
+  \item $m^2-14m+49$
+  \item $4a^2+20a+25$ \cuttable
+  \item $9x^2-24xy+16y^2$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; First term $x^2$, last term $3^2$, middle term $2(3)(x)=6x$. \checkmark
+\[ x^2+6x+9 = (x+3)^2 \]
+\textbf{Check:} $(x+3)^2 = x^2+6x+9$. \checkmark\\[6pt]
+\textbf{(b)} \; First term $m^2$, last term $7^2$, middle term $-2(7)(m)=-14m$. \checkmark
+\[ m^2-14m+49 = (m-7)^2 \]
+\textbf{(c)} \; First term $(2a)^2$, last term $5^2$, middle term $2(2a)(5)=20a$. \checkmark
+\[ 4a^2+20a+25 = (2a+5)^2 \]
+\textbf{(d)} \; First term $(3x)^2$, last term $(4y)^2$, middle term $-2(3x)(4y)=-24xy$. \checkmark
+\[ 9x^2-24xy+16y^2 = (3x-4y)^2 \]}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The recognition test has three parts and all three must pass}, not just the first two: first term a perfect square, last term a perfect square, \emph{and} the middle term equal to exactly $\pm 2\sqrt{\text{first}}\sqrt{\text{last}}$. Write $\nope{x^2+5x+9}$ next to (a) and cross it out: both outer terms are perfect squares, but $2(3)(x)=6x\neq 5x$, so this one is \textbf{not} a perfect square trinomial even though it looks tantalizingly close. It still factors --- just not this way, and not by this shortcut.\\
+(2) \textbf{If it fits the pattern, this is faster than the AC method}; if it does not quite fit, fall back to the AC method or trial and error rather than forcing it. Recognizing a perfect square trinomial is a shortcut, not a requirement.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. Difference of squares \pnote{never cut, including the warning}}{6 min}
+
+\begin{defbox}{Difference of squares}
+\[
+(a+b)(a-b) = a^2-ab+ab-b^2 = a^2-b^2
+\qquad\Longrightarrow\qquad
+a^2-b^2 = (a+b)(a-b)
+\]
+\end{defbox}
+
+\begin{talkbox}{The sum of two squares does NOT factor}
+Write $\nope{a^2+b^2 = (a+b)^2}$ and cross it out. Check it by FOILing:
+$(a+b)(a+b) = a^2+2ab+b^2$, which has a middle term the original
+expression does not have --- it does not go away unless $ab=0$. \textbf{A
+sum of two squares, with no common factor to pull out first, is
+prime.} This is the single most common false factorization in the
+chapter, precisely because $a^2-b^2$ \emph{does} factor and looks
+almost identical on the page.
+\end{talkbox}
+
+\begin{example}[Factor.]\label{ex:dos}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2-9$
+  \item $4a^2-25$
+  \item $x^2+49$
+  \item $9m^2-16n^2$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Difference of $x^2$ and $3^2$.
+\[ x^2-9 = (x-3)(x+3) \]
+\textbf{(b)} \; Difference of $(2a)^2$ and $5^2$.
+\[ 4a^2-25 = (2a-5)(2a+5) \]
+\textbf{(c)} \; This is a \textbf{sum} of two squares, not a difference. \textbf{Prime.}\\[6pt]
+\textbf{(d)} \; Difference of $(3m)^2$ and $(4n)^2$.
+\[ 9m^2-16n^2 = (3m-4n)(3m+4n) \]}
+\say{\textbf{(c) is placed third on purpose, right after two that do factor.} Ask the room what is different about it \emph{before} giving the answer, and let the silence sit for a second --- the goal is for someone to say ``it's a plus'' unprompted, because that is the sentence you want them saying to themselves on the homework at 11pm.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Sum and difference of cubes \pnote{never cut}}{6 min}
+
+\begin{defbox}{Sum and difference of two cubes}
+\[
+a^3+b^3 = (a+b)(a^2-ab+b^2)
+\qquad\qquad
+a^3-b^3 = (a-b)(a^2+ab+b^2)
+\]
+\end{defbox}
+
+\begin{talkbox}{\soap}
+The sign \emph{on the linear factor} always matches the sign in the
+original expression. The sign of the middle term \emph{inside} the
+trinomial factor is always the \textbf{opposite} of that. The last
+term inside the trinomial factor is \textbf{always positive}, no
+matter what. \; \soap. Say it as a chant if it helps --- the signs are
+the only thing that goes wrong here, since the trinomial factor never
+factors any further.
+\end{talkbox}
+
+\begin{example}[Factor.]\label{ex:cubes}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^3+27$
+  \item $m^3-8$
+  \item $8a^3+125b^3$
+  \item $2p^3-54r^3$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x^3$ and $3^3$, sum of cubes.
+\[ x^3+27 = (x+3)(x^2-3x+9) \]
+\textbf{(b)} \; $m^3$ and $2^3$, difference of cubes.
+\[ m^3-8 = (m-2)(m^2+2m+4) \]
+\textbf{(c)} \; $(2a)^3$ and $(5b)^3$, sum of cubes.
+\[ 8a^3+125b^3 = (2a+5b)(4a^2-10ab+25b^2) \]
+\textbf{(d)} \; \textbf{Factor out the GCF of 2 first} --- this step is easy to forget once a pattern is in view.
+\begin{align*}
+2p^3-54r^3 &= 2(p^3-27r^3)\\
+&= 2(p-3r)(p^2+3pr+9r^2)
+\end{align*}}
+\say{\textbf{Two notes.}\\
+(1) \textbf{Write the wrong sign pattern once and cross it out:} $\nope{x^3+27=(x+3)(x^2+3x+9)}$ --- the middle sign of the trinomial factor is wrong. FOIL enough of it to show the $3x^2$ and $-3x^2$ terms fail to cancel the way they should. \soap\ exists because this is the error trial-and-error habits from Segment 6 will produce here if you let them.\\
+(2) \textbf{(d) is a preview of Segment 11}: GCF first, \emph{then} the pattern. If a student forgets the GCF, they can still eventually factor $2p^3-54r^3$ directly as a difference of cubes with $a=\sqrt[3]{2}\,p$, which is not a rational factorization at all --- pulling the 2 out first is not optional tidiness, it is what keeps the answer in integers.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{11. Multistep factoring \pnote{never cut (a); (b) is the hard call}}{6 min}
+
+\begin{defbox}{Factoring completely}
+Some polynomials need \textbf{more than one} factoring step.
+\textbf{Always factor out the GCF first}, then look for a pattern.
+\textbf{After factoring, check whether either resulting factor can
+still be factored further} --- a difference of squares or difference
+of cubes can be hiding inside an exponent that is a multiple of 2 or 3.
+Keep going until every factor is prime.
+\end{defbox}
+
+\begin{example}[Factor completely.]\label{ex:multistep}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^4-81$
+  \item $3x^6-192y^6$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; This is a difference of squares: $(x^2)^2 - 9^2$.
+\begin{align*}
+x^4-81 &= (x^2)^2-9^2\\
+&= (x^2+9)(x^2-9) && \text{\small Difference of squares.}\\
+&= (x^2+9)(x+3)(x-3) && \text{\small $(x^2-9)$ is \emph{itself} a difference of squares --- factor again.}
+\end{align*}
+\textbf{Check:} $(x^2+9)(x+3)(x-3) = (x^2+9)(x^2-9) = x^4-9x^2+9x^2-81 = x^4-81$. \checkmark\\[6pt]
+\textbf{(b)} \; First, factor out the GCF of 3.
+\[ 3x^6-192y^6 = 3(x^6-64y^6) \]
+Now $x^6-64y^6 = (x^3)^2-(8y^3)^2$ is a difference of squares.
+\begin{align*}
+3(x^6-64y^6) &= 3\big[(x^3)^2-(8y^3)^2\big]\\
+&= 3(x^3-8y^3)(x^3+8y^3) && \text{\small Difference of squares.}\\
+&= 3(x-2y)(x^2+2xy+4y^2)(x+2y)(x^2-2xy+4y^2) && \text{\small Each factor is now a sum/difference of cubes.}
+\end{align*}}
+\say{\textbf{One note for (a), and it is the point of the whole segment.}\\
+\textbf{After the first factoring step, $(x^2+9)(x^2-9)$ looks finished --- it is not.} $(x^2-9)$ is itself a difference of squares. \textbf{The only way to catch this is to look at each resulting factor and ask ``can this still be factored?'' every single time}, even when the answer already looks complete. This is exactly the silent error named in the front matter: a partially-factored answer reads as done.\\[3pt]
+\textbf{If you keep (b): say this explicitly before starting.} ``Watch how many of today's tools show up in one problem: GCF, then difference of squares, then \emph{both} sum and difference of cubes on the two resulting pieces. If you can follow this one all the way through, you have the whole day.'' \textbf{(b) is the best single review problem available today} --- protect it if the clock allows even one of the other cuts instead.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{12. Trinomials in quadratic form \pnote{never cut (a); (b) is the hard call}}{6 min}
+
+\begin{defbox}{Quadratic form}
+A trinomial in one variable is in \textbf{quadratic form} when the
+degree of the first term is exactly \textbf{twice} the degree of the
+middle term, and the last term is a constant. \textbf{Substitute} a new
+variable $u$ for the lower-degree expression to make the trinomial look
+like an ordinary quadratic, factor it, then \textbf{substitute back}.
+\end{defbox}
+
+\begin{example}[Factor.]\label{ex:quadform}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3a^6-a^3-10$
+  \item $12w^4+52w^2+35$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Degree 6 is twice degree 3, so let $u=a^3$.
+\begin{align*}
+3a^6-a^3-10 &= 3(a^3)^2-a^3-10\\
+&= 3u^2-u-10 && \text{\small Substitute $u=a^3$; now an ordinary quadratic.}\\
+&= (3u+5)(u-2) && \text{\small Factor (AC method or trial and error).}\\
+&= (3a^3+5)(a^3-2) && \text{\small Substitute $a^3$ back in for $u$.}
+\end{align*}
+Neither $3a^3+5$ nor $a^3-2$ factors further over the rationals.\\[6pt]
+\textbf{(b)} \; Degree 4 is twice degree 2, so let $u=w^2$.
+\begin{align*}
+12w^4+52w^2+35 &= 12(w^2)^2+52w^2+35\\
+&= 12u^2+52u+35 && \text{\small Substitute $u=w^2$.}\\
+&= (2u+7)(6u+5) && \text{\small Factor.}\\
+&= (2w^2+7)(6w^2+5) && \text{\small Substitute $w^2$ back in for $u$.}
+\end{align*}}
+\say{\textbf{Two notes, and the second is the one that costs points.}\\
+(1) \textbf{$u$ can be any letter --- say this explicitly.} Students sometimes think $u$ is a required symbol rather than a convenience; use a different letter once, live, to break that assumption.\\
+(2) \textbf{The last step is the one everyone forgets under time pressure:} substitute back. Write $\nope{3a^6-a^3-10 = (3u+5)(u-2)}$ and cross it out --- an answer left in terms of $u$ is not a factorization of the original polynomial at all, it is a factorization of a \emph{different} polynomial that only existed as scratch work. \textbf{The original problem was never about $u$.}\\[3pt]
+\textbf{If you kept (b):} point out that the substitution variable was cubed in (a) and squared here --- the \emph{pattern} that matters is ``first-term degree is twice the middle-term degree,'' not any particular exponent, and (b) is the only proof of that generality today.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{13. Close}{3 min}
+
+\begin{defbox}{Today's decision tree}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Always first} & Factor out the GCF.\\
+\midrule
+\textbf{2 terms} & Difference of squares $a^2-b^2=(a+b)(a-b)$\\
+ & Sum/difference of cubes: \soap\\
+ & (Sum of squares $a^2+b^2$: \textbf{prime} --- does not factor.)\\
+\textbf{3 terms} & Perfect square trinomial, if it fits exactly\\
+ & Otherwise: AC method or trial and error\\
+\textbf{4 terms} & Grouping\\
+\midrule
+\textbf{Always last} & Check by multiplying back out; check each\\
+ & resulting factor for further factoring.\\
+\bottomrule
+\end{tabular}\\[4pt]
+If none of these apply and the check confirms it, the polynomial is
+\textbf{prime}. Some trinomials disguise themselves as this table's
+categories: a trinomial in \textbf{quadratic form} ($u$-substitution)
+still ends up sorted by this same tree once you substitute.
+\end{defbox}
+
+\begin{talkbox}{The three sentences of today}
+Factoring is multiplication undone, and every method today is a
+different way of finding the two things that multiply together to
+give you the polynomial in front of you. \; The decision of \emph{which}
+method to use is entirely mechanical: GCF first, then count the terms
+-- two, three, or four -- and the count tells you the tool. \; And
+every wrong answer today still looks like a right, factored answer, so
+the check -- multiply it back out, and ask whether each factor can
+still be factored further -- is not the last step of the \emph{easy}
+problems, it is the last step of \emph{every} problem, including the
+ones that felt obvious.
+\end{talkbox}
+
+\say{Say those three while pointing at the decision-tree box. Do not rewrite anything. \textbf{If you are short, say the second one and stop} --- the tree is the transferable thing, and the six patterns are all in the book.}
+
+\say{\textbf{Assign to match where you actually stopped} --- the stopping-points box in the front matter has the three cases. Say it out loud \emph{and} write it on the board. If you cut Example 5(b), say that a second quadratic-form problem is not assigned.}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``We proved today that $a^2+b^2$ never factors. Does $a^3+b^3$ ever \emph{not} factor?'' No -- sum of cubes always factors, unlike sum of squares. \textbf{Ask why the two are different}, and let them sit with it: it is not obvious, and the honest answer is that it is a fact about the specific algebra of cubes versus squares, not something they should expect to derive from a general principle. Some patterns are just true and worth knowing cold.}
+
+\say{\textbf{Bridge to next class, ten seconds:} ``Today we learned six ways to take a polynomial apart. Next time we use that skill for something new: solving equations by setting a factored polynomial equal to zero.''}
+
+\end{document}

@@ -1,0 +1,859 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Week 2, Day 2 Board Notes : finish 1.2/1.3, then Section 1.4 and
+%  most of Section 1.5.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%  Same content either way. Only page size, margins, font size and the
+%  graph unit change. \newif has to sit ABOVE \documentclass; that is
+%  legal, since \newif and \iftablet are plain TeX primitives.
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%                 Anything blue can be cut with no downstream damage.
+%    DARK GREEN = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                 a rule you SAY and point at, but do NOT write out.
+%
+%  WHERE THIS FILE PICKS UP
+%  ------------------------
+%  Last class ended at Example 9 (the Enviro-Safe pest management slope
+%  interpretation, page 7 of the W1_D2 file). Everything from the
+%  Bicycles Galore "You try" onward is still owed. That is Segments
+%  7--11 of the old file: graphing from slope and intercept, general
+%  form, intercepts, graphing by intercepts, and horizontal/vertical
+%  lines. Part 0 below is those five segments, compressed from 26
+%  minutes to 24 and re-ordered slightly so that horizontal and
+%  vertical lines land immediately before the vertical line test in
+%  1.5, where they get used again.
+%
+%  Example numbering picks up at 10, since last class stopped after
+%  Example 9. If you actually got further, bump \setcounter{exnum}.
+%
+%  READ THE PACING BOX BEFORE YOU READ ANYTHING ELSE. 75 minutes is
+%  not enough for all of this at a normal pace, and the front matter
+%  says exactly what to give up and in what order.
+%
+%  New package versus the W1_D2 file: nothing. TikZ was already there.
+%  The number-line macros are replaced by a \plane macro for coordinate
+%  graphs; \gline, \gpt, \gvline and \gcurve draw on top of it.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tablettrue      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}                  % coordinate graphs only
+
+%---------------------------- toggles -------------------------------
+% These two are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS DELETED FROM THE PAGE. When a toggle is off the material is
+% typeset in WHITE, so it still occupies exactly the same space and the
+% blank room under each Example heading is identical in every version.
+%
+% CAVEAT: white text is invisible but it is still text. Select-all in the
+% PDF gets the answers back. Do not post the "blank" PDF to the LMS.
+\newif\ifsolutions
+\solutionstrue         % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue              % <-- \patterfalse blanks the instructor notes:
+                         %     every \say line, every green talkbox, the
+                         %     "(optional)" tags, and the front matter
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. No effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{W2\_D2}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- Sections 1.2--1.5}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse recolors it white and opens the leading.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{9}           % <-- last class ended at Example 9
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%---------------------------- graphs --------------------------------
+% \plane{xmin}{xmax}{ymin}{ymax}{x labels}{y labels}{body}
+%   All seven arguments are required. The label arguments are explicit
+%   comma lists -- {2,4,6,8,10} -- so you can thin them out on a wide
+%   graph. The grid and the axes are drawn in gray and are NOT part of
+%   the answer: they stay visible under \solutionsfalse, which is the
+%   point -- the blank copy gives you an empty set of axes to draw on.
+%   Anything plotted with the four helpers below uses \answercolor and
+%   therefore disappears with the rest of the answers.
+\iftablet \newcommand{\gu}{0.38cm} \else \newcommand{\gu}{0.48cm} \fi
+\newcommand{\plane}[7]{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {#1,...,#2} \draw[gray!22,very thin] (\i,#3) -- (\i,#4);
+  \foreach \j in {#3,...,#4} \draw[gray!22,very thin] (#1,\j) -- (#2,\j);
+  \draw[<->,gray!70] (#1,0) -- (#2,0);
+  \draw[<->,gray!70] (0,#3) -- (0,#4);
+  \foreach \i in {#5} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j in {#6} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\j$};
+  #7
+\end{tikzpicture}
+\end{center}}
+% straight line through two points, arrows on both ends
+\newcommand{\gline}[4]{\draw[<->,\answercolor,thick] (#1,#2) -- (#3,#4);}
+% plotted point with a label: \gpt{x}{y}{placement}{label}
+\newcommand{\gpt}[4]{\fill[\answercolor] (#1,#2) circle (2.1pt);
+  \node[#3,font=\scriptsize,text=\answercolor,inner sep=2.5pt] at (#1,#2) {#4};}
+% floating label, no dot: \gnote{x}{y}{placement}{text}
+\newcommand{\gnote}[4]{\node[#3,font=\scriptsize,text=\answercolor,
+  inner sep=2pt] at (#1,#2) {#4};}
+% dashed vertical test line: \gvline{x}{ymin}{ymax}
+\newcommand{\gvline}[3]{\draw[\answercolor,dashed,thin] (#1,#2) -- (#1,#3);}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+  {\large\bfseries Week 2, Day 2:} Writing Equations of Lines, and What a Function Is\\[3pt]
+  {\small Finish Sections 1.2--1.3 \quad$\bullet$\quad Section 1.4 -- Finding Equations of Lines \quad$\bullet$\quad Section 1.5 -- Functions and Function Notation}\\[3pt]
+  {\small\itshape Class length 75 min. Content below is budgeted at 74; the core path is 60. Blue is optional.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing, colors key, diagnosis, cut list ----
+% Four boxes for you, not for the class. Black frames, so whitening the
+% text would leave empty boxes on screen -- they are dropped outright
+% instead. This is the one place in the file where \patterfalse removes
+% rather than whitens. Nothing after this point refers back to it.
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- check the clock at these four moments}
+\begin{tabular}{@{}rl@{}}
+\textbf{A \; 0:24} & Done with 1.3. Starting Segment 6 (slope-intercept method).\\
+\textbf{B \; 0:39} & Starting Segment 8 (parallel and perpendicular).\\
+\textbf{C \; 0:52} & Starting Segment 9 (relations, domain, range) --- Section 1.5.\\
+\textbf{D \; 1:05} & Starting Segment 12 (function notation).\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} Past a checkpoint time? Do not speed up ---
+cut blue, in the order given two boxes down. If at \textbf{0:52} you have
+not started 1.5, cut every remaining blue item at once; you cannot make
+up thirteen minutes by talking faster. \textbf{Segment 13} (domain and
+range) is the designated overflow: it is four minutes, it is
+self-contained, and Day 3 can open with it at no cost.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later today or in Chapter 2.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Nine in the lesson, none over four lines.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{The honest arithmetic on 75 minutes}
+You asked for 1.3, 1.4 and 1.5 in one 75-minute period. At the pace of
+the W1\_D2 file that is roughly 95 minutes of material. Three decisions
+make it fit, and all three are already built into what follows:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Nothing gets derived twice.} Slope, slope-intercept form
+        and interpreting slope were done last class. Today they are
+        \emph{used}, never re-explained. If you catch yourself re-deriving
+        $m = \Delta y/\Delta x$, stop mid-sentence.
+  \item \textbf{Nine board boxes, not nineteen.} The other eight rules are
+        green: you say them over a worked example while nobody copies.
+        Boarding the nine should cost about 8 minutes total. Protect that
+        number.
+  \item \textbf{Section 1.5 is front-loaded on purpose.} The definition of
+        a function, the vertical line test and function notation are the
+        assessed part. Domain and range is the tail, and the tail is what
+        moves to Day 3 if the clock beats you.
+\end{enumerate}
+Write the four checkpoint times in the corner of the board before class.
+You will glance at them; a phone timer you have to unlock, you will not.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Segment 8b} entirely, Example \ref{ex:car}} (4 min) --- the car-value review. It is a lovely synthesis problem and it teaches nothing new. Biggest cut, zero damage.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:int2}}} in Segment 4 (2 min) --- the second graph-by-intercepts problem.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:sketch3}}} in Segment 2 (2 min) --- the third sketch. Two is enough to establish the move.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:genfrac}}} in Segment 3 (2 min) --- general form with fractions. Assign it instead.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:relB}}} in Segment 9 (1 min) --- the second domain-and-range set.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:perpaxis}}} in Segment 8 (1 min) --- perpendicular to the $x$-axis.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:fn2}}} in Segment 12 (2 min) --- the second function-notation interpretation.
+\end{enumerate}
+That is 14 minutes of slack, and \textbf{Segment 13} is another 4 if you
+push domain and range to Day 3. \textbf{Never cut Segment 4} (intercepts
+--- assessed), \textbf{Segments 6 and 7} (the two ways to write the
+equation of a line --- that \emph{is} Section 1.4), \textbf{Segment 10}
+(what a function is), or \textbf{Segment 12} (function notation).
+\end{defbox}
+
+\say{Opening line: ``Three loose ends from Monday, and then the two sections that make the rest of this course possible. Monday you learned to read a line that somebody handed you. Today you learn to \emph{write} one, and then to say what a function is --- which is the word every remaining chapter of this book is about. Copy the board, not the slides. If I write it in a box, you write it in a box.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART 0 --- Finishing Sections 1.2 and 1.3 (24 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Loose end: interpreting slope}{2 min}
+
+\say{We stopped inside the Enviro-Safe problem. Do not re-teach it --- put the four-part checklist back up, hand them the You try, and walk the room while they write. Two minutes, and it is a two-minute warm-up rather than a lecture.}
+
+\begin{talkbox}{An interpretation of slope has four parts}
+What the output represents. \; Whether it is increasing or decreasing. \;
+The value of the slope. \; The units, output per input. \, Writing the
+slope over $1$ is the move that makes the units appear.
+\end{talkbox}
+
+\youtry{Let $P = 115b - 4000$ be the profit in dollars Bicycles Galore makes from selling $b$ bikes. Interpret the slope.\\[3pt]
+\ans{$\text{slope} = \dfrac{115}{1} = \dfrac{\$115}{1\text{ bike}}$. \; The profit for Bicycles Galore is increasing by \$115 per bike sold.}}
+
+%---------------------------------------------------------------
+\segment{2. Graphing a line from slope and intercept}{5 min}
+
+\begin{talkbox}{Steps to graph from $y = mx + b$}
+Plot the vertical intercept $(0,b)$. Write the slope as a
+\emph{fraction}. Count rise then run from that point to land a second
+point; repeat for a third. Draw the line through them, with arrows.
+\end{talkbox}
+
+\say{Do not board that box --- board the picture instead. But do insist out loud on the fraction bar: a student who leaves the slope as ``$2$'' has no run to count and will guess. $\frac{2}{1}$ tells them exactly what to do.}
+
+\begin{example}[Sketch $y = \frac{2}{3}x - 2$. Label the vertical intercept.]
+\ans{Vertical intercept $(0,-2)$; slope $\frac{2}{3}$, so rise $2$ when run $3$.
+From $(0,-2)$ up $2$ and over $3$ gives $(3,0)$; again gives $(6,2)$.
+\plane{-2}{7}{-4}{3}{-2,2,4,6}{-4,2}{%
+  \gline{-2}{-3.333}{7}{2.667}
+  \gpt{0}{-2}{below left}{$(0,-2)$}
+  \gpt{3}{0}{above left}{$(3,0)$}
+  \gpt{6}{2}{above left}{$(6,2)$}}}
+\end{example}
+
+\begin{example}[Sketch $y = -3x + 2$.]
+\ans{Intercept $(0,2)$, and $-3 = \dfrac{-3}{1}$, so the rise is $-3$ when the run is $1$ --- down and to the right. Points: $(0,2) \rightarrow (1,-1) \rightarrow (2,-4)$.}
+\say{For a negative slope, put the sign in the numerator and go \emph{down}. Say it once here; you will not have time to say it again.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Sketch $y = 2x + 5$. \cuttable]\label{ex:sketch3}
+\ans{Intercept $(0,5)$; $2 = \frac{2}{1}$, so rise $2$, run $1$. Points: $(0,5) \rightarrow (1,7) \rightarrow (2,9)$.}
+\end{example}
+\end{optional}
+
+\youtry{Sketch $y = -\frac{3}{4}x + 1$. \; \ans{$(0,1) \rightarrow (4,-2) \rightarrow (8,-5)$; falling.}}
+
+%---------------------------------------------------------------
+\segment{3. Section 1.3 --- General form of a line}{3 min}
+
+\begin{defbox}{General form of a line}
+\[
+Ax + By = C
+\]
+Both variables on one side, the constant on the other. $A$, $B$, $C$ are
+integers, $A$ is nonnegative, and $A$ and $B$ are not both zero. Clear
+fractions first by multiplying both sides by the LCD.
+\end{defbox}
+
+\begin{example}[Rewrite $y = -4x + 12$ in general form.]
+\ans{%
+\begin{align*}
+y &= -4x + 12\\
+4x + y &= 12 && \text{\small Add } 4x \text{ to both sides.}
+\end{align*}}
+\end{example}
+
+\begin{optional}
+\begin{example}[Rewrite $y = \frac{2}{3}x + \frac{2}{5}$ in general form. \cuttable]\label{ex:genfrac}
+\ans{%
+\begin{align*}
+15(y) &= 15\left(\tfrac{2}{3}x + \tfrac{2}{5}\right) && \text{\small LCD of 3 and 5 is 15.}\\
+15y &= 10x + 6\\
+-10x + 15y &= 6\\
+10x - 15y &= -6 && \text{\small Multiply by } -1 \text{ so that } A \ge 0.
+\end{align*}}
+\end{example}
+\end{optional}
+
+\begin{talkbox}{Two forms, two jobs}
+Slope-intercept is for \emph{reading} a line --- slope and starting
+value. General form is for \emph{graphing fast}, which is the next
+segment. Neither one is more correct than the other.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{4. Intercepts and what they mean \pnote{never cut}}{6 min}
+
+\begin{defbox}{Intercepts}
+The \textbf{vertical} ($y$-) intercept is where the graph crosses the
+vertical axis; the input is zero there: $(0,k)$.\\
+The \textbf{horizontal} ($x$-) intercept is where the graph crosses the
+horizontal axis; the output is zero there: $(k,0)$.\\[3pt]
+To find one, set the \emph{other} variable to zero and solve.
+\end{defbox}
+
+\begin{example}[Math enrollment.] Enrollment in math classes at a local college is modeled by $E = -17w + 600$, where $E$ is enrollment $w$ weeks after the start of the fall semester. Find both intercepts and say what each means.
+\ans{%
+\textbf{Vertical ($E$-) intercept.} The equation is in slope-intercept form, so it is $(0,600)$.
+At week zero, the start of the fall semester, $600$ students are enrolled in math classes.\\[4pt]
+\textbf{Horizontal ($w$-) intercept.} Set $E = 0$:
+\begin{align*}
+0 &= -17w + 600\\
+-600 &= -17w && \text{\small Subtract 600 from both sides.}\\
+35.29 &\approx w && \text{\small Divide both sides by } -17.
+\end{align*}
+The horizontal intercept is about $(35.29,\,0)$. About 35 weeks after the semester
+starts, no students would be enrolled --- which does not make sense in this
+situation. The semester is not 35 weeks long and enrollment does not fall to zero.}
+\say{This is the same reasonableness lesson as the desk shop, wearing a different hat. Both intercepts exist mathematically; one describes the situation and one does not. Require them to say which, every time. ``Does not make sense here'' is a complete answer and it is worth full credit.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Graphing a line using its intercepts}{4 min}
+
+\begin{talkbox}{Steps to graph using intercepts}
+Set $y = 0$, solve for $x$ --- that is the horizontal intercept. Set
+$x = 0$, solve for $y$ --- that is the vertical intercept. Plot the two
+points and draw the line. When an equation arrives as $Ax + By = C$,
+this beats a table: no solving for $y$, no fractions, two easy points.
+\end{talkbox}
+
+\begin{example}[Find the intercepts and graph $2x - 5y = 20$.]
+\ans{Horizontal: set $y = 0$: \; $2x = 20 \Rightarrow x = 10$, giving $(10,0)$.\\
+Vertical: set $x = 0$: \; $-5y = 20 \Rightarrow y = -4$, giving $(0,-4)$.
+\plane{-1}{11}{-6}{2}{2,4,6,8}{-6,-2,2}{%
+  \gline{-1}{-4.4}{11}{0.4}
+  \gpt{10}{0}{above right}{$(10,0)$}
+  \gpt{0}{-4}{below left}{$(0,-4)$}}}
+\end{example}
+
+\begin{optional}
+\begin{example}[Find the intercepts and graph $5x + 3y = 40$. \cuttable]\label{ex:int2}
+\ans{Horizontal: $5x = 40 \Rightarrow x = 8$, so $(8,0)$. \;
+Vertical: $3y = 40 \Rightarrow y = \frac{40}{3} \approx 13.3$, so $\left(0,\frac{40}{3}\right)$.
+Keep the exact fraction in the answer; use the decimal only for plotting.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Horizontal and vertical lines \pnote{never cut --- 1.5 needs it}}{4 min}
+
+\say{Twenty seconds of derivation, on the board, out loud: go back to $Ax + By = C$ and ask what happens if a coefficient is zero. If $A = 0$ then $By = C$, so $y = k$. If $B = 0$ then $Ax = C$, so $x = k$. That is faster than asserting the box and it makes both cases obvious.}
+
+\begin{defbox}{Horizontal and vertical lines}
+\textbf{Horizontal line: } $y = k$. Every point has the same $y$. Slope $m = 0$.\\
+\textbf{Vertical line: } $x = k$. Every point has the same $x$. Slope is \textbf{undefined}.
+\end{defbox}
+
+\begin{example}[Why the slopes come out that way, and a sketch.]
+\ans{On $y = 3$, take $(-4,3)$ and $(2,3)$: \; $m = \dfrac{3-3}{2-(-4)} = \dfrac{0}{6} = 0$. No vertical change.\\[2pt]
+On $x = 3$, take $(3,5)$ and $(3,1)$: \; $m = \dfrac{5-1}{3-3} = \dfrac{4}{0}$, undefined. No horizontal change.
+\plane{-5}{5}{-5}{5}{-4,-2,2,4}{-4,-2,2,4}{%
+  \gline{2}{-5}{2}{5}
+  \gline{-5}{-4}{5}{-4}
+  \gnote{2}{4.3}{right}{$x=2$}
+  \gnote{-4.6}{-4}{above right}{$y=-4$}}}
+\say{The reliable confusion: students match $x = 2$ with the horizontal axis because $x$ is horizontal. Say the counter out loud --- ``$x = 2$ means $x$ is stuck at $2$; the only thing free to move is $y$, and $y$ moves vertically.'' Then make them say ``zero'' and ``undefined,'' not ``no slope,'' which they will use for both. Flag it: ``That vertical line comes back in forty minutes and it will be the one graph in this course that is not a function.''}
+\end{example}
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 1.4, Finding Equations of Lines (24 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{Framing, and do not skip it --- it is fifteen seconds and it is the whole reason 1.4 exists: ``Everything Monday was \emph{read the line}. Somebody hands you $y = -\frac{2}{5}x + 4$ and you tell me the slope and the intercept. Section 1.4 runs the machine backwards. I hand you two points, or a point and a direction, and you hand me the equation. That is what modeling data \emph{is} --- you never get the equation, you get the points.''}
+
+\segment{7. Writing the equation from slope-intercept form \pnote{never cut}}{7 min}
+
+\begin{defbox}{Finding the equation of a line using $y = mx + b$}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Use any two points to calculate the slope $m$.
+  \item Substitute $m$ and \emph{one} point into $y = mx + b$; solve for $b$.
+  \item Write the equation in slope-intercept form.
+  \item Check by substituting both points back in.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Write the equation of the line through $(2,5)$ and $(4,9)$.]
+\ans{%
+\textbf{Step 1.} \; $m = \dfrac{9-5}{4-2} = \dfrac{4}{2} = 2$.\\[3pt]
+\textbf{Step 2.} \; Use $m = 2$ and the point $(2,5)$:
+\begin{align*}
+y &= 2x + b\\
+5 &= 2(2) + b\\
+5 &= 4 + b\\
+1 &= b
+\end{align*}
+\textbf{Step 3.} \; $y = 2x + 1$\\[3pt]
+\textbf{Step 4.} \; $5 \stackrel{?}{=} 2(2)+1 = 5$ \checkmark \qquad $9 \stackrel{?}{=} 2(4)+1 = 9$ \checkmark}
+\say{Two things while you write Step 2. First: \emph{either} point works --- do the check with $(4,9)$ instead and get the same $b$, out loud, in ten seconds; that kills the ``which one do I use'' question before it is asked. Second: $b$ is the only unknown left, so Step 2 is a Chapter-1 equation they can already solve. Name that. It lowers the temperature.}
+\end{example}
+
+\youtry{Write the equation of the line through $(1,4)$ and $(3,10)$.\\[2pt]
+\ans{$m = \dfrac{10-4}{3-1} = 3$; \; $4 = 3(1) + b \Rightarrow b = 1$; \; $y = 3x + 1$.}}
+
+%---------------------------------------------------------------
+\segment{8. The point-slope formula \pnote{never cut}}{8 min}
+
+\begin{defbox}{Point-slope formula}
+For a line with slope $m$ through the point $(x_1,y_1)$:
+\[
+y - y_1 = m(x - x_1)
+\]
+Substitute $m$ and the point, then isolate $y$ to land in slope-intercept form.
+\end{defbox}
+
+\begin{example}[Use the point-slope formula for the line through $(3,1)$ and $(7,-9)$.]
+\ans{%
+\textbf{Step 1.} \; $m = \dfrac{-9-1}{7-3} = \dfrac{-10}{4} = -2.5$.\\[3pt]
+\textbf{Step 2.} \; With $(x_1,y_1) = (3,1)$:
+\begin{align*}
+y - 1 &= -2.5(x - 3)\\
+y - 1 &= -2.5x + 7.5 && \text{\small Distribute.}\\
+y &= -2.5x + 8.5 && \text{\small Add 1 to both sides.}
+\end{align*}
+\textbf{Check.} \; $1 \stackrel{?}{=} -2.5(3) + 8.5 = 1$ \checkmark \qquad $-9 \stackrel{?}{=} -2.5(7) + 8.5 = -9$ \checkmark}
+\say{The error to name before it happens: $-2.5(x-3)$ is $-2.5x + 7.5$, not $-2.5x - 7.5$. Write the wrong version, get $y = -2.5x - 6.5$, plug in $(3,1)$, watch it fail. Thirty seconds, and the check finally has a job.}
+\end{example}
+
+\begin{example}[Write the equation of the line with slope $\frac{3}{4}$ through $(8,-1)$.]
+\ans{%
+\begin{align*}
+y - (-1) &= \tfrac{3}{4}(x - 8)\\
+y + 1 &= \tfrac{3}{4}x - 6\\
+y &= \tfrac{3}{4}x - 7
+\end{align*}}
+\say{Point at $y - (-1)$ and let it sit for a second. A negative $y_1$ makes the formula \emph{add}. This is the whole reason the formula is written with minus signs, and it is the second most common place they lose the sign.}
+\end{example}
+
+\begin{talkbox}{Which method should I use?}
+They are the same line and the same work in a different order. Given two
+points, either is fine --- use the one your hand trusts. Given a slope
+and one point, point-slope is faster, and that is the case you will meet
+constantly in the next segment. Whichever you use, \emph{check}.
+\end{talkbox}
+
+\youtry{$m = -3$ through $(-2,7)$: \ans{$y - 7 = -3(x+2) \Rightarrow y = -3x + 1$} \qquad
+        through $(0,5)$ and $(4,3)$: \ans{$m = -\frac{1}{2}$, \; $y = -\frac{1}{2}x + 5$}}
+
+%---------------------------------------------------------------
+\segment{9. Parallel and perpendicular lines}{9 min}
+
+\begin{defbox}{Parallel and perpendicular lines}
+\textbf{Parallel:} two different lines are parallel exactly when their slopes are equal.
+\[
+m_1 = m_2
+\]
+\textbf{Perpendicular:} two lines meet at a right angle exactly when their slopes are opposite reciprocals.
+\[
+m_1 = -\frac{1}{m_2} \qquad\text{equivalently}\qquad m_1 \cdot m_2 = -1
+\]
+\end{defbox}
+
+\begin{talkbox}{Taking an opposite reciprocal}
+Flip it, then change the sign. Two moves, both of them. \;
+$\frac{2}{3} \rightarrow -\frac{3}{2}$. \;
+$2 = \frac{2}{1} \rightarrow -\frac{1}{2}$. \;
+$-3 \rightarrow \frac{1}{3}$. \;
+A whole number is a fraction over $1$ --- that is the step they skip.
+\end{talkbox}
+
+\say{Board the definition box, say the green one over three quick examples you invent on the spot, and go. Do not draw the picture of two perpendicular lines: they have seen perpendicular since middle school, and the picture costs two minutes you do not have.}
+
+\begin{example}[Write the equation of the line through $(7,10)$ parallel to $y = 2x + 5$.]
+\ans{Parallel, so the slope is the same: $m = 2$.
+\begin{align*}
+y - 10 &= 2(x - 7)\\
+y - 10 &= 2x - 14\\
+y &= 2x - 4
+\end{align*}}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(2,6)$ perpendicular to $-3x - y = 8$.]
+\ans{%
+First get the slope of the given line --- it is not in slope-intercept form yet:
+\begin{align*}
+-3x - y &= 8\\
+-y &= 3x + 8\\
+y &= -3x - 8
+\end{align*}
+Its slope is $-3$, so the line we want has slope $m = \dfrac{1}{3}$.
+\begin{align*}
+y - 6 &= \tfrac{1}{3}(x - 2)\\
+y - 6 &= \tfrac{1}{3}x - \tfrac{2}{3}\\
+y &= \tfrac{1}{3}x - \tfrac{2}{3} + \tfrac{18}{3} && \text{\small Add } 6 = \tfrac{18}{3}.\\
+y &= \tfrac{1}{3}x + \tfrac{16}{3}
+\end{align*}}
+\say{Three separate skills stacked in one problem: solve for $y$, flip the slope, then point-slope. Name all three out loud \emph{before} you start --- ``this is a three-step problem and here are the three steps'' --- and they will follow it. Name none of them and half the room is lost by line two.}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(5,8)$ parallel to the $x$-axis.]
+\ans{The $x$-axis is horizontal, so the line is horizontal, slope $0$. It passes through a point with $y$-value $8$, so
+\[
+y = 8.
+\]}
+\say{Callback to Segment 6, and worth saying so: ``We derived this twenty minutes ago from $Ax + By = C$.'' Free reinforcement.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Through $(5,8)$ perpendicular to the $x$-axis. \cuttable]\label{ex:perpaxis}
+\ans{Perpendicular to a horizontal line is vertical, so $x = 5$. Its slope is undefined --- which is why the opposite-reciprocal rule cannot be used here.}
+\end{example}
+\end{optional}
+
+\youtry{Through $(4,-1)$ parallel to $y = -\frac{1}{2}x + 6$: \ans{$y = -\frac{1}{2}x + 1$} \qquad
+        through $(8,3)$ perpendicular to $y = 4x - 9$: \ans{$m = -\frac{1}{4}$, \; $y = -\frac{1}{4}x + 5$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{8b. Interpreting slope and intercepts: a review \pnote{first thing to cut}}{4 min}
+
+\begin{example}[Value of a car.] For tax purposes the value of a car is modeled by $v = -5133.33a + 35950$, where $v$ is value in dollars and $a$ is the age of the car in years. Find and interpret the slope and both intercepts.\label{ex:car}
+\ans{%
+\textbf{Slope.} \; $m = \dfrac{-5133.33}{1} = \dfrac{-\$5133.33}{1 \text{ year of age}}$. \;
+The value of the car for tax purposes is decreasing by \$5133.33 per year of age.\\[4pt]
+\textbf{Vertical intercept.} \; $(0,\,35950)$. When the car was new --- zero years old --- it was worth \$35,950.\\[4pt]
+\textbf{Horizontal intercept.} \; Set $v = 0$:
+\begin{align*}
+0 &= -5133.33a + 35950\\
+-35950 &= -5133.33a\\
+7.003 &\approx a
+\end{align*}
+About $(7.003,\,0)$: at about 7 years old the car is worth nothing for tax purposes.}
+\say{This is Monday, Segment 4 and Segment 9 in one problem, and it is the best single exam-review item in the file. It is also the first thing to cut, precisely because it teaches nothing new. If you cut it, assign it.}
+\end{example}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 1.5, Functions and Function Notation (26 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\say{Transition, and make it a real one --- this is the conceptual hinge of the course: ``Put the lines down for a minute. Every equation we have written today takes something in and gives something back. There is a word for the well-behaved ones, and from here to the end of the book almost everything is that word.''}
+
+\segment{10. Relations, domain, and range}{3 min}
+
+\begin{defbox}{Relation, domain, range}
+A \textbf{relation} is any connection between a set of inputs and a set
+of outputs. It can be given as ordered pairs, a table, a graph, or an
+equation.\\[3pt]
+\textbf{Domain} $=$ the set of all inputs (the first coordinates).\\
+\textbf{Range} $=$ the set of all outputs (the second coordinates).
+\end{defbox}
+
+\begin{example}[Give the domain and range of $S = \{(1,3),\,(5,7),\,(7,9),\,(15,17)\}$.]
+\ans{Domain: $\{1,5,7,15\}$. \qquad Range: $\{3,7,9,17\}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Give the domain and range of $B = \{(2,8),\,(2,7),\,(3,16),\,(4,11)\}$. \cuttable]\label{ex:relB}
+\ans{Domain: $\{2,3,4\}$ --- list a repeated input only once. \qquad Range: $\{7,8,11,16\}$.}
+\say{Leave $B$ on the board even if you cut the domain-and-range part. You are about to need it: $B$ is the counterexample in the next segment.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. What makes a relation a function \pnote{never cut}}{5 min}
+
+\begin{defbox}{Function}
+A \textbf{function} is a relation in which each input is related to
+\textbf{only one} output. For every input value in the domain there is
+one and only one output value in the range.
+\end{defbox}
+
+\begin{talkbox}{The one question to ask}
+``Is there an input that goes to two different places?'' If yes, not a
+function. Outputs are allowed to repeat --- two inputs may share an
+output, and it is still a function. Inputs may not.
+\end{talkbox}
+
+\begin{example}[Function or not? Say why.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $S = \{(1,3),(5,7),(7,9),(15,17)\}$ \hfill \ans{Function --- every input appears once.}
+  \item $B = \{(2,8),(2,7),(3,16),(4,11)\}$ \hfill \ans{Not --- the input $2$ has outputs $8$ and $7$.}
+  \item Day of the month $\rightarrow$ height of a plant that day \hfill \ans{Function --- one height per day.}
+  \item Age of a student $\rightarrow$ their grade level \hfill \ans{Not --- 7-year-olds are in 2nd \emph{and} 3rd grade.}
+  \item Monique's age in days $\rightarrow$ her height \hfill \ans{Function --- one age, one height.}
+  \item Advertised prices of Sony 32-inch TVs this Sunday \hfill \ans{Not --- many stores, many prices.}
+\end{enumerate}
+\say{Do (a) and (b) yourself, naming the rule. Then make them call out (c) through (f) --- do not narrate those four, just write what they say. Part (d) is the one to slow down on: it is not a function even though every 7-year-old has exactly one grade, because the \emph{relation as given} sends the input $7$ to two grades. The moral: a function is a property of the pairing, not of the world.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{12. The vertical line test}{5 min}
+
+\begin{defbox}{The vertical line test}
+If \textbf{any} vertical line intersects a graph in at most one point,
+the graph represents a function.
+\end{defbox}
+
+\say{Say why it works, in one sentence, before you use it: a vertical line is the set of all points with one particular input, so if it hits the graph twice, that input has two outputs. That sentence is the whole test.}
+
+\begin{example}[Do these graphs represent functions?]
+\ans{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,4} \draw[gray!22,very thin] (\i,-4) -- (\i,4);
+  \foreach \j in {-4,...,4} \draw[gray!22,very thin] (-4,\j) -- (4,\j);
+  \draw[<->,gray!70] (-4,0) -- (4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,4);
+  \draw[\answercolor,thick,smooth,samples=60,domain=-2.6:2.6]
+       plot ({\x},{\x*\x-3});
+  \gvline{-2}{-4}{4}
+  \gvline{1.4}{-4}{4}
+  \gnote{0}{-4.6}{below}{passes --- a function}
+\end{tikzpicture}
+\hspace{2em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,4} \draw[gray!22,very thin] (\i,-4) -- (\i,4);
+  \foreach \j in {-4,...,4} \draw[gray!22,very thin] (-4,\j) -- (4,\j);
+  \draw[<->,gray!70] (-4,0) -- (4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,4);
+  \draw[\answercolor,thick,smooth,samples=60,domain=-2.6:2.6,variable=\y]
+       plot ({\y*\y-3},{\y});
+  \gvline{1}{-4}{4}
+  \gnote{0}{-4.6}{below}{fails --- not a function}
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+On the left every vertical line crosses once. On the right the line at $x = 1$ crosses twice, so one input has two outputs.}
+\end{example}
+
+\begin{example}[Equation or graph, function or not?]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $P = 2.57t + 65$ \hfill \ans{Function --- linear, one output per $t$.}
+  \item $W = 2g^2 + 5g - 9$ \hfill \ans{Function --- not linear, but still one $W$ per $g$.}
+  \item $y = 2x \pm (6x - 9)$ \hfill \ans{Not a function.}
+\end{enumerate}
+\ans{%
+For (c), take $x = 5$: \; $y = 10 \pm 21$, so $y = 31$ \emph{and} $y = -11$. One input, two outputs.}
+\say{Two payoffs here, both cheap. ``Not linear'' and ``not a function'' are different accusations --- (b) is curved and perfectly fine. And the vertical line $x = 2$ from Segment 6 is the cleanest non-function there is: infinitely many outputs for one input. Point at it if it is still on the board.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{13. Function notation \pnote{never cut}}{8 min}
+
+\begin{defbox}{Function notation}
+\[
+f(x) \quad\text{is read ``}f\text{ of }x\text{''}
+\]
+It names a function $f$ whose input is $x$. The letter inside the
+parentheses is the \textbf{input}; the value of $f(x)$ is the
+\textbf{output}. \\[3pt]
+$f(x)$ is \textbf{not} $f$ times $x$.
+\end{defbox}
+
+\say{Say the last line twice. It is the single misreading that wrecks this section, and once it takes hold it survives until Chapter 3.}
+
+\begin{example}[Interpreting the notation.] Let $G(t)$ be the number of guests at a beach resort during year $t$. Write a sentence for $G(2010) = 1600$.
+\ans{$2010$ is inside the parentheses, so it is the input: the year. $1600$ is what $G$ equals, so it is the output: guests.\\[3pt]
+\emph{In 2010 there were 1600 guests at this beach resort.}}
+\say{Make the location argument explicitly --- inside the parentheses is the input, on the other side of the equals sign is the output. That is the entire skill, and it is worth more exam points than evaluating.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Interpreting the notation. \cuttable] Let $P(b)$ be the profit, in millions of dollars, from selling $b$ boats. Write a sentence for $P(10) = 7$.\label{ex:fn2}
+\ans{The profit from the sale of 10 boats is \$7 million.}
+\end{example}
+\end{optional}
+
+\begin{example}[Evaluating.] Let $f(x) = -3x + 5$ and $h(x) = 4x^2 - 19$. Find $f(7)$ and $h(3)$.
+\ans{%
+\begin{align*}
+f(7) &= -3(7) + 5 = -21 + 5 = -16\\
+h(3) &= 4(3)^2 - 19 = 4(9) - 19 = 36 - 19 = 17
+\end{align*}}
+\say{Nothing here is new --- it is substitution, which they have done since Chapter R. Say that out loud; the notation is the only unfamiliar part. In $h(3)$, insist on the parentheses around the $3$: $4(3)^2$, not $43^2$. Exponent before multiply.}
+\end{example}
+
+\begin{example}[Going backwards.] Let $g(x) = 2.5x - 9.7$. Find $x$ such that $g(x) = 12.3$.
+\ans{%
+\begin{align*}
+12.3 &= 2.5x - 9.7 && \text{\small Set } g(x) = 12.3.\\
+22 &= 2.5x && \text{\small Add 9.7 to both sides.}\\
+8.8 &= x && \text{\small Divide both sides by 2.5.}
+\end{align*}
+Check: \; $g(8.8) = 2.5(8.8) - 9.7 = 12.3$ \checkmark}
+\say{This is the segment's real content, so protect the time for it. Put the two directions side by side on the board and label them: ``given the input, find the output'' is arithmetic; ``given the output, find the input'' is an equation to solve. Ask which one $f(7)$ is and which one this is. Every application problem for the rest of the semester is one or the other.}
+\end{example}
+
+\youtry{$f(x) = -3x + 5$. \; Find $f(-2)$: \ans{$11$} \qquad and find $x$ such that $f(x) = 11$: \ans{$11 = -3x+5 \Rightarrow 6 = -3x \Rightarrow x = -2$}}
+
+\say{Those two You-try answers are the same pair of numbers in opposite roles. If nobody notices, point it out --- it is the cleanest possible illustration of what ``backwards'' means.}
+
+%---------------------------------------------------------------
+\segment{14. Domain and range of a function \pnote{the designated overflow}}{4 min}
+
+\say{If you are at or past 1:13, stop here and say so plainly: ``We are out of time and this last piece opens Wednesday. Nothing you already wrote down changes.'' That is a clean ending. Rushing it in ninety seconds is not.}
+
+\begin{talkbox}{Domain and range from an equation or a graph}
+Start with all real numbers and look for what breaks: division by zero,
+or a negative under a square root. Nothing else restricts a domain in
+this chapter. On a graph, read the domain left to right and the range
+bottom to top.
+\end{talkbox}
+
+\begin{example}[Give the domain and range.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x) = 5x + 2$ \hfill \ans{Domain $(-\infty,\infty)$; range $(-\infty,\infty)$.}
+  \item $g(x) = -0.24x + 9$ \hfill \ans{Domain $(-\infty,\infty)$; range $(-\infty,\infty)$.}
+  \item $h(x) = 10$ \hfill \ans{Domain $(-\infty,\infty)$; range $\{10\}$.}
+\end{enumerate}
+\ans{Any slanted line is defined everywhere and eventually reaches every height, so both are all real numbers. A horizontal line is the exception: the output never changes.}
+\say{Introduce interval notation as notation only --- ``$(-\infty,\infty)$ is how this book writes \emph{all real numbers}'' --- and resist the urge to teach brackets versus parentheses today. That is a Chapter 2 conversation and it will eat four minutes you do not have.}
+\end{example}
+
+\begin{optional}
+\say{If you have a spare thirty seconds, close the loop on the vertical line: $x = 4$ is not a function, but as a relation its domain is $\{4\}$ and its range is all real numbers. It ties Segment 6, Segment 12 and this segment together in one line.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{15. Close and bridge to Day 3}{1 min}
+
+\begin{talkbox}{The four sentences of today}
+Two points give you a slope, and a slope plus a point gives you the
+equation. \; Parallel means equal slopes; perpendicular means opposite
+reciprocals. \; A function gives exactly one output for each input, and
+a vertical line through the graph is how you check. \; $f(x)$ is a
+name for the output, not a multiplication.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where each one already lives. Do not write them --- they are written, several times over, in the worked examples.}
+
+\say{Closing line: ``Everything from here forward is functions. Next class we start reading them out of tables and graphs and using them to answer questions about real situations --- and the only two skills you need for that are the two you just did: write the equation, then evaluate it. If either felt shaky, that is your homework, and it is genuinely the whole homework.''}
+
+\say{If you are \emph{ahead} of schedule --- unlikely --- do not start 1.6. Spend the time on Segment 13 in the backwards direction: you invent $f(x) = $ something and an output, they find the input, out loud, as fast as they can. That is the bottleneck skill for the rest of the semester, and repetitions there are never wasted.}
+
+\end{document}

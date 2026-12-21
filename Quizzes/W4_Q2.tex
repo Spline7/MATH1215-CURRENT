@@ -1,0 +1,275 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  QUIZ 2 : Lines, Functions, Systems, Adjusting Data   (10 minutes)
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * 4 problems, 100 points. Two problems per page.
+%  * Built on the same skeleton as Quiz 1: same \key toggle, same
+%    zero-height answer overlay, same \work{} spacing, same header.
+%
+%  COVERAGE (pulled from the homework bank)
+%  ----------------------------------------
+%    P1  equation of a line through two points        HW 1.5.030
+%    P2  function notation: evaluate, solve, D & R    HW (5x + 11 item)
+%    P3  system -> slope-intercept, consistent?       HW (4x-5y=15 item)
+%    P4  adjusting data before plotting               PPT Example 1
+%
+%  A NOTE ON P3 AND P4
+%  -------------------
+%  Both come from homework items that ask for a GRAPH. Neither one
+%  here does. P3 is rewritten so the decision is made from the slopes
+%  and intercepts -- same idea, no grid to print and nothing to grade
+%  by eye. P4 stops at the adjusted table plus one sentence of
+%  interpretation, which is the part you actually wanted tested.
+%
+%  THE ONE TOGGLE
+%  --------------
+%      \keyfalse  -> the student copy (default)
+%      \keytrue   -> the same two pages with answers in dark red
+%
+%  Answers are typeset in a ZERO-HEIGHT box, so they drop into the
+%  blank work space without moving anything. Both versions are two
+%  pages and break in exactly the same place.
+%
+%  ADJUSTING THE WORK SPACE
+%  ------------------------
+%  Every problem ends with \work{...}, inches of blank room underneath.
+%  \workscale scales all of them at once. Page 2 is the fuller page --
+%  if you need room, take it from P1 on page 1 first.
+%
+%  IF 10 MINUTES RUNS LONG
+%  -----------------------
+%  Cut Problem 2(d) first (domain and range, 6 pts) -- it is the one
+%  part that is pure recall. Second cut is Problem 4(b). A spare bank
+%  sits commented out at the bottom of this file.
+%
+%  TWO THINGS TO EDIT BEFORE PRINTING
+%  ----------------------------------
+%    1. The section numbers in \rfoot and the date in \lfoot.
+%    2. Problem 4 describes the data generically. Drop in the real
+%       population the Census table refers to (see the PPT slide) so
+%       the sentence in part (b) has something concrete to name.
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.5in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+
+%---------------------------- answer key toggle ----------------------
+\newif\ifkey
+\keyfalse          % <-- \keytrue prints the answer key
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215: Intermediate Algebra}}
+\rhead{\footnotesize Page \thepage\ of 2}
+\lfoot{\footnotesize \textbf{September 10, 2026}}
+\rfoot{\footnotesize Sections 1.5--2.1}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+
+%---------------------------- commands -------------------------------
+% Numbered problem. The argument is the LEAD-IN LINE only, so that the
+% point tag rides on the same line. Multi-part lists go after the call.
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{5pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
+
+% Blank work space, in inches.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \fi}
+
+% Compact rows of parts -- one line, no display math.
+\newcommand{\twoparts}[2]{\par\vspace{3pt}%
+  \hspace*{1.6em}\makebox[0.46\linewidth][l]{(a)\;\,#1}(b)\;\,#2\par}
+\newcommand{\threeparts}[3]{\par\vspace{3pt}%
+  \hspace*{1.2em}(a)\;\,#1 \hfill (b)\;\,#2 \hfill (c)\;\,#3 \hspace*{1.2em}\par}
+
+% \blk[width]{answer} is a fill-in blank. Student copy prints a rule of
+% exactly that width; the key prints the answer in the same fixed-width
+% box, so nothing on the line shifts between the two versions.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][c]{\ifkey\color{solred}#2\else\rule{0pt}{2.6ex}\fi}}
+
+% Centered version, for table cells.
+\newcommand{\blkc}[2][0.8in]{%
+    \makebox[#1][c]{\ifkey\color{solred}#2\else\rule{0pt}{1.6ex}\fi}}
+
+% Plain rules, for blanks that never hold a keyed answer.
+\newcommand{\bl}{\rule{0.95in}{0.4pt}}
+\newcommand{\bls}{\rule{0.6in}{0.4pt}}
+
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Quiz 2}\\[2pt]
+\end{center}
+
+\vspace{4pt}
+\noindent
+\textbf{Name:} \rule{2.8in}{0.4pt} \hfill \textbf{Section:} \rule{1.4in}{0.4pt}
+
+\vspace{4pt}
+
+%=====================  PAGE 1  ======================================
+
+\prob[10]{Write the equation of the line that passes through the points $(2,6)$ and $(6,22)$.
+Write your answer in slope-intercept form, $y = mx + b$. For extra credit, also write the equation in general form.}
+\key{$m = \dfrac{22 - 6}{6 - 2} = \dfrac{16}{4} = 4$. \quad Using $(2,6)$: \;
+$6 = 4(2) + b \;\Rightarrow\; b = -2$.\\[2pt]
+$\mathbf{y = 4x - 2}$ \qquad \textit{Check:} $4(6) - 2 = 22$ \checkmark}
+\work{3.2}
+
+\prob[10]{Consider the function \quad $g(x) = 5x + 11$.}
+\begin{enumerate}[label=(\alph*)]
+  \item Find $g(6)$. \hfill $g(6) =$ \blk[1.1in]{$41$}
+  \item Find $g(-9)$. \hfill $g(-9) =$ \blk[1.1in]{$-34$}
+  \item Find $x$ such that $g(x) = 41$. \hfill $x =$ \blk[1.1in]{$6$}
+  \item Give the domain and the range of $g$ in interval notation. (Extra credit)
+\end{enumerate}
+\vspace{4pt}
+\hspace*{2.0em}Domain: \blk[1.3in]{$(-\infty,\infty)$} \hspace{0.4in}
+Range: \blk[1.3in]{$(-\infty,\infty)$}
+\key{\vspace{6pt}
+(a) $g(6) = 5(6) + 11 = 30 + 11 = 41$ \qquad
+(b) $g(-9) = 5(-9) + 11 = -45 + 11 = -34$\\[3pt]
+(c) $5x + 11 = 41 \;\Rightarrow\; 5x = 30 \;\Rightarrow\; \mathbf{x = 6}$ \quad
+(consistent with part (a))\\[3pt]
+(d) $g$ is linear with a nonzero slope, so every real number is a legal input and
+every real number is reached as an output: domain $(-\infty,\infty)$, range $(-\infty,\infty)$.}
+\work{3.8}
+
+\newpage
+%=====================  PAGE 2  ======================================
+
+\prob[15]{Consider the system \quad
+$\begin{aligned}[t]
+  4x - 5y &= 15\\
+  8x - 10y &= -3
+\end{aligned}$}
+\vspace{2pt}
+\begin{enumerate}[label=(\alph*)]
+  \item Write each equation in slope-intercept form.
+  \item Find the solution to the system, or state that there is no solution.
+  \item Label the system as consistent or inconsistent. \hfill \blk[1.5in]{inconsistent}
+\end{enumerate}
+\key{\vspace{4pt}
+(a) $-5y = -4x + 15 \;\Rightarrow\; y = \dfrac{4}{5}x - 3$ \qquad
+$-y = -0.8x - 3 \;\Rightarrow\; y = \dfrac{4}{5}x + 3$\\[3pt]
+(b) Both lines have slope $\frac{4}{5}$ but different vertical intercepts, so they are
+parallel and never meet. \textbf{No solution.}\\[3pt]
+(c) A system with no solution is \textbf{inconsistent}.}
+\work{3.4}
+
+\prob[15]{The table below gives the population of Texas
+in thousands, for the years 2010 through 2016. Let $t$ be the number of years since
+2010 and let $p$ be the number of people in millions.}
+\begin{enumerate}[label=(\alph*)]
+  \item Fill in the two blank columns with the adjusted data.
+\end{enumerate}
+
+\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Year} &
+\begin{tabular}{@{}c@{}}\textbf{Number of People}\\\textbf{(in thousands)}\end{tabular} &
+\begin{tabular}{@{}c@{}}$t$\\ \footnotesize years since 2010\end{tabular} &
+\begin{tabular}{@{}c@{}}$p$\\ \footnotesize people, in millions\end{tabular} \\
+\hline
+2010 & 62,566 & \blkc{$0$} & \blkc{$62.566$} \\ \hline
+2011 & 64,383 & \blkc{$1$} & \blkc{$64.383$} \\ \hline
+2012 & 66,216 & \blkc{$2$} & \blkc{$66.216$} \\ \hline
+2013 & 68,551 & \blkc{$3$} & \blkc{$68.551$} \\ \hline
+2014 & 70,068 & \blkc{$4$} & \blkc{$70.068$} \\ \hline
+2015 & 72,222 & \blkc{$5$} & \blkc{$72.222$} \\ \hline
+2016 & 75,159 & \blkc{$6$} & \blkc{$75.159$} \\ \hline
+\end{tabular}
+\end{center}}
+
+\vspace{-2pt}
+\begin{enumerate}[label=(\alph*),start=2]
+  \item Using your adjusted data, explain what the ordered pair $(4,\,70.068)$
+        represents. Answer in a complete sentence.
+\end{enumerate}
+\key{\vspace{3pt}
+(a) Subtract 2010 from each year to get $t$; divide each count by 1000 to convert
+thousands to millions.\\[3pt]
+(b) \textit{Four years after 2010 --- that is, in 2014 --- this population was about
+70.068 million people.}}
+\work{2.3}
+
+\end{document}
+
+%=====================================================================
+%  SPARE BANK -- swap any of these in for a problem above. Each is
+%  written to occupy about the same room as what it replaces.
+%=====================================================================
+%
+% --- Reading a solution off a graph, without printing a graph. Same
+% --- system as the homework item; solution is (1,2).
+% \prob[20]{Solve the system. \quad
+% $\begin{aligned}[t] y &= x + 1\\ y &= -x + 3 \end{aligned}$}
+% \key{$x + 1 = -x + 3 \Rightarrow 2x = 2 \Rightarrow x = 1$, then $y = 1 + 1 = 2$.\\
+% Solution: $\mathbf{(1,2)}$. \textit{Check:} $2 = -(1) + 3$ \checkmark}
+% \work{1.8}
+%
+% --- Shorter function-notation item, if P2 is too long for 10 minutes.
+% \prob[20]{Let $f(x) = -3x + 8$.}
+% \threeparts{$f(4) = $ \blk[0.6in]{$-4$}}{$f(-2) = $ \blk[0.6in]{$14$}}%
+% {$f(x) = 20$ when $x = $ \blk[0.6in]{$-4$}}
+% \work{1.4}
+%
+% --- Line from a slope and a point, if the two-point version is too easy.
+% \prob[20]{Write the equation of the line with slope $-\frac{2}{3}$ that passes
+% through $(9,-4)$. Write your answer in slope-intercept form.}
+% \key{$-4 = -\frac{2}{3}(9) + b \Rightarrow -4 = -6 + b \Rightarrow b = 2$.\\
+% $\mathbf{y = -\frac{2}{3}x + 2}$}
+% \work{1.6}
+%
+% --- Adjusting data, short version, if the full table is too much.
+% \prob[15]{A data set is given in years (2008--2014) and in thousands of dollars.
+% Describe the adjustment you would make to each axis, and give the adjusted
+% ordered pair for the year 2011 with a value of 48,500 thousand dollars.}
+% \key{Let $t$ = years since 2008 and let $d$ = dollars in millions. The point
+% becomes $(3,\,48.5)$.}
+% \work{1.2}
+%=====================================================================
