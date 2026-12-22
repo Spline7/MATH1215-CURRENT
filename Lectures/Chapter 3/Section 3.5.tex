@@ -1,0 +1,317 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 3.5 -- Special Factoring Techniques
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W6_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{3.5}{Special Factoring Techniques}
+\lecturetime{32}{24}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{Perfect square trinomials (Segment 1)}
+\pace{0:06}{0:12}{Difference of squares (Segment 2)}
+\pace{0:12}{0:18}{Sum and difference of cubes (Segment 3)}
+\pace{0:18}{0:24}{Multistep factoring (Segment 4)}
+\pace{0:24}{0:30}{Trinomials in quadratic form (Segment 5)}
+\pace{0:30}{0:32}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Six here: Perfect square trinomials, Difference of squares, Sum and difference of two cubes, Factoring completely, Quadratic form, and The decision tree.}
+
+\begin{cutlist}{8}{24}
+  \item \cut{\textbf{Example~\ref{ex:pst}(c) and (d)}, perfect square trinomials with a leading coefficient} (2 min) --- (a) and (b) establish the pattern cleanly; (c)--(d) are more of the same with busier numbers.
+  \item \cut{\textbf{Example~\ref{ex:quadform}(b)}, the second quadratic-form trinomial} (3 min) --- (a) already shows the substitution.
+  \item \cut{\textbf{Example~\ref{ex:multistep}(b)}} (3 min) --- cut it last: it is the best single review problem in the section.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``Everything in the last thirty-eight minutes works on \emph{any} quadratic. What follows is not a new method so much as four shortcuts: patterns common enough that it is faster to recognize them by shape than to run the AC method every time. Same decision tree as before --- GCF first, then count the terms --- these just add a pattern-check before you fall back to the slow way.''}
+
+%---------------------------------------------------------------
+\segment{1. Perfect square trinomials \pnote{never cut (a)--(b); (c)--(d) optional}}{6 min}
+
+\begin{defbox}{Perfect square trinomials}
+Squaring a binomial produces a recognizable trinomial pattern:
+\[
+a^2+2ab+b^2 = (a+b)^2 \qquad\qquad a^2-2ab+b^2 = (a-b)^2
+\]
+\textbf{Recognize it:} the first and last terms are perfect squares,
+and the middle term is $\pm$ twice the product of their square roots.
+\end{defbox}
+
+\begin{example}[Factor.]\label{ex:pst}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2+6x+9$
+  \item $m^2-14m+49$
+  \item $4a^2+20a+25$ \cuttable
+  \item $9x^2-24xy+16y^2$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; First term $x^2$, last term $3^2$, middle term $2(3)(x)=6x$. \checkmark
+\[ x^2+6x+9 = (x+3)^2 \]
+\textbf{Check:} $(x+3)^2 = x^2+6x+9$. \checkmark\\[6pt]
+\textbf{(b)} \; First term $m^2$, last term $7^2$, middle term $-2(7)(m)=-14m$. \checkmark
+\[ m^2-14m+49 = (m-7)^2 \]
+\textbf{(c)} \; First term $(2a)^2$, last term $5^2$, middle term $2(2a)(5)=20a$. \checkmark
+\[ 4a^2+20a+25 = (2a+5)^2 \]
+\textbf{(d)} \; First term $(3x)^2$, last term $(4y)^2$, middle term $-2(3x)(4y)=-24xy$. \checkmark
+\[ 9x^2-24xy+16y^2 = (3x-4y)^2 \]}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The recognition test has three parts and all three must pass}, not just the first two: first term a perfect square, last term a perfect square, \emph{and} the middle term equal to exactly $\pm 2\sqrt{\text{first}}\sqrt{\text{last}}$. Write $\nope{x^2+5x+9}$ next to (a) and cross it out: both outer terms are perfect squares, but $2(3)(x)=6x\neq 5x$, so this one is \textbf{not} a perfect square trinomial even though it looks tantalizingly close. It still factors --- just not this way, and not by this shortcut.\\
+(2) \textbf{If it fits the pattern, this is faster than the AC method}; if it does not quite fit, fall back to the AC method or trial and error rather than forcing it. Recognizing a perfect square trinomial is a shortcut, not a requirement.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Difference of squares \pnote{never cut, including the warning}}{6 min}
+
+\begin{defbox}{Difference of squares}
+\[
+(a+b)(a-b) = a^2-ab+ab-b^2 = a^2-b^2
+\qquad\Longrightarrow\qquad
+a^2-b^2 = (a+b)(a-b)
+\]
+\end{defbox}
+
+\begin{talkbox}{The sum of two squares does NOT factor}
+Write $\nope{a^2+b^2 = (a+b)^2}$ and cross it out. Check it by FOILing:
+$(a+b)(a+b) = a^2+2ab+b^2$, which has a middle term the original
+expression does not have --- it does not go away unless $ab=0$. \textbf{A
+sum of two squares, with no common factor to pull out first, is
+prime.} This is the single most common false factorization in the
+chapter, precisely because $a^2-b^2$ \emph{does} factor and looks
+almost identical on the page.
+\end{talkbox}
+
+\begin{example}[Factor.]\label{ex:dos}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2-9$
+  \item $4a^2-25$
+  \item $x^2+49$
+  \item $9m^2-16n^2$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Difference of $x^2$ and $3^2$.
+\[ x^2-9 = (x-3)(x+3) \]
+\textbf{(b)} \; Difference of $(2a)^2$ and $5^2$.
+\[ 4a^2-25 = (2a-5)(2a+5) \]
+\textbf{(c)} \; This is a \textbf{sum} of two squares, not a difference. \textbf{Prime.}\\[6pt]
+\textbf{(d)} \; Difference of $(3m)^2$ and $(4n)^2$.
+\[ 9m^2-16n^2 = (3m-4n)(3m+4n) \]}
+\say{\textbf{(c) is placed third on purpose, right after two that do factor.} Ask the room what is different about it \emph{before} giving the answer, and let the silence sit for a second --- the goal is for someone to say ``it's a plus'' unprompted, because that is the sentence you want them saying to themselves on the homework at 11pm.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Sum and difference of cubes \pnote{never cut}}{6 min}
+
+\begin{defbox}{Sum and difference of two cubes}
+\[
+a^3+b^3 = (a+b)(a^2-ab+b^2)
+\qquad\qquad
+a^3-b^3 = (a-b)(a^2+ab+b^2)
+\]
+\end{defbox}
+
+\begin{talkbox}{\soap}
+The sign \emph{on the linear factor} always matches the sign in the
+original expression. The sign of the middle term \emph{inside} the
+trinomial factor is always the \textbf{opposite} of that. The last
+term inside the trinomial factor is \textbf{always positive}, no
+matter what. \; \soap. Say it as a chant if it helps --- the signs are
+the only thing that goes wrong here, since the trinomial factor never
+factors any further.
+\end{talkbox}
+
+\begin{example}[Factor.]\label{ex:cubes}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^3+27$
+  \item $m^3-8$
+  \item $8a^3+125b^3$
+  \item $2p^3-54r^3$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x^3$ and $3^3$, sum of cubes.
+\[ x^3+27 = (x+3)(x^2-3x+9) \]
+\textbf{(b)} \; $m^3$ and $2^3$, difference of cubes.
+\[ m^3-8 = (m-2)(m^2+2m+4) \]
+\textbf{(c)} \; $(2a)^3$ and $(5b)^3$, sum of cubes.
+\[ 8a^3+125b^3 = (2a+5b)(4a^2-10ab+25b^2) \]
+\textbf{(d)} \; \textbf{Factor out the GCF of 2 first} --- this step is easy to forget once a pattern is in view.
+\begin{align*}
+2p^3-54r^3 &= 2(p^3-27r^3)\\
+&= 2(p-3r)(p^2+3pr+9r^2)
+\end{align*}}
+\say{\textbf{Two notes.}\\
+(1) \textbf{Write the wrong sign pattern once and cross it out:} $\nope{x^3+27=(x+3)(x^2+3x+9)}$ --- the middle sign of the trinomial factor is wrong. FOIL enough of it to show the $3x^2$ and $-3x^2$ terms fail to cancel the way they should. \soap\ exists because this is the error trial-and-error habits from Section~3.4 will produce here if you let them.\\
+(2) \textbf{(d) is a preview of Segment~4}: GCF first, \emph{then} the pattern. If a student forgets the GCF, they can still eventually factor $2p^3-54r^3$ directly as a difference of cubes with $a=\sqrt[3]{2}\,p$, which is not a rational factorization at all --- pulling the 2 out first is not optional tidiness, it is what keeps the answer in integers.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Multistep factoring \pnote{never cut (a); (b) is optional}}{6 min}
+
+\begin{defbox}{Factoring completely}
+Some polynomials need \textbf{more than one} factoring step.
+\textbf{Always factor out the GCF first}, then look for a pattern.
+\textbf{After factoring, check whether either resulting factor can
+still be factored further} --- a difference of squares or difference
+of cubes can be hiding inside an exponent that is a multiple of 2 or 3.
+Keep going until every factor is prime.
+\end{defbox}
+
+\begin{example}[Factor completely.]\label{ex:multistep}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^4-81$
+  \item $3x^6-192y^6$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; This is a difference of squares: $(x^2)^2 - 9^2$.
+\begin{align*}
+x^4-81 &= (x^2)^2-9^2\\
+&= (x^2+9)(x^2-9) && \text{\small Difference of squares.}\\
+&= (x^2+9)(x+3)(x-3) && \text{\small\shortstack[l]{$(x^2-9)$ is \emph{itself} a difference\\of squares --- factor again.}}
+\end{align*}
+\textbf{Check:} $(x^2+9)(x+3)(x-3) = (x^2+9)(x^2-9) = x^4-9x^2+9x^2-81 = x^4-81$. \checkmark\\[6pt]
+\textbf{(b)} \; First, factor out the GCF of 3.
+\[ 3x^6-192y^6 = 3(x^6-64y^6) \]
+Now $x^6-64y^6 = (x^3)^2-(8y^3)^2$ is a difference of squares.
+\begin{align*}
+3(x^6-64y^6) &= 3\big[(x^3)^2-(8y^3)^2\big]\\
+&= 3(x^3-8y^3)(x^3+8y^3) && \text{\small Difference of squares.}\\
+&= 3(x-2y)(x^2+2xy+4y^2)(x+2y)(x^2-2xy+4y^2) && \text{\small\shortstack[l]{Each factor is now a\\sum/difference of cubes.}}
+\end{align*}}
+\say{\textbf{One note for (a), and it is the point of the whole segment.}\\
+\textbf{After the first factoring step, $(x^2+9)(x^2-9)$ looks finished --- it is not.} $(x^2-9)$ is itself a difference of squares. \textbf{The only way to catch this is to look at each resulting factor and ask ``can this still be factored?'' every single time}, even when the answer already looks complete. This is exactly the silent error to watch for: a partially-factored answer reads as done.\\[3pt]
+\textbf{If you keep (b): say this explicitly before starting.} ``Watch how many of today's tools show up in one problem: GCF, then difference of squares, then \emph{both} sum and difference of cubes on the two resulting pieces. If you can follow this one all the way through, you have the whole day.'' \textbf{(b) is the best single review problem available today} --- protect it if the clock allows even one of the other cuts instead.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Trinomials in quadratic form \pnote{never cut (a); (b) is optional}}{6 min}
+
+\begin{defbox}{Quadratic form}
+A trinomial in one variable is in \textbf{quadratic form} when the
+degree of the first term is exactly \textbf{twice} the degree of the
+middle term, and the last term is a constant. \textbf{Substitute} a new
+variable $u$ for the lower-degree expression to make the trinomial look
+like an ordinary quadratic, factor it, then \textbf{substitute back}.
+\end{defbox}
+
+\begin{example}[Factor.]\label{ex:quadform}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3a^6-a^3-10$
+  \item $12w^4+52w^2+35$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Degree 6 is twice degree 3, so let $u=a^3$.
+\begin{align*}
+3a^6-a^3-10 &= 3(a^3)^2-a^3-10\\
+&= 3u^2-u-10 && \text{\small Substitute $u=a^3$; now an ordinary quadratic.}\\
+&= (3u+5)(u-2) && \text{\small Factor (AC method or trial and error).}\\
+&= (3a^3+5)(a^3-2) && \text{\small Substitute $a^3$ back in for $u$.}
+\end{align*}
+Neither $3a^3+5$ nor $a^3-2$ factors further over the rationals.\\[6pt]
+\textbf{(b)} \; Degree 4 is twice degree 2, so let $u=w^2$.
+\begin{align*}
+12w^4+52w^2+35 &= 12(w^2)^2+52w^2+35\\
+&= 12u^2+52u+35 && \text{\small Substitute $u=w^2$.}\\
+&= (2u+7)(6u+5) && \text{\small Factor.}\\
+&= (2w^2+7)(6w^2+5) && \text{\small Substitute $w^2$ back in for $u$.}
+\end{align*}}
+\say{\textbf{Two notes, and the second is the one that costs points.}\\
+(1) \textbf{$u$ can be any letter --- say this explicitly.} Students sometimes think $u$ is a required symbol rather than a convenience; use a different letter once, live, to break that assumption.\\
+(2) \textbf{The last step is the one everyone forgets under time pressure:} substitute back. Write $\nope{3a^6-a^3-10 = (3u+5)(u-2)}$ and cross it out --- an answer left in terms of $u$ is not a factorization of the original polynomial at all, it is a factorization of a \emph{different} polynomial that only existed as scratch work. \textbf{The original problem was never about $u$.}\\[3pt]
+\textbf{If you kept (b):} point out that the substitution variable was cubed in (a) and squared here --- the \emph{pattern} that matters is ``first-term degree is twice the middle-term degree,'' not any particular exponent, and (b) is the only proof of that generality today.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Close}{2 min}
+
+\begin{defbox}{The decision tree}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Always first} & Factor out the GCF.\\
+\midrule
+\textbf{2 terms} & Difference of squares $a^2-b^2=(a+b)(a-b)$\\
+ & Sum/difference of cubes: \soap\\
+ & (Sum of squares $a^2+b^2$: \textbf{prime} --- does not factor.)\\
+\textbf{3 terms} & Perfect square trinomial, if it fits exactly\\
+ & Otherwise: AC method or trial and error\\
+\textbf{4 terms} & Grouping\\
+\midrule
+\textbf{Always last} & Check by multiplying back out; check each\\
+ & resulting factor for further factoring.\\
+\bottomrule
+\end{tabular}\\[4pt]
+If none of these apply and the check confirms it, the polynomial is
+\textbf{prime}. Some trinomials disguise themselves as this table's
+categories: a trinomial in \textbf{quadratic form} ($u$-substitution)
+still ends up sorted by this same tree once you substitute.
+\end{defbox}
+
+\begin{talkbox}{The sentences to close on}
+The decision of \emph{which} method to use is entirely mechanical: GCF first, then count the terms -- two, three, or four -- and the count tells you the tool.
+\\[3pt]
+And every wrong answer today still looks like a right, factored answer, so the check -- multiply it back out, and ask whether each factor can still be factored further -- is not the last step of the \emph{easy} problems, it is the last step of \emph{every} problem, including the ones that felt obvious.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``We proved that $a^2+b^2$ never factors. Does $a^3+b^3$ ever \emph{not} factor?'' No --- a sum of cubes always factors, unlike a sum of squares. \textbf{Ask why the two are different}, and let them sit with it. Some patterns are just true and worth knowing cold.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 3.5 --- More Special Factoring \vidtag}{video}
+
+\begin{example}[Factor. \ (a) $x^2-10x+25$ \quad (b) $9x^2+12x+4$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{(x-5)^2}$ \qquad \textbf{(b)} \ $(3x)^2+2(3x)(2)+2^2=\mathbf{(3x+2)^2}$}
+\say{Video (not in class). Three-part test: first a square, last a square, middle exactly twice the product.}
+\end{example}
+
+\begin{example}[Factor, or say prime. \ (a) $49-x^2$ \quad (b) $16x^2-81y^2$ \quad (c) $x^2+36$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{(7+x)(7-x)}$ \qquad \textbf{(b)} \ $\mathbf{(4x+9y)(4x-9y)}$ \qquad \textbf{(c)} \ \textbf{prime}}
+\say{Video (not in class). A \emph{sum} of squares does not factor.}
+\end{example}
+
+\begin{example}[Factor. \ (a) $x^3+64$ \quad (b) $27m^3-1$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{(x+4)(x^2-4x+16)}$ \qquad \textbf{(b)} \ $\mathbf{(3m-1)(9m^2+3m+1)}$}
+\say{Video (not in class). \soap.}
+\end{example}
+
+\begin{example}[Factor completely. \ (a) $5x^3-45x$ \quad (b) $2x^4-32$ \vidtag]
+\ans{%
+\textbf{(a)} \ $5x(x^2-9)=\mathbf{5x(x+3)(x-3)}$\\ \textbf{(b)} \ $2(x^4-16)=2(x^2+4)(x^2-4)=\mathbf{2(x^2+4)(x+2)(x-2)}$}
+\say{Video (not in class). After every step, look at each factor and ask whether it still factors.}
+\end{example}
+
+\begin{example}[Factor completely: \ $x^4-5x^2-36$ \vidtag]
+\ans{%
+Let $u=x^2$: \ $u^2-5u-36=(u-9)(u+4)$. \ Substitute back: \ $(x^2-9)(x^2+4)=\mathbf{(x+3)(x-3)(x^2+4)}$}
+\say{Video (not in class). Two things to remember at the end: put $x^2$ back, and factor $x^2-9$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

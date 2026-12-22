@@ -1,0 +1,272 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 2.3 -- The Elimination Method
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W4_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{2.3}{The Elimination Method}
+\lecturetime{21}{11}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{The elimination method (Segment 1)}
+\optpace{0:08}{0:12}{When both equations have to be multiplied (Segment 2)}
+\optpace{0:12}{0:18}{A mixture problem (Segment 3)}
+\pace{0:18}{0:20}{Elimination's three outcomes, and which method to pick (Segment 4)}
+\pace{0:20}{0:21}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Solving a system by elimination.}
+
+\begin{cutlist}{10}{11}
+  \item \cut{\textbf{Segment~2}, the elimination problem where \emph{both} equations get multiplied} (4 min) --- assign it. The method is identical; only the bookkeeping is heavier, and heavier bookkeeping is what homework is for.
+  \item \cut{\textbf{Segment~3}, the saline mixture} (6 min) --- hand out the setup ($A + B = 90$ and $0.30A + 0.80B = 45$) and assign the rest.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Transition, and make it a real one: ``Substitution needs one equation already solved for something, or easy to solve for something. What happens when neither one is, and neither one is going to be? Look at $3x + 2y = 10$ and $5x - 8y = 28$. You \emph{can} substitute --- solve the first for $y$, get $y = 5 - \frac{3}{2}x$, and carry that fraction through four lines. Or you can use the method built for exactly this shape.''}
+
+%---------------------------------------------------------------
+\segment{1. The elimination method \pnote{never cut}}{8 min}
+
+\begin{defbox}{Solving a system by elimination}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Put both equations in general form, $Ax + By = C$.
+  \item If necessary, multiply both sides of one equation (or both
+        equations) so that the coefficients on one variable are
+        \emph{opposites}.
+  \item Add the two equations vertically. One variable should disappear.
+  \item Solve for the remaining variable.
+  \item Substitute that answer into either original equation and solve
+        for the other variable.
+  \item Check the solution in \emph{both} original equations.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Why adding two equations is legal}
+Somebody will ask, and the answer is one sentence: the second equation
+says its left side and its right side are the same number, so adding
+that left side to one side and that right side to the other is adding
+the same number to both sides. It is the addition property of equality
+wearing a costume.
+\end{talkbox}
+
+\say{\textbf{Board these six steps to the right of the five substitution steps and leave both up.} Then draw a bracket around elimination's steps 4, 5, 6 and around substitution's steps 3, 4, 5 and say: ``These are the same three instructions. Solve, back-substitute, check. You already know the bottom half of this method. What is new is steps 2 and 3 --- multiply to make opposites, then add.'' Two methods on the board that share a tail is a much smaller thing to learn than two methods.}
+
+\begin{example}[Solve by elimination, and check.]\label{ex:firstelim} \; $3x + 2y = 10$ \quad and \quad $5x - 8y = 28$.
+\ans{%
+\textbf{Step 1.} \; Both are already in general form.\\[3pt]
+\textbf{Step 2.} \; The $y$ coefficients, $2$ and $-8$, already have opposite signs. Multiplying the first equation by $4$ makes them $8$ and $-8$.
+\begin{align*}
+4(3x + 2y) &= 4(10) &&\longrightarrow& 12x + 8y &= 40\\
+5x - 8y &= 28 &&\longrightarrow& 5x - 8y &= 28
+\end{align*}
+\textbf{Step 3.} \; Add vertically.
+\[
+\begin{array}{r@{}r@{}l}
+12x &{}+ 8y &{}= 40\\
+5x &{}- 8y &{}= 28\\
+\hline
+17x &  &{}= 68
+\end{array}
+\]
+\textbf{Step 4.}
+\[
+\frac{17x}{17} = \frac{68}{17} \qquad\Longrightarrow\qquad x = 4
+\]
+\textbf{Step 5.} \; Into the first original equation:
+\begin{align*}
+3(4) + 2y &= 10\\
+12 + 2y &= 10\\
+2y &= -2\\
+y &= -1
+\end{align*}
+\textbf{Step 6.} \; Check in both.
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$3(4) + 2(-1) \stackrel{?}{=} 10$ & $5(4) - 8(-1) \stackrel{?}{=} 28$\\[3pt]
+$12 - 2 = 10$ \checkmark & $20 + 8 = 28$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(4,\,-1)$.}
+\say{Two places to slow down and one place to speed up.\\
+\textbf{Slow:} step 2, the word \emph{both sides}. Write $4(3x+2y) = 4(10)$ with the $4$ on both sides before you distribute anything. The classic error is multiplying the left side only, and it is invisible three lines later.\\
+\textbf{Slow:} the vertical addition itself. Line up $x$ under $x$, $y$ under $y$, equals under equals, and draw the horizontal bar. Sloppy columns are where this method goes wrong, and it goes wrong silently.\\
+\textbf{Fast:} steps 5 and 6. Do not narrate them. Point at the bracket on the board and say ``bottom half, you know this,'' and just write.}
+\end{example}
+
+\youtry{$2x + 3y = 12$ \; and \; $5x - 3y = 9$. \ans{The $y$ coefficients are already opposites --- multiply nothing. Add: $7x = 21$, so $x = 3$. Then $2(3) + 3y = 12 \Rightarrow 3y = 6 \Rightarrow y = 2$. Solution $(3,2)$.}}
+
+\say{Worth the ninety seconds because it is the case where step 2 does nothing, and students who only see the full six-step version assume every problem needs a multiplication.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{2. When both equations have to be multiplied \pnote{optional --- first thing to cut; assign it}}{4 min}
+
+\begin{example}[Solve by elimination.]\label{ex:bothmult} \; $3x + 4y = -6$ \quad and \quad $5x - 6y = 28$.
+\ans{%
+No coefficient is a multiple of another, so multiply \emph{both}. The $y$ coefficients are $4$ and $-6$; the least common multiple of $4$ and $6$ is $12$.
+\begin{align*}
+3(3x + 4y) &= 3(-6) &&\longrightarrow& 9x + 12y &= -18\\
+2(5x - 6y) &= 2(28) &&\longrightarrow& 10x - 12y &= 56
+\end{align*}
+Add vertically:
+\[
+\begin{array}{r@{}r@{}l}
+9x &{}+ 12y &{}= -18\\
+10x &{}- 12y &{}= 56\\
+\hline
+19x &  &{}= 38
+\end{array}
+\]
+so $x = 2$. Then $3(2) + 4y = -6 \Rightarrow 4y = -12 \Rightarrow y = -3$.\\[3pt]
+The solution is $(2,\,-3)$. Check: $3(2)+4(-3) = 6 - 12 = -6$ \checkmark \; and \; $5(2)-6(-3) = 10 + 18 = 28$ \checkmark}
+\say{Ask which variable to eliminate \emph{before} you pick, and let them argue. Eliminating $x$ works too: multiply by $5$ and $-3$ to get $\pm 15x$, which gives $38y = -114$ and the same answer. Same solution, bigger numbers. The takeaway is that there is no wrong choice here, only a cheaper one --- which is the same lesson as ``pick the variable with coefficient $1$'' from Section~2.2, and saying so ties the two methods together.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{3. A mixture problem \pnote{optional --- the problem elimination is actually for}}{6 min}
+
+\begin{example}[Saline solution.]\label{ex:saline} Sahra needs 90 mL of a 50\% saline solution for lab. She can find only a 30\% solution and an 80\% solution. How much of each should she combine?
+
+\ans{%
+\textbf{Define.} \; $A =$ amount of the 30\% solution used, in mL.\\
+\phantom{\textbf{Define.}} \; $B =$ amount of the 80\% solution used, in mL.\\[4pt]
+\textbf{Two constraints, two equations.}
+\begin{align*}
+A + B &= 90 && \text{\small The total mixture is 90 mL.}\\
+0.30A + 0.80B &= 0.50(90) && \text{\small The saline is 50\% of the total.}
+\end{align*}
+Simplify the right side: \; $0.30A + 0.80B = 45$.\\[4pt]
+\textbf{Eliminate $B$.} \; Multiply the first equation by $-0.80$:
+\begin{align*}
+-0.80(A + B) &= -0.80(90) &&\longrightarrow& -0.80A - 0.80B &= -72\\
+0.30A + 0.80B &= 45 &&\longrightarrow& 0.30A + 0.80B &= 45
+\end{align*}
+Add vertically:
+\[
+\begin{array}{r@{}r@{}l}
+-0.80A &{}- 0.80B &{}= -72\\
+0.30A &{}+ 0.80B &{}= 45\\
+\hline
+-0.50A &  &{}= -27
+\end{array}
+\]
+\[
+A = \frac{-27}{-0.50} = 54
+\]
+Then $54 + B = 90$, so $B = 36$.\\[4pt]
+\textbf{Check.}
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$54 + 36 \stackrel{?}{=} 90$ & $0.30(54) + 0.80(36) \stackrel{?}{=} 0.50(90)$\\[3pt]
+$90 = 90$ \checkmark & $16.2 + 28.8 = 45$ \checkmark
+\end{tabular}
+\end{center}
+Sahra should use \textbf{54 mL of the 30\% solution and 36 mL of the 80\% solution.}}
+\say{The algebra is routine. The setup is the whole lesson, so spend the time there and get the two equations from \emph{them}.\\[3pt]
+Ask: ``What are the two things that have to come out right?'' Amount, and concentration. One sentence each, one equation each. Write the words above the equations --- \emph{total volume} over the first, \emph{total saline} over the second --- and leave the words there.\\[3pt]
+Then the sanity check, which is where the understanding actually is: ``Is 54 and 36 reasonable?'' We need 50\%, which is closer to 30 than to 80 --- no wait, it is nearer the middle but slightly nearer 30 --- so we should use a bit more of the 30\% solution than the 80\%. And we did: 54 against 36. \textbf{Ask them to predict the direction before you solve.} A student who can say ``more of the weak one'' before the algebra runs will catch a swapped answer on the exam.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Elimination's three outcomes, and which method to pick}{2 min}
+
+\begin{talkbox}{Nothing new here, and say that out loud}
+Point at the reading box from Section~2.2 and read it again with one word
+changed. Add the two equations and \emph{both} variables disappear: if
+what is left is true ($0 = 0$), infinitely many solutions, dependent. If
+what is left is false ($0 = 12$), no solution, parallel. The method
+changed; the three outcomes did not, because the outcomes are facts
+about the \emph{lines}, not about the technique you used to find them.
+Do not work an example. Twenty seconds and a pointed finger.
+\end{talkbox}
+
+\begin{talkbox}{So which method do I use?}
+Look at the shape of the system before you start.\\
+\emph{Something is already solved for, or a coefficient is $1$ or $-1$}
+$\rightarrow$ substitution.\\
+\emph{Both equations are in general form $Ax + By = C$} $\rightarrow$
+elimination.\\
+Both always work. One is usually two lines shorter. And note where each
+shape comes from: models arrive solved for a variable, so applications
+built from models want substitution; constraint problems like the saline
+mixture arrive in general form, so they want elimination.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{5. Close}{1 min}
+
+\begin{talkbox}{The sentences to close on}
+Substitution trades a variable for what it equals; elimination adds the equations to make a variable cancel. Both always work; the shape of the system tells you which is shorter.
+\\[3pt]
+If every variable vanishes, read what is left: true means infinitely many, false means none --- and that is the same reading for both methods.
+\end{talkbox}
+
+\say{\textbf{If you have spare minutes}: write a system on the board and have them tell you which method they would use \emph{and why}, without solving anything. Five systems, thirty seconds each. Method selection is the skill the exam tests and the homework does not, because the homework sets are labeled by section.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 2.3 --- More Elimination \vidtag}{video}
+
+\begin{example}[Solve and check: \ $4x+3y=10$, \ $2x-3y=14$. \vidtag]
+\ans{%
+Add: \ $6x=24$, \ $x=4$. \ Then \ $16+3y=10$, \ $y=-2$. \ $\mathbf{(4,-2)}$. \quad Check: \ $8+6=14$ \checkmark}
+\say{Video (not in class). The $y$ terms are already opposites, so nothing needs to be multiplied.}
+\end{example}
+
+\begin{example}[Solve: \ $2x+5y=-4$, \ $3x-y=11$. \vidtag]
+\ans{%
+Multiply the second by $5$: \ $15x-5y=55$. \ Add: \ $17x=51$, \ $x=3$. \ Then \ $9-y=11$, \ $y=-2$. \ $\mathbf{(3,-2)}$.\\ Check: \ $6-10=-4$ \checkmark}
+\say{Video (not in class). The 5 multiplies \emph{both sides}, including the 11.}
+\end{example}
+
+\begin{example}[Solve: \ $2x+3y=7$, \ $5x+4y=7$. \vidtag]
+\ans{%
+Multiply by $4$ and by $-3$: \ $8x+12y=28$, \ $-15x-12y=-21$. \ Add: \ $-7x=7$, \ $x=-1$. \ Then \ $-2+3y=7$, \ $y=3$. \ $\mathbf{(-1,3)}$.\\ Check: \ $-5+12=7$ \checkmark}
+\say{Video (not in class). Aim for the least common multiple of the $y$ coefficients, 12, with opposite signs.}
+\end{example}
+
+\begin{example}[Solve: \ $6x-4y=10$, \ $-3x+2y=-5$. \vidtag]
+\ans{%
+Multiply the second by $2$: \ $-6x+4y=-10$. \ Add: \ $0=0$. \ True: \ \textbf{infinitely many solutions.}}
+\say{Video (not in class). Same reading as in Section 2.2: true means the two equations are one line.}
+\end{example}
+
+\begin{example}[A theater sold 200 tickets for \$2000. Adult tickets cost \$12 and child tickets cost \$7. How many of each were sold? \vidtag]
+\ans{%
+$a+c=200$, \quad $12a+7c=2000$. \ Multiply the first by $-7$: \ $-7a-7c=-1400$. \ Add: \ $5a=600$, \ $a=120$, \ $c=80$.\\ \textbf{120 adult tickets and 80 child tickets.} \ Check: \ $1440+560=2000$ \checkmark}
+\say{Video (not in class). Two things have to come out right, the count and the money, so there are two equations.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

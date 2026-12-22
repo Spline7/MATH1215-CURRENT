@@ -1,0 +1,366 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 2.1 -- Systems of Linear Equations
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W3_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{2.1}{Systems of Linear Equations}
+\lecturetime{32}{23}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{What a system is, and what a solution is (Segment 1)}
+\optpace{0:04}{0:08}{Finding a solution numerically (Segment 2)}
+\pace{0:08}{0:14}{Finding a solution by graphing (Segment 3)}
+\pace{0:14}{0:21}{Three things that can happen (Segment 4)}
+\pace{0:21}{0:28}{A system built out of two models (Segment 5)}
+\optpace{0:28}{0:31}{Finding an intersection on the TI (Segment 6)}
+\pace{0:31}{0:32}{Close (Segment 7)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: System of linear equations; solution of a system and Consistent, inconsistent, dependent.}
+
+\begin{cutlist}{9}{23}
+  \item \cut{\textbf{Segment~6}, finding an intersection on the TI} (3 min) --- hand it out. Same call as STAT PLOT in Section 1.7, for the same reason.
+  \item \cut{\textbf{The chicken half of Example \ref{ex:pork}}} (2 min) --- hand them $C(t) = 2.265t + 54.837$ and say you found it the same way you just found $P(t)$. Nothing is lost but a repetition.
+  \item \cut{\textbf{Segment~2}, solutions from a table} (4 min) --- it is a stated objective of 2.1, so this one stings. If you cut it, spend 30 seconds pointing at the two tables and saying ``the solution is the row where these two columns agree.'' That is the objective, honestly if thinly met.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Transition, and make it a real one: ``Every single thing we have done so far has had one equation in it. Starting now there are two, and they are both true at the same time, and we want the one point where that is possible. That is not a new kind of algebra --- it is a new kind of \emph{question}, and the whole chapter is about answering it.''}
+
+%---------------------------------------------------------------
+\segment{1. What a system is, and what a solution is \pnote{never cut}}{4 min}
+
+\begin{defbox}{System of linear equations; solution of a system}
+A \textbf{system of linear equations} is a set of two or more linear
+equations considered together.\\[3pt]
+A \textbf{solution of a system} of two linear equations is an ordered
+pair that is a solution to \emph{every} equation in the system.\\[3pt]
+On a graph, the solutions are the \textbf{intersection point(s)} of the
+lines.
+\end{defbox}
+
+\begin{talkbox}{The word ``and''}
+Two equations in a system are joined by \emph{and}, never by \emph{or}.
+The point has to work in the first one \textbf{and} the second one. A
+point that satisfies only one of them is not a partial solution --- it
+is not a solution. This is why every check in this chapter has two
+columns.
+\end{talkbox}
+
+\begin{example}[Verifying a solution.] Show that $(15,\,35)$ is the solution of
+\[
+y = 2x + 5, \qquad y = 4x - 25.
+\]
+\ans{%
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$35 \stackrel{?}{=} 2(15) + 5$ & $35 \stackrel{?}{=} 4(15) - 25$\\[3pt]
+$35 \stackrel{?}{=} 30 + 5$ & $35 \stackrel{?}{=} 60 - 25$\\[3pt]
+$35 = 35$ \checkmark & $35 = 35$ \checkmark
+\end{tabular}
+\end{center}
+It works in both, so $(15,35)$ is the solution of the system.}
+\say{Board the two-column check now and keep the format for the rest of the hour --- you will use it four more times today. Then the question that earns the segment: ``Does $(0,5)$ solve this system?'' It satisfies the first equation exactly. Let somebody say yes, then substitute it into the second and get $5 = -25$. Thirty seconds, and it makes the word \emph{and} do real work.}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{2. Finding a solution numerically \pnote{cuttable --- a stated objective of 2.1, so cut it last}}{4 min}
+
+\begin{example}[The same system, from tables.]\label{ex:numeric} Build a table for each equation and find the solution.
+
+\begin{center}\small
+\begin{tabular}{@{}cc@{\hspace{3.5em}}cc@{}}
+\toprule
+$x$ & $y = 2x+5$ & $x$ & $y = 4x-25$\\
+\midrule
+0  & 5  & 0  & $-25$\\
+5  & 15 & 5  & $-5$\\
+10 & 25 & 10 & 15\\
+15 & \textbf{35} & 15 & \textbf{35}\\
+20 & 45 & 20 & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{At $x = 15$ both equations give $y = 35$. The solution is $(15,\,35)$ --- the same answer as before, found without a picture.}
+\end{example}
+
+\begin{talkbox}{Watch the gap, not the columns}
+Subtract the two output columns as you go down: $30$, $20$, $10$, $0$,
+$-10$. The gap shrinks by ten every step and passes through zero exactly
+once. That is what ``the lines cross'' looks like in a table --- and it
+is also how you know that if the gap goes from positive to negative
+without ever hitting zero, the answer is between two of your rows and you
+need a smaller step.
+\end{talkbox}
+
+\say{Say why we are bothering, because they will ask: the graph of this system is useless by hand. The intersection is at $(15,35)$, so honest axes need to run to 35 in one direction and to $-25$ in the other, and the lines look nearly identical near the origin. Point at the numbers and say ``I am not going to draw this, and that is the point --- some systems the picture cannot answer.'' Sixty seconds later you \emph{will} draw one, because that one has small numbers, and the contrast is the lesson.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Finding a solution by graphing}{6 min}
+
+\begin{talkbox}{The method, such as it is}
+Put both lines on one set of axes --- slope and intercept, same as
+always. Read the intersection. Then \emph{check it in both equations},
+because a point read off a hand-drawn graph is a guess until it
+substitutes correctly.
+\end{talkbox}
+
+\begin{example}[Solve by graphing, then check.] \; $y = \dfrac{2}{3}x - 7$ \quad and \quad $y = -x + 3$.
+\ans{%
+First line: intercept $(0,-7)$, slope $\frac{2}{3}$ --- right 3, up 2.\\
+Second line: intercept $(0,3)$, slope $-1$ --- right 1, down 1.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-3,...,10} \draw[gray!22,very thin] (\i,-9) -- (\i,6);
+  \foreach \j in {-9,...,6} \draw[gray!22,very thin] (-3,\j) -- (10,\j);
+  \draw[<->,gray!70] (-3,0) -- (10.6,0);
+  \draw[<->,gray!70] (0,-9) -- (0,6.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j in {-8,-6,-4,-2,2,4,6} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\j$};
+  \gsl{2/3}{-7}{-2}{10}
+  \gsl{-1}{3}{-3}{9}
+  \gpt{6}{-3}{below right}{$(6,-3)$}
+\end{tikzpicture}
+\end{center}
+The lines cross at $(6,\,-3)$. Check it in both:
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$-3 \stackrel{?}{=} \tfrac{2}{3}(6) - 7$ & $-3 \stackrel{?}{=} -(6) + 3$\\[3pt]
+$-3 \stackrel{?}{=} 4 - 7$ & $-3 \stackrel{?}{=} -6 + 3$\\[3pt]
+$-3 = -3$ \checkmark & $-3 = -3$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(6,-3)$.}
+\say{Draw both lines before you say anything about the answer, and make them tell you where it is. Then the honest sentence, which sets up the entire rest of the day: ``This worked because the answer landed on a lattice point with small coordinates. I chose it to. If the answer had been $\left(\frac{27}{5},\, \frac{16}{7}\right)$ you would not have read that off any graph either of us can draw.'' Do not oversell graphing --- you are going to replace it in Section 2.2 and they should already suspect why.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Three things that can happen \pnote{never cut}}{7 min}
+
+\begin{defbox}{Consistent, inconsistent, dependent}
+A system is \textbf{consistent} if it has \emph{at least one} solution.\\
+A system is \textbf{inconsistent} if it has \emph{no} solutions.\\[3pt]
+Two lines that are the same line are called \textbf{dependent}. A
+dependent system is consistent and has infinitely many solutions ---
+every point on the line.
+\end{defbox}
+
+\ans{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gsl{-1}{4}{-2}{5}
+  \gpt{2}{2}{below right}{}
+  \gnote{0.5}{-5.2}{below}{one solution}
+  \gnote{0.5}{-6.6}{below}{consistent}
+\end{tikzpicture}
+\hspace{1.3em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gnote{0.5}{-5.2}{below}{infinitely many}
+  \gnote{0.5}{-6.6}{below}{consistent, dependent}
+\end{tikzpicture}
+\hspace{1.3em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gsl{0.5}{-2}{-4}{5}
+  \gnote{0.5}{-5.2}{below}{no solution}
+  \gnote{0.5}{-6.6}{below}{inconsistent}
+\end{tikzpicture}
+\end{center}}
+
+\say{\textbf{Draw these three and do not erase them.} Section~2.2 is these same three pictures with algebra written under them. If the same class period reaches Section 2.2, leave a hand's width of blank board under each one.}
+
+\begin{talkbox}{You can tell which one it is without graphing}
+Put both equations in slope-intercept form and compare two numbers.
+\emph{Different slopes} $\rightarrow$ they cross once $\rightarrow$ one
+solution. \emph{Same slope, different intercept} $\rightarrow$ parallel
+$\rightarrow$ none. \emph{Same slope, same intercept} $\rightarrow$ one
+line wearing two disguises $\rightarrow$ infinitely many. That is the
+entire classification, and it is two numbers.
+\end{talkbox}
+
+\begin{example}[Classify each system. Do not solve it yet.]\label{ex:classify}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $y = 3x + 5$, \quad $y = 3x - 2$
+  \item $2x + 5y = 20$, \quad $y = 4x - 18$
+  \item $y = \frac{1}{3}x + 4$, \quad $x - 3y = -12$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Both slopes are $3$; the intercepts are $5$ and $-2$. Parallel.\\
+\textbf{Inconsistent --- no solution.}\\[5pt]
+\textbf{(b)} \; The first equation is not in slope-intercept form yet:
+\begin{align*}
+2x + 5y &= 20\\
+5y &= -2x + 20\\
+y &= -\tfrac{2}{5}x + 4
+\end{align*}
+Slopes $-\frac{2}{5}$ and $4$ are different. \textbf{Consistent --- exactly one solution.}\\[5pt]
+\textbf{(c)} \; The second equation is not in slope-intercept form yet:
+\begin{align*}
+x - 3y &= -12\\
+-3y &= -x - 12\\
+y &= \tfrac{1}{3}x + 4
+\end{align*}
+Same slope \emph{and} same intercept as the first. Same line.\\
+\textbf{Consistent, dependent --- infinitely many solutions;} every point on $y = \frac{1}{3}x + 4$.}
+\say{Two things.\\
+(1) In (c), the win is that they wrote two different-looking equations and got the identical line. Say ``these were never two lines'' and point at the middle picture. Students find the dependent case slippery because it looks like a trick; it is not a trick, it is a disguise, and naming it that way helps.\\
+(2) In (b) --- \textbf{stop, and do not solve it.} Say this out loud: ``We now know for certain this system has exactly one answer, and we have no way to find it. Graphing it means plotting $y = 4x - 18$, which leaves the board. Remember this one.'' Then leave it written on the board. You close this loop in Section~2.2 and it lands.}
+\end{example}
+
+\youtry{Classify. \; $y = -2x + 7$ and $4x + 2y = 14$: \ans{$4x+2y=14 \Rightarrow y = -2x+7$. Same line --- consistent, dependent, infinitely many.} \qquad
+$y = \frac{3}{4}x - 1$ and $3x - 4y = 20$: \ans{$3x-4y=20 \Rightarrow y = \frac{3}{4}x - 5$. Same slope, different intercept --- inconsistent, no solution.}}
+
+%---------------------------------------------------------------
+\segment{5. A system built out of two models}{7 min}
+
+\say{``Here is where this is going, and it is worth saying before the numbers. Two weeks from now nobody hands you a system. Somebody hands you two situations that are both changing, and the question is when they will be equal --- when the cheaper plan stops being cheaper, when the smaller company passes the bigger one. Each situation gets a model. The two models are a system. That is the whole application half of this chapter.''}
+
+\begin{example}[Pork and chicken.]\label{ex:pork} World production, in millions of metric tons.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Year & 2006 & 2008 & 2010 & 2012 & 2014 & 2016\\
+\midrule
+Pork & 95.902 & 98.107 & 103.058 & 106.933 & 110.566 & 111.962\\
+Chicken & 65.010 & 72.957 & 78.246 & 83.282 & 86.549 & 89.336\\
+\bottomrule
+\end{tabular}
+\end{center}
+Find a model for each, and estimate when chicken production will equal pork production.
+
+\ans{%
+\textbf{Define and adjust.} \; $t =$ years since 2000; the inputs become $6,8,\dots,16$.\\
+$P(t) =$ pork produced worldwide, in millions of metric tons.\\
+$C(t) =$ chicken produced worldwide, in millions of metric tons.\\[5pt]
+\textbf{Pork.} Using $(6,\,95.902)$ and $(16,\,111.962)$:
+\begin{align*}
+m &= \frac{111.962 - 95.902}{16 - 6} = \frac{16.06}{10} = 1.606\\[3pt]
+95.902 &= 1.606(6) + b\\
+95.902 &= 9.636 + b\\
+86.266 &= b
+\end{align*}
+\[
+P(t) = 1.606t + 86.266
+\]}
+\begin{optional}
+\ans{\textbf{Chicken.} \cuttable \; The first and last points are a poor fit here --- the chicken data bend early --- so use $(8,\,72.957)$ and $(14,\,86.549)$:
+\begin{align*}
+m &= \frac{86.549 - 72.957}{14 - 8} = \frac{13.592}{6} \approx 2.265\\[3pt]
+72.957 &= 2.265(8) + b\\
+72.957 &= 18.12 + b\\
+54.837 &= b
+\end{align*}
+\[
+C(t) = 2.265t + 54.837
+\]}
+\end{optional}
+\ans{%
+\textbf{The question.} Chicken equals pork when $C(t) = P(t)$ --- a system, and its solution is where the two lines cross. Reading it off the calculator: about $t = 48$, with both near $163$.\\[3pt]
+In 2048, world pork and chicken production would both be about 163 million metric tons.}
+\say{Three things, and then get out.\\
+(1) Point at the two slopes, $1.606$ and $2.265$, \emph{before} solving anything, and ask who catches up to whom. Chicken is behind by thirty and gaining by about $0.66$ a year. Somebody in the room will divide those two numbers in their head and say ``about fifty years'' --- and they will be right, and they will have just invented the substitution method. If that happens, say so, and hold the moment for Section~2.2.\\
+(2) \textbf{Do not draw this.} Say why: the crossing is at $t = 48$ and your data stop at $16$, so an honest graph is three-quarters empty and the two lines are nearly on top of each other where the data actually live. This is exactly the situation Segment~2 warned about, and it is the argument for algebra.\\
+(3) Then the callback, and it is why Section~1.7 was worth five minutes: 2048 is thirty-two years past the data. That is extrapolation of the most extreme kind, and the honest answer is \emph{model breakdown} --- the number is arithmetic, not a forecast. Say ``I would not bet a dollar on 2048'' and mean it. They are watching whether the vocabulary from the start of class was real.}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{6. Finding an intersection on the TI \pnote{first thing to cut --- hand it out}}{3 min}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textsf{Y=} \; Enter the first equation in \textsf{Y1} and the second in \textsf{Y2}. Both must be solved for $y$ first.
+  \item \textsf{WINDOW} \; Set it wide enough to contain the crossing. For pork and chicken that is \textsf{Xmax} around $60$ and \textsf{Ymax} around $175$ --- far past the data.
+  \item \textsf{GRAPH} \; If you do not see two lines crossing, the window is wrong. Fix the window, not the equations.
+  \item \textsf{2nd} $\rightarrow$ \textsf{TRACE} (\textsf{CALC}) $\rightarrow$ \textsf{5:intersect}.
+  \item It asks three questions. \textsf{First curve?} \textsf{ENTER}. \textsf{Second curve?} \textsf{ENTER}. \textsf{Guess?} Move the cursor near the crossing and \textsf{ENTER}.
+  \item The intersection appears at the bottom of the screen.
+  \item \textsf{2nd} $\rightarrow$ \textsf{GRAPH} (\textsf{TABLE}) also works: scroll until the \textsf{Y1} and \textsf{Y2} columns agree. Slower, but it is the numerical method from Segment~2 and it makes the connection.
+\end{enumerate}
+
+\say{If you run this live, run it yourself on the projector at full speed while they watch, then give ninety seconds and walk the room. The two errors that eat the clock: a window that does not contain the intersection, so \textsf{intersect} reports nothing or reports a crossing off-screen; and an equation not solved for $y$ before it went into \textsf{Y=}. Say both out loud before they start.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Close}{1 min}
+
+\begin{talkbox}{The sentences to close on}
+A solution of a system has to satisfy \emph{both} equations, so every check has two columns.
+\\[3pt]
+Graphs and tables find the solution only when the numbers are kind.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Four problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 2.1 --- More Systems \vidtag}{video}
+
+\begin{example}[Is the point a solution of \ $2x+y=5$, \ $x-4y=7$? \quad (a) $(3,-1)$ \quad (b) $(2,1)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $6-1=5$ \checkmark \ and \ $3+4=7$ \checkmark: \ \textbf{yes.} \qquad \textbf{(b)} \ $4+1=5$ \checkmark, \ but \ $2-4=-2\neq7$: \ \textbf{no.}}
+\say{Video (not in class). A solution has to work in \emph{both} equations. One out of two is not a partial solution.}
+\end{example}
+
+\begin{example}[Solve by graphing: \ $y=2x-1$, \ $y=-x+5$. \vidtag]
+\ans{%
+\plane{-3}{7}{-4}{7}{-2,2,4,6}{-2,2,4,6}{\gsl{2}{-1}{-1.4}{3.9}\gsl{-1}{5}{-1.8}{6.8}\gpt{2}{3}{right}{$(2,3)$}} The lines cross at $\mathbf{(2,3)}$. \ Check: \ $2(2)-1=3$ \checkmark \ and \ $-2+5=3$ \checkmark}
+\say{Video (not in class). A point read off a graph is a guess until it checks in both equations.}
+\end{example}
+
+\begin{example}[How many solutions? Compare slopes and intercepts; do not solve. \ (a) $y=4x-1$, \ $8x-2y=2$ \quad (b) $3x+y=6$, \ $y=-3x-2$ \quad (c) $y=x+2$, \ $y=-\tfrac12x+5$ \vidtag]
+\ans{%
+\textbf{(a)} \ Second: $y=4x-1$. Same line: \ \textbf{infinitely many} (dependent).\\ \textbf{(b)} \ First: $y=-3x+6$. Same slope, different intercept: \ \textbf{none} (inconsistent). \qquad \textbf{(c)} \ Different slopes: \ \textbf{one}.}
+\say{Video (not in class). Put both equations in slope-intercept form and compare two numbers.}
+\end{example}
+
+\begin{example}[Pool A charges \$30 to join and \$4 per visit. Pool B charges \$10 to join and \$6 per visit. \ (a) Write a model for each. \ (b) Use a table to find when they cost the same. \vidtag]
+\ans{%
+\textbf{(a)} \ $A(x)=4x+30$, \quad $B(x)=6x+10$.\\[3pt] \textbf{(b)} \ \begin{tabular}[t]{@{}rrr@{}}\toprule $x$ & $A$ & $B$\\ \midrule $5$ & $50$ & $40$\\ $10$ & $70$ & $70$\\ $15$ & $90$ & $100$\\ \bottomrule\end{tabular} \quad \textbf{At 10 visits, both cost \$70.}}
+\say{Video (not in class). The solution is the row where the two output columns agree. Fewer than 10 visits, B is cheaper; more, A is.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

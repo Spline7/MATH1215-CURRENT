@@ -1,0 +1,258 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.4 -- Finding Equations of Lines
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W2_D2.tex, W3_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.4}{Finding Equations of Lines}
+\lecturetime{27}{22}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{Writing the equation from slope-intercept form (Segment 1)}
+\pace{0:07}{0:15}{The point-slope formula (Segment 2)}
+\pace{0:15}{0:22}{Parallel and perpendicular lines (Segment 3)}
+\optpace{0:22}{0:26}{Interpreting slope and intercepts: a review (Segment 4)}
+\pace{0:26}{0:27}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Finding the equation of a line using $y = mx + b$, Point-slope formula, and Parallel and perpendicular lines.}
+
+\begin{cutlist}{5}{22}
+  \item \cut{\textbf{Segment~4} entirely, Example \ref{ex:car}} (4 min) --- the car-value review. It is a lovely synthesis problem and it teaches nothing new. Biggest cut, zero damage.
+  \item \cut{\textbf{Example \ref{ex:perpaxis}}} in Segment~3 (1 min) --- perpendicular to the $x$-axis.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Framing, and do not skip it --- it is fifteen seconds and it is the whole reason 1.4 exists: ``Everything so far was \emph{read the line}. Somebody hands you $y = -\frac{2}{5}x + 4$ and you tell me the slope and the intercept. Section 1.4 runs the machine backwards. I hand you two points, or a point and a direction, and you hand me the equation. That is what modeling data \emph{is} --- you never get the equation, you get the points.''}
+
+%---------------------------------------------------------------
+\segment{1. Writing the equation from slope-intercept form \pnote{never cut}}{7 min}
+
+\begin{defbox}{Finding the equation of a line using $y = mx + b$}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Use any two points to calculate the slope $m$.
+  \item Substitute $m$ and \emph{one} point into $y = mx + b$; solve for $b$.
+  \item Write the equation in slope-intercept form.
+  \item Check by substituting both points back in.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Write the equation of the line through $(2,5)$ and $(4,9)$.]
+\ans{%
+\textbf{Step 1.} \; $m = \dfrac{9-5}{4-2} = \dfrac{4}{2} = 2$.\\[3pt]
+\textbf{Step 2.} \; Use $m = 2$ and the point $(2,5)$:
+\begin{align*}
+y &= 2x + b\\
+5 &= 2(2) + b\\
+5 &= 4 + b\\
+1 &= b
+\end{align*}
+\textbf{Step 3.} \; $y = 2x + 1$\\[3pt]
+\textbf{Step 4.} \; $5 \stackrel{?}{=} 2(2)+1 = 5$ \checkmark \qquad $9 \stackrel{?}{=} 2(4)+1 = 9$ \checkmark}
+\say{Two things while you write Step 2. First: \emph{either} point works --- do the check with $(4,9)$ instead and get the same $b$, out loud, in ten seconds; that kills the ``which one do I use'' question before it is asked. Second: $b$ is the only unknown left, so Step 2 is a Chapter-1 equation they can already solve. Name that. It lowers the temperature.}
+\end{example}
+
+\youtry{Write the equation of the line through $(1,4)$ and $(3,10)$.\\[2pt]
+\ans{$m = \dfrac{10-4}{3-1} = 3$; \; $4 = 3(1) + b \Rightarrow b = 1$; \; $y = 3x + 1$.}}
+
+%---------------------------------------------------------------
+\segment{2. The point-slope formula \pnote{never cut}}{8 min}
+
+\begin{defbox}{Point-slope formula}
+For a line with slope $m$ through the point $(x_1,y_1)$:
+\[
+y - y_1 = m(x - x_1)
+\]
+Substitute $m$ and the point, then isolate $y$ to land in slope-intercept form.
+\end{defbox}
+
+\begin{example}[Use the point-slope formula for the line through $(3,1)$ and $(7,-9)$.]
+\ans{%
+\textbf{Step 1.} \; $m = \dfrac{-9-1}{7-3} = \dfrac{-10}{4} = -2.5$.\\[3pt]
+\textbf{Step 2.} \; With $(x_1,y_1) = (3,1)$:
+\begin{align*}
+y - 1 &= -2.5(x - 3)\\
+y - 1 &= -2.5x + 7.5 && \text{\small Distribute.}\\
+y &= -2.5x + 8.5 && \text{\small Add 1 to both sides.}
+\end{align*}
+\textbf{Check.} \; $1 \stackrel{?}{=} -2.5(3) + 8.5 = 1$ \checkmark \qquad $-9 \stackrel{?}{=} -2.5(7) + 8.5 = -9$ \checkmark}
+\say{The error to name before it happens: $-2.5(x-3)$ is $-2.5x + 7.5$, not $-2.5x - 7.5$. Write the wrong version, get $y = -2.5x - 6.5$, plug in $(3,1)$, watch it fail. Thirty seconds, and the check finally has a job.}
+\end{example}
+
+\begin{example}[Write the equation of the line with slope $\frac{3}{4}$ through $(8,-1)$.]
+\ans{%
+\begin{align*}
+y - (-1) &= \tfrac{3}{4}(x - 8)\\
+y + 1 &= \tfrac{3}{4}x - 6\\
+y &= \tfrac{3}{4}x - 7
+\end{align*}}
+\say{Point at $y - (-1)$ and let it sit for a second. A negative $y_1$ makes the formula \emph{add}. This is the whole reason the formula is written with minus signs, and it is the second most common place they lose the sign.}
+\end{example}
+
+\begin{talkbox}{Which method should I use?}
+They are the same line and the same work in a different order. Given two
+points, either is fine --- use the one your hand trusts. Given a slope
+and one point, point-slope is faster, and that is the case you will meet
+constantly in the next segment. Whichever you use, \emph{check}.
+\end{talkbox}
+
+\youtry{$m = -3$ through $(-2,7)$: \ans{$y - 7 = -3(x+2) \Rightarrow y = -3x + 1$} \qquad
+        through $(0,5)$ and $(4,3)$: \ans{$m = -\frac{1}{2}$, \; $y = -\frac{1}{2}x + 5$}}
+
+%---------------------------------------------------------------
+\segment{3. Parallel and perpendicular lines \pnote{never cut}}{7 min}
+
+\begin{defbox}{Parallel and perpendicular lines}
+\textbf{Parallel:} two different lines are parallel exactly when their slopes are equal.
+\[
+m_1 = m_2
+\]
+\textbf{Perpendicular:} two lines meet at a right angle exactly when their slopes are opposite reciprocals.
+\[
+m_1 = -\frac{1}{m_2} \qquad\text{equivalently}\qquad m_1 \cdot m_2 = -1
+\]
+\end{defbox}
+
+\begin{talkbox}{Taking an opposite reciprocal}
+Flip it, then change the sign. Two moves, both of them. \;
+$\frac{2}{3} \rightarrow -\frac{3}{2}$. \;
+$2 = \frac{2}{1} \rightarrow -\frac{1}{2}$. \;
+$-3 \rightarrow \frac{1}{3}$. \;
+A whole number is a fraction over $1$ --- that is the step they skip.
+\end{talkbox}
+
+\say{Board the definition box, say the green one over three slopes you invent on the spot, and go. Do not draw two perpendicular lines: they have seen perpendicular since middle school and the picture costs two minutes you do not have.}
+
+\begin{example}[Write the equation of the line through $(7,10)$ parallel to $y = 2x + 5$.]
+\ans{Parallel, so the slope is the same: $m = 2$.
+\begin{align*}
+y - 10 &= 2(x - 7)\\
+y - 10 &= 2x - 14\\
+y &= 2x - 4
+\end{align*}}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(2,6)$ perpendicular to $-3x - y = 8$.]
+\ans{%
+First get the slope of the given line --- it is not in slope-intercept form yet:
+\begin{align*}
+-3x - y &= 8\\
+-y &= 3x + 8\\
+y &= -3x - 8
+\end{align*}
+Its slope is $-3$, so the line we want has slope $m = \dfrac{1}{3}$.
+\begin{align*}
+y - 6 &= \tfrac{1}{3}(x - 2)\\
+y - 6 &= \tfrac{1}{3}x - \tfrac{2}{3}\\
+y &= \tfrac{1}{3}x - \tfrac{2}{3} + \tfrac{18}{3} && \text{\small Add } 6 = \tfrac{18}{3}.\\
+y &= \tfrac{1}{3}x + \tfrac{16}{3}
+\end{align*}}
+\say{Three skills stacked in one problem: solve for $y$, flip the slope, then point-slope. Name all three out loud \emph{before} you start --- ``this is a three-step problem and here are the three steps'' --- and they will follow it. Name none and half the room is gone by line two.}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(5,8)$ parallel to the $x$-axis.]
+\ans{The $x$-axis is horizontal, so the line is horizontal, slope $0$. It passes through a point with $y$-value $8$, so
+\[
+y = 8.
+\]}
+\end{example}
+
+\begin{optional}
+\begin{example}[Through $(5,8)$ perpendicular to the $x$-axis. \cuttable]\label{ex:perpaxis}
+\ans{Perpendicular to a horizontal line is vertical, so $x = 5$. Its slope is undefined --- which is why the opposite-reciprocal rule cannot be used here.}
+\end{example}
+\end{optional}
+
+\youtry{Through $(4,-1)$ parallel to $y = -\frac{1}{2}x + 6$: \ans{$y = -\frac{1}{2}x + 1$} \qquad
+        through $(8,3)$ perpendicular to $y = 4x - 9$: \ans{$m = -\frac{1}{4}$, \; $y = -\frac{1}{4}x + 5$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. Interpreting slope and intercepts: a review \pnote{first thing to cut}}{4 min}
+
+\begin{example}[Value of a car.] For tax purposes the value of a car is modeled by $v = -5133.33a + 35950$, where $v$ is value in dollars and $a$ is the age of the car in years. Find and interpret the slope and both intercepts.\label{ex:car}
+\ans{%
+\textbf{Slope.} \; $m = \dfrac{-5133.33}{1} = \dfrac{-\$5133.33}{1 \text{ year of age}}$. \;
+The value of the car for tax purposes is decreasing by \$5133.33 per year of age.\\[4pt]
+\textbf{Vertical intercept.} \; $(0,\,35950)$. When the car was new --- zero years old --- it was worth \$35,950.\\[4pt]
+\textbf{Horizontal intercept.} \; Set $v = 0$:
+\begin{align*}
+0 &= -5133.33a + 35950\\
+-35950 &= -5133.33a\\
+7.003 &\approx a
+\end{align*}
+About $(7.003,\,0)$: at about 7 years old the car is worth nothing for tax purposes.}
+\say{This is Section~1.3 and Segment~3 in one problem, and it is the best single exam-review item in the file. It is also the first thing to cut, precisely because it teaches nothing new. If you cut it, assign it.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Close}{1 min}
+
+\begin{talkbox}{The sentences to close on}
+Two points give you a slope, and a slope plus a point gives you the equation.
+\\[3pt]
+Parallel means equal slopes; perpendicular means opposite reciprocals.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.4 --- More Equations of Lines \vidtag}{video}
+
+\begin{example}[Write the equation of the line through $(1,-2)$ and $(5,6)$. \vidtag]
+\ans{%
+$m=\dfrac{6-(-2)}{5-1}=2$. \quad $-2=2(1)+b$, \ $b=-4$. \quad $\mathbf{y=2x-4}$. \quad Check: \ $2(5)-4=6$ \checkmark}
+\say{Video (not in class). Either point finds $b$. Check with the one you did not use.}
+\end{example}
+
+\begin{example}[Use the point-slope formula for the line through $(-4,5)$ and $(2,-4)$. \vidtag]
+\ans{%
+$m=\dfrac{-4-5}{2-(-4)}=\dfrac{-9}{6}=-\dfrac32$. \quad $y-5=-\tfrac32(x+4)$, \ $y-5=-\tfrac32x-6$, \ $\mathbf{y=-\tfrac32x-1}$.\\ Check: \ $-\tfrac32(2)-1=-4$ \checkmark}
+\say{Video (not in class). $x-(-4)$ becomes $x+4$. Then distribute the negative slope to both terms.}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(2,5)$ parallel to \ $y=-3x+1$. \vidtag]
+\ans{%
+Same slope, $-3$: \ $y-5=-3(x-2)$, \ $\mathbf{y=-3x+11}$.}
+\say{Video (not in class). Parallel means the same slope and a different intercept.}
+\end{example}
+
+\begin{example}[Write the equation of the line through $(4,-1)$ perpendicular to \ $2x-5y=10$. \vidtag]
+\ans{%
+Solve for $y$: \ $y=\tfrac25x-2$, \ slope $\tfrac25$. \ Opposite reciprocal: \ $-\tfrac52$.\\ $y+1=-\tfrac52(x-4)$, \ $\mathbf{y=-\tfrac52x+9}$. \quad Check: \ $-10+9=-1$ \checkmark}
+\say{Video (not in class). Three steps: solve for $y$, flip and change the sign, point-slope.}
+\end{example}
+
+\begin{example}[A taxi ride of 3 miles costs \$11.00 and a ride of 8 miles costs \$23.50. Write a linear equation for the cost $C$ of $m$ miles, and say what each number means. \vidtag]
+\ans{%
+$\text{slope}=\dfrac{23.50-11.00}{8-3}=\dfrac{12.50}{5}=2.5$. \quad $11=2.5(3)+b$, \ $b=3.5$. \quad $\mathbf{C=2.5m+3.5}$.\\ \textbf{\$2.50 per mile, plus a \$3.50 starting fee.}}
+\say{Video (not in class). You are given two points in disguise: $(3,11)$ and $(8,23.50)$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

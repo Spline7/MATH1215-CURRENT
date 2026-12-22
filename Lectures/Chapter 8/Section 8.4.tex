@@ -1,0 +1,316 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 8.4 -- Multiplying and Dividing Radicals
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W10_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{8.4}{Multiplying and Dividing Radicals}
+\lecturetime{31}{27}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Multiplying radicals (Segment 1)}
+\pace{0:05}{0:11}{Coefficients and binomials (Segment 2)}
+\pace{0:11}{0:14}{Dividing (Segment 3)}
+\pace{0:14}{0:21}{Rationalizing a one-term denominator (Segment 4)}
+\pace{0:21}{0:29}{Conjugates (Segment 5)}
+\pace{0:29}{0:31}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Products and quotients of radicals, Rationalizing the denominator, and Conjugates.}
+
+\begin{cutlist}{4}{27}
+  \item \cut{\textbf{Example~\ref{ex:conj}(b)}, the four-term numerator} (2 min) --- (a) is the technique; (b) is bookkeeping. Assign it.
+  \item \cut{\textbf{Example~\ref{ex:ratl}(d)}, a cube root in the denominator} (2 min) --- the only example for slide 23's box; cut it late.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Multiplying radicals \pnote{never cut}}{5 min}
+
+\say{\textbf{Open with a vote}, sixty seconds, before writing anything : ``Is $\sqrt2\cdot\sqrt8$ equal to $\sqrt{16}$? Is $\sqrt2+\sqrt8$ equal to $\sqrt{10}$?'' Hands for each. Then compute both: $\sqrt2\cdot\sqrt8=\sqrt{16}=4$ --- yes; $\sqrt2+\sqrt8=\sqrt2+2\sqrt2=3\sqrt2\approx4.24$, and $\sqrt{10}\approx3.16$ --- no. ``Times merges. Plus does not. That is today.''}
+
+\begin{defbox}{Products and quotients of radicals \quad(same index $n$)}
+\[ \sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab} \qquad\qquad \frac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\frac ab}\quad(b\neq0) \]
+\textbf{Both directions.} Multiply the radicands; coefficients multiply coefficients. \textbf{Then simplify.}\\[2pt]
+\textbf{Reduce inside with inside, outside with outside --- never across the radical sign.}\\[2pt]
+\textbf{Never over a sum:} \; $\sqrt{a+b}\neq\sqrt a+\sqrt b$.
+\end{defbox}
+
+\begin{example}[Multiply and simplify. Assume all variables are positive.]\label{ex:mult}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt5\cdot\sqrt2$ \qquad (b) \; $\sqrt{2x}\cdot\sqrt{10y}$ \qquad (c) \; $\sqrt{2a}\cdot\sqrt{18a}$ \qquad (d) \; $\sqrt[3]{4m^2}\cdot\sqrt[3]{5m^2}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\sqrt{10}$ \quad No square factor: done.\\[3pt]
+\textbf{(b)} \; $\sqrt{20xy}=\sqrt{4\cdot5xy}=2\sqrt{5xy}$\\[3pt]
+\textbf{(c)} \; $\sqrt{36a^2}=6a$\\[3pt]
+\textbf{(d)} \; $\sqrt[3]{20m^4}$. \; Index 3: $20=2^2\cdot5$ has no cube; $m^4$: $4\div3=1$ r $1$. \quad $=m\sqrt[3]{20m}$}
+\say{\textbf{Three notes; the second is the central sentence.}\\
+(1) \textbf{The error to write and cross out is simplifying with the wrong index}, in (d):
+\[ \nope{\sqrt[3]{20m^4}=m^2\sqrt[3]{20}} \]
+That is $4\div2$ --- a square-root habit. \textbf{Check with $m=2$}: $\sqrt[3]{320}\approx6.84$, \; $m^2\sqrt[3]{20}=4\sqrt[3]{20}\approx10.86$, \; $m\sqrt[3]{20m}=2\sqrt[3]{40}\approx6.84$. Point at Example~8.3.2(c): same slip, same fix, ``index 3 --- divide by 3.''\\
+(2) \textbf{Say the central sentence now}: ``A radical merges and splits over times and divide --- never over plus and minus.'' Point at the vote, then at the last line of the box. \\
+(3) \textbf{The deck says ``same index'' (slide 5) and never shows why.} One sentence: $\sqrt2\cdot\sqrt[3]2$ cannot be merged with today's tools --- leave it. And (c) is where the slides quietly need $a\geq0$: $\sqrt{36a^2}=6a$ only if $a$ is not negative. The deck never says so; the board's ``assume positive'' is why.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Coefficients and binomials \pnote{never cut; not in the deck}}{6 min}
+
+\begin{example}[Multiply and simplify. Assume $x$ is positive. \pnote{board only --- slide 9 describes this and shows nothing}]\label{ex:binom}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3\sqrt2\cdot5\sqrt6$ \qquad (b) \; $(2+\sqrt3)(4-\sqrt3)$ \qquad (c) \; $(\sqrt5+2)(\sqrt5-2)$ \qquad (d) \; $(3+\sqrt x)^2$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Outside times outside, inside times inside: \; $15\sqrt{12}=15\cdot2\sqrt3=30\sqrt3$\\[3pt]
+\textbf{(b)} \; FOIL: \; $8-2\sqrt3+4\sqrt3-\sqrt3\cdot\sqrt3=8+2\sqrt3-3=5+2\sqrt3$\\[3pt]
+\textbf{(c)} \; $5-2\sqrt5+2\sqrt5-4=1$ \quad \textbf{The middle terms cancel. No radical left.}\\[3pt]
+\textbf{(d)} \; $(3+\sqrt x)(3+\sqrt x)=9+3\sqrt x+3\sqrt x+x=9+6\sqrt x+x$}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is squaring term by term}, in (d):
+\[ \nope{(3+\sqrt x)^2=9+x} \]
+\textbf{Check with $x=1$}: $(3+1)^2=16$, but $9+1=10$; and $9+6+1=16$. It is $(a+b)^2\neq a^2+b^2$ from last semester --- and today's rule again: \textbf{squaring does not split over a sum.} Box (d)'s answer: Section 8.5 squares exactly this.\\
+(2) \textbf{(a) has the Section 8.3 trap in it}: $15\sqrt{12}$ looks finished and is not. Simplify \emph{after} multiplying, not only before. And in (b), $\sqrt3\cdot\sqrt3=3$ --- say it as ``a square root times itself is the radicand,'' since Sections~8.4 and 8.5 all run on that sentence.\\
+(3) \textbf{Point at (c) and do not explain it yet.} ``Two radicals went in, none came out. Hold that thought for Segment~5.'' This is the ``concept investigation'' slide 25 refers to; the deck never shows it.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Dividing \pnote{never cut}}{3 min}
+
+\begin{example}[Simplify. Assume all variables are positive.]\label{ex:quot}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{\dfrac{100}{25}}$ \qquad (b) \; $\sqrt{\dfrac{49}{36}}$ \qquad (c) \; $\sqrt{\dfrac{400x^3y}{4xy^5}}$ \qquad (d) \; $\sqrt[3]{\dfrac{a^5b^2}{a^2b}}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Reduce inside first: \; $\sqrt4=2$ \qquad
+\textbf{(b)} \; Does not reduce: split. \; $\dfrac{\sqrt{49}}{\sqrt{36}}=\dfrac76$\\[4pt]
+\textbf{(c)} \; Reduce inside: \; $\sqrt{\dfrac{100x^2}{y^4}}=\dfrac{\sqrt{100x^2}}{\sqrt{y^4}}=\dfrac{10x}{y^2}$ \qquad
+\textbf{(d)} \; $\sqrt[3]{a^3b}=a\sqrt[3]b$}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The error to write and cross out is reducing across the radical sign} --- slide 12's warning, which the deck never illustrates:
+\[ \nope{\frac{\sqrt8}{2}=\sqrt4=2} \qquad\qquad \frac{\sqrt8}{2}=\frac{2\sqrt2}{2}=\sqrt2 \]
+\textbf{Check}: $\sqrt8/2\approx2.83/2=1.41$, not $2$. The $8$ is inside and the $2$ is outside; they do not divide. Simplify first, \emph{then} the $2$ outside meets a $2$ outside. Contrast with (c): $400\div4$ is inside with inside --- legal.\\
+(2) \textbf{(a) and (b) are fifteen seconds each}: (a) reduces, (b) splits, both use the box's second formula in opposite directions. Every denominator in this example comes out clean (slide 16 says so). The next one will not --- that is Segment~4.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Rationalizing a one-term denominator \pnote{never cut (a)--(c); (d) optional}}{7 min}
+
+\begin{defbox}{Rationalizing the denominator}
+\textbf{Goal}: no radical left in the denominator. \textbf{Tool}: multiply by a \textbf{form of 1} (7.3).\\[3pt]
+\textbf{One square root} $\sqrt b$ \; $\Rightarrow$ \; multiply by $\formone{\sqrt b}$, \; because $\sqrt b\cdot\sqrt b=b$.\\[3pt]
+\textbf{One higher root} \; $\Rightarrow$ \; multiply by the form of 1 that makes every exponent inside \textbf{a multiple of the index}.\\[3pt]
+\textbf{Two terms} \; $\Rightarrow$ \; multiply by the \textbf{conjugate} \;(Segment~5).
+\end{defbox}
+
+\begin{example}[Rationalize the denominator and simplify. Assume all variables are positive.]\label{ex:ratl}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{\dfrac35}$ \qquad (b) \; $\sqrt{\dfrac{5y}{2x}}$ \qquad (c) \; $\dfrac{2\sqrt{3n}}{5\sqrt{6m}}$ \qquad (d) \; $\dfrac{5}{\sqrt[3]2}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\dfrac{\sqrt3}{\sqrt5}\cdot\formone{\sqrt5}=\dfrac{\sqrt{15}}{\sqrt{25}}=\dfrac{\sqrt{15}}{5}$\\[5pt]
+\textbf{(b)} \; $\dfrac{\sqrt{5y}}{\sqrt{2x}}\cdot\formone{\sqrt{2x}}=\dfrac{\sqrt{10xy}}{\sqrt{4x^2}}=\dfrac{\sqrt{10xy}}{2x}$\\[5pt]
+\textbf{(c)} \; Reduce the radicands first, inside with inside: \; $\dfrac{3n}{6m}=\dfrac{n}{2m}$.
+\[ \frac{2\sqrt n}{5\sqrt{2m}}\cdot\formone{\sqrt{2m}}=\frac{2\sqrt{2mn}}{5\cdot2m}=\frac{2\sqrt{2mn}}{10m}=\frac{\sqrt{2mn}}{5m} \]}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; $2^1$ inside; index 3 needs $2^3$, so two more $2$'s: \; multiply by $\formone{\sqrt[3]{4}}$.
+\[ \frac{5}{\sqrt[3]2}\cdot\formone{\sqrt[3]4}=\frac{5\sqrt[3]4}{\sqrt[3]8}=\frac{5\sqrt[3]4}{2} \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is multiplying only the bottom}, in (a):
+\[ \nope{\frac{\sqrt3}{\sqrt5\cdot\sqrt5}=\frac{\sqrt3}{5}} \]
+\textbf{Check}: $\sqrt{3/5}=\sqrt{0.6}\approx0.775$; \; $\sqrt3/5\approx0.346$; \; $\sqrt{15}/5\approx0.775$. Multiplying only the bottom changes the number. Point at the box: \textbf{a form of 1} --- the same move as reaching an LCD in 7.3, and for the same reason.\\
+(2) \textbf{In (c), the last step is the Segment~3 rule}: $2$ outside over $10m$ outside --- outside with outside, legal. Then $\tfrac{\sqrt{2mn}}{5m}$ is done; \emph{do not} reduce the $2$ inside against the $5m$ outside.\\
+(3) \textbf{For (d), the slip is multiplying by $\formone{\sqrt[3]2}$}: the bottom becomes $\sqrt[3]4$, still a radical. ``Index 3: you need three 2's, you have one.'' This is the only example for slide 23's box; if you cut it, say that sentence anyway.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Conjugates \pnote{never cut (a), (c); (b) optional}}{8 min}
+
+\begin{defbox}{Conjugates}
+$a+b$ and $a-b$ are \textbf{conjugates}: same two terms, opposite sign between. \qquad $(a+b)(a-b)=a^2-b^2$\\[2pt]
+\textbf{The middle terms cancel}, and a square root squared is its radicand --- so \textbf{no radical survives}.\\[2pt]
+Conjugate of $2+\sqrt7$ is $2-\sqrt7$. \quad Conjugate of $3-5\sqrt x$ is $3+5\sqrt x$.
+\end{defbox}
+
+\begin{example}[Rationalize the denominator. Assume $x$ is positive.]\label{ex:conj}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{5}{2+\sqrt7}$ \qquad (b) \; $\dfrac{2+3\sqrt5}{8+\sqrt{10}}$ \cuttable \qquad (c) \; $\dfrac{2+\sqrt x}{3-5\sqrt x}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\dfrac{5}{2+\sqrt7}\cdot\dfrac{2-\sqrt7}{2-\sqrt7}=\dfrac{10-5\sqrt7}{4-2\sqrt7+2\sqrt7-7}=\dfrac{10-5\sqrt7}{-3}=\dfrac{5\sqrt7-10}{3}$\\[5pt]}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $\dfrac{(2+3\sqrt5)(8-\sqrt{10})}{(8+\sqrt{10})(8-\sqrt{10})}=\dfrac{16-2\sqrt{10}+24\sqrt5-3\sqrt{50}}{64-10}$\\[4pt]
+\phantom{\textbf{(b)} \;}$=\dfrac{16-2\sqrt{10}+24\sqrt5-15\sqrt2}{54}$ \quad($\sqrt{50}=5\sqrt2$)\\[5pt]}
+\end{optional}
+\ans{%
+\textbf{(c)} \; $\dfrac{2+\sqrt x}{3-5\sqrt x}\cdot\dfrac{3+5\sqrt x}{3+5\sqrt x}=\dfrac{6+10\sqrt x+3\sqrt x+5x}{9+15\sqrt x-15\sqrt x-25x}=\dfrac{6+13\sqrt x+5x}{9-25x}$}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is splitting the denominator}, in (a):
+\[ \nope{\frac{5}{2+\sqrt7}=\frac52+\frac5{\sqrt7}} \]
+\textbf{Check}: $5/(2+2.646)\approx1.076$, but $2.5+1.890=4.39$. A sum in the \emph{denominator} never splits --- 7.3's rule, and today's. You cannot rationalize the pieces, so you clear the whole thing at once: point back at Example~\ref{ex:binom}(c), ``the middle terms cancel.'' That is why the conjugate works.\\
+(2) \textbf{(a)'s last step is not on the slides.} Slide 28 stops at $\tfrac{10-5\sqrt7}{-3}$; both forms are right. The board moves the minus to the top by multiplying by $\tfrac{-1}{-1}$ --- one more form of 1. And the slip to watch for: multiplying by $\tfrac{2+\sqrt7}{2+\sqrt7}$ squares the denominator into $11+4\sqrt7$, which is worse.\\
+(3) \textbf{(c) has two radicals times each other}: $\sqrt x\cdot5\sqrt x=5x$, not $5\sqrt{x^2}$ left alone (slide 30 shows the $5\sqrt{x^2}$ step; say ``that is $5x$''). The numerator's two $\sqrt x$ terms are like radicals: $10+3=13$ --- Section 8.3 paying off. If someone asks, $x\neq\tfrac9{25}$; do not raise it.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Multiply} & Same index: multiply radicands, coefficients with coefficients. \textbf{Then simplify.}\\
+\textbf{Divide} & $\sqrt[n]{a/b}=\sqrt[n]a/\sqrt[n]b$. Inside with inside, outside with outside --- never across.\\
+\textbf{Rationalize} & Multiply by a form of 1. One term: the radical that finishes the root. Two terms: the conjugate.\\
+\textbf{Never} & Split or merge over a sum: $\sqrt a+\sqrt b\neq\sqrt{a+b}$, \; $(a+\sqrt b)^2\neq a^2+b$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+A radical merges and splits over multiplication and division --- never over addition: sums are combined only when the radicals are like, squared only by FOIL, and cleared from a denominator only by the conjugate.
+\\[3pt]
+Rationalizing is multiplying by a form of 1 that finishes the root.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 8.4 --- More Multiplying and Dividing Radicals \vidtag}{video}
+
+\begin{example}[Multiply and simplify. Assume all variables are positive. \vidtag]
+(a)~$\sqrt{5x}\cdot\sqrt{15x}$ \qquad\qquad (b)~$\sqrt[3]{4a^2}\cdot\sqrt[3]{10a^2}$
+\ans{\\[4pt]
+\textbf{(a)} \; $\sqrt{75x^2}=5x\sqrt3$ \qquad \textbf{(b)} \; $\sqrt[3]{40a^4}=2a\sqrt[3]{5a}$}
+\end{example}
+
+\begin{example}[Multiply (FOIL) and simplify. Assume $x$ is positive. \vidtag]
+(a)~$(2\sqrt3+\sqrt5)(\sqrt3-2\sqrt5)$ \qquad\qquad (b)~$(\sqrt x-4)^2$
+\ans{\\[4pt]
+\textbf{(a)} \; $2\cdot3-4\sqrt{15}+\sqrt{15}-2\cdot5=-4-3\sqrt{15}$\\[3pt]
+\textbf{(b)} \; $x-4\sqrt x-4\sqrt x+16=x-8\sqrt x+16$\\[3pt]
+Watch out, in (b): \; $\nope{(\sqrt x-4)^2=x+16}$ \; --- check $x=1$: $9\neq17$.}
+\end{example}
+
+\begin{example}[Simplify. Assume all variables are positive.\quad (a)~$\dfrac{\sqrt{50x^3}}{\sqrt{2x}}$ \qquad (b)~$\dfrac{\sqrt{12}}{2}$ \vidtag]
+\ans{%
+\textbf{(a)} \; $\sqrt{25x^2}=5x$ \qquad \textbf{(b)} \; $\dfrac{2\sqrt3}{2}=\sqrt3$. \quad Watch out: \; $\nope{\tfrac{\sqrt{12}}2=\sqrt6}$ --- never divide across the radical sign.}
+\end{example}
+
+\begin{example}[Rationalize the denominator. Assume all variables are positive. \vidtag]
+(a)~$\dfrac{\sqrt{3x}}{\sqrt{5y}}$ \qquad\qquad (b)~$\dfrac5{\sqrt[3]9}$
+\ans{\\[4pt]
+\textbf{(a)} \; $\dfrac{\sqrt{3x}}{\sqrt{5y}}\cdot\dfrac{\sqrt{5y}}{\sqrt{5y}}=\dfrac{\sqrt{15xy}}{5y}$ \qquad
+\textbf{(b)} \; $9=3^2$; need $3^3$: \; $\dfrac5{\sqrt[3]9}\cdot\dfrac{\sqrt[3]3}{\sqrt[3]3}=\dfrac{5\sqrt[3]3}3$}
+\end{example}
+
+\begin{example}[Rationalize with the conjugate. \vidtag]
+(a)~$\dfrac6{\sqrt7-2}$ \qquad\qquad (b)~$\dfrac{\sqrt3+1}{\sqrt3-1}$
+\ans{\\[4pt]
+\textbf{(a)} \; $\dfrac{6(\sqrt7+2)}{7-4}=2(\sqrt7+2)=2\sqrt7+4$\\[4pt]
+\textbf{(b)} \; $\dfrac{(\sqrt3+1)^2}{3-1}=\dfrac{4+2\sqrt3}2=2+\sqrt3$\\[3pt]
+Watch out, in (a): \; $\nope{\tfrac6{\sqrt7}-\tfrac62}$ \; --- a sum in a denominator never splits.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W10_D1.tex, which covered
+%  8.4, 8.5. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, the last third of 8.3 and all of 8.4 and 8.5.
+%  That is too much at slide pace and it fits at board pace only because
+%  the three pieces are one idea seen three ways: A RADICAL MERGES AND
+%  SPLITS OVER MULTIPLICATION AND DIVISION, NEVER OVER ADDITION. 8.3's
+%  carry-over is the "never over addition" half (sqrt8 + sqrt12 is not
+%  sqrt20). 8.4 is the "multiplication and division" half: the product
+%  and quotient properties, and rationalizing, which is nothing but
+%  multiplying by a form of 1 -- 7.3's \formone again. The two-term
+%  denominator is the addition half coming back: you cannot split it,
+%  so you multiply by its conjugate. 8.5 adds one new fact: SQUARING
+%  BOTH SIDES IS NOT REVERSIBLE. It can manufacture an answer the
+%  original equation rejects, so every answer is checked.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "A radical merges and splits over
+%  times and divide -- never over plus and minus. And squaring both
+%  sides can manufacture an answer, so every answer gets checked in the
+%  original equation." Say the first sentence in Segment 3 and the
+%  second in Segment 9, and say both, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- like radicals and combining them (W9_D2, Segments 5-6)
+%    -- simplifying a radical: exponent / index, quotient out, remainder
+%       in (W9_D1, Segment 9) -- used in nearly every example today
+%    -- multiplying binomials (FOIL / distributive property), and
+%       (a+b)^2 is NOT a^2 + b^2
+%    -- the "form of 1" that moves a fraction onto the LCD (7.3/7.4)
+%    -- extraneous answers and the \reject mark (7.5): same idea today,
+%       different cause
+%    -- solving a quadratic by factoring -- Example 37(a) needs it
+%    -- the principal square root is never negative (W9_D1, Segment 8)
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked solution in both decks
+%  was checked: every number is right, and there is NO WRONG SENTENCE to
+%  correct on the projector today. The problem this time is what the
+%  decks leave out, and the biggest one is in 8.5:
+%    -- THE 8.5 DECK NEVER SHOWS AN EXTRANEOUS ANSWER. Its own steps box
+%       (slide 6) says "some answers might not check," and then it
+%       checks nine answers and all nine pass. A student who learns from
+%       the deck concludes the check is ceremony. The board adds
+%       Example 37 (not in the deck), where one answer fails and one
+%       equation has no solution at all. Never cut it.
+%  Four smaller things, flagged in green where they come up:
+%    -- 8.4 slide 9 describes multiplying radicals with coefficients and
+%       says to multiply "more complicated" expressions, then shows no
+%       example. Slide 25 then defines conjugates by referring to "the
+%       concept investigation," which is not in the deck. So the deck
+%       never multiplies two binomials with radicals -- yet 8.4
+%       Example 7 and 8.5 Example 4(b),(c) both need it. Board
+%       Example 32 (not in the deck) fills the gap.
+%    -- 8.4 slide 23 gives the steps for rationalizing a higher root and
+%       no example. Board Example 34(d) is one (optional).
+%    -- The 8.4 deck never says the variables are positive, but
+%       sqrt(36a^2) = 6a (slide 8) and sqrt(4x^2) = 2x (slide 21) need
+%       it. The board writes "Assume all variables are positive" on
+%       every 8.4 example. (W9_D2 said nonnegative; with variables in
+%       denominators today, positive is the right word.)
+%    -- 8.4 Example 7(a) stops at (10 - 5 sqrt7)/(-3), with the minus in
+%       the denominator. Not wrong; the board finishes it.
+%  The deck numbers skip: 8.4 shows Examples 1, 4, 5, 7 and 8.5 shows
+%  1, 2, 4, 7. The skipped ones are where the missing material was.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct; these descriptions are not:
+%    -- 8.4 slide 13, part (c): "sqrt((400(x^3)y)/4x(y^5))" -- read
+%       literally, only the 4 is in the denominator.
+%    -- 8.4 slide 15, part (c): unbalanced parentheses in the same
+%       expression.
+%    -- 8.4 slide 28: the highlighted form of 1 is read as
+%       "(2 minus sqrt(7))/sqrt(2 minus sqrt(7))" -- an extra square
+%       root in the denominator.
+%    -- 8.5 slide 29: "(root3(2x)^3 = 5^3" -- unbalanced parenthesis.
+%  Four, and only slide 28 changes the mathematics.

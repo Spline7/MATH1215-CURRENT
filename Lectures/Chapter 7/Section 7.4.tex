@@ -1,0 +1,277 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 7.4 -- Adding and Subtracting Rational Expressions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W8_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{7.4}{Adding and Subtracting Rational Expressions}
+\lecturetime{37}{33}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{The least common denominator (Segment 1)}
+\pace{0:07}{0:14}{Adding rational expressions (Segment 2)}
+\pace{0:14}{0:24}{Subtracting rational expressions (Segment 3)}
+\pace{0:24}{0:35}{Complex fractions (Segment 4)}
+\pace{0:35}{0:37}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Least common denominator (LCD); rewriting in terms of the LCD; Steps to add rational expressions; Steps to subtract rational expressions; and Steps to simplify a complex fraction.}
+
+\begin{cutlist}{4}{33}
+  \item \cut{\textbf{Example~\ref{ex:complex}(b)}, the two-variable complex fraction} (3 min) --- (a) already teaches multiply-by-the-LCD; (b) is the same move with monomials.
+  \item \cut{\textbf{Example~\ref{ex:add}(b)}, same denominator} (1 min) --- they can add over a common denominator cold.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``Everything so far skipped the common denominator. Now we need one. Adding $\frac23+\frac57$ means rewriting both over 21 first --- and with polynomials, finding that 21 is most of the work.''}
+
+%---------------------------------------------------------------
+\segment{1. The least common denominator \pnote{never cut}}{7 min}
+
+\begin{defbox}{Least common denominator (LCD); rewriting in terms of the LCD}
+\textbf{The LCD} is the product of every factor that appears in any
+denominator, each raised to the \textbf{highest power} it appears.
+Factor the denominators first.\\[3pt]
+\textbf{To write a fraction in terms of the LCD:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Find the LCD.
+  \item Determine which factors of the LCD the fraction's denominator is \textbf{missing}.
+  \item Multiply the numerator \emph{and} denominator by the missing factors.
+\end{enumerate}
+Leave polynomial denominators factored; multiply out monomial factors.
+\end{defbox}
+
+\begin{example}[Find the LCD. Write each fraction in terms of the LCD.]\label{ex:lcd}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x+5}{x-6}, \quad \dfrac{x+2}{x+7}$
+  \item $\dfrac{5x+7}{x^2+5x+6}, \quad \dfrac{3x-8}{2x^2+9x+9}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Already factored. \; \textbf{LCD $=(x-6)(x+7)$.} Each denominator is missing the other's factor:
+\[ \formone{(x+7)}\cdot\frac{x+5}{x-6} = \frac{(x+7)(x+5)}{(x-6)(x+7)}, \qquad
+   \frac{x+2}{x+7}\cdot\formone{(x-6)} = \frac{(x+2)(x-6)}{(x-6)(x+7)} \]
+\textbf{(b)} \; Factor the denominators first:
+\[ \frac{5x+7}{(x+3)(x+2)}, \qquad \frac{3x-8}{(2x+3)(x+3)} \]
+$(x+3)$ is shared; $(x+2)$ and $(2x+3)$ are not. \; \textbf{LCD $=(x+3)(x+2)(2x+3)$.}
+\[ \formone{(2x+3)}\cdot\frac{5x+7}{(x+3)(x+2)} = \frac{(2x+3)(5x+7)}{(x+3)(x+2)(2x+3)} \]
+\[ \frac{3x-8}{(2x+3)(x+3)}\cdot\formone{(x+2)} = \frac{(3x-8)(x+2)}{(x+3)(x+2)(2x+3)} \]}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Anchor on numbers first, ten seconds:} the LCD of $\frac{1}{12}$ and $\frac{1}{18}$ is not $12\cdot18=216$; it is $2^2\cdot3^2=36$, because the shared 6 is only counted once. \textbf{(b) is the same idea}: $(x+3)$ is in both denominators and goes into the LCD once.\\
+(2) \textbf{(b) is the place for the $a\neq1$ factoring refresher} if the room needs it: $2x^2+9x+9$, AC $=18$, two numbers that multiply to 18 and add to 9, so $6$ and $3$. Do it here, not later; Segments~2--4 lean on it.\\
+(3) \textbf{Multiplying by $\frac{x+7}{x+7}$ is multiplying by 1.} Say it, because the question underneath every LCD problem is ``how am I allowed to change the fraction?'' --- you are not changing its value, only its look.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Adding rational expressions \pnote{never cut (a), (c); (b) optional}}{7 min}
+
+\begin{defbox}{Steps to add rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Rewrite all fractions using the least common denominator.
+  \item Add the numerators and keep the denominator the same.
+  \item Simplify and factor the numerator. Reduce if possible.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Multiply versus add --- point at both step boxes}
+With \emph{Steps to multiply} (Section 7.3) and \emph{Steps to add} side by
+side: \textbf{``Multiply and divide: factor everything and divide out
+before you multiply. Add and subtract: build the LCD and combine the
+numerators first --- you may not divide anything out until the numerator
+is one factored polynomial.''} The first step of multiplying is
+factoring; the first step of adding is the LCD. It finishes the sentence from Section 7.3.
+\end{talkbox}
+
+\begin{example}[Add.]\label{ex:add}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{5}{7x^2}+\dfrac{12}{5x}$
+  \item $\dfrac{x+2}{x-3}+\dfrac{x-7}{x-3}$ \cuttable
+  \item $x+\dfrac{7}{x+3}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; \textbf{LCD $=35x^2$.} The first fraction is missing 5; the second is missing $7x$.
+\[ \formone{5}\cdot\frac{5}{7x^2}+\frac{12}{5x}\cdot\formone{7x}
+ = \frac{25}{35x^2}+\frac{84x}{35x^2}
+ = \frac{84x+25}{35x^2} \]
+The numerator terms are not like terms; nothing factors or reduces.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Same denominator already; add the numerators.
+\[ \frac{(x+2)+(x-7)}{x-3} = \frac{2x-5}{x-3} \]}
+\end{optional}
+\ans{%
+\textbf{(c)} \; Write $x$ as $\frac{x}{1}$. \textbf{LCD $=x+3$.}
+\[ \formone{(x+3)}\cdot\frac{x}{1}+\frac{7}{x+3}
+ = \frac{x^2+3x}{x+3}+\frac{7}{x+3}
+ = \frac{x^2+3x+7}{x+3} \]
+$x^2+3x+7$ does not factor (no two integers multiply to 7 and add to 3), so this is simplified.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is adding across}:
+\[ \nope{\frac{5}{7x^2}+\frac{12}{5x}=\frac{17}{7x^2+5x}} \] \textbf{Check it with $x=1$}: the original is $\frac57+\frac{12}{5}=\frac{109}{35}$; the wrong answer is $\frac{17}{12}$. That one check is the argument for the LCD.\\
+(2) \textbf{In (a), multiply out the monomials but not the polynomials} --- the note at the bottom of the Segment~1 box. $35x^2$ gets multiplied out; $(x-6)(x+7)$ does not.\\
+(3) \textbf{(c) is the one students get stuck starting.} A whole expression has denominator 1. Once you write $\frac{x}{1}$, it is an ordinary LCD problem. Note that here we \emph{do} multiply out the numerator $(x+3)x$ --- you must, to add it to 7. \textbf{Numerators get multiplied out so they can be combined; denominators stay factored so they can be reduced.}}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Subtracting rational expressions \pnote{never cut, (b) especially; You try optional}}{10 min}
+
+\begin{defbox}{Steps to subtract rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Rewrite all fractions using the least common denominator.
+  \item Subtract the numerators and keep the denominator the same.
+  \item Factor the numerator and reduce (if possible).
+\end{enumerate}
+\textbf{Caution:} put the second numerator in parentheses and
+\textbf{distribute the negative sign to the entire numerator} of the
+second fraction.
+\end{defbox}
+
+\begin{example}[Subtract.]\label{ex:sub}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x+5}{x+8}-\dfrac{x-9}{x+8}$
+  \item $\dfrac{3x+2}{(x-5)(x+2)}-\dfrac{2x+7}{x^2-2x-15}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Same denominator. Parentheses around the second numerator, then distribute.
+\[ \frac{(x+5)-(x-9)}{x+8} = \frac{x+5-x+9}{x+8} = \frac{14}{x+8} \]
+\textbf{(b)} \; Factor the second denominator: $x^2-2x-15=(x-5)(x+3)$.
+\[ \frac{3x+2}{(x-5)(x+2)}-\frac{2x+7}{(x-5)(x+3)} \]
+\textbf{LCD $=(x-5)(x+2)(x+3)$.} The first is missing $(x+3)$; the second is missing $(x+2)$.
+\[ \formone{(x+3)}\cdot\frac{3x+2}{(x-5)(x+2)}-\frac{2x+7}{(x-5)(x+3)}\cdot\formone{(x+2)} \]
+Multiply out the numerators:
+\[ = \frac{3x^2+11x+6}{(x-5)(x+2)(x+3)}-\frac{2x^2+11x+14}{(x-5)(x+2)(x+3)} \]
+Subtract the numerators --- parentheses, then distribute:
+\[ = \frac{(3x^2+11x+6)-(2x^2+11x+14)}{(x-5)(x+2)(x+3)}
+   = \frac{3x^2+11x+6-2x^2-11x-14}{(x-5)(x+2)(x+3)} \]
+\[ = \frac{x^2-8}{(x-5)(x+2)(x+3)} \]
+$x^2-8$ does not factor over the integers, so nothing reduces.}
+\say{\textbf{Three notes; the first is the reason this segment is never cut.}\\
+(1) \textbf{The error to write and cross out is the undistributed negative}, on (a):
+\[ \nope{\frac{x+5-x-9}{x+8}=\frac{-4}{x+8}} \] \textbf{Check with $x=0$}: the original is $\frac58-\frac{-9}{8}=\frac{14}{8}$; the wrong answer is $-\frac48$. The minus sign in front of a fraction belongs to its \emph{whole} numerator --- that is what the parentheses are for. \textbf{Make writing the parentheses a non-negotiable step}, not a reminder.\\
+(2) \textbf{(b) is the longest computation of the day, and it is three things they already know}: factor a denominator (3.4), find the LCD (Segment~1), FOIL twice. Let the room do the two FOILs; you do the subtraction, out loud, term by term: ``minus $2x^2$, minus $11x$, minus 14.'' The $11x$'s cancelling is a good moment --- students think they made a mistake.\\
+(3) \textbf{Check (b) with $x=0$}, all the way through: original $\frac{2}{-10}-\frac{7}{-15}=-\frac15+\frac{7}{15}=\frac{4}{15}$; answer $\frac{-8}{(-5)(2)(3)}=\frac{-8}{-30}=\frac{4}{15}$. \checkmark\ \textbf{A two-minute problem with a twenty-second check} --- that ratio is the sales pitch for checking.}
+\end{example}
+
+\youtry{Subtract $\dfrac{3}{x-2}-\dfrac{x+4}{x^2-4}$. \cuttable\ \ans{LCD $(x-2)(x+2)$:
+\[ \frac{3(x+2)-(x+4)}{(x-2)(x+2)}=\frac{3x+6-x-4}{(x-2)(x+2)}=\frac{2(x+1)}{(x-2)(x+2)} \]}}
+
+%---------------------------------------------------------------
+\segment{4. Complex fractions \pnote{never cut (a); (b) optional}}{11 min}
+
+\begin{defbox}{Steps to simplify a complex fraction}
+A \textbf{complex fraction} has fractions in its numerator, its
+denominator, or both.
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Find the LCD of \textbf{all} the small fractions, top and bottom.
+  \item Multiply the numerator and denominator of the big fraction by that LCD --- \textbf{distribute it to every term}.
+  \item Factor and reduce (if possible).
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:complex}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{\;5+\dfrac{2}{x+7}\;}{\dfrac{3}{x+2}}$
+  \item $\dfrac{\;\dfrac{2}{x}+\dfrac{7}{y^2}\;}{\;\dfrac{3}{x^3}-\dfrac{4}{y}\;}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The small denominators are $x+7$ and $x+2$. \textbf{LCD $=(x+7)(x+2)$.}
+\[ \frac{5+\frac{2}{x+7}}{\frac{3}{x+2}}\cdot\formone{(x+7)(x+2)}
+ = \frac{5(x+7)(x+2)+\frac{2}{\divout{x+7}}\,\divout{(x+7)}(x+2)}{\frac{3}{\divout{x+2}}\,(x+7)\divout{(x+2)}} \]
+\[ = \frac{5(x^2+9x+14)+2(x+2)}{3(x+7)}
+   = \frac{5x^2+45x+70+2x+4}{3(x+7)}
+   = \frac{5x^2+47x+74}{3(x+7)} \]
+Factor the numerator (AC $=370$; $37$ and $10$):
+\[ = \frac{(5x+37)(x+2)}{3(x+7)} \]
+No common factor; this is simplified.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Small denominators $x$, $y^2$, $x^3$, $y$. \; \textbf{LCD $=x^3y^2$} (highest power of each).
+\[ \frac{\frac{2}{x}\cdot x^3y^2+\frac{7}{y^2}\cdot x^3y^2}{\frac{3}{x^3}\cdot x^3y^2-\frac{4}{y}\cdot x^3y^2}
+ = \frac{2x^2y^2+7x^3}{3y^2-4x^3y}
+ = \frac{x^2(2y^2+7x)}{y(3y-4x^3)} \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is skipping the whole-number term}: multiplying only the fractions by the LCD and leaving the 5 alone gives
+\[ \nope{\frac{5+2(x+2)}{3(x+7)}=\frac{2x+9}{3(x+7)}} \] \textbf{``Distribute the LCD to every term'' means the 5 too.} Check with $x=0$: the original is $\frac{5+\frac27}{\frac32}=\frac{74}{21}$; the wrong answer is $\frac{9}{21}$; the right one is $\frac{37\cdot2}{3\cdot7}=\frac{74}{21}$. \checkmark\\
+(2) \textbf{Why this works, in one sentence}: multiplying top and bottom by the same thing is multiplying by 1 --- Segment~1's form of 1, just applied to the big fraction instead of a small one. \textbf{Every small denominator divides out}, which is the point: the LCD is chosen so that it will.\\
+(3) \textbf{This is the whole day in one problem} --- 7.4's LCD to clear the fractions, then 7.3's factor-and-reduce on what is left. If you keep (b), note that its final step is factoring a GCF out of top and bottom, and that nothing divides out: $(2y^2+7x)$ and $(3y-4x^3)$ share nothing.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{LCD} & Every factor of every denominator, highest power, counted once.\\
+\textbf{Add / subtract} & Rewrite over the LCD; combine numerators; \textbf{distribute the minus}; then factor and reduce.\\
+\textbf{Complex fraction} & Multiply top and bottom by the LCD of all small fractions --- every term.\\
+\textbf{Check} & Plug one test value into the original and the answer. Dividing: (divisor)(quotient) $+$ remainder.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+Adding and subtracting need nothing \emph{but} a common denominator: build the LCD, combine the numerators --- distributing the minus --- and only then factor and reduce.
+\\[3pt]
+And every wrong answer today still looks finished --- the flipped quotient, the added denominators, the lost minus sign --- so one test value, plugged into the original and the answer, is the last step of every problem.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``Is $\frac{1}{x}+\frac{1}{x}$ equal to $\frac{2}{2x}$, or to $\frac{2}{x}$?'' Let someone defend $\frac{2}{2x}$ --- it is the added-denominators trap in its smallest form, and $\frac{2}{2x}=\frac1x$ means they just claimed $\frac1x+\frac1x=\frac1x$.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 7.4 --- More Adding and Subtracting \vidtag}{video}
+
+\begin{example}[Add: \ $\dfrac{3}{4x^2y}+\dfrac{5}{6xy^3}$ \vidtag]
+\ans{%
+LCD $12x^2y^3$: \ $\dfrac{9y^2}{12x^2y^3}+\dfrac{10x}{12x^2y^3}=\mathbf{\dfrac{9y^2+10x}{12x^2y^3}}$}
+\say{Video (not in class). LCD: the LCM of the numbers, and each variable to its highest power.}
+\end{example}
+
+\begin{example}[Add: \ $\dfrac{2}{x+1}+\dfrac{3}{x-4}$ \vidtag]
+\ans{%
+$\dfrac{2(x-4)+3(x+1)}{(x+1)(x-4)}=\dfrac{5x-5}{(x+1)(x-4)}=\mathbf{\dfrac{5(x-1)}{(x+1)(x-4)}}$}
+\say{Video (not in class). Combine the numerators, factor, and see whether anything divides out. Here nothing does.}
+\end{example}
+
+\begin{example}[Subtract: \ $\dfrac{x+5}{x-2}-\dfrac{3x+1}{x-2}$ \vidtag]
+\ans{%
+$\dfrac{x+5-3x-1}{x-2}=\dfrac{-2x+4}{x-2}=\dfrac{-2(x-2)}{x-2}=\mathbf{-2}$}
+\say{Video (not in class). The minus hits both terms of the second numerator. Factor out $-2$ to see the cancellation.}
+\end{example}
+
+\begin{example}[Subtract: \ $\dfrac{x}{x^2-9}-\dfrac{2}{x+3}$ \vidtag]
+\ans{%
+LCD $(x+3)(x-3)$: \ $\dfrac{x-2(x-3)}{(x+3)(x-3)}=\dfrac{x-2x+6}{(x+3)(x-3)}=\mathbf{\dfrac{6-x}{(x+3)(x-3)}}$}
+\say{Video (not in class). Factor the denominators before you look for the LCD. And $-2$ times $-3$ is $+6$.}
+\end{example}
+
+\begin{example}[Simplify: \ $\dfrac{\;\dfrac1x+\dfrac13\;}{\;\dfrac1x-\dfrac13\;}$ \vidtag]
+\ans{%
+Multiply top and bottom by $3x$: \ $\mathbf{\dfrac{3+x}{3-x}}$}
+\say{Video (not in class). The LCD of all the small fractions, times every term. Then stop: these are terms, not factors.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

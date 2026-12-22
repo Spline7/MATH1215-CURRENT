@@ -1,0 +1,270 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.7 -- Finding Linear Models
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W3_D1.tex, W3_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.7}{Finding Linear Models}
+\lecturetime{26}{16}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{The modeling steps (Segment 1)}
+\optpace{0:05}{0:09}{Scatterplots on the TI (Segment 2)}
+\pace{0:09}{0:15}{Finding a linear model (Segment 3)}
+\pace{0:15}{0:20}{How far can you push a model? (Segment 4)}
+\optpace{0:20}{0:25}{Using a model to answer questions (Segment 5)}
+\pace{0:25}{0:26}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Modeling steps and Model, extrapolation, interpolation.}
+
+\begin{cutlist}{10}{16}
+  \item \cut{\textbf{Segment~2}, the calculator walkthrough} (4 min) --- hand it out instead. Biggest cut, and the only cost is that they meet the buttons on their own.
+  \item \cut{\textbf{Example \ref{ex:alpha}}, Alphabet} (5 min) --- the synthesis problem. Painful to lose, but Segment~3 already showed the whole process. Assign it.
+  \item \cut{\textbf{Part (b) of Example \ref{ex:extrap}}} (1 min) --- the interpolation half.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{``Reading 82 off a picture is fine until somebody asks for 2031, or asks two of you and gets two answers. We want the equation. And here is the good news, which you should say in exactly these words: \emph{you already know how to find it.} Two points, a slope, point-slope. That is Section 1.4. The only new thing in this section is choosing \emph{which} two points.''}
+
+%---------------------------------------------------------------
+\segment{1. The modeling steps \pnote{board the six steps; the calculator is 10b}}{5 min}
+
+\begin{defbox}{Modeling steps}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Define the variables and adjust the data if needed.
+  \item Create a scatterplot.
+  \item Select a model type.
+  \item \emph{Linear:} pick two points on the eyeball best-fit line and find the equation of the line.
+  \item Write the model using function notation.
+  \item Check by graphing the model with the scatterplot.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Choosing the two points}
+Lay the ruler down first and pick two points that the best-fit line
+passes through or nearly through. Avoid the first and last points ---
+the ends of a data set wander. And the two points do \emph{not} have to
+be data points; any two points on your line will do.
+\end{talkbox}
+
+\say{Steps 1, 2 and 3 are Section 1.6; steps 4 and 5 are Section 1.4. So the only genuinely new instruction in Section 1.7 is the green box you just said. Say that out loud too --- ``there is one new idea in this section and I just told it to you'' --- because the six-step box looks intimidating and it is 85\% review.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{2. Scatterplots on the TI \pnote{first thing to cut --- hand it out}}{4 min}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Clear every equation in \textsf{Y=}.
+  \item \textsf{STAT} $\rightarrow$ \textsf{1:Edit}. Inputs into \textsf{L1}, outputs into \textsf{L2}. \textsf{ENTER} after each; the right-arrow moves you to \textsf{L2}.
+  \item \textsf{WINDOW}. Set \textsf{Xmin} a little below the smallest input, \textsf{Xmax} a little above the largest, and the same for \textsf{Ymin} and \textsf{Ymax} with the outputs.
+  \item \textsf{2nd} $\rightarrow$ \textsf{Y=} (\textsf{STAT PLOT}) $\rightarrow$ \textsf{1:Plot1}. Turn it \textsf{On}, choose the first \textsf{Type} (scatter), \textsf{Xlist:\,L1}, \textsf{Ylist:\,L2}, and a \textsf{Mark} you can actually see --- the square or the plus, not the dot.
+  \item \textsf{GRAPH}.
+  \item To check a model later: type it into \textsf{Y=} using the \textsf{X,T,$\theta$,n} button for the input, then \textsf{GRAPH} again. Line and points appear together.
+\end{enumerate}
+
+\say{If you do run this live, run it \emph{yourself} on the projector at full speed while they watch, then give them ninety seconds to catch up and walk the room. Do not narrate it keystroke by keystroke for thirty people --- that is the fifteen-minute version and it is how this lesson dies. The one error that eats everybody's time: a leftover equation in \textsf{Y=}, or a window that does not contain the data, giving a blank screen. Say both out loud before they start.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Finding a linear model \pnote{never cut --- this is the section}}{6 min}
+
+\begin{example}[Population of Texas.] The Texas State Data Center reports the population of Texas, in millions, for 2012 through 2020. Find a linear model.
+
+\begin{center}\small
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Year & 2012 & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2020\\
+Pop. (millions) & 26.1 & 26.5 & 27.0 & 27.5 & 28.2 & 28.8 & 29.4 & 29.9 & 30.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{%
+\textbf{Step 1.} \; $t =$ years since 2010, \; $P(t) =$ population of Texas in millions. So the inputs become $t = 2,3,\dots,10$.\\[3pt]
+\textbf{Steps 2 and 3.} \; Plot the points. They rise in a nearly straight path, so a linear model is reasonable.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% SCALING: horizontal is t (0 to 11.5). Vertical is Y = 2(P-25),
+% so Y=2 is P=26, Y=4 is P=27, ... Y=12 is P=31.
+  \foreach \i in {0,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,13);
+  \foreach \j in {0,2,...,12} \draw[gray!22,very thin] (0,\j) -- (11,\j);
+  \draw[<->,gray!70] (0,0) -- (11.8,0);
+  \draw[<->,gray!70] (0,0) -- (0,13.6);
+  \foreach \i in {2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/26,4/27,6/28,8/29,10/30,12/31} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \node[font=\tiny,text=black!70,below] at (5.5,-1.4) {$t$, years since 2010};
+  \node[font=\tiny,text=black!70,rotate=90] at (-1.9,7) {$P$, millions};
+  \gseg{1}{0.52}{11}{12.12}
+  \gdot{2}{2.2} \gdot{3}{3.0} \gdot{4}{4.0} \gdot{5}{5.0} \gdot{6}{6.4}
+  \gdot{7}{7.6} \gdot{8}{8.8} \gdot{9}{9.8} \gdot{10}{11.0}
+  \gnote{4}{4.0}{above left}{$(4,27)$}
+  \gnote{9}{9.8}{below right}{$(9,29.9)$}
+\end{tikzpicture}
+\end{center}
+\textbf{Step 4.} \; The third point and the second-to-last point sit well on the ruler. Use $(4,\,27)$ and $(9,\,29.9)$:
+\begin{align*}
+m &= \frac{29.9 - 27}{9 - 4} = \frac{2.9}{5} = 0.58\\[4pt]
+P - 27 &= 0.58(t - 4) && \text{\small Point-slope.}\\
+P - 27 &= 0.58t - 2.32 && \text{\small Distribute.}\\
+P &= 0.58t + 24.68 && \text{\small Add 27 to both sides.}
+\end{align*}
+\textbf{Step 5.} \; $P(t) = 0.58t + 24.68$\\[3pt]
+\textbf{Step 6.} \; Graph it with the points. The line splits them, with misses balanced above and below, so it fits.}
+\say{Three things, in this order, and none of them takes longer than fifteen seconds.\\
+(1) When you pick the two points, say why you skipped the first and last. Then say the thing that defuses the whole section: \emph{their} two points may differ from yours, so their model may be $P(t) = 0.6t + 24.4$, and that is not wrong. A model is a choice with a defense, not an answer key. If you skip this, you will get eleven emails.\\
+(2) At step 4, stop and point: ``Which part of this is new?'' None of it. Let them say so.\\
+(3) The data have one decimal, so keep two in the slope. Say it once; do not run a rounding lecture.}
+\end{example}
+
+\say{Round-off is also the honest reason to like the equation better than the picture: $P(20) = 0.58(20) + 24.68 = 36.28$, and every student in the room gets $36.28$. Nobody gets $36.28$ off a ruler.}
+
+%---------------------------------------------------------------
+\segment{4. How far can you push a model? \pnote{never cut (c)}}{5 min}
+
+\begin{defbox}{Model, extrapolation, interpolation}
+A line drawn through a scatterplot is a \textbf{graphical model} of the
+data.\\[3pt]
+Using a model to predict \emph{outside} the data you were given is called
+\textbf{extrapolation}.\\[3pt]
+Using a model to predict \emph{inside} the data you were given is called
+\textbf{interpolation}.
+\end{defbox}
+
+\begin{talkbox}{Which word matters, and which is just tidy}
+\textbf{Extrapolation} is the one the book presses on and the one that
+gets assessed, because it is the one that can go wrong --- every model
+breakdown you will ever see is an extrapolation. Interpolation is here
+only so that the other word has something to contrast with. Say it, do
+not drill it.
+\end{talkbox}
+
+\say{Fifteen seconds of framing before the box: ``We read a prediction off a picture and then found an equation that gave the same prediction to two decimals. Neither one told us how far we are allowed to push it. That is what this word is for.''}
+
+\begin{example}[The Texas model again.]\label{ex:extrap} With $t =$ years since 2010 and the data running from 2012 to 2020, we found $P(t) = 0.58t + 24.68$, the population of Texas in millions.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Predict the population in 2030. Which word is it?
+  \item Predict the population in the middle of 2017. Which word is it?
+  \item What does the model say about 1900?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $2030$ is $t = 20$: \; $P(20) = 0.58(20) + 24.68 = 36.28$ million.\\
+The data ran from $t = 2$ to $t = 10$, and $20$ is outside that --- \textbf{extrapolation}.\\[4pt]
+\textbf{(b)} \; Mid-2017 is $t = 7.5$: \; $P(7.5) = 0.58(7.5) + 24.68 = 29.03$ million.\\
+$7.5$ sits between $2$ and $10$ --- \textbf{interpolation}.\\[4pt]
+\textbf{(c)} \; $1900$ is $t = -110$: \; $P(-110) = 0.58(-110) + 24.68 = -39.12$ million.\\
+A negative number of people. \textbf{Model breakdown} --- and it is an extrapolation that caused it.}
+\say{Part (c) is the whole segment; (a) and (b) are just there to make the two words concrete. Ask them, before you compute, whether they expect the answer to be reasonable. Somebody will say ``it will be small'' --- nobody says ``it will be negative.'' Then do the arithmetic. The number $-39.12$ does more work than any sentence you could say about it.\\[3pt]
+Then the payoff line, and it is the one to carry into Chapter 2: ``The model does not know what it is a model \emph{of}. It will hand you a negative population with total confidence. Checking whether an answer makes sense is your job, not the equation's --- and in Section 2.1 you will get an answer of 2048 for a question about meat, and you will have to decide whether to believe it.''}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. Using a model to answer questions \pnote{cut second if the clock beats you}}{5 min}
+
+\begin{example}[Employees at Alphabet.] Alphabet, Google's parent company, reported these employee counts.\label{ex:alpha}
+
+\begin{center}\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Year & 2009 & 2010 & 2011 & 2012 & 2013 & 2014 & 2015\\
+Employees & 19{,}835 & 24{,}400 & 32{,}467 & 37{,}544 & 43{,}862 & 53{,}600 & 61{,}814\\
+\bottomrule
+\end{tabular}
+\end{center}
+(a) Find a model. \; (b) Give a reasonable domain and range. \; (c) Estimate the 2019 head count. \; (d) Interpret the slope.
+
+\ans{%
+\textbf{(a)} \; $t =$ years since 2010, \; $E(t) =$ employees in thousands. Inputs become $-1,0,1,2,3,4,5$.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% SCALING: horizontal is t (-3 to 7). Vertical is Y = E/6, so each
+% 2 units of Y is 12 thousand employees.
+  \foreach \i in {-3,...,7} \draw[gray!22,very thin] (\i,0) -- (\i,13);
+  \foreach \j in {0,2,...,12} \draw[gray!22,very thin] (-3,\j) -- (7,\j);
+  \draw[<->,gray!70] (-3,0) -- (7.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,13.6);
+  \foreach \i in {-2,2,4,6} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/12,4/24,6/36,8/48,10/60,12/72} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \node[font=\tiny,text=black!70,below] at (2.5,-1.4) {$t$, years since 2010};
+  \node[font=\tiny,text=black!70,rotate=90] at (-2.6,7) {$E$, thousands};
+  \gseg{-3}{0.42}{7}{12.58}
+  \gdot{-1}{3.31} \gdot{0}{4.07} \gdot{1}{5.41} \gdot{2}{6.26}
+  \gdot{3}{7.31} \gdot{4}{8.93} \gdot{5}{10.30}
+\end{tikzpicture}
+\end{center}
+Use $(0,\,24.4)$ and $(4,\,53.6)$: \; $m = \dfrac{53.6 - 24.4}{4 - 0} = \dfrac{29.2}{4} = 7.3$.\\[3pt]
+The point $(0,24.4)$ \emph{is} the vertical intercept, so $b = 24.4$ with no work at all:
+\[
+E(t) = 7.3t + 24.4
+\]
+\textbf{(b)} \; Data run from $t = -1$ to $t = 5$; extend a bit: domain $[-3,\,7]$. Then
+$E(-3) = 7.3(-3) + 24.4 = 2.5$ and $E(7) = 7.3(7) + 24.4 = 75.5$, so range $[2.5,\,75.5]$.\\[3pt]
+\textbf{(c)} \; 2019 is $t = 9$: \; $E(9) = 7.3(9) + 24.4 = 90.1$, about $90{,}100$ employees.\\[3pt]
+\textbf{(d)} \; $m = \dfrac{7.3}{1} = \dfrac{7.3 \text{ thousand employees}}{1 \text{ year}}$. The number of employees at Alphabet is increasing by about $7.3$ thousand per year.}
+\say{The reason to keep this example if you can: it is the only place all hour where choosing the intercept as one of your two points collapses steps 4 and 5 into nothing. Point at it --- ``I picked $(0, 24.4)$ on purpose'' --- and they will start hunting for that point on every future problem, which is exactly the habit you want.\\[3pt]
+And be honest about part (c): $t = 9$ is \emph{outside} the domain you just wrote in part (b). The book does this without comment; do not. Either widen the domain or say plainly, ``I am extrapolating past my own domain, so treat 90.1 as a rough number.'' They are watching for whether the rules are real, and this is the moment they find out.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Close}{1 min}
+
+\begin{talkbox}{The sentence to close on}
+To model data: pick two points on your best-fit line, and then do exactly what you did in Section 1.4.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Four problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.7 --- More Linear Models \vidtag}{video}
+
+\begin{example}[Years since 2010 and enrollment in hundreds: \ $(2,14.5)$, $(4,16.1)$, $(6,17.45)$, $(8,19.2)$, $(10,20.6)$. \ Find a linear model, using $(4,16.1)$ and $(10,20.6)$. \vidtag]\label{ex:vmodel}
+\ans{%
+$m=\dfrac{20.6-16.1}{10-4}=\dfrac{4.5}{6}=0.75$. \quad $16.1=0.75(4)+b$, \ $b=13.1$. \quad $\mathbf{E(t)=0.75t+13.1}$.\\ Check: \ $E(6)=17.6$, \ and the data say $17.45$. Close enough.}
+\say{Video (not in class). Pick two points the best-fit line passes near. A different pair gives a slightly different model, and that is not wrong.}
+\end{example}
+
+\begin{example}[For $E(t)=0.75t+13.1$, interpret the slope and the vertical intercept. \vidtag]
+\ans{%
+\textbf{Slope}: enrollment is increasing by 0.75 hundred, or \textbf{75 students, per year}.\\ \textbf{Vertical intercept}: in 2010 the model gives 13.1 hundred, or \textbf{about 1310 students}.}
+\say{Video (not in class). The output is in hundreds, so convert before you write the sentence.}
+\end{example}
+
+\begin{example}[Use the same model. \ (a) Estimate the enrollment in 2025. \ (b) When will it reach 2000 students? \vidtag]
+\ans{%
+\textbf{(a)} \ $E(15)=0.75(15)+13.1=24.35$: \ \textbf{about 2435 students} (an extrapolation).\\ \textbf{(b)} \ $20=0.75t+13.1$, \ $6.9=0.75t$, \ $t=9.2$: \ \textbf{about 2019}.}
+\say{Video (not in class). 2000 students is an output of 20, not 2000. Then turn $t$ back into a year.}
+\end{example}
+
+\begin{example}[The percent of homes in a town with a landline: \ 2008: 80; \ 2010: 71; \ 2012: 62; \ 2014: 54; \ 2016: 45. \ (a) Find a model, with $t$ in years since 2000. \ (b) What does it say about 2030? \vidtag]
+\ans{%
+\textbf{(a)} \ Use $(10,71)$ and $(14,54)$: \ $m=\dfrac{54-71}{4}=-4.25$; \ $71=-4.25(10)+b$, \ $b=113.5$. \ $\mathbf{L(t)=-4.25t+113.5}$.\\ Check: \ $L(12)=62.5$ \ and \ $L(16)=45.5$.\\ \textbf{(b)} \ $L(30)=-14$. \ A negative percent is impossible: \ \textbf{model breakdown.}}
+\say{Video (not in class). The equation does not know it is about homes. Checking whether the answer makes sense is your job.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

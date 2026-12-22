@@ -1,0 +1,217 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 6.4 -- Properties of Logarithms
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W16_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{6.4}{Properties of Logarithms}
+\lecturetime{35}{29}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{Product and quotient properties (Segment 1)}
+\pace{0:09}{0:19}{The power property, and expanding (Segment 2)}
+\pace{0:19}{0:24}{What is NOT a rule (Segment 3)}
+\pace{0:24}{0:33}{Condensing --- the rules read backward (Segment 4)}
+\pace{0:33}{0:35}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Product and quotient properties, Power property, Not properties, and Condensing.}
+
+\begin{cutlist}{6}{29}
+  \item \cut{\textbf{Example~\ref{ex:power}(e)}} (1 min) --- the square root. If cut, say: ``A root is a power of $\tfrac12$, so it comes down as $\tfrac12$ in front.''
+  \item \cut{\textbf{Example~\ref{ex:prodquot}(c)}} (1 min) --- three factors; (a) already splits a product. Nothing new.
+  \item \cut{\textbf{Example~\ref{ex:condense}(d)}} (2 min) --- the $\tfrac12$ coefficient. If cut, say: ``$\tfrac12\log x$ goes up as $\sqrt x$.''
+  \item \cut{\textbf{Example~\ref{ex:power}(d)}} (2 min) --- the big quotient. If cut, say: ``Everything in the denominator is subtracted --- \emph{all} of it.''
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``A log is an exponent. You already know three rules for exponents: multiply powers, add the exponents; divide, subtract; power of a power, multiply. If logs are exponents, those had better be rules for logs too. Let's see if they are.''}
+
+%---------------------------------------------------------------
+\segment{1. Product and quotient properties \pnote{never cut the you-try or (a), (b), (d); (c) optional}}{9 min}
+
+\youtry{\; $\log_28=\,$? \quad $\log_216=\,$? \quad $\log_2128=\,$? \quad (And: $8\cdot16=128$.)
+\ans{%
+$3$, \; $4$, \; $7$. \qquad $\log_2(8\cdot16)=\log_2128=7=3+4=\log_28+\log_216$, \; because $2^3\cdot2^4=2^{3+4}$.\\[2pt]
+And $\log_2\tfrac{128}8=\log_216=4=7-3$, \; because $2^7/2^3=2^{7-3}$.}}
+
+\say{Write this corner line now; it stays all hour: ``exponent rules $\to$ log rules: $\times\to+$, \;$\div\to-$, \;power$\to$times.''}
+
+\begin{defbox}{Product and quotient properties \quad(6.4 slide 4)}
+$\log_b(mn)=\log_bm+\log_bn$ \quad The log of a \textbf{product} is the \textbf{sum} of the logs.\\[3pt]
+$\log_b\!\left(\dfrac mn\right)=\log_bm-\log_bn$ \quad The log of a \textbf{quotient} is the \textbf{difference}: top minus bottom.
+\end{defbox}
+
+\begin{example}[Expand as separate simpler logarithms. \; (a) $\ln(5\cdot17)$ \quad (b) $\log\dfrac{35}8$ \quad (c) \cuttable\ $\log_4(13xy)$ \quad (d) $\log_5\dfrac{mn}9$ \pnote{6.4 Example 1, slides 5--6}]\label{ex:prodquot}
+\ans{%
+\textbf{(a)} \; $\ln5+\ln17$. \qquad
+\textbf{(b)} \; $\log35-\log8$. \qquad
+\textbf{(d)} \; $\log_5m+\log_5n-\log_59$.\\[2pt]
+\hspace*{1em}Check (a): $\ln5+\ln17\approx1.6094+2.8332=4.4427=\ln85$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $\log_413+\log_4x+\log_4y$.}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is dividing the logs}, in (b):
+\[ \nope{\log\dfrac{35}8=\dfrac{\log35}{\log8}} \]
+\textbf{Check}: $\log\tfrac{35}8=\log4.375\approx0.641$; \; $\tfrac{\log35}{\log8}\approx\tfrac{1.544}{0.903}\approx1.710$. ``The log of a quotient is a \emph{difference}. A quotient of logs is something else --- it's change of base. Point at the box.''\\
+(2) \textbf{Why it's true}: the you-try. $2^3\cdot2^4=2^7$ --- multiply the powers, add the exponents. A log \emph{is} the exponent, so the log of a product adds. The deck never says why.\\
+(3) \textbf{Check (a) on the calculator} in front of them. This is the habit for the rest of the hour: a property is only believable if a number agrees with it.\\
+(4) In (d), \textbf{top is plus, bottom is minus.} Every factor upstairs gets a $+$; the 9 downstairs gets a $-$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The power property, and expanding \pnote{never cut (a)--(c); (d), (e) optional}}{10 min}
+
+\begin{defbox}{Power property \quad(6.4 slide 7)}
+$\log_b(m^n)=n\log_bm$ \qquad The exponent \textbf{comes down in front}. \quad ($(2^3)^4=2^{12}$: \; $\log_2(8^4)=4\cdot3$.)\\[3pt]
+\textbf{To expand}: split products and quotients first, \textbf{then} bring each exponent down. An exponent belongs only to what it touches.
+\end{defbox}
+
+\begin{example}[Expand without exponents. \; (a) $\ln(5x^2)$ \quad (b) $\log\dfrac{2x^3}5$ \quad (c) $\log_4(9x^3y^2)$ \quad (d) \cuttable\ $\log_5\dfrac{m^2n^5}{2z^3}$ \quad (e) \cuttable\ $\log\big((5xy)^{1/2}\big)$ \pnote{6.4 Example 3, slides 8--10}]\label{ex:power}
+\ans{%
+\textbf{(a)} \; $\ln5+\ln x^2=\ln5+2\ln x$.\\[3pt]
+\textbf{(b)} \; $\log2+\log x^3-\log5=\log2+3\log x-\log5$.\\[3pt]
+\textbf{(c)} \; $\log_49+\log_4x^3+\log_4y^2=\log_49+3\log_4x+2\log_4y$.}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; $\log_5m^2+\log_5n^5-\big(\log_52+\log_5z^3\big)=2\log_5m+5\log_5n-\log_52-3\log_5z$.\\[3pt]
+\textbf{(e)} \; $\tfrac12\log(5xy)=\tfrac12\big(\log5+\log x+\log y\big)$.}
+\end{optional}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is giving the exponent to everything}, in (b):
+\[ \nope{\log\dfrac{2x^3}5=3\log(2x)-\log5} \]
+\textbf{Check}: put in $x=1$. Left: $\log\tfrac25=\log0.4\approx-0.398$. Right: $3\log2-\log5\approx0.204$. ``The 3 belongs to the $x$ only --- it's Example~6.2.6(c)'s $5(4)^x$ mistake again. Split first, then bring down.''\\
+(2) \textbf{Why it's true}: $(2^3)^4=2^{12}$, power of a power multiplies. Log of the power is $4$ times the log.\\
+(3) \textbf{Order}: product and quotient first, power last. Each exponent comes down only from its own log.\\
+(4) If (d) is done: \textbf{the whole denominator is subtracted} --- parentheses, then distribute the minus. The common slip is $-\log_52+3\log_5z$.\\
+(5) If (e) is done: \textbf{the deck writes $\log(5xy)^{1/2}$}, meaning the log of the square root. Write the inner parentheses on the board. $\big(\log(5xy)\big)^{1/2}$ would be the square root of a log --- no rule for that (Segment~3).}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. What is NOT a rule \pnote{never cut}}{5 min}
+
+\begin{defbox}{Not properties \quad(not in the deck)}
+$\log_b(m+n)$ and $\log_b(m-n)$: \textbf{no rule}. \qquad $\dfrac{\log_bm}{\log_bn}$ is \textbf{not} $\log_b\dfrac mn$ (it's change of base: $\log_nm$). \qquad $(\log_bm)^n$ is \textbf{not} $n\log_bm$.
+\end{defbox}
+
+\begin{example}[True or false? Check each with the calculator. \; (a) $\log(10+90)=\log10+\log90$ \quad (b) $\dfrac{\ln20}{\ln4}=\ln5$ \quad (c) $(\log100)^3=3\log100$ \pnote{board only --- the deck never says what is not a property}]\label{ex:notrules}
+\ans{%
+\textbf{(a)} \; $\nope{\log(10+90)=\log10+\log90}$ \quad Left: $\log100=2$. \; Right: $1+1.954=2.954$. \; \textbf{False.}\\[3pt]
+\textbf{(b)} \; $\nope{\dfrac{\ln20}{\ln4}=\ln5}$ \quad Left: $\log_420\approx2.161$. \; Right: $\ln5\approx1.609$. \; \textbf{False.}\\[3pt]
+\textbf{(c)} \; $\nope{(\log100)^3=3\log100}$ \quad Left: $2^3=8$. \; Right: $3\cdot2=6$. \; \textbf{False.}}
+\say{\textbf{Four notes; there is no separate crossed-out error --- the three parts \emph{are} the crossed-out errors.}\\
+(1) \textbf{Write each statement first, run the numbers, then cross it out.} Let the room vote before the calculator. Most of them will vote ``true'' on (a).\\
+(2) \textbf{(a) is the one they'll do forever.} The product rule needs a \emph{product} inside. $\log(10+90)$ is just $\log100$ --- add first, then take the log. ``There is no rule for a sum. If you see a plus inside a log, leave it alone.''\\
+(3) \textbf{(b) is change of base read backward}: $\ln20/\ln4=\log_420$. Point at Section~6.2's box. That's the second time today a quotient of logs and the log of a quotient have been different numbers.\\
+(4) \textbf{(c)}: the power property needs the exponent \emph{inside} the log. Outside, there's no rule. That's why the inner parentheses in Example~\ref{ex:power}(e) matter.}
+\end{example}
+
+\say{\textbf{If time is short and Segment~4 will not happen}, say the central sentence here, leaving out ``right to left they condense,'' and assign by the stopping-points box: expanding only.}
+
+%---------------------------------------------------------------
+\segment{4. Condensing --- the rules read backward \pnote{never cut (a)--(c); (d) optional}}{9 min}
+
+\begin{defbox}{Condensing \quad(not in the deck; the deck's objective says ``simplify'')}
+Read the properties \textbf{right to left}: \quad coefficients go \textbf{up} as exponents first, \quad then $+\to$ multiply, \; $-\to$ divide. \quad Same base throughout.
+\end{defbox}
+
+\begin{example}[Write as a single logarithm, and evaluate if possible. \; (a) $\log4+\log25$ \quad (b) $\log_240-\log_25$ \quad (c) $2\ln x+\ln y-3\ln z$ \quad (d) \cuttable\ $\tfrac12\log x-\log3$ \pnote{board only --- the deck's Examples 2 and 4 are missing}]\label{ex:condense}
+\ans{%
+\textbf{(a)} \; $\log(4\cdot25)=\log100=2$.\\[3pt]
+\textbf{(b)} \; $\log_2\dfrac{40}5=\log_28=3$.\\[3pt]
+\textbf{(c)} \; $\ln x^2+\ln y-\ln z^3=\ln\dfrac{x^2y}{z^3}$.\\[2pt]
+\hspace*{1em}Check at $x=y=z=e$: \; left $2+1-3=0$; \; right $\ln\dfrac{e^2\cdot e}{e^3}=\ln1=0$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; $\log x^{1/2}-\log3=\log\dfrac{\sqrt x}3$.}
+\end{optional}
+\say{\textbf{Five notes; the fifth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is leaving the coefficients down}, in (c):
+\[ \nope{2\ln x+\ln y-3\ln z=\ln\dfrac{2xy}{3z}} \]
+\textbf{Check}: at $x=y=z=e$, the left side is $0$; \; $\ln\tfrac{2e\cdot e}{3e}=\ln\tfrac{2e}3\approx0.595$. ``A coefficient is an exponent that came down. Send it back up first.''\\
+(2) \textbf{(a) and (b) give whole numbers} --- neither $\log4$ nor $\log25$ is nice by itself, but together they're $\log100$. This is why condensing matters: it's how 6.2-style evaluating works on messier inputs. The deck never uses a property to get a number.\\
+(3) \textbf{Same base only.} $\log4+\ln25$ doesn't condense.\\
+(4) \textbf{Point at the two boxes from Segments~1 and 2} and read them right to left. Nothing new is on the board.\\
+(5) \textbf{Say the central sentence now}: ``Because a log is an exponent, the rules for exponents become the rules for logs: the log of a product is the sum of the logs, the log of a quotient is the difference, and the log of a power is the exponent times the log --- left to right they expand, right to left they condense --- and there is no rule at all for the log of a sum or for a quotient of two logs.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Product} & $\log_b(mn)=\log_bm+\log_bn$.\\
+\textbf{Quotient} & $\log_b(m/n)=\log_bm-\log_bn$.\\
+\textbf{Power} & $\log_b(m^n)=n\log_bm$. Expand: split, then bring down. Condense: up, then combine.\\
+\textbf{Not rules} & $\log_b(m+n)$; \; $\log_bm/\log_bn$; \; $(\log_bm)^n$.\\
+\textbf{Always} & Check --- put a number in. One line.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+Because a log is an exponent, the rules for exponents become the rules for logs: the log of a product is the sum of the logs, the log of a quotient is the difference, and the log of a power is the exponent times the log --- left to right they expand, right to left they condense --- and there is no rule at all for the log of a sum or for a quotient of two logs.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``In your head: expand $\log(x^2y)$. Condense $\log2+\log50$. And: is $\log3+\log4$ equal to $\log7$?'' $2\log x+\log y$; $\log100=2$; no --- it's $\log12$. \textbf{Multiplying inside is adding outside.}}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 6.4 --- More Log Properties \vidtag}{video}
+
+\begin{example}[Expand: \ $\log_3\dfrac{7x}{y}$ \vidtag]
+\ans{%
+$\mathbf{\log_3 7+\log_3 x-\log_3 y}$}
+\say{Video (not in class). Top is plus, bottom is minus.}
+\end{example}
+
+\begin{example}[Expand without exponents: \ $\ln\dfrac{x^4y}{z^2}$ \vidtag]
+\ans{%
+$\ln x^4+\ln y-\ln z^2=\mathbf{4\ln x+\ln y-2\ln z}$}
+\say{Video (not in class). Split first, then bring each exponent down from its own log.}
+\end{example}
+
+\begin{example}[Expand and simplify: \ $\log\dfrac{\sqrt x}{100}$ \vidtag]
+\ans{%
+$\log x^{1/2}-\log100=\mathbf{\tfrac12\log x-2}$}
+\say{Video (not in class). A square root is a power of one-half, and $\log100$ is a number, so finish it.}
+\end{example}
+
+\begin{example}[Write as a single logarithm. Evaluate if you can. \ (a) $3\log x+\log5-2\log y$ \quad (b) $\log_6 4+\log_6 9$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\log x^3+\log5-\log y^2=\mathbf{\log\dfrac{5x^3}{y^2}}$ \qquad \textbf{(b)} \ $\log_6 36=\mathbf{2}$}
+\say{Video (not in class). Coefficients go up first. Then plus becomes multiply and minus becomes divide.}
+\end{example}
+
+\begin{example}[True or false? Check with a calculator: \ $\ln3+\ln5=\ln8$ \vidtag]
+\ans{%
+\textbf{False.} \ $\ln3+\ln5=\ln15\approx2.708$, \ and \ $\ln8\approx2.079$.}
+\say{Video (not in class). The sum of the logs is the log of the \emph{product}. There is no rule for the log of a sum.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

@@ -1,0 +1,358 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 5.3 -- Graphing Exponential Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W13_D2.tex, W14_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{5.3}{Graphing Exponential Functions}
+\lecturetime{30}{25}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:10}{The graph of $a\cdot b^x$ (Segment 1)}
+\pace{0:10}{0:13}{A negative $a$ flips the graph (Segment 2)}
+\pace{0:13}{0:18}{Domain and range (Segment 3)}
+\pace{0:18}{0:28}{Exponentials of the form $a\cdot b^x+c$ (Segment 4)}
+\pace{0:28}{0:30}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: The graph of $f(x)=a\cdot b^x$, Domain and range of $a\cdot b^x$, and The graph of $f(x)=a\cdot b^x+c$.}
+
+\begin{cutlist}{5}{25}
+  \item \cut{\textbf{Example~\ref{ex:range}(c)}} (1 min) --- (a) already has $a>0$; (c) only swaps growth for decay, and the range does not change.
+  \item \cut{\textbf{Example~\ref{ex:shift}(b)}, shifted with negative $a$} (4 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``Last piece: the picture. You already have everything you need to draw one --- $a$ is where it starts, $b$ is what it multiplies by.''}
+
+%---------------------------------------------------------------
+\segment{1. The graph of $a\cdot b^x$ \pnote{never cut}}{10 min}
+
+\begin{defbox}{The graph of $f(x)=a\cdot b^x$ \quad(5.3 slides 6--8)}
+Passes through $(0,a)$. \quad Horizontal asymptote $y=0$. \quad \textbf{No horizontal intercept}: $a\cdot b^x$ is never $0$.\\[3pt]
+$a>0$: above the axis. \; $b>1$ increasing (growth); \; $0<b<1$ decreasing (decay).\\[2pt]
+$a<0$: below the axis, and the direction \textbf{flips}.\\[3pt]
+\textbf{To sketch}: plot $(0,a)$, $(1,\,ab)$, $(-1,\,a/b)$; draw the asymptote; connect.
+\end{defbox}
+
+\begin{example}[Sketch by hand. Explain how $a$ and $b$ affect the graph; increasing or decreasing; find all intercepts. \pnote{5.3 Example 1, slides 9--12}]\label{ex:graph}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=5(3)^x$ \qquad\qquad (b) \; $g(x)=255\left(\tfrac23\right)^x$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a=5$: intercept $(0,5)$, above the axis. \; $b=3>1$: \textbf{increasing}. \; Points: $(-1,1.67)$, $(0,5)$, $(1,15)$, $(2,45)$.\\[2pt]
+\hspace*{1em}No horizontal intercept; asymptote $y=0$ on the left.\\[3pt]
+\textbf{(b)} \; $a=255$: intercept $(0,255)$, above. \; $b=\tfrac23<1$: \textbf{decreasing}. \; Points: $(-1,382.5)$, $(0,255)$, $(1,170)$, $(2,113.3)$, $(3,75.6)$.\\[2pt]
+\hspace*{1em}No horizontal intercept; asymptote $y=0$ on the right.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,
+  xmin=-3,xmax=3,ymin=-8,ymax=62,xtick={-2,-1,1,2},ytick={5,15,45},
+  title={\scriptsize\color{\answercolor}(a) $5(3)^x$: growth}]
+  \addplot[domain=-3:2.3,samples=60,thick]{5*3^x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,1.667) (0,5) (1,15) (2,45)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[expsketch,
+  xmin=-2,xmax=8,ymin=-50,ymax=480,xtick={-1,1,2,3,4,5,6,7},ytick={100,255,400},
+  title={\scriptsize\color{\answercolor}(b) $255(2/3)^x$: decay}]
+  \addplot[domain=-1.5:8,samples=60,thick]{255*(0.6666667)^x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,382.5) (0,255) (1,170) (2,113.33) (3,75.56)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is a horizontal intercept}, in (b) --- it's going down, so it must hit zero:
+\[ \nope{g(x)=0\text{ at about }x=14} \]
+\textbf{Check}: $g(14)=255\left(\tfrac23\right)^{14}\approx0.87$. Still positive, and every step only takes two-thirds of it. ``Two-thirds of a positive number is positive. It gets close to zero forever and never arrives --- that's what an asymptote is.''\\
+(2) \textbf{``All intercepts'' means: one vertical, $(0,a)$, and no horizontal.} The deck asks the question and never says the second half out loud.\\
+(3) \textbf{$a$ is the start, $b$ is the multiplier} --- point at the corner line. The table on the board is the 5.1 table; the graph is just its picture. Plotting $(-1, a/b)$ is ``one step back: divide.''\\
+(4) \textbf{(b) is decay}, like Example~5.1.2(c). Same shape mirrored: growth hugs the axis on the left, decay on the right.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. A negative $a$ flips the graph \pnote{never cut}}{3 min}
+
+\youtry{For $f(x)=-2(3)^x$: find the vertical intercept and the asymptote, say whether it increases or decreases, and sketch it from three points.
+\ans{%
+$(0,-2)$; \; asymptote $y=0$. \; $a<0$: below the axis. \; $b=3>1$ but $a$ flips it: \textbf{decreasing}.\\[2pt]
+Points: $(-1,-0.67)$, $(0,-2)$, $(1,-6)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.40\linewidth,height=4.2cm,
+  xmin=-3,xmax=2,ymin=-20,ymax=3,xtick={-2,-1,1},ytick={-2,-6,-18},
+  title={\scriptsize\color{\answercolor}$-2(3)^x$}]
+  \addplot[domain=-3:2,samples=60,thick]{-2*3^x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,-0.667) (0,-2) (1,-6) (2,-18)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}}
+
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is reading direction from $b$ alone}:
+\[ \nope{b=3>1\;\Rightarrow\;\text{increasing}} \]
+\textbf{Check}: $f(0)=-2$, $f(1)=-6$. It went \emph{down}. ``Every step multiplies by 3 --- and three times a negative is more negative.''\\
+(2) This is the graph Example~\ref{ex:range}(b) needs, and it is the reason the range has two cases.\\
+(3) Write this corner line now ; it stays all hour: ``$a$ = start (at $x=0$), $b$ = the multiplier.''}
+
+%---------------------------------------------------------------
+\segment{3. Domain and range \pnote{never cut (a), (b); (c) optional}}{5 min}
+
+\begin{defbox}{Domain and range of $a\cdot b^x$ \quad(5.3 slides 14--18)}
+Domain: all real numbers, $(-\infty,\infty)$.\\[2pt]
+Range: \; $a>0$: $(0,\infty)$, $y>0$. \qquad $a<0$: $(-\infty,0)$, $y<0$. \qquad \textbf{$b$ does not matter.}
+\end{defbox}
+
+\begin{example}[Find the domain and range. \pnote{5.3 Example 3, slides 19--24}]\label{ex:range}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=5(1.25)^x$ \qquad (b) \; $g(x)=-30(0.7)^x$ \qquad (c) \; $h(x)=400(0.8)^x$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a>0$, growth. \; Domain $(-\infty,\infty)$; \; Range $(0,\infty)$, $y>0$.\\[3pt]
+\textbf{(b)} \; $a<0$: below the axis; decay flipped, so \textbf{increasing} toward $y=0$. \; Domain $(-\infty,\infty)$; \; Range $(-\infty,0)$, $y<0$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.40\linewidth,height=4.2cm,
+  xmin=-3,xmax=5,ymin=-80,ymax=10,xtick={-2,-1,1,2,3,4},ytick={-30,-60},
+  title={\scriptsize\color{\answercolor}(b) $-30(0.7)^x$}]
+  \addplot[domain=-2.5:5,samples=60,thick]{-30*(0.7)^x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-2,-61.22) (0,-30) (1,-21) (2,-14.7)};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $a>0$, decay. \; Domain $(-\infty,\infty)$; \; Range $(0,\infty)$ --- the same as (a).}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is stopping the range at the intercept}, in (b):
+\[ \nope{\text{Range: }y\geq-30} \]
+\textbf{Check}: $g(-2)=-30/0.49\approx-61.2$, below $-30$. ``The intercept is one point on the way. To the left this keeps going down forever; to the right it creeps up to $0$ and never gets there --- so $0$ is the only edge.''\\
+(2) \textbf{The deck's slide 16 has a typo}: it lists the ranges as $(-\infty,0)$ ``or $(0,-\infty)$.'' The second is $(0,\infty)$. Say it plainly.\\
+(3) \textbf{This is why $2^x=-8$ had no solution} in 5.2: $-8$ is not in the range. A height the graph never reaches, like 4.6. \textbf{If Segment~4 will not be reached}, say the central sentence here with $c=0$: ``never touches $y=0$, stays on $a$'s side.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Exponentials of the form $a\cdot b^x+c$ \pnote{never cut (a); (b) is optional}}{10 min}
+
+\begin{defbox}{The graph of $f(x)=a\cdot b^x+c$ \quad(5.3 slides 26--27)}
+Adding $c$ shifts the graph up or down $|c|$. \quad Asymptote $y=c$. \quad Vertical intercept $(0,\,a+c)$.\\[3pt]
+Domain $(-\infty,\infty)$. \quad Range: \; $a>0$ (above the asymptote): $(c,\infty)$. \qquad $a<0$ (below): $(-\infty,c)$.
+\end{defbox}
+
+\begin{example}[Sketch. Write the horizontal asymptote. Find the domain and range. \pnote{5.3 Example 4, slides 28--34}]\label{ex:shift}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=3(2)^x+4$ \qquad\qquad (b) \; $g(x)=-400(0.5)^x-80$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $c=4$: asymptote $y=4$. \; $f(0)=3+4=7$: intercept $(0,7)$. \; $a>0$: above $y=4$. \; $b=2$: increasing.\\[2pt]
+\hspace*{1em}Points: $(-1,5.5)$, $(0,7)$, $(1,10)$, $(2,16)$. \; Domain $(-\infty,\infty)$; \; \textbf{Range $(4,\infty)$, $y>4$}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.42\linewidth,height=4.6cm,
+  xmin=-4,xmax=3,ymin=-2,ymax=20,xtick={-3,-2,-1,1,2},ytick={4,7,10,16},
+  title={\scriptsize\color{\answercolor}(a) $3(2)^x+4$}]
+  \addplot[domain=-4:2.3,samples=60,thick]{3*2^x+4};
+  \addplot[domain=-4:3,dashed]{4};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,5.5) (0,7) (1,10) (2,16)};
+  \node[font=\tiny,color=\answercolor,anchor=north] at (axis cs:2.2,4) {$y=4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $c=-80$: asymptote $y=-80$. \; $g(0)=-400-80=-480$. \; $a<0$: below $y=-80$. \; $b=0.5$ decay, flipped: \textbf{increasing}.\\[2pt]
+\hspace*{1em}Points: $(-1,-880)$, $(0,-480)$, $(1,-280)$, $(2,-180)$, $(3,-130)$. \; Domain $(-\infty,\infty)$; \; \textbf{Range $(-\infty,-80)$, $y<-80$}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.42\linewidth,height=5.4cm,
+  xmin=-1.5,xmax=5,ymin=-1000,ymax=50,xtick={-1,1,2,3,4},ytick={-880,-480,-280},
+  xticklabel style={anchor=south,yshift=1pt},
+  title={\scriptsize\color{\answercolor}(b) $-400(0.5)^x-80$}]
+  \addplot[domain=-1.2:5,samples=60,thick]{-400*(0.5)^x-80};
+  \addplot[domain=-1.5:5,dashed]{-80};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,-880) (0,-480) (1,-280) (2,-180) (3,-130)};
+  \node[font=\tiny,color=\answercolor,anchor=north] at (axis cs:4.2,-90) {$y=-80$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\end{optional}
+\say{\textbf{Four notes; the fourth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is reading the range off the intercept}, in (a):
+\[ \nope{\text{Range: }(7,\infty)} \]
+\textbf{Check}: $f(-1)=5.5$, below $7$. ``The edge of the range is the asymptote, not the intercept.'' It is Example~\ref{ex:range}(b)'s error again, moved up 4.\\
+(2) \textbf{The deck's slide 31 says ``Range: $y>0$ or $(4,\infty)$.''} The interval is right; the inequality is not. $y>4$. Say it plainly --- it is the shift, and the slide forgot it.\\
+(3) \textbf{``$a$ positive, so above the horizontal axis''} (slide 29) is true here, but the reason is wrong: $a>0$ puts the graph above its \emph{asymptote}. With $3(2)^x-10$: $x=1$ gives $-4$, $x=2$ gives $2$ --- it crosses the $x$-axis. \textbf{With a $c$, a horizontal intercept can exist.}\\
+(4) \textbf{Say the central sentence now}: ``The graph of $a$ times $b^x$ plus $c$ never touches its asymptote $y=c$ and stays on $a$'s side of it, so the domain is all real numbers and the range is everything on that side of $c$.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Graph of $ab^x$} & Through $(0,a)$; asymptote $y=0$; no horizontal intercept; $a<0$ flips.\\
+\textbf{Range} & $a>0$: $(0,\infty)$. \; $a<0$: $(-\infty,0)$. \; Domain: all reals.\\
+\textbf{Plus $c$} & Asymptote $y=c$; intercept $(0,a+c)$; range on $a$'s side of $c$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+$a$ times $b^x$ is never zero and never changes sign: $a$ sets the starting height and the side, $b$ sets growth or decay, and adding $c$ moves the asymptote to $y=c$.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have thirty seconds}: ``What is the range of $-2(5)^x+1$?'' $(-\infty,1)$. $a$ and $c$ tell you the picture.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 5.3 --- More Exponential Graphs \vidtag}{video}
+
+\begin{example}[Sketch \ $f(x)=2(3)^x$. \ Give the intercept and the asymptote. \vidtag]
+\ans{%
+$\left(-1,\tfrac23\right)$, \ $(0,2)$, \ $(1,6)$. \ Intercept $\mathbf{(0,2)}$; \ asymptote $\mathbf{y=0}$; \ increasing. \begin{center}\begin{tikzpicture}\begin{axis}[expsketch,xmin=-3,xmax=2.2,ymin=-1.5,ymax=9,xtick={-2,-1,1},ytick={2,6}]\addplot[domain=-3:1.32,samples=80,thick]{2*3^x};\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(-1,0.6667)(0,2)(1,6)};\end{axis}\end{tikzpicture}\end{center}}
+\say{Video (not in class). Three points and the asymptote. One step left means divide by 3.}
+\end{example}
+
+\begin{example}[Sketch \ $g(x)=8\left(\tfrac12\right)^x$. \ Increasing or decreasing? \vidtag]
+\ans{%
+$(-1,16)$, \ $(0,8)$, \ $(1,4)$, \ $(2,2)$. \ \textbf{Decreasing}; asymptote $y=0$; no horizontal intercept. \begin{center}\begin{tikzpicture}\begin{axis}[expsketch,xmin=-2,xmax=5.5,ymin=-3,ymax=19,xtick={-1,1,2,3,4},ytick={4,8,16}]\addplot[domain=-1.15:5.3,samples=80,thick]{8*0.5^x};\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(-1,16)(0,8)(1,4)(2,2)};\end{axis}\end{tikzpicture}\end{center}}
+\say{Video (not in class). It gets close to zero and never arrives: half of a positive number is still positive.}
+\end{example}
+
+\begin{example}[Give the domain and range. \ (a) $f(x)=-4(2)^x$ \quad (b) $g(x)=10(0.3)^x$ \vidtag]
+\ans{%
+Both domains are $(-\infty,\infty)$. \quad \textbf{(a)} \ $a<0$: \ range $\mathbf{(-\infty,0)}$ \qquad \textbf{(b)} \ $a>0$: \ range $\mathbf{(0,\infty)}$}
+\say{Video (not in class). Only the sign of $a$ matters for the range. The base does not.}
+\end{example}
+
+\begin{example}[Sketch \ $h(x)=2^x-3$. \ Give the asymptote, the vertical intercept and the range. \vidtag]
+\ans{%
+Asymptote $\mathbf{y=-3}$; \ intercept $(0,1-3)=\mathbf{(0,-2)}$; \ range $\mathbf{(-3,\infty)}$. \begin{center}\begin{tikzpicture}\begin{axis}[expsketch,xmin=-4,xmax=3.6,ymin=-4.5,ymax=6,xtick={-2,2},ytick={-2,1,5}]\addplot[domain=-4:3.1,samples=80,thick]{2^x-3};\addplot[dashed,domain=-4:3.5]{-3};\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(0,-2)(1,-1)(2,1)(3,5)};\end{axis}\end{tikzpicture}\end{center}}
+\say{Video (not in class). The edge of the range is the asymptote, not the intercept. With a $c$, the graph can cross the $x$-axis.}
+\end{example}
+
+\begin{example}[Without graphing, give the asymptote, the vertical intercept and the range of \ $k(x)=-2(3)^x+5$. \vidtag]
+\ans{%
+Asymptote $\mathbf{y=5}$; \ intercept $(0,-2+5)=\mathbf{(0,3)}$; \ $a<0$, so the graph is below its asymptote: \ range $\mathbf{(-\infty,5)}$.}
+\say{Video (not in class). $a$ picks the side; $c$ moves the asymptote.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W14_D1.tex, which covered
+%  5.3, 5.4, 5.5. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, slides 14--34 of the 5.3 deck, 38 slides of 5.4 and 20 of 5.5. At slide
+%  pace that is two days. It fits at board pace because the whole day
+%  is the corner line from last class, used three ways:
+%      a = the start, b = the multiplier.
+%      5.3 (end)  the picture: the graph never reaches its asymptote and
+%                 stays on a's side of it -- that IS the range.
+%      5.4        run it backward from two points: divide to kill a,
+%                 the power equation from 5.2 gives b, put b back for a.
+%      5.5        the multiplier is 1 + r. Compounding multiplies by
+%                 1 + r/n, nt times. Continuous is P e^(rt).
+%  5.5 is the natural place to run out of time, so it is last, and it
+%  is written so that every segment of it ends at an honest stopping
+%  point.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "The graph of a times b^x plus c
+%  never touches its asymptote y = c and stays on a's side of it, so the
+%  domain is all real numbers and the range is everything on that side
+%  of c. To find an exponential from two points, divide the two
+%  equations so that a cancels, solve the power equation for b and keep
+%  the positive root, then put b back to find a -- and if one point is
+%  the vertical intercept, that output is a. A percent change is a
+%  multiplication: b = 1 + r, so growth has b > 1 and decay has r
+%  negative; compounding n times a year multiplies by 1 + r/n, nt
+%  times, and compounding continuously gives P e^(rt)."
+%  Say the first sentence in Segment 3, the second in Segment 7, the
+%  third in Segment 10 (or at the end of Segment 9 if 10 is not
+%  reached), and all three, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- last class: 5.1, 5.2, and 5.3 through graphing a*b^x by hand
+%       (Example 28, 5.3 Example 1): (0, a), asymptote y = 0, no
+%       horizontal intercept, b > 1 growth / b < 1 decay
+%    -- power equations (5.2): reciprocal power, +/- if even
+%    -- "divide consecutive outputs" from 5.1; exponent t/k for spacing k
+%    -- the modeling steps for linear and quadratic data (define
+%       variables, adjust, scatterplot, pick type, find, check)
+%    -- domain and range of a MODEL: from the situation, close to the
+%       data, range from the endpoints (linear and quadratic models)
+%    -- percent as a decimal; the calculator's ^ key
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in the 5.4 and
+%  5.5 decks was recomputed: 5.4 Ex 1: b^3 = 8, b = 2, a = 6;
+%  b^2 = 1/9, b = 1/3, a = 2700. Ex 2: 36.4^(1/12) = 1.3492 (1.349),
+%  1.349^13 = 48.995. Ex 3: I(2) = 0.018, I(28) = 43.685 with the
+%  deck's a. Ex 4: b^3 = 500.5, b = 7.9397 (7.94), P(4) = 7949.0.
+%  5.5 Ex 2: O(60) = 889.1. Ex 5: (1 + 0.03/365)^1460 = 1.127491292,
+%  A = 5637.46. Ex 6: 2000e^0.21 = 2467.356 -- all right. The 5.3 numbers
+%  carried over (5(1.25)^x, -30(0.7)^x, 3(2)^x + 4, -400(0.5)^x - 80)
+%  were checked last time and are right.
+%  ONE thing is not right, and two carried-over typos still matter:
+%    -- 5.4 SLIDE 21 ROUNDS a TO 0.010. The value is 0.0102. Rounded to
+%       0.010, the model misses the very points it was built from:
+%       I(13) = 0.49 (should be 0.5), I(25) = 17.8 (should be 18.2).
+%       Slide 23's I(30) = 79.498 becomes 81.1 with a = 0.0102 (81.4
+%       with everything stored), and slide 29's range [0.018, 43.685]
+%       becomes [0.019, 44.6]. The conclusion (model breakdown against
+%       Cisco's 50.1) does not change. Board Examples 32 and 33 keep
+%       a = 0.0102 and say the deck's numbers once in green, so students
+%       recognize them in the book.
+%    -- 5.3 SLIDE 16, (0, -inf) for (0, inf), and 5.3 SLIDE 31,
+%       "y > 0" for y > 4 -- the same two talkboxes as last time,
+%       Segments 2 and 3.
+%  Two things that are not wrong but are worth knowing:
+%    -- 5.4 slide 35's ALT TEXT reads "500 * 5 = b^3". The slide itself
+%       shows 500.5. Matters only to a student using a screen reader.
+%    -- 5.4 EXAMPLE 3's lower range value is 0.018 (or 0.019), and the
+%       data value at t = 2 is 0.001. The model is eighteen times too
+%       high at the left end of its own domain. Segment 6 talkbox.
+%  Six things the decks leave out, flagged in green where they come up:
+%    -- 5.5 NEVER SHOWS A DECAY RATE. r = b - 1 is negative when b < 1,
+%       and no slide does one. Example 36, board only.
+%    -- 5.5 SLIDE 7 SAYS a start and a rate give a model, and never
+%       writes one. Example 36(a).
+%    -- 5.5 NEVER SAYS WHERE (1 + r/n)^(nt) COMES FROM. It is a*b^x
+%       with a = P, b = 1 + r/n, and x = nt periods. Segment 9 talkbox.
+%    -- 5.4 NEVER CONNECTS BACK TO 5.1. The buckthorn ratios are about
+%       2.8 per half year, and 2.82^2 = 7.95 -- the same b. Segment 7.
+%    -- 5.4 NEVER SAYS the range of a MODEL is not the range of the
+%       FUNCTION, which was (0, inf) twenty minutes earlier. Example 33,
+%       crossed out.
+%    -- 5.5 NEVER COMPARES compounding frequencies, so "continuous"
+%       sounds like it must pay a lot more. It pays two cents more than
+%       daily on Example 37. Examples 37 and 38, optional.
+%  Deck example numbers: 5.3 shows 1, 3, 4; 5.4 shows 1-4; 5.5 shows
+%  2, 5, 6. 5.4 AND 5.5 BOTH HAVE AN EXAMPLE 2. See the talkbox.

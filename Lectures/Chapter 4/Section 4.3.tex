@@ -1,0 +1,268 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 4.3 -- Finding Quadratic Models
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W11_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{4.3}{Finding Quadratic Models}
+\lecturetime{29}{25}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:02}{Steps to a quadratic model (Segment 1)}
+\pace{0:02}{0:14}{A first model (Segment 2)}
+\pace{0:14}{0:27}{Domain and range of a model (Segment 3)}
+\pace{0:27}{0:29}{Close (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Steps to a quadratic model.}
+
+\begin{cutlist}{4}{25}
+  \item \cut{\textbf{The \emph{You try} in Segment~3}} (2 min)
+  \item \cut{\textbf{Example~\ref{ex:temp}(e)}, domain and range of the temperature model} (2 min) --- the best illustration of slide 20, but Example~\ref{ex:lib}(c) is the one the homework copies. Cut it late.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``So far we were handed $a$, $h$, and $k$ and drew the picture. Now we are handed the picture --- data --- and we find $a$, $h$, and $k$. Same formula, read backward.''}
+
+%---------------------------------------------------------------
+\segment{1. Steps to a quadratic model \pnote{never cut}}{2 min}
+
+\begin{defbox}{Steps to a quadratic model \quad(4.3 slide 5)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Define the variables}, with units; adjust the data if needed.
+  \item \textbf{Scatterplot.} \quad 3. \textbf{Shape}: a line, or a parabola?
+  \setcounter{enumi}{3}
+  \item \textbf{Pick a vertex} from the data: it is $h$ and $k$.
+  \item \textbf{Pick one more point}; substitute it and solve for $a$.
+  \item \textbf{Write the model} in function notation.
+  \item \textbf{Check}: graph the model over the scatterplot.
+\end{enumerate}
+\end{defbox}
+
+\say{One sentence, pointing at Steps 1--3: ``These are the linear-model steps from Section 1.7. Steps 4 and 5 are the only new ones, and they are vertex form read backward.'' Do not elaborate; Example~\ref{ex:temp} does.}
+
+%---------------------------------------------------------------
+\segment{2. A first model \pnote{never cut (a)--(d); (e) optional}}{12 min}
+
+\begin{example}[Average monthly temperature in Anchorage, Alaska. \pnote{4.3 Example 1, slides 6--15}]\label{ex:temp}
+\begin{center}
+\small
+\begin{tabular}{@{}l*{8}{c}@{}}
+\toprule
+Month & Mar & Apr & May & Jun & Jul & Aug & Oct & Nov\\
+Temp ($^\circ$F) & 25 & 36 & 47 & 55 & 59 & 57 & 35 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Linear or quadratic? Why?
+  \item Find a model.
+  \item Estimate the average temperature in September and in February.
+  \item The actual averages are $48^\circ$F (September) and $18^\circ$F (February). How good are the estimates?
+  \item Give a reasonable domain and range for the model. \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Quadratic: up, a peak, down --- a parabola opening downward.\\[3pt]
+\textbf{(b)} \; \textbf{Step 1} \; $m=$ month of the year ($m=3$ is March); \; $T(m)=$ average temperature, $^\circ$F.\\[2pt]
+\hspace*{1em}\textbf{Step 2--3} \; Points $(3,25),(4,36),(5,47),(6,55),(7,59),(8,57),(10,35),(11,22)$; downward parabola.\\[2pt]
+\hspace*{1em}\textbf{Step 4} \; Highest point as vertex: $(7,59)$. \quad $T(m)=a(m-7)^2+59$\\[2pt]
+\hspace*{1em}\textbf{Step 5} \; Other point $(11,22)$:
+\[ 22=a(11-7)^2+59 \;\Rightarrow\; 22=16a+59 \;\Rightarrow\; -37=16a \;\Rightarrow\; a=-2.3125\approx-2.3 \]
+\hspace*{1em}\textbf{Step 6} \; $T(m)=-2.3(m-7)^2+59$\\[2pt]
+\hspace*{1em}\textbf{Step 7} \; Graph over the data: close everywhere; a little low at $m=3$, a little high at $m=4$ and $m=10$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.55\linewidth,height=4.6cm,
+  xmin=1.5,xmax=12.5,ymin=15,ymax=65,
+  xtick={2,3,4,5,6,7,8,9,10,11,12},ytick={20,30,40,50,60},
+  xlabel={$m$},ylabel={$T$}]
+  \addplot[domain=2.6:11.4,samples=60,thick]{-2.3*(x-7)^2+59};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(3,25)(4,36)(5,47)(6,55)(7,59)(8,57)(10,35)(11,22)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(c)} \; September, $m=9$: \; $T(9)=-2.3(2)^2+59=-9.2+59=49.8$.\\[2pt]
+\hspace*{1em}February, $m=2$: \; $T(2)=-2.3(-5)^2+59=-57.5+59=1.5$.\\[2pt]
+\hspace*{1em}The model \textbf{estimates} about $50^\circ$F in September and $1.5^\circ$F in February.\\[3pt]
+\textbf{(d)} \; September: off by $1.8^\circ$ --- good. \; February: off by $16.5^\circ$ --- model breakdown.\\[2pt]
+\hspace*{1em}September is \emph{inside} the data (between $m=8$ and $m=10$); February is \emph{outside} it.}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; The data run March to November; stay there. \; \textbf{Domain} $[3,11]$.\\[2pt]
+\hspace*{1em}$T(3)=T(11)=-2.3(16)+59=22.2$ --- twins. The top is the vertex, $59$. \; \textbf{Range} $[22.2,\,59]$.}
+\end{optional}
+\say{\textbf{Four notes; the fourth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is a sign slip solving for $a$}, in Step 5:
+\[ \nope{22=16a+59\;\Rightarrow\;81=16a\;\Rightarrow\;a\approx5.06} \]
+\textbf{Check against the scatterplot before going on}: $a>0$ opens \emph{up}, and these data open down. \textbf{The sign of $a$ must match the shape} --- a five-second test, and it catches the mistake slide 16 says ``many students make.''\\
+(2) \textbf{Point at the gap.} The deck's bar chart (slide 6) puts August and October side by side; the scatterplot puts a hole at $m=9$. That missing month is part (c)'s question. Step 1 --- turning months into numbers --- is what reveals it.\\
+(3) \textbf{The deck says ``the average temperature in September \emph{is} $49.8^\circ$F''} (slide 14). It is the model's estimate; part (d) gives the real number. Say ``the model estimates'' every time, and say it is the reason (d) can happen. And (d)'s reason is the useful one: \textbf{inside the data, trust it; outside, be suspicious.}\\
+(4) \textbf{Say the central sentence now}: ``To go backward from data, pick the vertex, use one more point to find $a$, and let the scatterplot judge the model --- trust it only near the data.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Domain and range of a model \pnote{never cut (a)--(e); You try optional}}{13 min}
+
+\begin{example}[Public branch libraries in the United States. \pnote{4.3 Example 3, slides 21--33}]\label{ex:lib}
+\begin{center}
+\small
+\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+Year & 2007 & 2008 & 2009 & 2010 & 2011 & 2013 & 2015\\
+Branches & 9217 & 9259 & 9299 & 9308 & 9291 & 9150 & 9082\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Find a model.
+  \item Estimate the number of branches in 2012.
+  \item Give a reasonable domain and range.
+  \item Estimate the year(s) with 9300 branches.
+  \item Is library science likely to be a growing career in the near future?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $t=$ years since 2000; \; $B(t)=$ number of branch libraries. \; Data: $t=7,8,9,10,11,13,15$.\\[2pt]
+\hspace*{1em}Vertex $(10,9308)$: \; $B(t)=a(t-10)^2+9308$. \; Other point $(7,9217)$:
+\[ 9217=a(-3)^2+9308 \;\Rightarrow\; -91=9a \;\Rightarrow\; a\approx-10.11 \qquad B(t)=-10.11(t-10)^2+9308 \]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.58\linewidth,height=4.8cm,
+  xmin=4.5,xmax=16.5,ymin=8920,ymax=9340,
+  xtick={5,6,7,8,9,10,11,12,13,14,15,16},ytick={8950,9050,9150,9250},
+  xlabel={$t$},ylabel={$B$}]
+  \addplot[domain=5:16,samples=60,thick]{-10.11*(x-10)^2+9308};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(7,9217)(8,9259)(9,9299)(10,9308)(11,9291)(13,9150)(15,9082)};
+  \addplot[dotted] coordinates {(5,9308)(16,9308)};
+  \addplot[dotted] coordinates {(5,8944)(16,8944)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; $B(12)=-10.11(2)^2+9308=-40.44+9308=9267.56$. \quad About $9268$ branches in 2012.\\[4pt]
+\textbf{(c)} \; Branches still falling; extend a little each way. \; \textbf{Domain} $[5,16]$.\\[2pt]
+\hspace*{1em}The vertex, $t=10$, is \emph{inside} the domain: it is the top, $9308$.\\[2pt]
+\hspace*{1em}The bottom is at an end: \; $B(5)=9055.25$, \; $B(16)=-10.11(36)+9308\approx8944$. \; Lower is $8944$.\\[2pt]
+\hspace*{1em}\textbf{Range} $[8944,\,9308]$, \; $8944\leq B\leq9308$.\\[4pt]
+\textbf{(d)} \; $B(9)=B(11)=-10.11+9308\approx9298$ --- twins across $t=10$. \; About 9300 in \textbf{2009 and again in 2011}.\\[4pt]
+\textbf{(e)} \; The model is falling after 2010. Fewer branches suggests the field is not growing.}
+\say{\textbf{Four notes; the first is why this example is on the board.}\\
+(1) \textbf{The error to write and cross out is reading the range off the ends of the domain}, in (c) --- the linear-model habit:
+\[ \nope{\text{Range }[8944,\;9055.25]} \]
+\textbf{Check on the sketch}: the top of the hill is $9308$, at $t=10$, inside the domain. Slide 20's warning: \textbf{with a parabola, the vertex is a candidate whenever it is inside the domain.} The range is the lowest height to the highest height, low number first --- point at the Section~4.2 box.\\
+(2) \textbf{The deck's reason in Step 5 is false.} Slide 25 picks $(7,9217)$ ``because it is farther away from the vertex.'' It is 3 units away; $(15,9082)$ is 5. Say it plainly: any reasonable point works, and \textbf{Step 7 is the judge}. Then judge: the model fits the left side and misses 2013 by about $67$ (model $9217$, actual $9150$). Slides 16--17 say you may adjust $a$, $h$, $k$ by eye; this is where you would --- the data fall faster on the right than they rise on the left, so no single symmetric parabola fits both sides perfectly. Do not adjust it on the board; say that the check is what tells you to.\\
+(3) \textbf{(d) is Section~4.2 paying off.} ``Why two answers? Because $9$ and $11$ are twins across $t=10$.'' The calculator table (slide 32) never shows exactly $9300$; the model hits $9300$ near $t\approx9.1$ and $10.9$, so ``about 2009 and 2011'' is an estimate --- an honest one.\\
+(4) \textbf{Rounding rule}, ten seconds: keep two decimals in $a$, round only the final answer. Example~\ref{ex:temp} rounded $a$ to one decimal because the deck did; with $a=-2.3125$, February comes out $1.2^\circ$ instead of $1.5^\circ$ --- same verdict.}
+\end{example}
+
+\begin{optional}
+\youtry{Use the model to estimate when there were 9217 branches. \ans{$t=7$ is on the model ($B(7)\approx9217$). Its twin across $t=10$ is $t=13$: 2007 and 2013. \; Actual 2013: $9150$ --- the misfit from note (2), seen from the other side.}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Model} & Vertex from the data gives $h,k$; one more point gives $a$; sign of $a$ matches the shape.\\
+\textbf{Trust} & Graph it over the data. Near the data, trust it; far away, model breakdown.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+To go backward from data, pick the vertex, use one more point to find $a$, and let the scatterplot judge the model --- trust it only near the data.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 4.3 --- More Quadratic Models \vidtag}{video}
+
+\begin{example}[Find the quadratic function in vertex form. \vidtag]
+(a)~Vertex $(3,7)$, passing through $(5,-1)$. \qquad\qquad (b)~Vertex $(-1,-4)$, passing through $(2,14)$.
+\ans{\\[4pt]
+\textbf{(a)} \; $f(x)=a(x-3)^2+7$; \; $-1=a(2)^2+7 \Rightarrow -8=4a \Rightarrow a=-2$. \quad $f(x)=-2(x-3)^2+7$\\[3pt]
+\textbf{(b)} \; $14=a(3)^2-4 \Rightarrow 18=9a \Rightarrow a=2$. \quad $f(x)=2(x+1)^2-4$}
+\end{example}
+
+\begin{example}[Find the equation of the parabola from its graph. \vidtag]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,width=0.45\linewidth,height=5cm,
+  xmin=-5,xmax=1.5,ymin=-5,ymax=6,
+  xtick={-5,...,1},ytick={-4,...,6}]
+  \addplot[domain=-4.6:0.6,samples=80,thick]{-(x+2)^2+5};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ans{%
+Vertex $(-2,5)$: \; $f(x)=a(x+2)^2+5$. \; Point $(0,1)$: \; $1=4a+5 \Rightarrow a=-1$. \quad $f(x)=-(x+2)^2+5$.\\[2pt]
+Check: $f(-3)=-1+5=4$, and $(-3,4)$ is on the graph \checkmark}
+\end{example}
+
+\begin{example}[Visitors (in thousands) to a state park, by month. \vidtag]
+\begin{center}
+\small
+\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+Month & Apr & May & Jun & Jul & Aug & Sep & Oct\\
+Visitors (thousands) & 12 & 21 & 28 & 31 & 29 & 22 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+(a)~Define variables and find a model. \qquad (b)~Estimate visitors in November. Is it reasonable?
+\ans{\\[4pt]
+\textbf{(a)} \; $m=$ month ($m=4$ is April); \; $V(m)=$ visitors, thousands. \; Vertex $(7,31)$; point $(4,12)$:\\[2pt]
+\hspace*{1em}$12=9a+31 \Rightarrow a\approx-2.11$. \quad $V(m)=-2.11(m-7)^2+31$. \; $a<0$ matches the shape \checkmark
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.45\linewidth,height=4cm,
+  xmin=3,xmax=11,ymin=5,ymax=35,xtick={4,5,6,7,8,9,10},ytick={10,20,30},
+  xlabel={$m$},ylabel={$V$}]
+  \addplot[domain=3.6:10.4,samples=60,thick]{-2.11*(x-7)^2+31};
+  \addplot[only marks,mark=*,mark size=1.5pt] coordinates {(4,12)(5,21)(6,28)(7,31)(8,29)(9,22)(10,13)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; $V(11)=-2.11(16)+31\approx-2.76$. \; Negative visitors: \textbf{model breakdown}, outside the data.}
+\end{example}
+
+\begin{example}[Enrollment at a community college, in hundreds of students. Let $t$ be years since 2010. \vidtag]
+\begin{center}
+\small
+\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+Year & 2011 & 2012 & 2013 & 2014 & 2015 & 2016 & 2018\\
+Enrollment (hundreds) & 52 & 48 & 44 & 43 & 44 & 46 & 58\\
+\bottomrule
+\end{tabular}
+\end{center}
+(a)~Find a model using the vertex and the 2018 point. \qquad (b)~Find the range of the model on the domain $[0,9]$.
+\ans{\\[4pt]
+\textbf{(a)} \; Vertex $(4,43)$; point $(8,58)$: \; $58=16a+43 \Rightarrow a\approx0.94$. \quad $E(t)=0.94(t-4)^2+43$.\\[3pt]
+\textbf{(b)} \; Vertex inside $[0,9]$: minimum $43$. \; Ends: $E(0)=58.04$, $E(9)=66.5$. \quad \textbf{Range $[43,\,66.5]$.}\\[3pt]
+Watch out, in (b): \; $\nope{\text{Range }[58.04,\,66.5]}$ \; --- that misses the vertex.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

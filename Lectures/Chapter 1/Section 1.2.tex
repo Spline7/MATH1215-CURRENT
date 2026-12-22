@@ -1,0 +1,323 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.2 -- Fundamentals of Graphing and Slope
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W1_D2.tex, W2_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.2}{Fundamentals of Graphing and Slope}
+\lecturetime{38}{29}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Graphing by plotting points (Segment 1)}
+\optpace{0:05}{0:09}{When the graph is not a line (Segment 2)}
+\pace{0:09}{0:17}{Slope: what it is and how to get it (Segment 3)}
+\pace{0:17}{0:22}{Slope-intercept form: reading $m$ and $b$ (Segment 4)}
+\pace{0:22}{0:29}{Interpreting slope in an application (Segment 5)}
+\optpace{0:29}{0:32}{When the output is a percentage (Segment 6)}
+\pace{0:32}{0:37}{Graphing a line from slope and intercept (Segment 7)}
+\pace{0:37}{0:38}{Close (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{Five here: The idea, Linear equation in two variables, Slope, Slope-intercept form of a line, and An interpretation of slope must contain four things.}
+
+\begin{cutlist}{9}{29}
+  \item \cut{\textbf{Segment~2} entirely, the nonlinear graph} (4 min) --- parabolas get their own treatment in Chapter 4; nothing here needs them.
+  \item \cut{\textbf{Segment~6}, percentage points} (3 min) --- a good idea, but not assessed on Midterm 1.
+  \item \cut{\textbf{Example \ref{ex:sketch3}}} in Segment~7 (2 min) --- the third sketch. Two is enough to establish the move.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Framing for the section: ``Section 1.1 was solving --- one variable, one answer. Section 1.2 is two variables, and now the answer is a whole line's worth of pairs. Everything here is a way of getting from the equation to the picture, or from the picture back to the equation.''}
+
+%---------------------------------------------------------------
+\segment{1. Graphing by plotting points}{5 min}
+
+\begin{defbox}{The idea}
+A graph of an equation in two variables is the picture of \emph{every}
+ordered pair $(x,y)$ that makes the equation true.\\[2pt]
+Build a table of values $\to$ plot the points $\to$ connect them with a
+smooth line or curve $\to$ put arrows on the ends.
+\end{defbox}
+
+\begin{example}[Graph $y = 3x - 8$ by plotting points.]
+Because $y$ is already isolated, choose values for $x$.
+\ans{%
+\begin{center}\small
+\begin{tabular}{@{}c l c@{}}
+\toprule
+$x$ & $y = 3x - 8$ & $(x,y)$\\
+\midrule
+$-2$ & $y = 3(-2) - 8 = -14$ & $(-2,-14)$\\
+$0$  & $y = 3(0) - 8 = -8$   & $(0,-8)$\\
+$2$  & $y = 3(2) - 8 = -2$   & $(2,-2)$\\
+$3$  & $y = 3(3) - 8 = 1$    & $(3,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\scaledplane[x=0.84cm,y=0.208cm]{-3}{4}{-16}{4}{1}{4}{%
+  \draw[\answercolor,thick,<->] (-2.6,-15.8) -- (3.9,3.7);
+  \dt{(-2,-14)} \dt{(0,-8)} \dt{(2,-2)} \dt{(3,1)}}}
+\end{example}
+
+\say{Two things to say out loud. First: \emph{two} points determine a line, so the third point is a free error check --- if it misses the line, one of your three is wrong. Second: the arrows are not decoration. They say the line keeps going, so infinitely many pairs satisfy the equation.}
+
+\say{Point at the vertical scale --- the grid counts by 4 going up and by 1 going across. Students copy graphs without ever reading the scale, and then cannot explain why their line looks flatter than yours.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{2. When the graph is not a line \pnote{first thing to cut}}{4 min}
+
+\begin{example}[Graph $y = x^2 + 3$. \cuttable]\label{ex:nonlinear}
+Three points are \emph{not} enough here. Take six.
+\ans{%
+\begin{center}\small
+\begin{tabular}{@{}c l c@{}}
+\toprule
+$x$ & $y = x^2 + 3$ & $(x,y)$\\
+\midrule
+$-2$ & $(-2)^2 + 3 = 7$ & $(-2,7)$\\
+$-1$ & $(-1)^2 + 3 = 4$ & $(-1,4)$\\
+$0$  & $(0)^2 + 3 = 3$  & $(0,3)$\\
+$1$  & $(1)^2 + 3 = 4$  & $(1,4)$\\
+$2$  & $(2)^2 + 3 = 7$  & $(2,7)$\\
+$3$  & $(3)^2 + 3 = 12$ & $(3,12)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Plot the points and draw a \emph{smooth curve} through them.}
+\end{example}
+
+\say{The exponent on $x$ is what breaks the line. Three points would have lied to you here --- $(0,3)$, $(1,4)$, $(2,7)$ do not look obviously curved until the negatives go in. Call this equation \textbf{nonlinear}, say that three points are enough for a line but five or more are needed for anything else, and move on.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Slope: what it is and how to get it}{8 min}
+
+\begin{defbox}{Linear equation in two variables}
+An equation that can be written as
+\[
+y = mx + b \qquad\text{or}\qquad Ax + By = C
+\]
+where $A$ and $B$ are not both zero. Both variables have exponent $1$.
+\end{defbox}
+
+\begin{defbox}{Slope}
+\textbf{Slope} is the ratio of vertical change to horizontal change, and it is the same everywhere on a line:
+\[
+m \;=\; \frac{\text{rise}}{\text{run}} \;=\; \frac{\text{change in outputs}}{\text{change in inputs}} \;=\; \frac{\Delta y}{\Delta x} \;=\; \frac{y_2 - y_1}{x_2 - x_1}
+\]
+Read every graph \emph{left to right}. Slope is the \textbf{rate of change}: how much the output changes for a one-unit change in the input.\\[3pt]
+$m > 0 \Rightarrow$ line is \textbf{increasing.} \qquad $m < 0 \Rightarrow$ line is \textbf{decreasing.}
+\end{defbox}
+
+\begin{example}[Estimate the slope from the graph. Increasing or decreasing?]
+\scaledplane[x=0.62cm,y=0.62cm]{-5}{5}{-4}{4}{1}{1}{%
+  \draw[black,thick,<->] (-5,-1) -- (5,4);
+  \ifsolutions
+  \dt{(1,2)} \dt{(3,3)}
+  \draw[\answercolor,thick] (1,2) -- (1,3) node[midway,left,font=\scriptsize]{rise 1};
+  \draw[\answercolor,thick] (1,3) -- (3,3) node[midway,above,font=\scriptsize]{run 2};
+  \fi}
+\ans{%
+The points $(1,2)$ and $(3,3)$ appear to be on the line. Going left to right, the rise is $1$ when the run is $2$:
+\[
+m = \frac{1}{2}
+\]
+The line goes up from left to right, so the slope is positive and the line is \textbf{increasing}. Any other pair of points on this line gives the same $\tfrac{1}{2}$.}
+\end{example}
+
+\begin{example}[Find the slope of the line through $(-6,20)$ and $(4,0)$.]
+\ans{%
+\[
+m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{20 - 0}{-6 - 4} = \frac{20}{-10} = -2
+\]
+Negative slope, so the line is \textbf{decreasing}.}
+\end{example}
+
+\say{The most common slope error is subtracting in inconsistent orders --- $y_2 - y_1$ over $x_1 - x_2$. Write it wrong on purpose, get $+2$, and ask the class which answer matches a line that falls. Then fix it. They remember the wrong one they caught better than the right one you handed them.}
+
+\begin{optional}
+\say{If there is time, run the same problem as a picture. \cuttable\ From $(-6,20)$ the rise is $-20$ while the run is $10$, so $m = \tfrac{-20}{10} = -2$ --- same answer, and it shows them the formula is just bookkeeping for rise over run.}
+
+\ans{\scaledplane[x=0.30cm,y=0.078cm]{-10}{10}{-20}{40}{2}{10}{%
+  \draw[\answercolor,thick,<->] (-10,28) -- (10,-12);
+  \dt{(-6,20)} \dt{(4,0)}
+  \draw[\answercolor,thick] (-6,20) -- (-6,0) node[midway,left,font=\scriptsize]{$-20$};
+  \draw[\answercolor,thick] (-6,0) -- (4,0) node[midway,above,font=\scriptsize]{$10$};}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Slope-intercept form: reading $m$ and $b$}{5 min}
+
+\begin{defbox}{Slope-intercept form of a line}
+\[
+y = mx + b
+\]
+$m$ is the \textbf{slope}. \; $b$ is the $y$-coordinate of the \textbf{vertical intercept} $(0,b)$, the point where the line crosses the vertical axis.\\[2pt]
+Any equation that simplifies to this form is the equation of a line.
+\end{defbox}
+
+\begin{example}[Find the slope and $y$-intercept.]\label{ex:readmb}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $y = 2x + 5$
+        \hfill \ans{$m = 2$; \; $y$-intercept $(0,5)$}
+  \item $y = \dfrac{3}{2}x - \dfrac{7}{2}$
+        \hfill \ans{$m = \dfrac{3}{2}$; \; $y$-intercept $\left(0,-\dfrac{7}{2}\right)$}
+  \item $2x + 5y = 20$
+\end{enumerate}
+\ans{%
+\noindent\textbf{(c)} Not in slope-intercept form yet --- but we already solved this one for $y$ in Example~1.1.8:
+\[
+y = -\frac{2}{5}x + 4 \;\Rightarrow\; m = -\frac{2}{5}, \quad \text{$y$-intercept } (0,4)
+\]}
+\end{example}
+
+\say{Here is the payoff you promised them. Say it plainly: ``You cannot read the slope off $2x + 5y = 20$. You can read it off $y = -\tfrac{2}{5}x + 4$. Solving for $y$ was not busywork --- it is how you make an equation talk.''}
+
+\say{Sign trap in (c): the slope includes its minus sign, $m = -\tfrac{2}{5}$ and not $\tfrac{2}{5}$. In (b), the intercept keeps its minus sign the same way. And the intercept is a \emph{point}, written as an ordered pair, not a lone number.}
+
+%---------------------------------------------------------------
+\segment{5. Interpreting slope in an application}{7 min}
+
+\begin{defbox}{An interpretation of slope must contain four things}
+\begin{enumerate}[leftmargin=1.5em]
+  \item What the \textbf{output} represents.
+  \item Whether the output is \textbf{increasing} or \textbf{decreasing}.
+  \item The \textbf{value} of the slope.
+  \item The \textbf{units}: units of output \emph{per} units of input.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Pest management.] Enviro-Safe charges \$150 for the in-home inspection and initial treatment, then \$38 per month for preplanned treatments. So
+\[
+C = 38m + 150
+\]
+where $C$ is total cost in dollars and $m$ is months of service. Interpret the slope.
+\ans{%
+\[
+\text{slope} = 38 = \frac{38}{1} = \frac{\$38}{1\ \text{month}}
+\]
+\emph{The cost for pest management from Enviro-Safe is increasing by \$38 per month of service.}\\[3pt]
+Check the four parts: cost of pest management \textbf{(1)}, is increasing \textbf{(2)}, by 38 \textbf{(3)}, dollars per month of service \textbf{(4)}.}
+\end{example}
+
+\say{The move that makes units appear is writing the slope over $1$. A bare $38$ says nothing; $\tfrac{38}{1}$ begs for a denominator, and the denominator is where ``per month'' comes from. Make them write the $1$.}
+
+\youtry{Let $P = 115b - 4000$ be the profit in dollars Bicycles Galore makes from selling $b$ bikes. Interpret the slope.\\[3pt]
+\ans{$\text{slope} = \dfrac{115}{1} = \dfrac{\$115}{1\ \text{bike}}$. \; \emph{The profit for Bicycles Galore is increasing by \$115 per bike sold.}}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{6. When the output is a percentage \pnote{optional}}{3 min}
+
+\begin{example}[Let $S = -0.76a + 33.04$ be the percentage of women $a$ years old who smoked during their pregnancy. Interpret the slope. \cuttable]\label{ex:smoke}
+\ans{%
+\[
+\text{slope} = -0.76 = \frac{-0.76 \text{ percentage point}}{1 \text{ year of age}}
+\]
+\emph{The percent of women who smoked during pregnancy is decreasing by 0.76 percentage points per year of age.} In other words, the older the group, the fewer smoked during pregnancy.}
+\end{example}
+
+\say{If you keep it, keep it to one sentence: when the output is itself a percent, the slope counts \textbf{percentage points}, not percent. A drop from 20\% to 19.24\% is $0.76$ percentage points --- it is not a $0.76\%$ decrease.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Graphing a line from slope and intercept}{5 min}
+
+\begin{talkbox}{Steps to graph from $y = mx + b$}
+Plot the vertical intercept $(0,b)$. Write the slope as a
+\emph{fraction}. Count rise then run from that point to land a second
+point; repeat for a third. Draw the line through them, with arrows.
+\end{talkbox}
+
+\say{Do not board that box --- board the picture instead. But do insist out loud on the fraction bar: a student who leaves the slope as ``$2$'' has no run to count and will guess. $\frac{2}{1}$ tells them exactly what to do.}
+
+\begin{example}[Sketch $y = \frac{2}{3}x - 2$. Label the vertical intercept.]
+\ans{Vertical intercept $(0,-2)$; slope $\frac{2}{3}$, so rise $2$ when run $3$.
+From $(0,-2)$ up $2$ and over $3$ gives $(3,0)$; again gives $(6,2)$.
+\plane{-2}{7}{-4}{3}{-2,2,4,6}{-4,2}{%
+  \gline{-2}{-3.333}{7}{2.667}
+  \gpt{0}{-2}{below left}{$(0,-2)$}
+  \gpt{3}{0}{above left}{$(3,0)$}
+  \gpt{6}{2}{above left}{$(6,2)$}}}
+\end{example}
+
+\begin{example}[Sketch $y = -3x + 2$.]
+\ans{Intercept $(0,2)$, and $-3 = \dfrac{-3}{1}$, so the rise is $-3$ when the run is $1$ --- down and to the right. Points: $(0,2) \rightarrow (1,-1) \rightarrow (2,-4)$.}
+\say{For a negative slope, put the sign in the numerator and go \emph{down}.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Sketch $y = 2x + 5$. \cuttable]\label{ex:sketch3}
+\ans{Intercept $(0,5)$; $2 = \frac{2}{1}$, so rise $2$, run $1$. Points: $(0,5) \rightarrow (1,7) \rightarrow (2,9)$.}
+\end{example}
+\end{optional}
+
+\youtry{Sketch $y = -\frac{3}{4}x + 1$. \; \ans{$(0,1) \rightarrow (4,-2) \rightarrow (8,-5)$; falling.}}
+
+%---------------------------------------------------------------
+\segment{8. Close}{1 min}
+
+\say{\textbf{Exit question, 60 seconds}: ``Give me the slope and the vertical intercept of $3x + 4y = 8$.'' Solve for $y$: $y = -\tfrac{3}{4}x + 2$, so $m = -\tfrac{3}{4}$ and the intercept is $(0,2)$. It touches the literal equations of Section 1.1 and Segment~4 in one line.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.2 --- More Graphing and Slope \vidtag}{video}
+
+\begin{example}[Graph \ $y=-2x+3$ \ by plotting points. \vidtag]
+\ans{%
+$x=-1$: \ $y=5$; \qquad $x=0$: \ $y=3$; \qquad $x=2$: \ $y=-1$. \plane{-4}{5}{-4}{7}{-4,-2,2,4}{-4,-2,2,4,6}{\gline{-1.8}{6.6}{3.4}{-3.8}\gpt{-1}{5}{right}{$(-1,5)$}\gpt{0}{3}{right}{$(0,3)$}\gpt{2}{-1}{right}{$(2,-1)$}}}
+\say{Video (not in class). Two points make the line; the third is the error check.}
+\end{example}
+
+\begin{example}[Find the slope of the line through each pair. Increasing or decreasing? \ (a) $(-3,-4)$ and $(5,2)$ \quad (b) $(2,7)$ and $(6,-5)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $m=\dfrac{2-(-4)}{5-(-3)}=\dfrac68=\mathbf{\dfrac34}$, \ increasing. \qquad \textbf{(b)} \ $m=\dfrac{-5-7}{6-2}=\dfrac{-12}{4}=\mathbf{-3}$, \ decreasing.}
+\say{Video (not in class). Subtract in the same order on the top and the bottom. Parentheses around every negative number.}
+\end{example}
+
+\begin{example}[Find the slope and the $y$-intercept: \ (a) $y=-5x+1$ \quad (b) $4x-3y=9$ \vidtag]
+\ans{%
+\textbf{(a)} \ $m=-5$, \ $(0,1)$. \qquad \textbf{(b)} \ $-3y=-4x+9$, \ $y=\tfrac43x-3$: \ $\mathbf{m=\tfrac43}$, \ $\mathbf{(0,-3)}$.}
+\say{Video (not in class). You cannot read the slope off (b) until $y$ is alone.}
+\end{example}
+
+\begin{example}[The value of a car, in dollars, is $V=-1800t+24000$, where $t$ is its age in years. Interpret the slope. \vidtag]
+\ans{%
+$\text{slope}=\dfrac{-1800}{1}=\dfrac{-\$1800}{1\text{ year}}$. \ \textbf{The value of the car is decreasing by \$1800 per year.}}
+\say{Video (not in class). Four parts: what the output is, increasing or decreasing, the value, the units. ``Decreasing by $-1800$'' says it twice; the word already carries the sign.}
+\end{example}
+
+\begin{example}[Sketch \ $y=-\dfrac32x+4$ \ using the slope and the intercept. \vidtag]
+\ans{%
+Start at $(0,4)$. Slope $\tfrac{-3}{2}$: \ down 3, right 2, to $(2,1)$; \ again to $(4,-2)$. \plane{-2}{6}{-4}{6}{-2,2,4,6}{-4,-2,2,4,6}{\gline{-1.2}{5.8}{5.2}{-3.8}\gpt{0}{4}{right}{$(0,4)$}\gpt{2}{1}{right}{$(2,1)$}\gpt{4}{-2}{right}{$(4,-2)$}}}
+\say{Video (not in class). Put the sign in the numerator: down 3, right 2.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

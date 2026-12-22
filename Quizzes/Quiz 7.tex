@@ -1,0 +1,195 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  QUIZ 7 (TAKE-HOME) : Radicals & Quadratics   (25 pts + 5 EC)
+%                       Sections 8.3, 8.4, 8.5, 4.1, 4.2
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * Page 1 = Sections 8.3 & 8.5 (subtract radicals, solve a radical
+%             equation), 13 pts.
+%  * Page 2 = Sections 4.1 & 4.2 (vertex form, reading a parabola),
+%             12 pts, + 5 pts extra credit at the bottom (8.4:
+%             conjugate product -> difference of squares).
+%  * Sized for about 15 minutes of work.
+%  * Same skeleton as Quiz 6: key/student versions, zero-height answer overlay,
+%    \work{} spacing in inches.
+%
+%  CONTENTS
+%  --------
+%    P1  (6)   subtract radical expressions (simplify first)    8.3
+%    P2  (7)   solve a radical equation with x^2 inside         8.5
+%    P3  (4)   one vertex-form function: linear/quadratic/other,
+%              faces up or down, shifted up/down, left/right  4.1, 4.2
+%    P4  (8)   read a parabola: vertex, axis, sign of a, h & k,
+%              increasing/decreasing, symmetric point      4.1, 4.2
+%    P5  (+5)  EXTRA CREDIT: (7 + sqrt13)(7 - sqrt13) = 36       8.4
+%
+%  Total 25 pts, plus 5 pts extra credit (max 30/25).
+%
+%  P1-P5 mirror WebAssign homework problems with the numbers changed.
+%  The exact homework versions, and the cut problems, are in the
+%  SPARE BANK after \end{document}.
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Lower \workscale (e.g. 0.9) to shrink every work space at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key: answers in dark red, laid over the work space
+%   student      student copy; pages break exactly where the key's do
+%   makeup       adds the Date / Time Limit / Notes box (testing center)
+%   Example:     \usepackage[student,makeup]{math1215quiz}
+\usepackage[]{math1215quiz}
+
+\quiztitle{Quiz 7 \,(Take-Home)}
+\quizsections{8.3--8.5, 4.1, 4.2}
+\quizdate{November 2, 2026}
+\quizpoints{25}
+\quiztime{15 minutes}
+
+\begin{document}
+
+%================  PAGE 1 : SECTIONS 8.3 and 8.5  ====================
+
+\prob[6]{Perform the indicated operation and simplify.
+\quad $4\sqrt{25x^{2}y^{3}}-2x\sqrt{9y^{3}}$}
+\ai{\small Assume all variables are nonnegative.}\par
+\key{\ai$4\sqrt{25x^{2}y^{2}\cdot y}-2x\sqrt{9y^{2}\cdot y}
+=4\cdot5xy\sqrt{y}-2x\cdot3y\sqrt{y}=20xy\sqrt{y}-6xy\sqrt{y}=\mathbf{14xy\sqrt{y}}$}
+\work{3.7}
+\hfill \blk[1.6in]{$14xy\sqrt{y}$}
+
+%-----------------------------------------------------------------------
+\prob[7]{Solve the radical equation. Check your answer(s) in the original equation.
+\quad $\sqrt{x^{2}+4}=6$}
+\key{\ai Square both sides (do \emph{not} take the root of each term):\\[2pt]
+\ai$x^{2}+4=36 \;\Rightarrow\; x^{2}=32 \;\Rightarrow\; x=\pm\sqrt{32}=\pm\sqrt{16\cdot2}
+\;\Rightarrow\; \mathbf{x=\pm4\sqrt{2}}$\\[3pt]
+\ai Check: $\sqrt{(\pm4\sqrt2)^{2}+4}=\sqrt{32+4}=\sqrt{36}=6$ \checkmark\ (both work)}
+\work{4.0}
+\hfill $x=$ \blk[1.6in]{$-4\sqrt{2},\ 4\sqrt{2}$}
+
+\newpage
+%================  PAGE 2 : SECTIONS 4.1 and 4.2  ====================
+
+\prob[4]{Use the function \;$p(t)=3(t+5)^{2}-1$\; to answer each part. Circle one answer.}
+\vspace{6pt}
+
+\hspace*{1.0em}\begin{tabular}{@{}l@{\hspace{2.5em}}l@{\hspace{2em}}l@{\hspace{2em}}l@{\hspace{3em}}r@{}}
+  (a)\; Is $p(t)$ linear, quadratic, or other?
+    & \textbf{linear} & \circled{quadratic} & \textbf{other} & (1 pt)\\[12pt]
+  (b)\; Which way does the graph face?
+    & \circled{up \,{\Large\smiley}} & \textbf{down \,{\Large\frownie}} & & (1 pt)\\[12pt]
+  (c)\; Is the vertex shifted up or down?
+    & \textbf{up} & \circled{down} & & (1 pt)\\[12pt]
+  (d)\; Is the vertex shifted left or right?
+    & \circled{left} & \textbf{right} & & (1 pt)
+\end{tabular}
+\key{\ai$a=3>0$ so it opens up; \ $k=-1$ so down 1; \ $t+5=t-(-5)$, so $h=-5$: left 5.
+Vertex $(-5,-1)$.}
+\vspace{18pt}
+
+%-----------------------------------------------------------------------
+\prob[8]{Use the graph of $f(x)$ to answer the questions. Assume $f$ is written
+in vertex form $f(x)=a(x-h)^{2}+k$.}
+\vspace{2pt}
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}
+  \begin{axis}[
+      readgraph,
+      width=3.6in, height=4.0in,
+      xmin=-6, xmax=4, ymin=-3, ymax=11,
+      xtick={-6,-5,...,4}, ytick={-2,-1,...,10},
+      xticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$},
+      yticklabels={$-2$,,,,$2$,,$4$,,$6$,,$8$,,$10$},
+      tick label style={font=\footnotesize},]
+    \addplot[red, thick, domain=-4.6:2.6, samples=200] {-(x+1)^2+9};
+    \addplot[blue, only marks, mark=*, mark size=1.6pt] coordinates {(-1,9)};
+  \end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{4pt}
+  (a)\; Which point is the vertex? \hfill (1 pt)\\[6pt]
+  \gi$(x,y)=$ \blk[1.1in]{$(-1,\ 9)$}
+
+  \vspace{14pt}
+  (b)\; Equation of the axis of symmetry: \hfill (1 pt)\\[6pt]
+  \gi\blk[1.3in]{$x=-1$}
+
+  \vspace{14pt}
+  (c)\; Is $a$ positive or negative? \hfill (1 pt)\\[6pt]
+  \gi\textbf{positive} \qquad \circled{negative}
+
+  \vspace{14pt}
+  (d)\; Give the values of $h$ and $k$. \hfill (2 pts)\\[6pt]
+  \gi$h=$ \blk[0.7in]{$-1$} \qquad $k=$ \blk[0.7in]{$9$}
+
+  \vspace{14pt}
+  (e)\; Where is the graph increasing? \hfill (1 pt)\\[6pt]
+  \gi\blk[1.3in]{$x<-1$}
+
+  \vspace{14pt}
+  (f)\; Where is the graph decreasing? \hfill (1 pt)\\[6pt]
+  \gi\blk[1.3in]{$x>-1$}
+
+  \vspace{14pt}
+  (g)\; What is the symmetric point to $(-3,\,5)$? \hfill (1 pt)\\[6pt]
+  \gi$(x,y)=$ \blk[1.1in]{$(1,\ 5)$}
+\end{minipage}
+\vspace{4pt}
+
+%-----------------------------------------------------------------------
+\ecprob[5]{Multiply and simplify. Your answer should be an integer.
+\quad $\bigl(7+\sqrt{13}\bigr)\bigl(7-\sqrt{13}\bigr)$}
+\key{\ai Difference of squares, $(A+B)(A-B)=A^{2}-B^{2}$:\quad
+$7^{2}-\bigl(\sqrt{13}\bigr)^{2}=49-13=\mathbf{36}$\\[2pt]
+\ai (FOIL: $49-7\sqrt{13}+7\sqrt{13}-13=36$; the middle terms cancel.)}
+\work{1.9}
+\hfill \blk[1.6in]{$36$}
+
+\end{document}
+
+%=====================================================================
+%  SPARE BANK -- the exact WebAssign versions, if you would rather use
+%  them. Each drops into the same spot as the problem it mirrors.
+%=====================================================================
+%
+% --- P1  5 sqrt(81m^2n^5) - 3m sqrt(16n^5)        = 33mn^2 sqrt(n)
+%         3 sqrt(2a) + 6 sqrt(2a)                   = 9 sqrt(2a)
+%         2x sqrt5 + 6x sqrt5 + 3x sqrt5            = 11x sqrt5
+%         3 cbrt(8x^4y) + 12x cbrt(27xy)            = 42x cbrt(xy)
+%
+% --- P2  sqrt(x^2 + 1) = 9                         x = -4sqrt5, 4sqrt5
+%         sqrt(w - 5) = 12                          w = 149
+%         sqrt(w - 6) = 12                          w = 150
+%         -0.25 sqrt(3.7w) = -13                    w = 730.81
+%
+% --- P3  h(x) = 2(x+1)^2 + 3      quadratic; up; vertex up 3, left 1
+%         m(t) = 3(t+6) - 7        linear (no vertex -- don't use for b-d)
+%
+% --- P4  vertex (-1.5, 7): axis x = -1.5; symmetric to (-3.5,5) is (0.5,5)
+%           pgfplots: {-(x+1.5)^2+7}
+%         vertex (4, 4): axis x = 4; a negative; h = 4, k = 4;
+%           symmetric to (6,0) is (2,0)    pgfplots: {-(x-4)^2+4}
+%         vertex (-2, 10), y-int (0, 15), no x-intercepts (DNE):
+%           increasing x > -2, decreasing x < -2
+%           pgfplots: {1.25*(x+2)^2+10}
+%
+% --- P5  other neat conjugate pairs:
+%         (6 + sqrt11)(6 - sqrt11) = 25     (5 - sqrt7)(5 + sqrt7) = 18
+%         (4 + sqrt7)(4 - sqrt7)   = 9      (9 - sqrt17)(9 + sqrt17) = 64
+%
+% --- Cut problems, if you want them back:
+%   Multiply (8.4):  (3 - sqrt(6a))(4 - sqrt(15a))
+%                    = 12 - 3 sqrt(15a) - 4 sqrt(6a) + 3a sqrt(10)
+%       WebAssign:   (7 - sqrt(10a))(5 - sqrt(35a))
+%                    = 35 - 7 sqrt(35a) - 5 sqrt(10a) + 5a sqrt(14)
+%   Horizon (8.5):   d = sqrt(1.5h): 18 miles -> h = 216 ft;
+%                    96-ft tower -> d = 12 miles
+%       WebAssign:   27 miles -> 486 feet
+%=====================================================================

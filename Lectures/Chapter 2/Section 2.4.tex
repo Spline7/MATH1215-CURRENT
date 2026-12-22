@@ -1,0 +1,310 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 2.4 -- Linear Inequalities
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W4_D1.tex, W4_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{2.4}{Linear Inequalities}
+\lecturetime{21}{15}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{The one new rule (Segment 1)}
+\pace{0:03}{0:11}{Solve it, then write the answer three ways (Segment 2)}
+\optpace{0:11}{0:14}{The salary plans again, as an inequality (Segment 3)}
+\pace{0:14}{0:20}{Compound inequalities (Segment 4)}
+\pace{0:20}{0:21}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Properties of inequalities, Three ways to write the same solution set, and Compound inequalities.}
+
+\begin{cutlist}{6}{15}
+  \item \cut{\textbf{Segment~3}, the salary plans as an inequality} (3 min) --- only cut this if you already cut the salary problem in Section 2.2, since alone it costs almost nothing.
+  \item \cut{\textbf{Part (c) of Example \ref{ex:solveineq}}} (2 min) --- but it is the only sign flip with a fraction.
+  \item \cut{\textbf{The \emph{You try} in Segment~2}} (1 min) --- cuttable standing at the board.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Transition, and this is the one to say well: ``Everything today has been \emph{where are these two things equal}, and every answer has been one point. Now the question changes. Not where does the new plan pay the \emph{same} as the old one --- where does it pay \emph{more}. That question does not have one answer. It has a whole range of them, and most of the next fifteen minutes is about how to write down a range.''}
+
+%---------------------------------------------------------------
+\segment{1. The one new rule \pnote{never cut}}{3 min}
+
+\begin{defbox}{Properties of inequalities}
+\textbf{Adding or subtracting} the same number or expression on both
+sides leaves the inequality unchanged.\\[3pt]
+\textbf{Multiplying or dividing} both sides by a \emph{positive} number
+leaves the inequality unchanged.\\[3pt]
+\textbf{Multiplying or dividing} both sides by a \emph{negative} number
+\textbf{reverses the direction of the inequality symbol.}
+\end{defbox}
+
+\begin{talkbox}{Make them believe the third one}
+Do not assert it --- demonstrate it in eight seconds. Write $3 < 7$.
+True. Multiply both sides by $-1$: $-3$ and $-7$. Now ask which is
+bigger. $-3$ is. The order flipped, so the symbol has to flip with it:
+$-3 > -7$. That is the entire rule, and a student who has seen the
+number line argument once will not forget it the way they forget a rule
+they only ever copied.
+\end{talkbox}
+
+\say{This box is three minutes and it is worth every second, because the failure mode is silent: a student who does not flip gets the arithmetic perfect and the answer backwards, on every problem in the set. Say that to them explicitly --- ``if you get all ten of tonight's problems exactly backwards, this is why.''}
+
+%---------------------------------------------------------------
+\segment{2. Solve it, then write the answer three ways \pnote{never cut}}{8 min}
+
+\begin{defbox}{Three ways to write the same solution set}
+\textbf{As an inequality:} \; $x \le -3$\\[3pt]
+\textbf{As a graph:} \; a number line, shaded over every number that
+works, with a \textbf{square bracket} where the endpoint is included and
+a \textbf{parenthesis} where it is not.\\[3pt]
+\textbf{In interval notation:} \; $(-\infty,\,-3\,]$ --- smallest first,
+largest last; bracket if the endpoint is in, parenthesis if it is out.
+\textbf{Always a parenthesis at $\infty$ and $-\infty$}, because you can
+never reach them.
+\end{defbox}
+
+\begin{example}[Solve. Check. Then write the solution set three ways.]\label{ex:solveineq}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-5x + 7 \ge 22$
+  \item $12w + 15 > 3w - 6$
+  \item $\dfrac{b}{-5} \le -20$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+-5x + 7 &\ge 22\\
+-5x &\ge 15 && \text{\small Subtract 7.}\\
+\frac{-5x}{-5} &\le \frac{15}{-5} && \text{\small Divide by } -5 \text{ \textbf{and reverse the symbol}.}\\
+x &\le -3
+\end{align*}
+\textbf{Check --- two things.} \; Test the endpoint for \emph{equality}: $-5(-3) + 7 = 15 + 7 = 22$ \checkmark. \; Then test one number in the shaded region for \emph{direction}; try $x = -5$: $-5(-5) + 7 = 32 \ge 22$ \checkmark.
+\numline{-10}{10}{-10,-8,-6,-4,-2,0,2,4,6,8,10}{%
+  \nlray{-3}{-9.2}
+  \nlmark{-3}{$]$}
+  \nlab{-3}{$-3$}}
+\vspace{-4pt}
+Interval notation: \; $(-\infty,\,-3\,]$\\[7pt]
+%
+\textbf{(b)}
+\begin{align*}
+12w + 15 &> 3w - 6\\
+9w + 15 &> -6 && \text{\small Subtract } 3w.\\
+9w &> -21 && \text{\small Subtract 15.}\\
+\frac{9w}{9} &> \frac{-21}{9} && \text{\small Divide by 9 --- \emph{positive}, so nothing flips.}\\
+w &> -\tfrac{7}{3}
+\end{align*}
+\textbf{Check.} \; Endpoint: $12\!\left(-\tfrac{7}{3}\right) + 15 = -28 + 15 = -13$ and $3\!\left(-\tfrac{7}{3}\right) - 6 = -7 - 6 = -13$ \checkmark. \; Direction, try $w = 0$: $15 > -6$ \checkmark.
+\numline{-10}{10}{-10,-8,-6,-4,-2,0,2,4,6,8,10}{%
+  \nlray{-2.3333}{9.2}
+  \nlmark{-2.3333}{$($}
+  \nlab{-2.3333}{$-\frac{7}{3}$}}
+\vspace{-4pt}
+Interval notation: \; $\left(-\tfrac{7}{3},\;\infty\right)$\\[7pt]
+%
+\textbf{(c)} \cuttable
+\begin{align*}
+\frac{b}{-5} &\le -20\\
+-5\cdot\frac{b}{-5} &\ge -5(-20) && \text{\small Multiply by } -5 \text{ \textbf{and reverse}.}\\
+b &\ge 100
+\end{align*}
+\textbf{Check.} \; Endpoint: $\frac{100}{-5} = -20$ \checkmark. \; Direction, try $b = 200$: $\frac{200}{-5} = -40 \le -20$ \checkmark.
+\begin{center}
+\begin{tikzpicture}[x=\nlu,y=\nlu,line cap=round]
+  \draw[<->,gray!70] (-10.9,0) -- (10.9,0);
+  \foreach \i in {-8,-4,0,4,8} \draw[gray!70,thin] (\i,-0.28) -- (\i,0.28);
+  \node[below,font=\tiny,text=black!70,inner sep=3pt] at (-8,0) {$0$};
+  \node[below,font=\tiny,text=black!70,inner sep=3pt] at (-4,0) {$50$};
+  \node[below,font=\tiny,text=black!70,inner sep=3pt] at (4,0) {$150$};
+  \node[below,font=\tiny,text=black!70,inner sep=3pt] at (8,0) {$200$};
+  \nlray{0}{9.2}
+  \nlmark{0}{$[$}
+  \nlab{0}{$100$}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+Interval notation: \; $[\,100,\;\infty)$}
+\say{Pacing inside this example matters more than the example does.\\
+(1) \textbf{Do not narrate the solving.} It is Chapter 1. Write it fast. The only line that gets a comment is the one where the symbol flips, and the comment is a circle around the flipped symbol, not a sentence.\\
+(2) \textbf{Do narrate the notation.} This is where the eight minutes should go. For each part, say the interval out loud as a sentence before you write it: ``everything from negative infinity up to and including negative three.'' Then write it. The words and the symbols in that order.\\
+(3) Part (c) needs a different scale on the number line, and \emph{say so} --- ``the axis is by fifties now, because the answer is 100.'' Students who have only seen $-10$ to $10$ number lines think the tick marks are always ones.\\
+(4) The two-part check --- endpoint for equality, test value for direction --- is the honest reason inequalities are checkable at all. Do it in part (a) at full speed and then compress it in (b) and (c) to two substitutions and two checkmarks.}
+\end{example}
+
+\youtry{$4 - 3x < 19$. \; Write it three ways. \ans{$-3x < 15$, then divide by $-3$ and reverse: $x > -5$. \; Interval: $(-5,\,\infty)$. \; Graph: open parenthesis at $-5$, shaded right.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{3. The salary plans again, as an inequality \pnote{optional --- 30 seconds of setup, and it closes the Section 2.2 example}}{3 min}
+
+\begin{example}[When is the new plan better?]\label{ex:salaryineq} Using the two pay plans from Section 2.2: $O(s) = 1000 + 0.08s$ and $N(s) = 500 + 0.10s$. For what monthly sales does the new plan pay \emph{more} than the old plan?
+
+\ans{%
+The new plan pays more when $N(s) > O(s)$:
+\begin{align*}
+500 + 0.10s &> 1000 + 0.08s\\
+500 + 0.02s &> 1000 && \text{\small Subtract } 0.08s.\\
+0.02s &> 500 && \text{\small Subtract 500.}\\
+s &> 25{,}000 && \text{\small Divide by } 0.02 \text{ --- \emph{positive}, nothing flips.}
+\end{align*}
+Interval notation: \; $(25{,}000,\;\infty)$.\\[3pt]
+\textbf{The new plan pays more whenever monthly sales exceed \$25{,}000.}}
+\say{Put this on the board \emph{directly beneath} the equation version from Section~2.2, so the two are stacked. Then say the sentence the whole section exists for:\\[3pt]
+``The equation gave us one number: 25,000. The inequality gives us the answer to the question the company actually asked. And notice the algebra is character-for-character identical except for one symbol. You did not learn a new method today in 2.4 --- you learned a new \emph{question}, and a way to write down an answer that is not a single number.''\\[3pt]
+Then, if there is time, the follow-up that costs nothing: ``So what is the interval where the \emph{old} plan pays more?'' $[0,\,25{,}000)$ --- and the left endpoint is $0$, not $-\infty$, because you cannot have negative sales. Domain shows up in the answer. That is a genuinely good thirty seconds if you have them.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Compound inequalities \pnote{never cut --- Section 2.5 depends on it}}{6 min}
+
+\say{Frame this before you write anything, because the framing is what makes it stick: ``One more thing in 2.4, and then I am going to show you that it was not really a 2.4 thing. Two conditions on the same variable at once. You need it in Section 2.5 and for the rest of the chapter.''}
+
+\begin{defbox}{Compound inequalities}
+A \textbf{compound inequality} places two conditions on the same
+variable at once.\\[3pt]
+\textbf{``And'':} \; $-7 < 2x + 3 \le 11$ means both conditions hold at
+once. Solve all three parts at the same time --- whatever you do, do it
+to the left, the middle, and the right. The graph is \textbf{one piece,
+between} two endpoints.\\[3pt]
+\textbf{``Or'':} \; $2x + 1 < -5$ \; or \; $3x - 2 \ge 10$. Solve each
+piece separately; the solution set is both pieces together, written
+with $\cup$. The graph is \textbf{two pieces, going outward}.
+\end{defbox}
+
+\begin{example}[Solve and write three ways.]\label{ex:compound}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-7 < 2x + 3 \le 11$
+  \item $2x + 1 < -5$ \; or \; $3x - 2 \ge 10$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; ``And.'' Do everything to all three parts.
+\begin{align*}
+-7 &< 2x + 3 \le 11\\
+-10 &< 2x \le 8 && \text{\small Subtract 3 from all three parts.}\\
+-5 &< x \le 4 && \text{\small Divide all three parts by 2.}
+\end{align*}
+\numline{-10}{10}{-10,-8,-6,-4,-2,0,2,4,6,8,10}{%
+  \nlseg{-5}{4}
+  \nlmark{-5}{$($}
+  \nlmark{4}{$]$}
+  \nlab{-5}{$-5$}
+  \nlab{4}{$4$}}
+\vspace{-4pt}
+Interval notation: \; $(-5,\,4\,]$ --- one interval, because it is one piece.\\[7pt]
+%
+\textbf{(b)} \; ``Or.'' Two separate problems, one answer.
+\begin{align*}
+2x + 1 &< -5 && \text{or} & 3x - 2 &\ge 10\\
+2x &< -6 &&& 3x &\ge 12\\
+x &< -3 &&& x &\ge 4
+\end{align*}
+\numline{-10}{10}{-10,-8,-6,-4,-2,0,2,4,6,8,10}{%
+  \nlray{-3}{-9.2}
+  \nlray{4}{9.2}
+  \nlmark{-3}{$($}
+  \nlmark{4}{$[$}
+  \nlab{-3}{$-3$}
+  \nlab{4}{$4$}}
+\vspace{-4pt}
+Interval notation: \; $(-\infty,\,-3) \cup [\,4,\;\infty)$ --- two intervals joined by $\cup$, because it is two pieces.}
+\say{\textbf{Insist on one thing in (a):} whatever you do, you do to all three parts. Students subtract 3 from the middle and forget the ends. Write the $-3$ under all three columns, physically, the way you write it under both sides of an ordinary equation.\\[3pt]
+\textbf{Name the symbol in (b)} --- ``union, meaning either one'' --- and say why the two answers cannot be squashed into one interval: there is a gap, and no single interval has a gap in it. If someone writes $4 \le x < -3$, do not just mark it wrong; read it aloud as a sentence and let the room hear that it says nothing.\\[3pt]
+\textbf{Leave both number lines up.} In Section 2.5 you will point at (a) and say ``that shape is what \emph{less than} looks like'' and at (b) and say ``that shape is what \emph{greater than} looks like,'' and if the pictures are still there that transition costs you nothing.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{1 min}
+
+\begin{talkbox}{The sentences to close on}
+Solving an inequality is solving an equation, with one rule: multiply or divide by a negative and the symbol flips.
+\\[3pt]
+The answer to an inequality is a set, and a set gets written three ways --- inequality, number line, interval.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 2.4 --- More Inequalities \vidtag}{video}
+
+\begin{example}[Solve \ $-4x+9\le1$. \ Write the answer three ways. \vidtag]
+\ans{%
+$-4x\le-8$, \ and dividing by $-4$ flips the symbol: \ $\mathbf{x\ge2}$. \quad Interval: \ $\mathbf{[2,\infty)}$. \numline{-2}{8}{-2,0,2,4,6,8}{\nlray{2}{8.8}\nlmark{2}{$[$}}}
+\say{Video (not in class). Circle the flip. Check $x=3$: $-12+9=-3\le1$, true.}
+\end{example}
+
+\begin{example}[Solve \ $5x-3>2x+12$. \ Write the answer three ways. \vidtag]
+\ans{%
+$3x>15$, \ $\mathbf{x>5}$. \quad Interval: \ $\mathbf{(5,\infty)}$. \numline{0}{10}{0,2,4,6,8,10}{\nlray{5}{10.8}\nlmark{5}{$($}}}
+\say{Video (not in class). Divided by a \emph{positive} 3, so nothing flips. Parenthesis: 5 itself does not work.}
+\end{example}
+
+\begin{example}[Solve \ $-6\le3x+3<12$. \vidtag]
+\ans{%
+Subtract 3 from all three parts: \ $-9\le3x<9$. \ Divide by 3: \ $\mathbf{-3\le x<3}$. \quad Interval: \ $\mathbf{[-3,3)}$. \numline{-6}{6}{-6,-4,-2,0,2,4,6}{\nlseg{-3}{3}\nlmark{-3}{$[$}\nlmark{3}{$)$}}}
+\say{Video (not in class). Whatever you do, you do to the left, the middle and the right.}
+\end{example}
+
+\begin{example}[Solve \ $2x-1<-7$ \ or \ $4x+3\ge11$. \vidtag]
+\ans{%
+$2x<-6$, \ $\mathbf{x<-3}$; \qquad $4x\ge8$, \ $\mathbf{x\ge2}$. \quad $\mathbf{(-\infty,-3)\cup[2,\infty)}$. \numline{-7}{7}{-6,-4,-2,0,2,4,6}{\nlray{-3}{-7.8}\nlray{2}{7.8}\nlmark{-3}{$)$}\nlmark{2}{$[$}}}
+\say{Video (not in class). ``Or'' gives two pieces. Do not squash them into one inequality; there is a gap between them.}
+\end{example}
+
+\begin{example}[Company A rents a truck for \$50 plus \$0.20 per mile. Company B charges \$30 plus \$0.30 per mile. When is A cheaper? \vidtag]
+\ans{%
+$50+0.20m<30+0.30m$, \ $20<0.10m$, \ $m>200$. \ \textbf{A is cheaper for trips of more than 200 miles.}}
+\say{Video (not in class). The equation would give one number, 200. The inequality answers the question that was asked.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W4_D2.tex, which covered
+%  2.4, 2.5. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  THE CENTRAL FACT ABOUT THIS LESSON. In W4_D1 compound inequalities
+%  were the second thing on the cut list. They are now the first thing
+%  on the board, because Section 2.5 is built directly on top of them:
+%      |u| < n  rewrites as  -n < u < n     <- the "and" shape
+%      |u| > n  rewrites as  u < -n or u > n <- the "or" shape
+%  Section 2.5 has no new solving in it at all. It has one new idea
+%  (absolute value is distance) and two translations into inequality
+%  shapes the students have not written yet. If Segment 2 does not
+%  happen, nothing after Segment 6 can land, and you should stop after
+%  the equations and say so out loud. This is the whole reason the
+%  front matter looks the way it does.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE (from Monday):
+%    -- substitution and elimination, and the three outcomes
+%    -- solving a linear inequality, including the sign-flip rule
+%    -- the answer written three ways: inequality, number line, interval
+%    -- brackets vs parentheses, and parentheses always at infinity
+%  The three-ways habit is the load-bearing one today. Section 2.5's
+%  answers are all sets, and the deck only asks for two of the three
+%  forms. Keep asking for all three -- see the note in Segment 7.

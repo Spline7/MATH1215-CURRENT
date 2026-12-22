@@ -1,0 +1,388 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 7.1 -- Rational Functions and Variation
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W8_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{7.1}{Rational Functions and Variation}
+\lecturetime{37}{32}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{What a rational function is (Segment 1)}
+\pace{0:03}{0:09}{A rational model, and its domain in context (Segment 2)}
+\pace{0:09}{0:12}{Direct and inverse variation (Segment 3)}
+\pace{0:12}{0:17}{Direct variation: finding $k$ (Segment 4)}
+\pace{0:17}{0:23}{Inverse variation with a square (Segment 5)}
+\pace{0:23}{0:29}{Domain: vertical asymptote or hole (Segment 6)}
+\pace{0:29}{0:35}{Finding the domain (Segment 7)}
+\pace{0:35}{0:37}{Close (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Rational functions; Direct and inverse variation; and Finding the domain; asymptote or hole.}
+
+\begin{cutlist}{5}{32}
+  \item \cut{\textbf{Example~\ref{ex:domain}(c)}, domain from a graph} (2 min) --- (a) and (b) already teach the idea; (c) is reading, not reasoning.
+  \item \cut{\textbf{Example~\ref{ex:light}(c)}, illumination at 100 feet} (1 min) --- (b) already shows the inverse-square drop; (c) is the same computation with more zeros.
+  \item \cut{\textbf{Example~\ref{ex:labor}(c)}, solving for hours} (2 min) --- solving $292.50=65h$ is a one-step equation they can do cold.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What a rational function is \pnote{never cut}}{3 min}
+
+\begin{defbox}{Rational functions}
+A function of the form
+\[
+R(x) = \frac{P(x)}{Q(x)},
+\]
+where $P(x)$ and $Q(x)$ are polynomials and $Q(x)\neq 0$, is called a
+\textbf{rational function}.\\[4pt]
+The \textbf{domain} of a rational function is all real numbers
+\emph{except} the values of $x$ that make $Q(x)=0$.\\[4pt]
+Examples: \quad $f(x)=\dfrac{5x+2}{x-6}$, \qquad $g(x)=\dfrac{3}{x}$, \qquad $t(r)=\dfrac{200}{r}$.
+\end{defbox}
+
+\say{\textbf{Three minutes, and the framing is the word ``rational.''} It comes from \emph{ratio} --- a rational function is a ratio of polynomials, the way a rational number is a ratio of integers. \textbf{Say the domain rule as a warning, not a definition}: ``division by zero is the only thing that can go wrong here, so the first question you ask about any rational function is: where is the bottom zero?'' Point at $g(x)=3/x$ and ask what $x$ cannot be; someone will say $0$ immediately. That is the whole skill, and Segment~6 just does it with harder denominators.}
+
+%---------------------------------------------------------------
+\segment{2. A rational model, and its domain in context \pnote{never cut}}{6 min}
+
+\begin{example}[Cost per student.]\label{ex:bus}
+The chess club wants to rent a bus to the national competition. The
+bus costs \$1500 to rent and holds up to 60 people. Each student pays
+an equal share.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Write a model for the cost per student if $s$ students take the bus.
+  \item What is the cost per student if 30 students go?
+  \item What is the cost per student if 60 students go?
+  \item What is a reasonable domain and range for this model? Explain.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Let $C(s)$ be the cost per student in dollars when $s$ students take the bus.
+One student pays \$1500; two students pay $\frac{1500}{2}=750$ dollars each. The pattern is total cost divided by the number of students:
+\[ C(s) = \frac{1500}{s} \]
+\textbf{(b)} \; $C(30) = \dfrac{1500}{30} = 50$. \quad If 30 students go, each pays \$50.\\[6pt]
+\textbf{(c)} \; $C(60) = \dfrac{1500}{60} = 25$. \quad If 60 students go, each pays \$25.\\[6pt]
+\textbf{(d)} \; The bus holds at most 60 people and at least one student must go, so a reasonable domain is $[1,60]$.
+Because $C$ decreases as $s$ grows, the range runs from $C(60)$ to $C(1)$: \; $[25,\,1500]$.}
+\say{\textbf{Three notes; the third is the reason this example is never cut.}\\
+(1) \textbf{In (a), build the model from two or three numbers before writing the formula}: 1 student, 2 students, 3 students ($\$500$). ``What did I do every time?'' is the question that writes the model, and it is the same question they will need on every application problem.\\
+(2) \textbf{Ask the room before (b): should the cost go up or down as more students come?} Down --- and that is the first sighting of \emph{inverse variation}, which Segment~3 is about to name.\\
+(3) \textbf{(d) is model breakdown.} The algebra only forbids $s=0$; the \emph{story} forbids $s=500$ and $s=-3$. \textbf{Say explicitly}: ``today there are two ways a value gets kicked out of a domain --- the algebra divides by zero, or the situation makes no sense.'' If a sharp student points out that $s=12.5$ students is also nonsense, agree: strictly the domain is the whole numbers from 1 to 60, and the interval is the book's convention.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Direct and inverse variation \pnote{never cut}}{3 min}
+
+\begin{defbox}{Direct and inverse variation}
+\textbf{Direct variation.} \; $y$ varies directly with $x$ if $y = kx$; \;
+$y$ varies directly with $x^n$ if $y = kx^n$.\\[4pt]
+\textbf{Inverse variation.} \; $y$ varies inversely with $x$ if
+$y = \dfrac{k}{x}$; \; $y$ varies inversely with $x^n$ if
+$y = \dfrac{k}{x^n}$.\\[4pt]
+In each case $k\neq 0$ and $n>0$. The number $k$ is the
+\textbf{variation constant} (or \textbf{constant of proportionality}).
+``Varies directly'' $=$ ``directly proportional to''; ``varies
+inversely'' $=$ ``inversely proportional to.''
+\end{defbox}
+
+\say{\textbf{Two notes.}\\
+(1) \textbf{Anchor both definitions to something already on the board.} $C(s)=1500/s$ is inverse variation with $k=1500$: one goes up, the other goes down. $D=60t$ (distance at 60 mph) is direct variation with $k=60$: both go up together. \textbf{Direct variation is a line through the origin, and $k$ is its slope.}\\
+(2) \textbf{Every variation problem today runs the same three steps}: write the general form with $k$, plug in the one data point the problem gives you to find $k$, then write the model with the actual number in place of $k$. Say that now; Segments~4 and 5 are both just this recipe.}
+
+%---------------------------------------------------------------
+\segment{4. Direct variation: finding $k$ \pnote{never cut (a)--(b); (c) optional}}{5 min}
+
+\begin{example}[Car repair labor.]\label{ex:labor}
+The labor cost at an auto repair shop is directly proportional to the
+time the mechanic spends on the car. Five hours of work costs \$325.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Write a model for the labor cost.
+  \item What is the labor cost for 2 hours of work?
+  \item Sam was charged \$292.50 for labor. How many hours did the mechanic work? \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Let $C(h)$ be the labor cost in dollars for $h$ hours of work. Directly proportional means
+\[ C(h) = kh. \]
+Substitute $h=5$, $C=325$ and solve for $k$:
+\begin{align*}
+325 &= k(5)\\
+\frac{325}{5} &= \frac{k(5)}{5}\\
+65 &= k
+\end{align*}
+\[ C(h) = 65h \]
+\textbf{(b)} \; $C(2) = 65(2) = 130$. \quad Two hours of labor costs \$130.}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; Now the \emph{output} is given; solve for the input.
+\begin{align*}
+292.50 &= 65h\\
+\frac{292.50}{65} &= \frac{65h}{65}\\
+4.5 &= h
+\end{align*}
+The mechanic worked on Sam's car for 4.5 hours.}
+\end{optional}
+\say{\textbf{Two notes.}\\
+(1) \textbf{Interpret $k$ out loud: $k=65$ is \$65 per hour, the shop's labor rate.} The variation constant almost always means something in an application, and saying what it means is the fastest way to catch a $k$ that came out wrong.\\
+(2) \textbf{Write the wrong model once:} $\nope{C(h)=65}$ --- a student who finds $k$ and stops has found a number, not a model. \textbf{The answer to ``write a model'' always has the variable in it.}}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Inverse variation with a square \pnote{never cut (a), (b), (d); (c) optional}}{6 min}
+
+\begin{example}[Illumination from a light source.]\label{ex:light}
+The illumination from a light source is inversely proportional to the
+square of the distance from the source. A certain light has an
+illumination of 50 foot-candles at a distance of 5 feet.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Write a model for the illumination from this light.
+  \item What is the illumination 10 feet from the light?
+  \item What is the illumination 100 feet from the light? \cuttable
+  \item Using (b) and (c), describe the relationship between distance and illumination.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Let $I(d)$ be the illumination in foot-candles at a distance of $d$ feet. Inversely proportional to the \emph{square} of the distance means
+\[ I(d) = \frac{k}{d^2}. \]
+Substitute $d=5$, $I=50$:
+\begin{align*}
+50 &= \frac{k}{5^2}\\
+50 &= \frac{k}{25}\\
+1250 &= k && \text{\small Multiply both sides by 25.}
+\end{align*}
+\[ I(d) = \frac{1250}{d^2} \]
+\textbf{(b)} \; $I(10) = \dfrac{1250}{10^2} = \dfrac{1250}{100} = 12.5$ \; foot-candles.}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $I(100) = \dfrac{1250}{100^2} = \dfrac{1250}{10{,}000} = 0.125$ \; foot-candle.}
+\end{optional}
+\ans{%
+\textbf{(d)} \; The farther from the light source, the less the illumination.}
+\say{\textbf{Two notes, and the second is the actual content.}\\
+(1) \textbf{The error to write and cross out is squaring in the wrong place:} $\nope{50=\frac{k}{5}\Rightarrow k=250}$. ``The square of the distance'' means $d^2$ goes in the denominator, and the 5 gets squared \emph{before} you solve for $k$.\\
+(2) \textbf{(d) deserves a sharper sentence than the book's.} Going from 5 feet to 10 feet --- \emph{double} the distance --- cut the light from 50 to 12.5, to \emph{one quarter}. That is what ``inverse square'' means: double the distance, one quarter the light; triple it, one ninth. If you kept (c), ten times the distance (10 to 100 feet) left one hundredth of the light. Students who hear this once remember it, and it is the reason $d^2$ is in the model at all.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Domain: vertical asymptote or hole \pnote{never cut --- 7.2 depends on this}}{6 min}
+
+\begin{defbox}{Finding the domain; asymptote or hole}
+To find the domain of a rational function, \textbf{set the denominator
+equal to zero and solve} (factor if you need to). The domain is all
+real numbers except those values.\\[4pt]
+At each excluded value $x=a$, evaluate the numerator:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item denominator $=0$, numerator $\neq 0$ \;$\Longrightarrow$\; \textbf{vertical asymptote} at $x=a$;
+  \item denominator $=0$, numerator $=0$ \; (that is, $\tfrac{0}{0}$) \;$\Longrightarrow$\; \textbf{hole} in the graph at $x=a$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.42\linewidth,height=0.36\linewidth,
+  axis lines=middle,xmin=-6,xmax=8,ymin=-10,ymax=10,
+  xtick={-4,-2,2,4,6},ytick={-10,-5,5,10},
+  tick label style={font=\scriptsize},
+  title={\small $f(x)=\dfrac{3}{x-2}$}]
+  \addplot[thick,domain=-6:1.7,samples=80]{3/(x-2)};
+  \addplot[thick,domain=2.3:8,samples=80]{3/(x-2)};
+  \addplot[dashed,thin] coordinates {(2,-10) (2,10)};
+\end{axis}
+\end{tikzpicture}\hspace{1.5em}%
+\begin{tikzpicture}
+\begin{axis}[width=0.42\linewidth,height=0.36\linewidth,
+  axis lines=middle,xmin=-5,xmax=5,ymin=-10,ymax=10,
+  xtick={-4,-2,2,4},ytick={-10,-5,5,10},
+  tick label style={font=\scriptsize},
+  title={\small $g(x)=\dfrac{x-2}{x^2-4}$}]
+  \addplot[thick,domain=-5:-2.1,samples=80]{1/(x+2)};
+  \addplot[thick,domain=-1.9:5,samples=80]{1/(x+2)};
+  \addplot[dashed,thin] coordinates {(-2,-10) (-2,10)};
+  \addplot[only marks,mark=*,mark options={fill=white},mark size=1.8pt] coordinates {(2,0.25)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small
+$f(2)=\frac{3}{0}$: \; vertical asymptote at $x=2$. \; Domain: all reals except $x=2$.\\
+$g(2)=\frac{0}{0}$: \; hole at $x=2$. \quad $g(-2)=\frac{-4}{0}$: \; vertical asymptote at $x=-2$. \; Domain: all reals except $x=\pm 2$.}
+\end{defbox}
+
+\begin{talkbox}{Why $g$ has a hole --- the sentence for the whole day}
+Factor $g$: \; $g(x)=\dfrac{x-2}{(x-2)(x+2)}$. The factor $(x-2)$ appears
+top and bottom; that is exactly why $x=2$ gives $\tfrac00$. Everywhere
+else, $g$ behaves like $\tfrac{1}{x+2}$ --- so its graph is the graph
+of $\tfrac{1}{x+2}$ with a single point punched out. \textbf{Factor first,
+read the domain off the original, then divide out common factors:
+whatever divides out is a hole; whatever is left in the denominator is
+an asymptote.} (The book only uses examples where $\tfrac00$ means a
+hole; that is the rule for this course.)
+\end{talkbox}
+
+\say{\textbf{Two notes.}\\
+(1) \textbf{Sketch the two graphs; do not plot them carefully.} The only things that matter are the dashed line the curve runs alongside but never touches, and the open circle. Say what an asymptote \emph{looks} like: the graph shoots up or down toward infinity as $x$ approaches it. A hole is invisible unless you mark it --- the graph looks perfectly smooth, minus one point.\\
+(2) \textbf{If you project the publisher slide (7.1, slide 35), correct it out loud:} its caption for $f$ says ``vertical asymptote at $x=0$.'' It is $x=2$ --- the value that made the denominator zero. Someone will copy the slide otherwise.}
+
+%---------------------------------------------------------------
+\segment{7. Finding the domain \pnote{never cut (a)--(b); (c) optional}}{6 min}
+
+\begin{example}[Find the domain. Decide whether each excluded value is a vertical asymptote or a hole.]\label{ex:domain}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $g(x) = \dfrac{5+x}{x+9}$
+  \item $h(x) = \dfrac{x+4}{x^2-3x-28}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The denominator is zero when $x+9=0$, so $x=-9$. \; \textbf{Domain: all real numbers except $x=-9$.}
+\[ g(-9) = \frac{5+(-9)}{-9+9} = \frac{-4}{0} \quad\text{undefined; numerator } \neq 0. \]
+\textbf{Vertical asymptote at $x=-9$.}\\[6pt]
+\textbf{(b)} \; Set the denominator equal to zero and factor:
+\begin{align*}
+x^2-3x-28 &= 0\\
+(x+4)(x-7) &= 0\\
+x=-4 \quad&\text{or}\quad x=7
+\end{align*}
+\textbf{Domain: all real numbers except $x=-4$ and $x=7$.}
+\[ h(-4) = \frac{0}{0} \;\Rightarrow\; \textbf{hole at } x=-4. \qquad
+   h(7) = \frac{11}{0} \;\Rightarrow\; \textbf{vertical asymptote at } x=7. \]}
+\say{\textbf{Two notes.}\\
+(1) \textbf{(a) is the warm-up; (b) is the one that uses factoring.} If the room hesitates at $x^2-3x-28$, this is the place for a 60-second factoring refresher: two numbers that multiply to $-28$ and add to $-3$. \textbf{Do not skip checking both excluded values} --- the whole point of (b) is that the two excluded values do two different things.\\
+(2) \textbf{Point back at the green box:} $(x+4)$ is on top \emph{and} bottom, so $x=-4$ is the hole; $(x-7)$ is only on the bottom, so $x=7$ is the asymptote. Mention, without belaboring it, that a calculator graph will almost never show the hole --- the book needs two separate windows to make it visible. \textbf{The algebra finds holes; the picture usually does not.}}
+\end{example}
+
+\begin{optional}
+\textbf{(c)} \cuttable\; Find the domain of the function graphed below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.40\linewidth,
+  axis lines=middle,xmin=-4,xmax=10,ymin=-30,ymax=30,
+  xtick={-4,-2,...,10},ytick={-30,-20,...,30},
+  tick label style={font=\scriptsize},grid=both,grid style={very thin,gray!30}]
+  \addplot[thick,black,domain=-4:2.5,samples=100]{15/(x-3)};
+  \addplot[thick,black,domain=3.5:10,samples=100]{15/(x-3)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ans{%
+The graph has a vertical asymptote at about $x=3$ and no visible holes.
+\textbf{Domain: all real numbers except $x=3$.}}
+\say{\textbf{If you keep (c), say the honest caveat:} from a graph alone you can see an asymptote but you cannot rule out a hole you cannot see. That is the argument for (b)'s method over this one.}
+\end{optional}
+
+\youtry{Find the domain of $\dfrac{x+1}{x^2-5x-6}$; asymptote or hole? \cuttable\ \ans{$(x-6)(x+1)$: all reals except $x=6,-1$. Hole at $x=-1$; vertical asymptote at $x=6$.}}
+
+%---------------------------------------------------------------
+\segment{8. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Domain} & Set the denominator $=0$; factor; exclude those values.\\
+\textbf{At each excluded value} & $\frac{\text{nonzero}}{0}$: vertical asymptote. \quad $\frac{0}{0}$: hole.\\
+\textbf{Variation} & Direct $y=kx^n$; inverse $y=k/x^n$. Find $k$ from one data point.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+A rational function is a fraction of polynomials, and the only thing that can go wrong with a fraction is a zero in the denominator.
+\\[3pt]
+Factor first and read the domain off the original: what divides out top and bottom is a hole, and what is left in the denominator is a vertical asymptote.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 7.1 --- More Rational Functions and Variation \vidtag}{video}
+
+\begin{example}[Find the domain. Asymptote or hole at each excluded value? \ $f(x)=\dfrac{x-2}{x^2+x-6}$ \vidtag]
+\ans{%
+$x^2+x-6=(x+3)(x-2)=0$: \ \textbf{all reals except $-3$ and $2$.}\\ $x=2$: \ $\tfrac00$, \ \textbf{hole}. \qquad $x=-3$: \ $\tfrac{-5}{0}$, \ \textbf{vertical asymptote}.}
+\say{Video (not in class). Factor, read the domain off the original, then test each excluded value in the numerator.}
+\end{example}
+
+\begin{example}[Find the domain of \ $g(x)=\dfrac{7}{x^2-16}$. \ Asymptotes or holes? \vidtag]
+\ans{%
+$(x+4)(x-4)=0$: \ \textbf{all reals except $\pm4$.} \ The numerator is never 0, so \textbf{both are vertical asymptotes.}}
+\say{Video (not in class). No factor can divide out of a 7, so there are no holes.}
+\end{example}
+
+\begin{example}[$y$ varies directly with $x$, and $y=18$ when $x=4$. \ (a) Find the model. \ (b) Find $y$ when $x=10$. \vidtag]
+\ans{%
+\textbf{(a)} \ $18=4k$, \ $k=4.5$, \ $\mathbf{y=4.5x}$ \qquad \textbf{(b)} \ $y=\mathbf{45}$}
+\say{Video (not in class). General form, find $k$, write the model. A bare $k$ is not a model.}
+\end{example}
+
+\begin{example}[The time for a trip varies inversely with the speed. At 60 mph it takes 3 hours. How long does it take at 45 mph? \vidtag]
+\ans{%
+$T=\dfrac{k}{s}$: \ $3=\dfrac{k}{60}$, \ $k=180$. \ $T=\dfrac{180}{45}=4$: \ \textbf{4 hours.}}
+\say{Video (not in class). Slower means longer, so the answer should be more than 3. Here $k$ is the distance, 180 miles.}
+\end{example}
+
+\begin{example}[The loudness of a sound varies inversely with the square of the distance. It measures 80 units at 3 feet. What does it measure at 6 feet? \vidtag]
+\ans{%
+$L=\dfrac{k}{d^2}$: \ $80=\dfrac{k}{9}$, \ $k=720$. \ $L=\dfrac{720}{36}=\mathbf{20}$ \textbf{units}}
+\say{Video (not in class). Twice the distance, one quarter of the loudness. Square the distance before you solve for $k$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W8_D1.tex, which covered
+%  7.1, 7.2. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, two sections, and one idea that runs under
+%  both of them: a rational function is a fraction, and the only thing
+%  a fraction can never do is divide by zero. Section 7.1 introduces
+%  rational functions through applications (cost per person, direct
+%  and inverse variation) and then asks the one structural question
+%  that matters for the rest of the chapter: where is the denominator
+%  zero, and what does the graph do there -- vertical asymptote or
+%  hole? Section 7.2 simplifies rational expressions by factoring and
+%  dividing out common factors, then divides polynomials (long and
+%  synthetic) for the cases where factoring alone will not do it.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. Factor first, read the domain
+%  off the ORIGINAL expression, and only then divide out common
+%  factors. Whatever divides out was a hole; whatever is left in the
+%  denominator is a vertical asymptote. That sentence is the bridge
+%  between the two sections -- 7.1's asymptote-or-hole question and
+%  7.2's simplifying are the same factorization looked at twice. Say
+%  it in Segment 6, say it again in Segment 8, and say it exactly the
+%  same way both times.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- factoring: GCF, trinomials, difference of squares (W6_D1)
+%    -- evaluating a function, including at a value that breaks it
+%    -- solving a one-step linear equation (for the variation constant)
+%    -- simplifying numeric fractions (6/8 = 3/4) -- today's 7.2 is
+%       that skill with polynomials in place of numbers
+%  If the room is rusty on factoring trinomials, that is the two-minute
+%  detour worth taking -- in Segment 6, right before Example 6(b), not
+%  later. Every remaining segment of the day leans on it.
+%
+%  TWO ERRORS IN THE PUBLISHER SLIDES. If you project the Cengage
+%  decks, both are flagged in green where they come up:
+%    -- 7.1, slide 35: for f(x) = 3/(x-2) the caption says "vertical
+%       asymptote at x = 0." It is at x = 2.
+%    -- 7.2, slide 9: Example 1(b) is 2x(x+7)/(x+7), but the solution
+%       slide drops the x and gets 2. The answer is 2x.

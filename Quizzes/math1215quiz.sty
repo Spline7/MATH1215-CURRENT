@@ -1,0 +1,246 @@
+%=====================================================================
+%  math1215quiz.sty  --  MATH 1215 Intermediate Algebra quizzes
+%
+%  Layout for every quiz. The quiz files hold only content. Header and
+%  footer match the midterms (math1215exam.sty) and the CCDM 114N repo.
+%
+%  PACKAGE OPTIONS
+%    student   Student copy. Default is the answer key. Answers sit in
+%              zero-height boxes, so both versions break identically.
+%    makeup    Adds the Date / Time Limit / Notes box under the name
+%              line, for makeups at the testing center.
+%
+%  PREAMBLE SETUP (in each quiz file)
+%    \quiztitle{Quiz 7 \,(Take-Home)}
+%    \quizsections{8.3--8.5, 4.1, 4.2}  % footer, right
+%    \quizdate{November 2, 2026}        % footer, left
+%    \quizpoints{25}                    % the "Score: ___/25" line
+%    \quiztime{15 minutes}              % footer, page 1
+%  The title block prints itself at \begin{document}; the page count
+%  in the header is automatic.
+%
+%  BODY COMMANDS
+%    \prob[pts]{lead-in}         numbered problem
+%    \ecprob[pts]{lead-in}       numbered extra-credit problem, (+pts)
+%    \sub{a}{prompt}{pts}        lettered part
+%    \subec{d}{prompt}{pts}      extra-credit lettered part, (+pts)
+%    \key{...}                   answer-key overlay
+%    \work{inches}               blank work space (\workscale scales all)
+%    \blk[width]{answer}         fill-in blank
+%    \blkc[width]{answer}        centered blank for a table cell (no rule)
+%    \ai  \gi                    indents: 2em (answers), 1.5em (beside a graph)
+%    \twoparts \threeparts       (a)(b)(c) on one line
+%    \yesno{yes|no}              Yes / No, key boxes the right one
+%    \truefalse{true|false}      True / False, same look
+%    \circled{choice}  \choicek{choice}   the correct circle-one choice
+%    \planebig{tikz}             plane -8..8  (resize: \gridunit)
+%    \planesmall{tikz}           plane -6..6  (resize: \gridunitsmall)
+%    readgraph                   pgfplots axis style for given graphs
+%%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{math1215quiz}[2026/12/21 MATH 1215 quizzes]
+
+\newif\ifkey \keytrue
+\newif\ifinfo \infofalse
+\DeclareOption{student}{\keyfalse}
+\DeclareOption{key}{\keytrue}
+\DeclareOption{makeup}{\infotrue}
+\ProcessOptions\relax
+
+%---------------------------- packages -------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\RequirePackage{newtxtext,newtxmath}}
+  {\RequirePackage{mathptmx}}
+\RequirePackage[letterpaper,top=0.5in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\RequirePackage[nointegrals]{wasysym}   % \smiley and \frownie
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{lastpage}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- quiz data ------------------------------
+\newcommand{\@quiztitle}{Quiz}
+\newcommand{\@quizsections}{}
+\newcommand{\@quizdate}{}
+\newcommand{\@quizpoints}{}
+\newcommand{\@quiztime}{15 minutes}
+\newcommand{\quiztitle}[1]{\renewcommand{\@quiztitle}{#1}}
+\newcommand{\quizsections}[1]{\renewcommand{\@quizsections}{#1}}
+\newcommand{\quizdate}[1]{\renewcommand{\@quizdate}{#1}}
+\newcommand{\quizpoints}[1]{\renewcommand{\@quizpoints}{#1}}
+\newcommand{\quiztime}[1]{\renewcommand{\@quiztime}{#1}}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215: Intermediate Algebra}}
+\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
+\rhead{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\lfoot{\footnotesize \textbf{\@quizdate}}
+\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \@quiztime\fi}
+\rfoot{\footnotesize Sections \@quizsections}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%---------------------------- title block ----------------------------
+\newcommand{\makequiztitle}{%
+  \begin{center}
+    {\Large\bfseries \@quiztitle}\\[2pt]
+  \end{center}
+  \vspace{4pt}
+  \noindent
+  \textbf{Name:} \rule{2.8in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+  \textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/\@quizpoints}\par
+  \ifinfo
+    \vspace{6pt}%
+    \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+      \textbf{Date:} \rule{1.2in}{0.4pt} \hfill
+      \textbf{Time Limit:} \rule{1.0in}{0.4pt} \hfill
+      \textbf{Notes:} \rule{2.0in}{0.4pt}}}\par
+  \fi
+  \vspace{4pt}}
+\AtBeginDocument{\makequiztitle}
+
+%---------------------------- problems -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{6pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 \ifnum#1=1 pt\else pts\fi)}\par\nobreak}
+
+% Extra-credit problem: numbered like the others, prints (+n pts).
+\newcommand{\ecprob}[2][5]{%
+  \par\vspace{6pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~\textbf{Extra Credit.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
+
+% Lettered part: \sub{a}{text}{pts}. Long text wraps under itself.
+% An empty {pts} prints no point tag.
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}{\hangindent=3.0em \hangafter=1
+  \noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2%
+  \if\relax\detokenize{#3}\relax\else\hfill(#3 \ifnum#3=1 pt\else pts\fi)\fi\par}\nobreak}
+
+% Extra-credit part: \subec{d}{text}{pts}, prints (+n pts).
+\newcommand{\subec}[3]{%
+  \sub{#1}{#2 \textbf{Extra Credit.}\hfill\textbf{(+#3 pts)}}{}}
+
+% Blank work space, in inches.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+% The \par and both \nointerlineskip's fire in BOTH modes, so the
+% student copy is exactly as tall as the key.
+\newcommand{\key}[1]{%
+  \par\nointerlineskip
+  \ifkey
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+  \fi
+  \nointerlineskip}
+
+% \blk[width]{answer}: a rule on the student copy, the answer (smashed,
+% so tall math cannot change the line height) on the key.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
+
+% \blkc[width]{answer}: centered, for table cells. No rule on the
+% student copy, because the cell border shows where to write.
+\newcommand{\blkc}[2][0.55in]{%
+  \makebox[#1][c]{\ifkey\color{solred}#2\else\rule{0pt}{1.6ex}\fi}}
+
+% Indents: \ai = answers and key text, \gi = answers beside a graph.
+\newcommand{\ai}{\hspace*{2.0em}}
+\newcommand{\gi}{\hspace*{1.5em}}
+
+% Short parts on one line.
+\newcommand{\twoparts}[2]{\par\vspace{3pt}%
+  \hspace*{1.6em}\makebox[0.46\linewidth][l]{(a)\;\,#1}(b)\;\,#2\par}
+\newcommand{\threeparts}[3]{\par\vspace{3pt}%
+  \hspace*{1.2em}(a)\;\,#1 \hfill (b)\;\,#2 \hfill (c)\;\,#3 \hspace*{1.2em}\par}
+
+%---------------------------- circle-one choices ---------------------
+% \choicek{answer}: boxed in red on the key, plain on the student copy.
+\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
+% \circled{choice}: the same idea for bold circle-one choices.
+\newcommand{\circled}[1]{\ifkey{\color{solred}\fbox{\textbf{#1}}}\else\textbf{#1}\fi}
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
+    \else #2\fi
+    \else #2\fi}}
+% \yesno{yes} or \yesno{no}: the argument is the correct answer.
+\newcommand{\yesno}[1]{%
+  \def\ynarg{#1}\def\ynyes{yes}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\ynarg\ynyes \ynbox{1}{Yes}\ynbox{0}{No}%
+    \else            \ynbox{0}{Yes}\ynbox{1}{No}\fi}%
+  \ignorespaces}
+% \truefalse{true} or \truefalse{false}: same look as \yesno.
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+
+%---------------------------- coordinate planes ----------------------
+% Anything in the argument is drawn on top, in grid coordinates. Marks
+% for the key only go inside \ifkey ... \fi.
+\newcommand{\gridunit}{0.185in}        % one square of \planebig
+\newcommand{\gridunitsmall}{0.165in}   % one square of \planesmall
+\tikzset{
+  gridline/.style   = {gray!45, very thin},
+  axisline/.style   = {black, -latex, line width=0.5pt},
+  ticklabel/.style  = {font=\tiny, inner sep=1.5pt},
+  plotline/.style   = {line width=0.9pt},
+  keyline/.style    = {line width=0.9pt, solred},
+  keydot/.style     = {solred, fill=solred},
+  keylbl/.style     = {solred, font=\scriptsize, fill=white, inner sep=1pt},
+  linetag/.style    = {fill=white, inner sep=1pt, font=\small\bfseries},
+}
+% \@plane{unit}{half-width}{tick list}{extra drawing}
+\newcommand{\@plane}[4]{%
+  \begin{tikzpicture}[x=#1,y=#1,line cap=round]
+    \draw[gridline, step=#1] (-#2,-#2) grid (#2,#2);
+    \draw[axisline] (-#2.7,0) -- (#2.7,0) node[right,font=\small] {$x$};
+    \draw[axisline] (0,-#2.7) -- (0,#2.7) node[above,font=\small] {$y$};
+    \foreach \i in {#3} {
+      \draw (\i,0.18) -- (\i,-0.18) node[below,ticklabel] {$\i$};
+      \draw (0.18,\i) -- (-0.18,\i) node[left,ticklabel] {$\i$};
+    }
+    #4
+  \end{tikzpicture}}
+\newcommand{\planebig}[1]{\@plane{\gridunit}{8}{-8,-6,-4,-2,2,4,6,8}{#1}}
+\newcommand{\planesmall}[1]{\@plane{\gridunitsmall}{6}{-6,-4,-2,2,4,6}{#1}}
+
+%---------------------------- pgfplots graphs ------------------------
+% \begin{axis}[readgraph, width=.., height=.., xmin=.., ...]: the
+% gridded plane used for "use the graph of f(x)" problems.
+\pgfplotsset{compat=1.16,
+  readgraph/.style={axis lines=middle, grid=both,
+    major grid style={gray!35},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    tick label style={font=\footnotesize}}}
+
+\endinput

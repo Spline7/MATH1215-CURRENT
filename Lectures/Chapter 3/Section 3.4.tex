@@ -1,0 +1,427 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 3.4 -- Factoring Polynomials
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W6_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{3.4}{Factoring Polynomials}
+\lecturetime{39}{29}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:02}{What factoring undoes (Segment 1)}
+\pace{0:02}{0:09}{Factoring out the GCF (Segment 2)}
+\pace{0:09}{0:15}{Factoring by grouping (Segment 3)}
+\pace{0:15}{0:23}{The AC method: first worked example (Segment 4)}
+\optpace{0:23}{0:29}{The AC method: negative $ac$, and two variables (Segment 5)}
+\pace{0:29}{0:36}{Trial and error (Segment 6)}
+\pace{0:36}{0:38}{Prime polynomials (Segment 7)}
+\pace{0:38}{0:39}{Close (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{Seven here: Factoring, defined; The greatest common factor (GCF); Factoring by grouping; Factoring a quadratic: the AC method; Factoring by trial and error; Prime polynomials; and The decision tree so far.}
+
+\begin{cutlist}{10}{29}
+  \item \cut{\textbf{Example~\ref{ex:trial}(d)}, the four-attempt trial-and-error case} (3 min) --- the concept is already established by (a)--(c); this is stamina, not a new idea.
+  \item \cut{\textbf{Segment~5}, a negative $ac$ and two variables} (6 min) --- cut (b) first; if you cut all of it, assign a problem with a negative $ac$.
+  \item \cut{\textbf{The \emph{You try} items}} (1 min) --- cuttable standing at the board.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What factoring undoes}{2 min}
+
+\begin{defbox}{Factoring, defined}
+We multiply polynomials using the distributive property:
+\[
+a(x+y) = ax + ay
+\]
+\textbf{Factoring} reverses this: it rewrites a polynomial that is
+terms \emph{added} together as factors \emph{multiplied} together.
+\[
+ax + ay \;=\; a(x+y)
+\]
+When the factored form is multiplied back out, it returns to the
+original polynomial. \textbf{That is also how you check every answer
+today.}
+\end{defbox}
+
+\say{\textbf{Two minutes, and the framing carries the whole day.} Write $a(x+y)=ax+ay$, then erase the equals sign's direction in words: ``we spent weeks going this way; today we go backwards.'' Say plainly that factoring has no new arithmetic in it --- it is entirely about \emph{recognizing} structure you already know how to build. \textbf{Name the check now, because you will invoke it in every example}: multiply the factored form back out; if you do not get the original polynomial, something is wrong, and it is wrong in a way that will not announce itself unless you check.}
+
+%---------------------------------------------------------------
+\segment{2. Factoring out the GCF \pnote{never cut --- every later method assumes this step happens first}}{7 min}
+
+\begin{defbox}{The greatest common factor (GCF)}
+The \textbf{GCF} of a polynomial's terms is the largest expression ---
+constant, variable, or both --- that divides every term.\\[4pt]
+\textbf{Always factor out the GCF first, before trying anything else.}
+When a common factor is removed from a term, it does not vanish: it
+becomes part of the factor in front, and whatever is \emph{left} of
+that term stays behind, including a bare $1$ if the entire term was
+the common factor.
+\end{defbox}
+
+\begin{example}[Factor out the greatest common factor.]\label{ex:gcf}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $5x^2 + 20x$
+  \item $15w^3z - 9w^2z^2$
+  \item $2x^2 + 6x - 4$
+  \item $5x(x-8) + 2(x-8)$
+  \item $3z(z-5) - (z-5)$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Both terms have at least one $x$ and are divisible by 5.
+\[ 5x^2 + 20x = 5x(x+4) \]
+\textbf{(b)} \; Both terms have $w^2$, have a $z$, and are divisible by 3.
+\[ 15w^3z - 9w^2z^2 = 3w^2z(5w - 3z) \]
+\textbf{(c)} \; All terms are divisible by 2, but the last term has no $x$, so $x$ is \emph{not} common.
+\[ 2x^2 + 6x - 4 = 2(x^2 + 3x - 2) \]
+\textbf{(d)} \; Both terms contain the expression $(x-8)$.
+\[ 5x(x-8) + 2(x-8) = (x-8)(5x+2) \]
+\textbf{(e)} \; Both terms contain $(z-5)$. Note the \emph{hidden} coefficient of $-1$ on the second term.
+\[ 3z(z-5) - (z-5) = (z-5)(3z - 1) \]}
+\say{\textbf{Four notes, and the third and fourth are the ones that lose points later.}\\
+(1) \textbf{In (a), narrate what is left behind.} $5x^2$ had two factors of $x$; one is factored out, leaving a single $x$ --- not a $1$, not nothing. Point at it explicitly: \emph{something is always left in each term, even if that something is just a $1$.}\\
+(2) \textbf{In (c), the wrong instinct is worth writing and crossing out:} $\nope{2x^2+6x-4 = 2x(x+3-4)}$. $x$ is not a factor of every term because the last term has no $x$ in it at all. \textbf{The GCF is only common if it divides \emph{every single term}}, no exceptions.\\
+(3) \textbf{(d) and (e) are the pattern that matters most for today}, because Segment~3 (grouping) and Section~3.5 (multistep) are both just this idea repeated: when two terms share an entire \emph{expression} in parentheses, that expression factors out exactly like a single variable would.\\
+(4) \textbf{(e) is the one to slow down on.} $-(z-5)$ is really $-1\cdot(z-5)$. Write $\nope{3z(z-5)-(z-5) = (z-5)(3z)}$ and cross it out --- the second term did not disappear, it left a $-1$ behind. This exact error (dropping the implied $-1$) is the single most common GCF mistake in the section.}
+\end{example}
+
+\youtry{Factor out the GCF: $8x^3 - 12x^2$. \cuttable\ \ans{$4x^2(2x-3)$.}}
+
+%---------------------------------------------------------------
+\segment{3. Factoring by grouping \pnote{never cut --- needed again in Section~3.5}}{6 min}
+
+\begin{defbox}{Factoring by grouping}
+When a polynomial has \textbf{four terms} and nothing is common to all
+four, try \textbf{grouping}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Group the first two terms and the last two terms.
+  \item Factor the GCF out of each group separately.
+  \item If both groups now share a common \emph{binomial} factor,
+        factor that binomial out.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Factor by grouping.]\label{ex:grouping}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $2x^2 - 8x + 7x - 28$
+  \item $6a^2 + 8ab + 15a + 20b$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+2x^2 - 8x + 7x - 28 &= (2x^2 - 8x) + (7x - 28) && \text{\small Group first two, last two.}\\
+&= 2x(x-4) + 7(x-4) && \text{\small Factor the GCF from each group.}\\
+&= (x-4)(2x+7) && \text{\small Factor out the common binomial.}
+\end{align*}
+\textbf{Check:} $(x-4)(2x+7) = 2x^2+7x-8x-28 = 2x^2-x-28$ -- matches after combining, confirming the factorization.\\[6pt]
+\textbf{(b)}
+\begin{align*}
+6a^2 + 8ab + 15a + 20b &= (6a^2+8ab) + (15a+20b)\\
+&= 2a(3a+4b) + 5(3a+4b) && \text{\small GCF of each group: $2a$ and $5$.}\\
+&= (3a+4b)(2a+5) && \text{\small Factor out $(3a+4b)$.}
+\end{align*}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The two groups must produce the \emph{same} binomial}, or grouping has failed. Show the failure mode: if you grouped (a) as $(2x^2+7x)$ and $(-8x-28)$ instead, you would get $x(2x+7) - 4(2x+7)$, which \emph{also} works here --- both valid groupings exist for this problem, and that is worth saying, because students expect exactly one correct order and panic when their grouping differs from the board's.\\
+(2) \textbf{If the binomials do not match after grouping, the fix is almost always a sign.} Point back at Example~\ref{ex:gcf}(e): a bare minus sign in front of the second group behaves exactly like the hidden $-1$ from GCF.\\
+(3) \textbf{Say the connecting sentence explicitly:} ``this is the exact same move as Example~\ref{ex:gcf}(d) and (e) --- factoring a shared binomial out of two terms --- just with two \emph{new} terms manufactured first by splitting the original four apart into two groups.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. The AC method: first worked example \pnote{never cut}}{8 min}
+
+\begin{defbox}{Factoring a quadratic: the AC method}
+For a quadratic in standard form $ax^2+bx+c$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Factor out the GCF, if any.
+  \item Multiply $a$ and $c$ together to get $ac$. (Do this in the margin.)
+  \item Find two factors of $ac$ that \textbf{sum to $b$}. List both
+        positive and negative factor pairs.
+  \item Rewrite the middle ($bx$) term using those two factors.
+  \item Factor the resulting four-term expression \textbf{by grouping}.
+  \item Check by multiplying the result back out.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Factor using the AC method: $x^2+8x+15$.]\label{ex:ac1}
+\ans{%
+\textbf{Step 1.} No GCF.\\[3pt]
+\textbf{Step 2.} $a=1$, $c=15$, so $ac = 1(15) = 15$.\\[3pt]
+\textbf{Step 3.} List factors of 15 and their sums; we need a sum of $b=8$.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Factors of 15 & Sum & \\
+\midrule
+$1,\ 15$ & $16$ & Not equal to $b$.\\
+$-1,\ -15$ & $-16$ & Not equal to $b$.\\
+$3,\ 5$ & $8$ & \textbf{Equal to $b$.}\\
+$-3,\ -5$ & $-8$ & Not equal to $b$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Step 4.} Rewrite $8x$ using $3$ and $5$:
+\[ x^2 + 8x + 15 = x^2 + 3x + 5x + 15 \]
+\textbf{Step 5.} Factor by grouping:
+\begin{align*}
+x^2+3x+5x+15 &= x(x+3) + 5(x+3)\\
+&= (x+3)(x+5)
+\end{align*}
+\textbf{Step 6.} Check: $(x+3)(x+5) = x^2+5x+3x+15 = x^2+8x+15$. \checkmark}
+\end{example}
+\say{\textbf{Slow down here; this is the reference example for the rest of the day.}\\
+(1) \textbf{Steps 2 and 3 happen off to the side}, in the margin, never inline with the main work --- say this out loud and physically move to a different part of the board to do them. It keeps the main solution readable and mirrors exactly what you want them doing on paper.\\
+(2) \textbf{List all four sign combinations in Step 3, not just the one that works.} Seeing $1,15$ fail and $-3,-5$ fail is what makes the method feel like search rather than magic, and it is what they need to actually reproduce this alone on the homework.\\
+(3) \textbf{Point out that Step 5 is Segment~3, verbatim.} The entire reason the AC method rewrites the middle term into two terms is to manufacture a four-term expression that grouping already knows how to handle. \textbf{The AC method has no new algebra in it} --- it is grouping, with one clever preliminary step.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. The AC method: negative $ac$, and two variables \pnote{(a) matters, (b) cuttable}}{6 min}
+
+\begin{example}[Factor using the AC method.]\label{ex:ac2}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $6x^2+x-35$
+  \item $4x^2+7xy+3y^2$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a=6$, $c=-35$, so $ac = 6(-35) = -210$. We need factors
+of $-210$ summing to $b=1$: since the product is negative, one factor
+is positive and one is negative.
+\[ -14 \text{ and } 15: \qquad -14+15 = 1. \; \checkmark \]
+\begin{align*}
+6x^2+x-35 &= 6x^2 - 14x + 15x - 35\\
+&= 2x(3x-7) + 5(3x-7) && \text{\small GCF of each group: $2x$ and $5$.}\\
+&= (3x-7)(2x+5)
+\end{align*}
+\textbf{Check:} $(3x-7)(2x+5) = 6x^2+15x-14x-35 = 6x^2+x-35$. \checkmark\\[6pt]
+\textbf{(b)} \; Two variables, but treat $x$ as the variable to solve for
+and let $y$ ride along. $a=4$, $c=3$, so $ac=12$; we need factors of
+$12$ summing to $b=7$: \textbf{3 and 4.}
+\begin{align*}
+4x^2+7xy+3y^2 &= 4x^2 + 4xy + 3xy + 3y^2\\
+&= 4x(x+y) + 3y(x+y) && \text{\small GCF of each group: $4x$ and $3y$.}\\
+&= (x+y)(4x+3y)
+\end{align*}}
+\say{\textbf{Two notes.}\\
+(1) \textbf{In (a), the sign hunt is the whole difficulty.} $ac$ negative means the two factors have opposite signs, always. Write the short version of the rule: \emph{same sign as $c$ when $c$ is positive, opposite signs when $c$ is negative} --- and if you have a spare fifteen seconds, connect it back to $-14+15=1$: a small negative and a larger positive, because $b$ came out positive.\\
+(2) \textbf{(b) is not a new method}, it is (a) with a $y$ tagging along on every term that would otherwise have a lone constant. Say that explicitly before starting, or the second variable will read as new content instead of decoration.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Trial and error \pnote{never cut (a)--(c); (d) is optional}}{7 min}
+
+\begin{defbox}{Factoring by trial and error}
+After factoring out the GCF, \textbf{guess} a factored form using
+factors of $a$ and $c$, then \textbf{check it with FOIL}.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $a=1$: only the factors of $c$ matter. \quad $(x+\_)(x+\_)$
+  \item If $a\neq 1$: consider factors of \emph{both} $a$ and $c$.
+        \quad $(\_x+\_)(\_x+\_)$
+\end{itemize}
+If the last two terms of the original polynomial are both positive,
+both signs in the factored form are positive. If there is a negative
+sign anywhere, at least one factor's sign is negative. \textbf{Do not
+try to memorize every sign case --- guess, check with FOIL, and try
+again.}
+\end{defbox}
+
+\begin{example}[Factor using trial and error.]\label{ex:trial}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^2+7x+6$
+  \item $x^2-4x-12$
+  \item $2x^2+9x+4$
+  \item $24x^2-2x-15$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $a=1$: consider only factors of $c=6$: $1,6$ or $2,3$.
+Since $1+6=7=b$:
+\[ x^2+7x+6 = (x+6)(x+1) \]
+\textbf{(b)} \; $a=1$: factors of $c=-12$: $1,12$; $2,6$; $3,4$, with
+one negative. $2$ and $-6$ give $2+(-6)=-4=b$:
+\[ x^2-4x-12 = (x-6)(x+2) \]
+\textbf{(c)} \; $a\neq 1$: factors of $a=2$ are $1,2$; factors of $c=4$
+are $1,4$ or $2,2$:
+\[ 2x^2+9x+4 = (2x+1)(x+4) \]
+\textbf{(d)} \; $a\neq 1$: factors of $a=24$ are many; factors of $c=-15$
+are $1,15$ or $3,5$, with one negative.}
+\say{\textbf{(a)--(c): three quick notes, then slow all the way down for (d).}\\
+(1) \textbf{(a) and (b) are the same problem with different signs} --- point that out, then let (c) show what changes when $a\neq 1$: now \emph{both} factorizations of $a$ and both of $c$ are candidates, which is why trial and error gets slower as $a$ grows.\\
+(2) \textbf{Check every attempt with FOIL, out loud, every time}, even the ones that work on the first try --- the habit is the content, not the answer.\\[6pt]
+\textbf{(d) is where trial and error earns its name, and it is worth doing live even though it is optional.} Do not shortcut to the answer.}
+\ans{%
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\attempt{1}: $(2x+5)(12x-3) = 24x^2+54x-15$ & \textbf{Wrong middle term.}\\
+\attempt{2}: $(3x+5)(8x-3) = 24x^2+31x-15$ & \textbf{Wrong middle term.}\\
+\attempt{3}: $(4x+1)(6x-15) = 24x^2-54x-15$ & \textbf{Wrong middle term.}\\
+\attempt{4}: $(4x+3)(6x-5) = 24x^2-2x-15$ & \textbf{This one works.}
+\end{tabular}
+\end{center}
+\[ 24x^2-2x-15 = (4x+3)(6x-5) \]}
+\say{\textbf{If you keep (d): three notes, and the third is the actual lesson.}\\
+(1) \textbf{Write all four attempts on the board, including the three wrong ones}, and FOIL each one out fully before crossing it out. Do not skip to the answer --- the wrong attempts are the content here, not noise on the way to it.\\
+(2) \textbf{Ask, after Attempt 2, what changed for Attempt 3.} The middle term flipped from too positive to too negative, which is a clue about which factor pairing to try next --- trial and error is not \emph{random} guessing, it responds to what the last wrong answer told you.\\
+(3) \textbf{Say plainly, at the end:} ``four attempts, and the AC method would have found this in one pass through the factor list of $ac = 24(-15) = -360$. Trial and error is faster when $a$ and $c$ are small and have few factors. When they do not, reach for the AC method instead.'' \textbf{That sentence is the actual point of showing (d) at all} --- it is not really an example, it is the argument for why both methods exist.}
+\end{example}
+
+\youtry{$3x^2-2x-8$. \cuttable\ \ans{$(3x+4)(x-2)$.}}
+
+%---------------------------------------------------------------
+\segment{7. Prime polynomials \pnote{never cut --- knowing when to stop}}{2 min}
+
+\begin{defbox}{Prime polynomials}
+A polynomial that \textbf{cannot} be factored using rational numbers is
+called \textbf{prime}. Using the AC method: if no pair of factors of
+$ac$ sums to $b$, the polynomial is prime. Using trial and error: if no
+combination of factors and signs checks out, the polynomial is prime.
+\end{defbox}
+
+\begin{example}[Is $6x^2+10x+5$ prime?]\label{ex:prime}
+\ans{%
+$a=6$, $c=5$, $ac=30$. List all factor pairs of $30$ and their sums; we need a sum of $b=10$.
+\begin{center}
+\begin{tabular}{@{}cc@{\qquad}cc@{}}
+\toprule
+Factors & Sum & Factors & Sum\\
+\midrule
+$1,\ 30$ & $31$ & $-1,\ -30$ & $-31$\\
+$2,\ 15$ & $17$ & $-2,\ -15$ & $-17$\\
+$3,\ 10$ & $13$ & $-3,\ -10$ & $-13$\\
+$5,\ 6$ & $11$ & $-5,\ -6$ & $-11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{No pair sums to 10. \; $6x^2+10x+5$ is prime.}}
+\end{example}
+\say{\textbf{Two minutes, and the point is permission, not despair.} Some polynomials genuinely do not factor over the rationals, and the only way to know is to run the method to its end and watch it fail completely. \textbf{Say explicitly:} ``prime is a legitimate answer. It is not you doing the method wrong --- it is the method telling you there is nothing here.'' A student who does not hear this sentence today will spend twenty minutes on a homework problem hunting for a factorization that does not exist.}
+
+%---------------------------------------------------------------
+\segment{8. Close}{1 min}
+
+\begin{defbox}{The decision tree so far}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Always first} & Factor out the GCF.\\
+\midrule
+\textbf{3 terms} & AC method or trial and error\\
+\textbf{4 terms} & Grouping\\
+\midrule
+\textbf{Always last} & Check by multiplying back out.\\
+\bottomrule
+\end{tabular}\\[4pt]
+If nothing works, the polynomial is \textbf{prime}. Section 3.5 adds the shortcuts.
+\end{defbox}
+
+\begin{talkbox}{The sentence to close on}
+Factoring is multiplication undone, and every method today is a different way of finding the two things that multiply together to give you the polynomial in front of you.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Six problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 3.4 --- More Factoring \vidtag}{video}
+
+\begin{example}[Factor out the GCF. \ (a) $12x^3y-18x^2y^2$ \quad (b) $x(x+4)-3(x+4)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{6x^2y(2x-3y)}$ \qquad \textbf{(b)} \ $\mathbf{(x+4)(x-3)}$}
+\say{Video (not in class). In (b) the common factor is the whole parenthesis.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $3x^2+6x-5x-10$ \vidtag]
+\ans{%
+$3x(x+2)-5(x+2)=\mathbf{(x+2)(3x-5)}$}
+\say{Video (not in class). Take out $-5$, not 5, so the two parentheses match.}
+\end{example}
+
+\begin{example}[Factor: \ $x^2-2x-24$ \vidtag]
+\ans{%
+Multiply to $-24$, add to $-2$: \ $-6$ and $4$. \ $\mathbf{(x-6)(x+4)}$}
+\say{Video (not in class). Negative product: opposite signs. The bigger number takes the sign of the middle term.}
+\end{example}
+
+\begin{example}[Factor with the AC method: \ $6x^2+11x-10$ \vidtag]
+\ans{%
+$ac=-60$; \ $15$ and $-4$ add to $11$. \ $6x^2+15x-4x-10=3x(2x+5)-2(2x+5)=\mathbf{(2x+5)(3x-2)}$\\ Check: \ $6x^2-4x+15x-10$ \checkmark}
+\say{Video (not in class). Rewrite the middle term, then group. Check by multiplying back out.}
+\end{example}
+
+\begin{example}[Factor completely: \ $2x^3-14x^2+24x$ \vidtag]
+\ans{%
+GCF first: \ $2x(x^2-7x+12)=\mathbf{2x(x-3)(x-4)}$}
+\say{Video (not in class). GCF first, always. Then keep the $2x$ in the final answer.}
+\end{example}
+
+\begin{example}[Factor, or say that it is prime: \ $x^2+3x+5$ \vidtag]
+\ans{%
+Pairs for $5$: \ $1,5$ (sum $6$) and $-1,-5$ (sum $-6$). Neither gives $3$: \ \textbf{prime.}}
+\say{Video (not in class). Prime is a real answer. You show it by running out of pairs.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W6_D1.tex, which covered
+%  3.4, 3.5. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, two sections, and one idea that runs under
+%  both of them: factoring is multiplication, undone. Section 3.4
+%  builds the general toolkit -- GCF, grouping, and the two ways to
+%  break down a trinomial (the AC method and trial and error). Section
+%  3.5 is not a new toolkit; it is four shortcuts for patterns that
+%  show up constantly and are slow to factor the general way: perfect
+%  square trinomials, difference of squares, sum and difference of
+%  cubes, and trinomials in disguise (quadratic form). The two
+%  sections are not sequential topics so much as one skill taught at
+%  two speeds -- slow and general, then fast and specific.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. Every method taught today,
+%  general or shortcut, starts the same way: factor out the GCF first,
+%  then count the terms. Two terms means look for a difference of
+%  squares or a sum/difference of cubes. Three terms means a perfect
+%  square trinomial if it fits the pattern, otherwise the AC method or
+%  trial and error. Four terms means grouping. This sentence is the
+%  only thing standing between a student and a blank page when they
+%  open the homework and do not know which of today's six techniques
+%  to reach for. Say it more than once. Say it exactly this way both
+%  times, because the two sections will otherwise feel like six
+%  unrelated tricks instead of one decision tree.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- multiplying two binomials (FOIL), from Section 3.2
+%    -- the distributive property, including a leading negative
+%    -- combining like terms and exponent rules (product of powers)
+%    -- evaluating and simplifying signed integers, cold, both ways
+%  There is no load-bearing prerequisite the way substitution was for
+%  composition -- today's whole prerequisite is arithmetic with signs,
+%  and it is load-bearing in literally every segment. If the room is
+%  shaky on negative-times-negative, that is a two-minute detour worth
+%  taking in Segment 2, before the sign errors start compounding.

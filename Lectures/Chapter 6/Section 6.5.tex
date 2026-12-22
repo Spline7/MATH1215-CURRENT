@@ -1,0 +1,283 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 6.5 -- Solving Exponential Equations
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W16_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{6.5}{Solving Exponential Equations}
+\lecturetime{30}{29}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{The rewrite, both ways (Segment 1)}
+\pace{0:03}{0:09}{Two ways to solve $b^x=c$ (Segment 2)}
+\pace{0:09}{0:16}{Isolate the power first (Segment 3)}
+\pace{0:16}{0:28}{Growth models: in what year? (Segment 4)}
+\pace{0:28}{0:30}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Solving an exponential equation, Isolate $b^x$ first, and Reading and solving a growth model.}
+
+\begin{cutlist}{1}{29}
+  \item \cut{\textbf{Example~\ref{ex:isolate}(c)}} (1 min) --- a constant added. If cut, say: ``Undo the plus first, then the multiplier.''
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The rewrite, both ways \pnote{never cut}}{3 min}
+
+\begin{defbox}{Recap: equivalent forms \quad(6.2 slide 21; rewrite, do not re-teach)}
+$\log_b n=m \iff b^m=n$ \qquad The \textbf{base} raised to the \textbf{outside} equals the \textbf{inside}.
+\end{defbox}
+
+\youtry{\; (a) Solve $\log_3x=4$. \qquad (b) Solve $3^x=81$. \qquad (c) Solve $3^x=50$?
+\ans{%
+\textbf{(a)} \; $x=3^4=81$. \qquad \textbf{(b)} \; $x=4$ --- by inspection, or rewrite: $x=\log_381=4$.\\[2pt]
+\textbf{(c)} \; $x=\log_350$ --- and 50 is not a power of 3. \emph{Today's question: what number is that?}}}
+
+\say{\textbf{Two notes.}\\
+(1) (a) and (b) are \textbf{the same fact read two ways}: $3^4=81$. Point at the corner line. (c) is the cliffhanger --- leave it on the board unanswered. Segment~2 answers it: $\log_350=\ln50/\ln3\approx3.561$.\\
+(2) Write this corner line now; it stays all hour: ``$\log_b n=m\iff b^m=n$ --- the log \emph{is} the exponent.''}
+
+%---------------------------------------------------------------
+\segment{2. Two ways to solve $b^x=c$ \pnote{never cut}}{6 min}
+
+\begin{defbox}{Solving an exponential equation \quad(6.5 slides 8--9)}
+\textbf{Option 1}: take the log of both sides; the power property brings $x$ down; divide.\\[2pt]
+\textbf{Option 2}: rewrite in log form, $x=\log_bc$; then change of base.\\[3pt]
+Both end at \quad $b^x=c\;\Rightarrow\;x=\dfrac{\ln c}{\ln b}$ \quad (or $\dfrac{\log c}{\log b}$). \quad \textbf{Check}: $b^{\text{answer}}\approx c$.
+\end{defbox}
+
+\say{Write this corner line now; it stays all hour: ``$b^x=c\;\Rightarrow\;x=\ln c/\ln b$ --- isolate $b^x$ first.''}
+
+\begin{example}[Solve $4^x=20$. Round to three decimal places. Solve it both ways. \pnote{6.5 Example 1, slides 8--9}]\label{ex:twoways}
+\ans{%
+\textbf{Option 1.} \; $\ln(4^x)=\ln20 \;\Rightarrow\; x\ln4=\ln20 \;\Rightarrow\; x=\dfrac{\ln20}{\ln4}\approx2.161$.\\[4pt]
+\textbf{Option 2.} \; $x=\log_420=\dfrac{\ln20}{\ln4}\approx2.161$.\\[3pt]
+\hspace*{1em}Check: $4^{2.161}\approx20$ \checkmark \quad Sense: $4^2=16<20<64=4^3$, so between 2 and 3 \checkmark}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is dividing the insides}:
+\[ \nope{x=\dfrac{20}4=5} \qquad\text{and}\qquad \nope{x=\ln\dfrac{20}4\approx1.609} \]
+\textbf{Check}: $4^5=1024$; $4^{1.609}\approx9.3$. Neither is 20. ``The quotient is of the \emph{logs}. Inside over base, and both get a log.'' Last class's non-rule (Example~6.4.3(b)) in the other direction.\\
+(2) \textbf{Option 1 is the power property} (Section~R6 last class) used to get $x$ out of the exponent. Option 2 is change of base (Segment~2 last class). \textbf{Let them pick one and stick with it} --- the final gives credit for either.\\
+(3) \textbf{\texttt{ln} or \texttt{log}, it doesn't matter} --- same answer. Show it: $\log20/\log4=1.3010/0.6021=2.161$.\\
+(4) \textbf{Answer the cliffhanger}: point at warm-up (c). $\ln50/\ln3\approx3.561$; check $3^{3.561}\approx50$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Isolate the power first \pnote{never cut (a), (b) --- the final's equation has a multiplier}}{7 min}
+
+\begin{defbox}{Isolate $b^x$ first \quad(6.5 slide 9, step 1 --- the deck never does it)}
+Get $b^x$ alone: \; undo $+$ or $-$ first, \; \textbf{then divide by the multiplier}. \; \textbf{The multiplier is not part of the base}: \; $a\cdot b^x\neq(ab)^x$.
+\end{defbox}
+
+\begin{example}[Solve. Round to two decimal places. \; (a) $3(2)^x=48$ \quad (b) $5(1.08)^x=30$ \quad (c) \cuttable\ $2(5)^x+7=57$ \pnote{board only --- the deck has no isolating example}]\label{ex:isolate}
+\ans{%
+\textbf{(a)} \; $2^x=16 \;\Rightarrow\; x=4$. \quad Check: $3(2)^4=3\cdot16=48$ \checkmark\\[4pt]
+\textbf{(b)} \; $1.08^x=6 \;\Rightarrow\; x=\dfrac{\ln6}{\ln1.08}\approx\dfrac{1.7918}{0.0770}\approx23.28$. \quad Check: $5(1.08)^{23.28}\approx30$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $2(5)^x=50 \;\Rightarrow\; 5^x=25 \;\Rightarrow\; x=2$. \quad Check: $2\cdot25+7=57$ \checkmark}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is multiplying first}, in (a):
+\[ \nope{3(2)^x=6^x=48\;\Rightarrow\;x=\dfrac{\ln48}{\ln6}\approx2.16} \]
+\textbf{Check}: $3(2)^{2.16}\approx13.4$, not 48. ``The exponent belongs to the 2 only. You saw this last week: $5(4)^x$ is not $20^x$.'' Order of operations: the power happens \emph{before} the multiplication, so undoing goes the other way --- divide first.\\
+(2) \textbf{(a) needs no calculator.} When $c$ is a power of $b$, say so; it's the fastest check that the method is right: $\ln16/\ln2=4$ exactly.\\
+(3) \textbf{(b) is the final's shape} --- a start value times a growth factor. Point at it: ``This is the one worth 5 points.''\\
+(4) If (c) is done: \textbf{reverse order of operations}. Subtract the 7, then divide by the 2, then the log.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Growth models: in what year? \pnote{never cut --- this is exam Q16}}{12 min}
+
+\begin{defbox}{Reading and solving a growth model \quad(board only; 5.1--5.3 plus today)}
+$P(t)=a(b)^t$, \; $t$ \textbf{years since} the start year. \qquad $a=$ the amount \textbf{at the start} ($t=0$). \qquad $b=1+r$, so the rate is $r=b-1$.\\[3pt]
+``\textbf{In what year} does $P$ reach $N$?'' \; Set $a(b)^t=N$, \; isolate, \; solve for $t$, \; round as asked, \; then \textbf{year $=$ start $+\,t$}.
+\end{defbox}
+
+\say{Write this corner line now; it stays all hour: ``\emph{in what year?} \; year $=$ start $+\,t$.''}
+
+\needspace{14\baselineskip}
+\begin{example}[The number of deer in a state park $t$ years since 2000 is modeled by $D(t)=250(1.06)^t$. \; (a) How many deer were there in 2000? \; (b) By what percent does the herd grow each year? \; (c) In what year will the herd reach 1000 deer? Round to the nearest year. \pnote{board only}]\label{ex:year1}
+\ans{%
+\textbf{(a)} \; $D(0)=250$ deer. \qquad \textbf{(b)} \; $b=1.06$, so $r=0.06$: \; $6\%$ per year.\\[4pt]
+\textbf{(c)} \; $250(1.06)^t=1000 \;\Rightarrow\; 1.06^t=4 \;\Rightarrow\; t=\dfrac{\ln4}{\ln1.06}\approx\dfrac{1.3863}{0.0583}\approx23.79\approx24$.\\[3pt]
+\hspace*{1em}\yearline{2000}{24}{2024} \qquad Check: $250(1.06)^{23.79}\approx1000$ \checkmark}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is stopping at $t$}, in (c):
+\[ \nope{\text{The herd reaches 1000 in year }24.} \]
+\textbf{Check}: read the question again. ``In what \emph{year}'' wants a calendar year. ``Year 24'' is not a year anyone lived in. \textbf{This is where the points go on the final}: the algebra is right and the answer is wrong.\\
+(2) \textbf{The multiply-first trap comes back here}, in its most expensive form: $265^t=1000$ gives $t\approx1.24$ --- ``2001.'' Check: $250(1.06)^{1.24}\approx269$. If anyone does it, cross it out on the board.\\
+(3) \textbf{(a) and (b) are Chapter 5} and they are 3 of the final's 8 points on this problem. Rate: $1.06\to6\%$, not $1.06\%$ and not $106\%$.\\
+(4) \textbf{Don't round in the middle.} $\ln4/\ln1.06$ in one keystroke. Rounding $\ln1.06$ to $0.06$ gives $23.1$ --- still 23 years, wrong year.}
+\end{example}
+
+\needspace{12\baselineskip}
+\begin{example}[The number of electric vehicles registered in a county $t$ years since 2012 is modeled by $E(t)=2000(1.07)^t$. In what year will the county reach 9000 electric vehicles? Round to the nearest year. \pnote{board only --- students do it first, 3 minutes}]\label{ex:year2}
+\ans{%
+$2000(1.07)^t=9000 \;\Rightarrow\; 1.07^t=4.5 \;\Rightarrow\; t=\dfrac{\ln4.5}{\ln1.07}\approx\dfrac{1.5041}{0.0677}\approx22.23\approx22$.\\[3pt]
+\hspace*{1em}\yearline{2012}{22}{2034} \qquad Check: $2000(1.07)^{22.23}\approx9000$ \checkmark}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Students first}: three minutes, then one volunteer reads the year. Walk the room looking for $2140^t$ (multiply first) and for ``22.''\\
+(2) \textbf{This one rounds down on purpose.} Someone will say ``but in 2034 it's only about 8861 --- shouldn't it be 2035?'' Answer: \textbf{``The question says nearest year. Do what the question says.''} If a question ever says ``the first year it is at least 9000,'' round up. The final says \emph{nearest}.\\
+(3) \textbf{The answer line is a sentence.} The final's blank is ``answer: \underline{\hspace{3em}}'' --- write ``2034,'' not ``$t=22$.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Exponential eq.} & Isolate $b^x$ (multiplier is not the base), then $x=\ln c/\ln b$. Check: $b^x\approx c$.\\
+\textbf{In what year?} & $a(b)^t=N$ $\to$ $t$ $\to$ round as asked $\to$ \textbf{year $=$ start $+\,t$}.\\
+\textbf{Read the model} & Start $=a$; \; rate $=b-1$ (as a percent).\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+To solve for an exponent, isolate the power first --- the multiplier is not part of the base --- then rewrite in log form and use change of base: $b$ to the $x$ equals $c$ means $x$ is ln $c$ over ln $b$.
+\\[3pt]
+A growth model $a$ times $b$ to the $t$ counts $t$ in years since its start, so the year is the start plus $t$, rounded the way the question says.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 6.5 --- More Exponential Equations \vidtag}{video}
+
+\begin{example}[Solve \ $5^x=60$. \ Round to three decimal places. \vidtag]
+\ans{%
+$x=\dfrac{\ln60}{\ln5}\approx\mathbf{2.544}$. \quad Check: \ $5^{2.544}\approx60$ \checkmark}
+\say{Video (not in class). The quotient is of the logs, not of 60 and 5.}
+\end{example}
+
+\begin{example}[Solve \ $4(3)^x=100$. \ Round to three decimal places. \vidtag]
+\ans{%
+$3^x=25$, \ $x=\dfrac{\ln25}{\ln3}\approx\mathbf{2.930}$}
+\say{Video (not in class). Divide by the multiplier first. $4(3)^x$ is not $12^x$.}
+\end{example}
+
+\begin{example}[Solve \ $2(1.5)^x-7=13$. \ Round to three decimal places. \vidtag]
+\ans{%
+$2(1.5)^x=20$, \ $(1.5)^x=10$, \ $x=\dfrac{\ln10}{\ln1.5}\approx\mathbf{5.679}$}
+\say{Video (not in class). Undo the minus 7, then the 2, then use logs.}
+\end{example}
+
+\begin{example}[A town's population $t$ years since 2015 is $P(t)=12000(1.03)^t$. In what year will it reach 20,000? Round to the nearest year. \vidtag]
+\ans{%
+$(1.03)^t=\tfrac{20000}{12000}=\tfrac53$, \ $t=\dfrac{\ln(5/3)}{\ln1.03}\approx17.28$, \ so 17 years: \ $2015+17=\mathbf{2032}$.}
+\say{Video (not in class). The question asks for a year, so $t$ is not the answer. Year equals start plus $t$.}
+\end{example}
+
+\begin{example}[A car's value $t$ years since 2022 is $V(t)=26000(0.85)^t$ dollars. In what year will it be worth \$10,000? Round to the nearest year. \vidtag]
+\ans{%
+$(0.85)^t=\tfrac{10}{26}$, \ $t=\dfrac{\ln(10/26)}{\ln0.85}\approx5.88$, \ so 6 years: \ $2022+6=\mathbf{2028}$.}
+\say{Video (not in class). Decay works the same way. Both logs are negative, so $t$ comes out positive.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W16_D2.tex, which covered
+%  6.5, 6.6, Chapter 6 Review. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, the last lecture. The 6.5 deck is 15 slides and
+%  the 6.6 deck is 19, but most of both is NOT on the final:
+%      6.5  ON THE FINAL: solving b^x = c, after isolating the power,
+%           and a growth model a(b)^t solved for the YEAR (Q16b, 5 pts
+%           on both versions: 125(1.13)^t = 10000 since 1970 on A,
+%           40(1.043)^t = 600 since 1980 on B). Q16(a) and (c) read a
+%           and b - 1 off the same model; they ride along in Example 57.
+%           NOT ON THE FINAL: compound interest, continuous compounding,
+%           the doubling-rate problem (slides 10--15). Not taught.
+%      6.6  ON THE FINAL: one log, rewritten in exponential form, the
+%           answer written WITHOUT exponents (Q7: log x = 7 and
+%           log_9 x = 1/2 on A; log x = 3 and log_16 x = 1/2 on B).
+%           NOT ON THE FINAL: earthquake magnitude (slide 9), combining
+%           two logs before solving, extraneous solutions (Example 7,
+%           slides 10--19). Not taught.
+%  So the day is ONE move -- the rewrite, log_b n = m <=> b^m = n --
+%  aimed both ways, and then the Chapter 6 items of the final (Q5--Q8)
+%  practised in their own format with different numbers:
+%      6.5        b^x = c  ==>  x = log_b c = ln c / ln b. Isolate the
+%                 power first; the multiplier is not part of the base.
+%                 A model's t is years SINCE; the year is start + t.
+%      6.6        log_b x = m  ==>  x = b^m. Write it without exponents:
+%                 10^7 = 10,000,000, 9^(1/2) = 3. Inside must be > 0.
+%      review     inverse of b^x, points swapped, graph anchors (1,b)
+%                 and (b,1) (Q5); evaluate a log and its inverse (Q6);
+%                 condense with coefficients sent up first (Q8).
+%  There is no hard call today. Part III is the elastic part.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "To solve for an exponent,
+%  isolate the power first -- the multiplier is not part of the base --
+%  then rewrite in log form and use change of base: b to the x equals c
+%  means x is ln c over ln b. A growth model a times b to the t counts t
+%  in years since its start, so the year is the start plus t, rounded
+%  the way the question says. To solve a log equation, isolate the log
+%  and rewrite it the other way -- the base raised to the outside equals
+%  the inside -- write the answer without exponents, and check that the
+%  inside of every log is positive."
+%  Say the first two sentences in Segment 5 (the close of 6.5), the
+%  third in Segment 8 (the close of 6.6), and all three, the same way,
+%  in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- last class (W16_D1): change of base ln x / ln b; log equations
+%       by rewriting (log x = 2, log_4 x = 5); inverses of b^x; the
+%       graph of log_b x through (1,0) and (b,1); product, quotient and
+%       power properties, expanding and condensing (Examples 46--54)
+%    -- Example 46(b): 5000(1.03)^t = 10000 was ALREADY a 6.5 problem.
+%       Today names it. Example 48(c)'s trap 5(4)^x =/= 20^x comes back.
+%    -- growth models a(b)^t: a = start, b = 1 + rate (5.1 -- 5.3)
+%    -- rational exponents: b^(1/2) = sqrt b, b^(1/3) = cube root,
+%       b^(-1) = 1/b (Chapter 1 / review) -- rehearsed in Example 60
+%    -- the calculator's LOG, LN, 10^x (2nd LOG), e^x (2nd LN) keys
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in the parts of
+%  the decks used today was recomputed. 6.5 Ex 1: log 20 / log 4 =
+%  2.1610 -- right, both options. 6.6 Ex 1: x = 80 -- right.
+%  ONE thing in the untaught part is not right, in case a student reads
+%  ahead:
+%    -- 6.5 EXAMPLE 5 (slide 15) SAYS "at least 6.93%" doubles the money,
+%       then its own check gives $199,957.41 -- short of $200,000. The
+%       exact rate is 6.9321%, so 6.93% is just under it. Not taught;
+%       if asked, one sentence: "round a rate you NEED up, not to nearest."
+%  Four things the decks leave out, flagged in green where they come up:
+%    -- 6.5 NEVER ISOLATES. Its steps box (slide 9) says "isolate the
+%       base and exponent," but its only equation is the bare 4^x = 20.
+%       The final's equation has a multiplier. Example 56, board.
+%    -- 6.5 NEVER ASKS "IN WHAT YEAR?" The final does, for 5 points.
+%       Examples 57 and 58, board.
+%    -- 6.6 NEVER HAS A FRACTION OR A NEGATIVE ON THE RIGHT. The final
+%       has log_9 x = 1/2 and says "without exponents." Example 60, board.
+%    -- NEITHER DECK REVIEWS. Part III is board only, in the final's
+%       format, with numbers that match neither version.
+%  Deck example numbers: 6.5 shows 1 and 5 (2--4 missing); 6.6 shows
+%  1, 2 and 7. Only 6.5 Ex 1 and 6.6 Ex 1 are used today.

@@ -1,0 +1,355 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 6.2 -- Logarithmic Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W14_D2.tex, W16_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{6.2}{Logarithmic Functions}
+\lecturetime{28}{24}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{What a logarithm is (Segment 1)}
+\pace{0:05}{0:08}{Properties, and the two calculator logs (Segment 2)}
+\pace{0:08}{0:12}{Logarithmic form and exponential form (Segment 3)}
+\pace{0:12}{0:17}{The change of base formula (Segment 4)}
+\pace{0:17}{0:21}{Solving logarithmic equations (Segment 5)}
+\pace{0:21}{0:26}{Logarithms and exponentials as inverses (Segment 6)}
+\pace{0:26}{0:28}{Close (Segment 7)}
+\end{pacingplan}
+
+\colorkey[video]{Six here: Logarithm, Properties of logarithms, Equivalent forms, Change of base, Solving a log equation, and Logs and exponentials are inverses.}
+
+\begin{cutlist}{4}{24}
+  \item \cut{\textbf{Example~\ref{ex:forms}(b), (d)}} (1 min) --- decimal bases; (a) and (c) already do both directions. Nothing new.
+  \item \cut{\textbf{Example~\ref{ex:loginv}(b)}} (1 min) --- if cut, say: ``$\log t$ is base 10, so its inverse is $10^t$.''
+  \item \cut{\textbf{Example~\ref{ex:cob}(b)}, doubling time} (2 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition} (6.2 slides 5--6). ``Example~6.1.3(c): an exponential passes the horizontal line test. So $f(x)=2^x$ has an inverse. Let's find it. $y=2^x$. Solve for $x$\ldots'' Write $y=2^x$, write ``$x=\ ?$'' under it, and wait three seconds. ``Nothing we own gets $x$ out of the exponent. So mathematicians gave the answer a name.''}
+
+%---------------------------------------------------------------
+\segment{1. What a logarithm is \pnote{never cut}}{5 min}
+
+\begin{defbox}{Logarithm \quad(6.2 slides 7--8)}
+$\log_b x$, ``log base $b$ of $x$,'' asks: \textbf{what exponent of $b$ gives $x$?} \qquad $b>0$, \; $b\neq1$.\\[3pt]
+It is the inverse of $b^x$. \qquad No base written means base 10: \; $\log x=\log_{10}x$ (the \textbf{common log}).
+\end{defbox}
+
+\say{Write this corner line now; it stays all hour: ``$\log_b n=m \iff b^m=n$ --- the log \emph{is} the exponent.''}
+
+\begin{example}[Evaluate. \; (a) $\log_5 25$ \quad (b) $\log_2 16$ \quad (c) $\log 1000$ \pnote{6.2 Example 1, slides 9--10}]\label{ex:evallog}
+\ans{%
+\textbf{(a)} \; What power of 5 gives 25? \; $5^2=25$, so $\log_5 25=2$.\\[2pt]
+\textbf{(b)} \; What power of 2 gives 16? \; $2^4=16$, so $\log_2 16=4$.\\[2pt]
+\textbf{(c)} \; Base 10. What power of 10 gives 1000? \; $10^3=1000$, so $\log 1000=3$.}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is dividing}, in (b):
+\[ \nope{\log_2 16=8} \]
+\textbf{Check}: $2^8=256$, not $16$. ``$16\div2$ is how many 2's \emph{add} to 16. A log counts how many 2's \emph{multiply} to 16: $2\cdot2\cdot2\cdot2$. Four.''\\
+(2) \textbf{Ask the question out loud every time}: ``What power of [base] gives [inside]?'' Make the room say it for (c).\\
+(3) \textbf{The deck never shows a log that isn't a positive whole number.} Say two: $\log_2\tfrac18=-3$ because $2^{-3}=\tfrac18$; \; $\log_9 3=\tfrac12$ because $9^{1/2}=3$. Do not make them an example.\\
+(4) \textbf{$\log_2(-8)$ does not exist.} In 5.2, $2^x=-8$ had no solution, because $-8$ isn't in the range of $2^x$. Same fact. The inside of a log must be positive --- Segment~6 makes that the domain.\\
+(5) \textbf{Why $b\neq1$} --- the deck never says: $1^x=1$ is the horizontal line of Example~6.1.3(d). Not one-to-one, no inverse. And $b>0$ for the same reason as last week: a base is positive.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Properties, and the two calculator logs \pnote{never cut}}{3 min}
+
+\begin{defbox}{Properties of logarithms \quad(6.2 slides 14, 18)}
+$\log_b 1=0$ \; ($b^0=1$). \qquad $\log_b b=1$ \; ($b^1=b$). \qquad $\log_b(b^m)=m$.\\[3pt]
+$\log x=\log_{10}x$ (common, \texttt{LOG} key). \qquad $\ln x=\log_e x$ (\textbf{natural log}, \texttt{LN} key).
+\end{defbox}
+
+\begin{example}[Evaluate using the properties. \; (a) $\log(10^5)$ \quad (b) $\log_3 1$ \quad (c) $\log_9 9$ \pnote{6.2 Example 2, slides 15--16}]\label{ex:props}
+\ans{%
+\textbf{(a)} \; Log of its base to a power: \; $\log(10^5)=5$. \qquad
+\textbf{(b)} \; $\log_3 1=0$. \qquad
+\textbf{(c)} \; $\log_9 9=1$.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the log of 1}, in (b):
+\[ \nope{\log_3 1=1} \]
+\textbf{Check}: $3^1=3$, not $1$. ``What power of 3 gives 1? Zero. Anything nonzero to the zero is 1.''\\
+(2) \textbf{$\log_b(b^m)=m$ is Section~6.1's check}: $\inv f(f(x))=x$ with $f(x)=b^x$. The log undoes the exponential. That's all slide 13's ``only exponent that makes sense'' means --- $b^x$ is one-to-one.\\
+(3) \textbf{$\ln$} is said ``L-N'' or ``lin.'' $\ln e=1$, $\ln1=0$. The $e$ from Section~5.5 lives on the same key --- \texttt{2nd LN} --- and in Segment~6 they'll see why.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Logarithmic form and exponential form \pnote{never cut (a), (c); (b), (d) optional}}{4 min}
+
+\begin{defbox}{Equivalent forms \quad(6.2 slide 21)}
+$\log_b n=m \quad\Longleftrightarrow\quad n=b^m$ \qquad ``The \textbf{base} raised to the \textbf{outside} equals the \textbf{inside}.'' \qquad $\log_5 125=3 \iff 125=5^3$.
+\end{defbox}
+
+\begin{example}[Rewrite in logarithm form: \; (a) $7^5=16807$ \quad (b) \cuttable\ $4.5^3=91.125$. \quad Rewrite in exponential form: \; (c) $\log_3 243=5$ \quad (d) \cuttable\ $\log_{2.5}15.625=3$ \pnote{6.2 Example 5, slides 22--24}]\label{ex:forms}
+\ans{%
+\textbf{(a)} \; Base 7, exponent 5: \; $\log_7 16807=5$. \qquad
+\textbf{(c)} \; Base 3, outside 5, inside 243: \; $3^5=243$.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $\log_{4.5}91.125=3$. \qquad \textbf{(d)} \; $2.5^3=15.625$.}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the wrong base}, in (a):
+\[ \nope{\log_5 16807=7} \]
+\textbf{Check}: $5^7=78{,}125$, not $16{,}807$. ``The base of the power is the base of the log. The exponent is the answer.''\\
+(2) \textbf{Draw the loop} on the box: an arrow from the base, up over the $=$ to the outside, around to the inside. Base, outside, inside.\\
+(3) \textbf{This one rewrite does the rest of the hour}: finding inverses (Segment~6) and solving equations (Segment~5) are this, aimed at a variable.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. The change of base formula \pnote{never cut (a); (b) optional}}{5 min}
+
+\begin{defbox}{Change of base \quad(6.2 slide 20)}
+$\log_b x=\dfrac{\log x}{\log b}=\dfrac{\ln x}{\ln b}$ \qquad \textbf{Inside over base.} \; Either key works --- the calculator has only these two.
+\end{defbox}
+
+\begin{example}[\; (a) Find $\log_3 20$. \; (b) \cuttable\ \$5000 at $3\%$ compounded annually grows as $A=5000(1.03)^t$. How long until it doubles? \pnote{board only --- the deck has no change-of-base example}]\label{ex:cob}
+\ans{%
+\textbf{(a)} \; $\log_3 20=\dfrac{\ln20}{\ln3}\approx\dfrac{2.9957}{1.0986}\approx2.727$. \quad
+Check: $3^{2.727}\approx20$ \checkmark \; Sense: $3^2=9<20<27=3^3$, so between 2 and 3 \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $5000(1.03)^t=10000 \;\Rightarrow\; 1.03^t=2 \;\Rightarrow\; t=\log_{1.03}2=\dfrac{\ln2}{\ln1.03}\approx23.45$ \textbf{years}.\\[2pt]
+\hspace*{1em}Check: $5000(1.03)^{23.45}\approx\$10{,}000$ \checkmark}
+\end{optional}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is upside down}, in (a):
+\[ \nope{\log_3 20=\dfrac{\ln3}{\ln20}\approx0.367} \]
+\textbf{Check}: $3^{0.367}\approx1.5$, not $20$. ``Inside over base. The base goes downstairs --- it's the base, after all.''\\
+(2) \textbf{Parentheses}: \texttt{ln(20)/ln(3)}. Typing \texttt{ln(20/3)} gives $1.897$; \texttt{ln(20/ln(3))} gives $2.90$. Close each one. \textbf{Leave this box up} --- in Section~6.4 $\ln(20/3)$ versus $\ln20/\ln3$ comes back as a non-rule.\\
+(3) \textbf{The deck states this formula and never uses it} until the \emph{check} in its Example~7(b) --- our Example~\ref{ex:solve}(b), next.\\
+(4) \textbf{Always do the sense check} before the calculator: which two powers is it between?\\
+(5) If (b) is done: \textbf{this is Chapter~5's question run backward} --- the same \$5000 as Example~5.5.3. Divide by 5000 first (the multiplier gets alone), then the rewrite, then (a). With annual compounding the bank pays once a year, so the balance passes \$10{,}000 at the 24th payment ($1.03^{23}\approx1.97$).}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Solving logarithmic equations \pnote{never cut}}{4 min}
+
+\begin{defbox}{Solving a log equation \quad(6.2 slide 33)}
+Rewrite in exponential form, calculate, and \textbf{check} (change of base if needed).
+\end{defbox}
+
+\begin{example}[Solve and check. \; (a) $\log x=2$ \quad (b) $\log_4 x=5$ \pnote{6.2 Example 7, slides 34--36}]\label{ex:solve}
+\ans{%
+\textbf{(a)} \; $10^2=x$, \; $x=100$. \quad Check: $\log100=2$ \checkmark\\[3pt]
+\textbf{(b)} \; $4^5=x$, \; $x=1024$. \quad Check: $\log_4 1024=\dfrac{\log1024}{\log4}=5$ \checkmark}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is swapping the base and the answer}, in (b):
+\[ \nope{x=5^4=625} \]
+\textbf{Check}: $\log_4 625=\dfrac{\ln625}{\ln4}\approx4.64$, not $5$. ``Base raised to the outside equals the inside. The base is 4.''\\
+(2) \textbf{The check is change of base} --- the deck's only use of it, and the reason Segment~4 came first.\\
+(3) If anyone asks: $\ln x=3$ gives $x=e^3\approx20.09$. Same move, base $e$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Logarithms and exponentials as inverses \pnote{never cut (a), (c), (d); (b) optional}}{5 min}
+
+\begin{defbox}{Logs and exponentials are inverses \quad(6.2 slide 26)}
+$f(x)=b^x \iff \inv f(x)=\log_b x$; \quad $e^x \iff \ln x$. \quad Steps: $y=\dots$, \; solve for $x$ \textbf{by rewriting in log form}, \; swap $x$ and $y$.\\[3pt]
+\textbf{Domain and range swap}: \; $b^x$: domain all reals, range $(0,\infty)$. \quad $\log_b x$: \textbf{domain $(0,\infty)$}, range all reals.
+\end{defbox}
+
+\begin{example}[Find the inverse. \; (a) $f(x)=3^x$ \quad (b) \cuttable\ $g(t)=\log t$ \quad (c) $h(x)=5(4)^x$ \quad (d) $f(x)=e^x$ \pnote{6.2 Example 6, slides 27--31}]\label{ex:loginv}
+\ans{%
+\textbf{(a)} \; $y=3^x \;\Rightarrow\; \log_3 y=x$ \; (rewrite). \; Swap: \; $\inv f(x)=\log_3 x$.\\[3pt]
+\textbf{(c)} \; $y=5(4)^x \;\Rightarrow\; \dfrac y5=4^x$ \; (get the base alone) \; $\Rightarrow\; \log_4\!\left(\dfrac y5\right)=x$. \; Swap: \; $\inv h(x)=\log_4\!\left(\dfrac x5\right)$.\\[2pt]
+\hspace*{1em}Check: $h(1)=20$, and $\inv h(20)=\log_4 4=1$ \checkmark\\[3pt]
+\textbf{(d)} \; Base $e$: \; $\inv f(x)=\ln x$.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $y=\log t \;\Rightarrow\; 10^y=t$. \; Swap: \; $\inv g(t)=10^t$.}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is multiplying first}, in (c):
+\[ \nope{5(4)^x=20^x\;\Rightarrow\;\inv h(x)=\log_{20}x} \]
+\textbf{Check}: $h(2)=5\cdot16=80$, but $20^2=400$. ``The exponent belongs to the 4 only. Get the base alone first --- divide by 5.'' (At $x=1$ the two agree, which is why one check point isn't always enough: use $x=2$.) \textbf{Hold onto this one} --- Example~6.4.2(b) has the same mistake inside a log.\\
+(2) \textbf{The deck draws the domain and range on slide 26 and never says them.} The log's domain is $(0,\infty)$ \emph{because} the exponential's range is. 6.3 (next) is the picture of this box.\\
+(3) \textbf{$e^x$ is \texttt{2nd LN}, and $10^x$ is \texttt{2nd LOG}.} The calculator puts each function and its inverse on the same key.\\
+(4) \textbf{Hold onto (a).} $\log_3x$ is the first thing we graph in 6.3.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Log} & $\log_b n=m \iff b^m=n$. \quad $\log=\log_{10}$, \; $\ln=\log_e$.\\
+\textbf{Properties} & $\log_b1=0$, \; $\log_b b=1$, \; $\log_b b^m=m$.\\
+\textbf{Change of base} & $\log_b x=\ln x/\ln b$ --- inside over base.\\
+\textbf{Inverses} & $b^x\leftrightarrow\log_b x$; \; $e^x\leftrightarrow\ln x$. \; Log domain $(0,\infty)$.\\
+\textbf{Solve} & $\log_bx=m\;\Rightarrow\;x=b^m$. Check with change of base.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+A logarithm is an exponent: log base $b$ of $n$ equals $m$ means $b$ to the $m$ equals $n$ --- the base raised to the outside equals the inside --- so log base $b$ of $x$ is the inverse of $b$ to the $x$, and any base comes out on the calculator as ln of the inside over ln of the base.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``In your head: $\log_2 32$? $\log_3\tfrac19$? $\log_7 1$? Solve $\log_3 x=4$. And: does $\log(-100)$ exist?'' $5$; $-2$; $0$; $81$; no --- the inside of a log has to be positive.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 6.2 --- More Logarithms \vidtag}{video}
+
+\begin{example}[Evaluate without a calculator. \ (a) $\log_2 8$ \quad (b) $\log_6 1$ \quad (c) $\log_3\dfrac1{27}$ \quad (d) $\log 10000$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{3}$ \qquad \textbf{(b)} \ $\mathbf{0}$ \qquad \textbf{(c)} \ $\mathbf{-3}$ \qquad \textbf{(d)} \ $\mathbf{4}$}
+\say{Video (not in class). Ask it out loud: what power of the base gives the inside?}
+\end{example}
+
+\begin{example}[Rewrite in the other form. \ (a) $2^6=64$ \quad (b) $\log_4\dfrac1{16}=-2$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{\log_2 64=6}$ \qquad \textbf{(b)} \ $\mathbf{4^{-2}=\dfrac1{16}}$}
+\say{Video (not in class). The base of the power is the base of the log.}
+\end{example}
+
+\begin{example}[Find $\log_5 90$ to three decimal places. \vidtag]
+\ans{%
+$\dfrac{\ln90}{\ln5}\approx\mathbf{2.796}$. \quad Sense check: \ $5^2=25$ and $5^3=125$, so between 2 and 3 \checkmark}
+\say{Video (not in class). Inside over base, and close both parentheses.}
+\end{example}
+
+\begin{example}[Solve. \ (a) $\log_3 x=-2$ \quad (b) $\ln x=2$ \vidtag]
+\ans{%
+\textbf{(a)} \ $x=3^{-2}=\mathbf{\dfrac19}$ \qquad \textbf{(b)} \ $x=e^2\approx\mathbf{7.389}$}
+\say{Video (not in class). Rewrite: base to the outside equals the inside. For $\ln$ the base is $e$.}
+\end{example}
+
+\begin{example}[Find the inverse. \ (a) $f(x)=8^x$ \quad (b) $g(x)=2(3)^x$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{\inv f(x)=\log_8 x}$ \qquad \textbf{(b)} \ $\tfrac y2=3^x$, \ $x=\log_3\tfrac y2$: \ $\mathbf{\inv g(x)=\log_3\dfrac x2}$}
+\say{Video (not in class). In (b) divide by 2 before you rewrite. $2(3)^x$ is not $6^x$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W16_D1.tex, which covered
+%  6.2, 6.3, 6.4. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes: the last three segments of 6.2 (slides 20--36),
+%  14 slides of 6.3 and 10 of 6.4. At slide count this is LIGHT -- the
+%  6.3 and 6.4 decks are short. It is not light at board pace, because
+%  the decks leave out three things the exercises ask for: the graph of
+%  a log with base less than 1, condensing, and what is NOT a property.
+%  The board puts all three back. The whole day is ONE idea used three
+%  ways:
+%      6.2 (end)  the log IS the exponent: log_b n = m <=> b^m = n.
+%                 Change of base gets any base out of the calculator;
+%                 the rewrite solves equations and finds inverses.
+%      6.3        so the graph of log_b x is the graph of b^x with the
+%                 coordinates swapped: through (1,0) and (b,1),
+%                 asymptote x = 0, domain (0, inf), range all reals.
+%      6.4        so the rules for exponents become the rules for logs:
+%                 multiply -> add, divide -> subtract, power -> times.
+%                 Read left to right they expand; right to left they
+%                 condense. There is NO rule for the log of a sum.
+%  The last core item (Example 54, condensing) closes the loop:
+%  log 4 + log 25 = log 100 = 2 is a property used to get a number, the
+%  way 6.2 evaluated logs. The hard call is Example 49(b), the graph of
+%  log base 1/2, decided at 0:24.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "A logarithm is an exponent: log
+%  base b of n equals m means b to the m equals n -- the base raised to
+%  the outside equals the inside -- so log base b of x is the inverse of
+%  b to the x, and any base comes out on the calculator as ln of the
+%  inside over ln of the base. The graph of log base b of x is the graph
+%  of b to the x reflected over y = x: it passes through (1, 0) and
+%  (b, 1) and hugs the y-axis without touching it, so its domain is the
+%  positive numbers and its range is all real numbers -- the
+%  exponential's, swapped: the input of a log must be positive, the
+%  output can be anything. Because a log is an exponent, the rules for
+%  exponents become the rules for logs: the log of a product is the sum
+%  of the logs, the log of a quotient is the difference, and the log of
+%  a power is the exponent times the log -- left to right they expand,
+%  right to left they condense -- and there is no rule at all for the
+%  log of a sum or for a quotient of two logs."
+%  The first sentence is LAST CLASS'S third sentence, unchanged. Say it
+%  in Segment 5 (the close of 6.2), the second in Segment 7, the third
+%  in Segment 11 (or at the end of Segment 10 if 11 is not reached), and
+%  all three, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- last class: 5.5 finished, all of 6.1, 6.2 through Segment 11:
+%       log_b n = m <=> b^m = n; log_b 1 = 0, log_b b = 1,
+%       log_b b^m = m; log = log_10, ln = log_e; the rewrite both ways
+%    -- inverses: swap input and output; graph is the mirror over y = x;
+%       domain and range swap (6.1)
+%    -- the graph of a*b^x and its range (0, inf) when a > 0 (5.3)
+%    -- the rules of exponents: b^m b^n = b^(m+n), b^m/b^n = b^(m-n),
+%       (b^m)^n = b^(mn) (Chapter 1 / review)
+%    -- the calculator's LOG, LN, 10^x (2nd LOG), e^x (2nd LN) keys
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in the 6.3 and
+%  6.4 decks was recomputed. 6.3 Ex 1 tables: 3^-2 = 1/9 through
+%  3^5 = 243, swapped -- right. 6.3 Ex 3: domain (0, inf), range all
+%  reals -- right. 6.4 Ex 1 (a)--(d) and Ex 3 (a)--(e) -- all right.
+%  ln 5 + ln 17 = 4.4427 = ln 85. The 6.2 numbers carried over
+%  (2.727, 23.45, 1024, the inverses) were checked last time.
+%  ONE thing is not right:
+%    -- 6.3 SLIDE 11 SAYS THE RANGE OF f(x) = a*b^x IS "all positive
+%       real numbers." Only when a > 0. -2(3)^x has range (-inf, 0). The
+%       slide's conclusion (log_b x has domain (0, inf)) is still right,
+%       because it is about b^x, where a = 1. Segment 7 talkbox.
+%  Two things that are not wrong but are worth knowing:
+%    -- 6.4 EXAMPLE 3(e) IS WRITTEN log(5xy)^(1/2). The deck means
+%       log((5xy)^(1/2)), the log of a square root. (log(5xy))^(1/2)
+%       would be a different thing with no rule. Board writes the
+%       inner parentheses. Segment 9 talkbox.
+%    -- 6.3 SLIDE 8 SCALES THE x-AXIS TO 250. At that scale the points
+%       (1/9,-2), (1/3,-1), (1,0), (3,1) are one blob at the origin.
+%       Board Example 49 uses a square window to 10 and draws 3^x and
+%       y = x too, so the mirror shows.
+%  Six things the decks leave out, flagged in green where they come up:
+%    -- 6.3 HAS NO EXAMPLE 2. Slide 12 draws log_b x for 0 < b < 1 and
+%       no slide graphs one. Example 49(b), board -- the hard call.
+%    -- 6.3 NEVER NAMES THE TWO POINTS EVERY LOG GRAPH PASSES THROUGH:
+%       (1, 0) and (b, 1). They are log_b 1 = 0 and log_b b = 1 from
+%       6.2. Segment 6, in the box.
+%    -- 6.3 NEVER SAYS A LOG CAN BE NEGATIVE WHILE ITS INPUT CANNOT.
+%       log_7(1/49) = -2 exists; log_7(-49) does not. Example 50(b).
+%    -- 6.4 NEVER SAYS WHY THE PROPERTIES ARE TRUE. They are the rules
+%       of exponents, because a log is an exponent. Segment 8 you-try.
+%    -- 6.4 NEVER CONDENSES. Its objective says "simplify and expand";
+%       it shows only expand (Examples 2 and 4 are missing). Example
+%       54, board only.
+%    -- 6.4 NEVER SAYS WHAT IS NOT A PROPERTY: the log of a sum, a
+%       quotient of logs (which is change of base, read backward), a
+%       power of a log. Example 53, board only.
+%  Deck example numbers: 6.2 shows 6, 7 (today's part); 6.3 shows 1, 3;
+%  6.4 shows 1, 3. 6.3 AND 6.4 BOTH HAVE AN EXAMPLE 1 AND AN EXAMPLE 3.
+%
+%  REORDERED versus W15_D2. Last class's file had Segment 13 (inverses)
+%  before Segment 14 (equations). Today they run 12, 14, 13: solving
+%  sits next to change of base (its check IS change of base), and
+%  inverses run straight into 6.3, whose first example is the graph of
+%  the inverse. Same problems, same answers. The board numbers change
+%  (solve = 47, inverses = 48) -- students never saw either.

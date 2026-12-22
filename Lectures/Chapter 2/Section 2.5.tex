@@ -1,0 +1,511 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 2.5 -- Absolute Value Equations and Inequalities
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W4_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{2.5}{Absolute Value Equations and Inequalities}
+\lecturetime{31}{22}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Absolute value is distance (Segment 1)}
+\pace{0:03}{0:10}{Absolute value equations (Segment 2)}
+\optpace{0:10}{0:13}{An application: gas mileage (Segment 3)}
+\pace{0:13}{0:19}{``Less than'': the inside (Segment 4)}
+\optpace{0:19}{0:21}{An application: tolerance (Segment 5)}
+\pace{0:21}{0:27}{``Greater than'': the outside (Segment 6)}
+\optpace{0:27}{0:29}{An application: birth weight (Segment 7)}
+\pace{0:29}{0:31}{Close (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{Six here: Absolute value; Absolute value equations; Steps to solve an absolute value equation; Absolute value inequalities: ``less than''; Absolute value inequalities: ``greater than''; and One picture, three questions.}
+
+\begin{cutlist}{9}{22}
+  \item \cut{\textbf{Segment~7}, the birth-weight application} (2 min) --- assign it. It is Example~\ref{ex:absgreater}(b) with a story attached and no new setup.
+  \item \cut{\textbf{Segment~3}, the gas-mileage application} (3 min) --- the model is handed to you already built, so the only work is substituting and solving, which they will have just watched twice.
+  \item \cut{\textbf{Part (c) of Example~\ref{ex:absless}}} (2 min) and \cut{\textbf{part (c) of Example~\ref{ex:absgreater}}} (2 min) --- both are ``isolate first, then it is part (b).'' Cut one, not both: they need to see the isolation step happen once in an inequality.
+  \item \cut{\textbf{Segment~5}, the tolerance application} (2 min) --- last.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Transition, and it is worth saying carefully: ``Every equation and inequality you have solved has had the variable out in the open. Now it goes inside absolute value bars. Here is the promise for this section: I am not going to teach you any new solving. Every single problem is going to turn into something from Section 2.4. What is new is one idea and two translations.''}
+
+%---------------------------------------------------------------
+\segment{1. Absolute value is distance \pnote{never cut --- it is the section}}{3 min}
+
+\begin{defbox}{Absolute value}
+The \textbf{absolute value} of a real number $n$, written $|n|$, is the
+\textbf{distance from zero to $n$} on a real number line.\\[3pt]
+Distance is never negative, so \textbf{$|n|$ is always $\ge 0$}.\\[3pt]
+Two different numbers can sit the same distance from zero:
+$|6| = 6$ \; and \; $|-6| = 6$.
+\end{defbox}
+
+\ans{%
+\numline{-10}{10}{-8,-6,-4,-2,0,2,4,6,8}{%
+  \nlpt{-6}
+  \nlpt{6}
+  \nlspan{-6}{0}{6 units}
+  \nlspan{0}{6}{6 units}}}
+
+\begin{talkbox}{The one sentence that carries the section}
+Do not define absolute value as ``make it positive.'' That phrasing
+gets a student through arithmetic and then fails them on every single
+problem for the rest of today, because ``make it positive'' answers no
+question about $|x - 3| < 5$. Say \textbf{distance from zero}, point at
+the two spans, and then ask the question that turns the definition into
+a method: ``$|x| = 6$. What is that \emph{asking}?'' It is asking which
+numbers sit 6 units from zero --- and the picture on the board already
+has both of them marked. That is the move worth making explicit: the
+picture is not an illustration of the method, it \emph{is} the method.
+Change the 6 to an 8 and ask again if the first one goes too easily.
+\end{talkbox}
+
+\say{\textbf{Board management, and it matters today.} Save a clean third of the board --- the far right if you can --- for a three-line table you will build over the next twenty minutes, one line in Segment~2, one in Segment~4, one in Segment~6. Write the header now: \textbf{one picture, three questions.} Leaving that space empty and visible does real work; students watch it fill and expect the third line before you get there.}
+
+%---------------------------------------------------------------
+\segment{2. Absolute value equations \pnote{never cut}}{7 min}
+
+\begin{defbox}{Absolute value equations}
+Let $u$ be any algebraic expression and $n$ a real number.\\[3pt]
+If $n > 0$: \quad $|u| = n$ \; becomes \; $u = n$ \; \textbf{or} \; $u = -n$.\\[3pt]
+If $n = 0$: \quad $|u| = 0$ \; becomes \; $u = 0$. One equation, not two.\\[3pt]
+If $n < 0$: \quad \textbf{no real solution.} A distance cannot be negative.
+\end{defbox}
+
+\begin{defbox}{Steps to solve an absolute value equation}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Isolate} the absolute value expression.
+  \item Rewrite the equation as \textbf{two} equations, one with $n$ and
+        one with $-n$.
+  \item Solve each equation.
+  \item Check the solutions in the \emph{original} absolute value equation.
+\end{enumerate}
+\end{defbox}
+
+\say{Board both boxes, then shrink them the way you shrank the substitution steps in Section 2.2: ``Steps 3 and 4 are solving a linear equation and checking it. Step 1 is what you have been doing since Chapter 1. There is exactly one new instruction here and it is step 2.'' \textbf{Then write the first line of the right-hand table:} $|u| = n$ $\rightarrow$ two points, $u = n$ or $u = -n$.}
+
+\begin{example}[Solve. Check the answers.]\label{ex:abseq}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $|x + 5| = 12$
+  \item $2|x - 4| + 3 = 9$
+  \item $|h + 3| + 10 = 4$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The absolute value is already isolated, so go straight to two equations.
+\begin{align*}
+x + 5 &= 12 && \text{or} & x + 5 &= -12\\
+x &= 7 &&& x &= -17
+\end{align*}
+\textbf{Check in the original.}
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{$x = 7$} & \textbf{$x = -17$}\\[3pt]
+$|7 + 5| \stackrel{?}{=} 12$ & $|-17 + 5| \stackrel{?}{=} 12$\\[3pt]
+$|12| = 12$ \checkmark & $|-12| = 12$ \checkmark
+\end{tabular}
+\end{center}
+Both solutions check: \; $x = 7$ \; or \; $x = -17$.
+\numline{-20}{10}{-20,-15,-10,-5,0,5,10}{%
+  \nlpt{-17}\nlpt{7}
+  \nlab{-17}{$-17$}\nlab{7}{$7$}}
+\vspace{-2pt}
+%
+\textbf{(b)} \; Isolate first. The $2$ and the $+3$ are outside the bars, so they come off the way they always have.
+\begin{align*}
+2|x - 4| + 3 &= 9\\
+2|x - 4| &= 6 && \text{\small Subtract 3 from both sides.}\\
+|x - 4| &= 3 && \text{\small Divide both sides by 2.}
+\end{align*}
+\emph{Now} it is two equations:
+\begin{align*}
+x - 4 &= 3 && \text{or} & x - 4 &= -3\\
+x &= 7 &&& x &= 1
+\end{align*}
+\textbf{Check.}
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{$x = 7$} & \textbf{$x = 1$}\\[3pt]
+$2|7 - 4| + 3 \stackrel{?}{=} 9$ & $2|1 - 4| + 3 \stackrel{?}{=} 9$\\[3pt]
+$2(3) + 3 = 9$ \checkmark & $2|-3| + 3 = 9$ \checkmark
+\end{tabular}
+\end{center}
+\vspace{2pt}
+%
+\textbf{(c)} \; Isolate first.
+\begin{align*}
+|h + 3| + 10 &= 4\\
+|h + 3| &= -6 && \text{\small Subtract 10 from both sides.}
+\end{align*}
+An absolute value is a distance, and no distance is $-6$. \; \textbf{No real solution.} \; Do not write two equations --- there is nothing to write them from.}
+\say{Pacing inside this example is the whole segment.\\
+(1) \textbf{The error to prevent in (b) is splitting too early.} Somebody will write $2(x-4) + 3 = 9$ or $2(x-4)+3 = -9$ on line one. Write that version on the board yourself, cross it out, and say why: the bars are still there until you isolate them, and you cannot split what is still buried under a $2$ and a $+3$. Seeing the wrong version once, crossed out, works better than a warning.\\
+(2) \textbf{In (c), stop the isolation as soon as you see $-6$ and ask the room} rather than announcing it: ``What is the distance from zero to $h+3$? Negative six? Is that a thing?'' Let them say no. A student who reasons it out once will never grind through two equations on this problem; a student who was told will do it anyway.\\
+(3) The deck confirms (a) and (c) with calculator graphs --- a V and a horizontal line crossing twice, or not at all. \textbf{Sketch the V for part (c) if you have a spare thirty seconds}, because ``the graphs never meet'' is a second, independent reason for the same answer, and it is the one that survives to Chapter 3.}
+\end{example}
+
+\youtry{$|3x - 1| = 8$. \ans{$3x - 1 = 8$ or $3x - 1 = -8$, so $3x = 9$ or $3x = -7$: \; $x = 3$ \; or \; $x = -\tfrac{7}{3}$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{3. An application: gas mileage \pnote{cut second}}{3 min}
+
+\begin{example}[Best speed for the mileage you want.]\label{ex:mileage} The most efficient gas mileage for Rebecca's car is modeled by
+\[
+m(s) = -\tfrac{1}{3}\,|s - 60| + 35
+\]
+where $m$ is miles per gallon at an average speed of $s$ miles per hour, for speeds between 40 and 80 mph. At what speed should Rebecca drive to get 30 miles per gallon?
+
+\ans{%
+She wants $m = 30$, so substitute and \textbf{isolate the absolute value first}.
+\begin{align*}
+30 &= -\tfrac{1}{3}|s - 60| + 35\\
+-5 &= -\tfrac{1}{3}|s - 60| && \text{\small Subtract 35 from both sides.}\\
+15 &= |s - 60| && \text{\small Multiply both sides by } -3.
+\end{align*}
+Now two equations:
+\begin{align*}
+s - 60 &= 15 && \text{or} & s - 60 &= -15\\
+s &= 75 &&& s &= 45
+\end{align*}
+Both are inside the model's stated 40--80 mph range, so both count.\\[3pt]
+\textbf{Rebecca gets 30 mpg at either 75 mph or 45 mph.}}
+\say{Two things, and the second one is the reason this problem is here at all.\\[3pt]
+\textbf{One:} multiplying by $-3$ does \emph{not} flip anything, because this is an equation. They flipped symbols for the whole of Section 2.4 and some of them will flip out of habit. Name it once.\\[3pt]
+\textbf{Two:} ask why two answers is not strange here. The model has a peak --- best mileage at 60 mph --- and mileage falls off on both sides, so every mileage below the peak happens twice, once too slow and once too fast. \emph{That} is what the two answers mean, and it is the first time all semester that ``absolute value gives two answers'' has had a physical reason rather than a symbolic one.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. ``Less than'': the inside \pnote{never cut}}{6 min}
+
+\say{Point at the ``and'' number line still on the board from Section~2.4. ``Same picture, new question. $|x| < 3$ is not asking which numbers are 3 units from zero. It is asking which numbers are \emph{closer} than 3 units to zero. Not the two points --- everything between them.''}
+
+\ans{%
+\numline{-8}{8}{-6,-4,-2,0,2,4,6}{%
+  \nlseg{-3}{3}
+  \nlmark{-3}{$($}
+  \nlmark{3}{$)$}
+  \nlab{-3}{$-3$}\nlab{3}{$3$}}}
+
+\begin{defbox}{Absolute value inequalities: ``less than'' \; ($n > 0$)}
+$|u| < n$ \quad becomes \quad $-n < u < n$\\[3pt]
+$|u| \le n$ \quad becomes \quad $-n \le u \le n$\\[3pt]
+Closer than $n$ to zero means \textbf{between} $-n$ and $n$: one
+compound ``and'' inequality, \textbf{one piece} on the graph, \textbf{one
+interval} in interval notation.\\[3pt]
+Same four steps as before: isolate, rewrite, solve, check.
+\end{defbox}
+
+\begin{talkbox}{A second reason, for the students who need to see it}
+Graph both sides. $y = |x|$ is a V with its corner at the origin;
+$y = 3$ is a horizontal line. The V is \emph{below} the line exactly
+between the two crossings. That is the same answer arrived at by a
+completely different route, and for a certain kind of student it is the
+one that makes it permanent. Thirty seconds and one sketch.
+\end{talkbox}
+
+\ans{%
+\plane{-5}{5}{-1}{6}{-4,-2,2,4}{2,4}{%
+  \gseg{-5}{5}{0}{0}
+  \gseg{0}{0}{5}{5}
+  \ghline{3}{-5}{5}
+  \gnote{4.4}{5}{above}{$y=|x|$}
+  \gnote{-3.4}{3}{above left}{$y=3$}
+  \gvline{-3}{0}{3}
+  \gvline{3}{0}{3}
+  \gnote{0}{-1.4}{below}{V is below the line between $-3$ and $3$}}}
+
+\begin{example}[Solve. Graph the solution set. Check.]\label{ex:absless}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $|x| < 4$
+  \item $|x - 2| \le 5$
+  \item $|b + 5| + 15 < 20$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Already isolated. Rewrite as a compound inequality:
+\[
+-4 < x < 4
+\]
+\numline{-8}{8}{-6,-4,-2,0,2,4,6}{%
+  \nlseg{-4}{4}\nlmark{-4}{$($}\nlmark{4}{$)$}
+  \nlab{-4}{$-4$}\nlab{4}{$4$}}
+\vspace{-4pt}
+Interval: \; $(-4,\,4)$. \; \textbf{Check.} Endpoints give equality: $|-4| = 4$ and $|4| = 4$ \checkmark. \; Inside, try $x = 3$: $|3| = 3 < 4$ \checkmark.\\[7pt]
+%
+\textbf{(b)} \; Isolated, and the symbol is $\le$, so the compound inequality gets $\le$ on both ends.
+\begin{align*}
+-5 &\le x - 2 \le 5 && \text{\small Rewrite as a compound inequality.}\\
+-3 &\le x \le 7 && \text{\small Add 2 to all three parts.}
+\end{align*}
+\numline{-6}{9}{-6,-4,-2,0,2,4,6,8}{%
+  \nlseg{-3}{7}\nlmark{-3}{$[$}\nlmark{7}{$]$}
+  \nlab{-3}{$-3$}\nlab{7}{$7$}}
+\vspace{-4pt}
+Interval: \; $[-3,\,7]$. \; \textbf{Check.} Endpoints: $|-3-2| = |-5| = 5$ \checkmark \; and \; $|7-2| = |5| = 5$ \checkmark. \; Inside, try $x = 4$: $|4-2| = 2 \le 5$ \checkmark.\\[7pt]
+%
+\textbf{(c)} \; \textbf{Isolate first.} The $+15$ is outside the bars.
+\begin{align*}
+|b + 5| + 15 &< 20\\
+|b + 5| &< 5 && \text{\small Subtract 15 from both sides.}\\
+-5 &< b + 5 < 5 && \text{\small Rewrite as a compound inequality.}\\
+-10 &< b < 0 && \text{\small Subtract 5 from all three parts.}
+\end{align*}
+\numline{-12}{4}{-12,-10,-8,-6,-4,-2,0,2,4}{%
+  \nlseg{-10}{0}\nlmark{-10}{$($}\nlmark{0}{$)$}
+  \nlab{-10}{$-10$}\nlab{0}{$0$}}
+\vspace{-4pt}
+Interval: \; $(-10,\,0)$. \; \textbf{Check.} Endpoints: $|-10+5| = 5$ \checkmark \; and \; $|0+5| = 5$ \checkmark. \; Inside, try $b = -5$: $|0| + 15 = 15 < 20$ \checkmark.}
+\say{\textbf{Three notes, and the first one is not in the deck.}\\
+(1) \textbf{Ask for interval notation anyway.} The book asks for an inequality and a graph. You taught three forms in Section 2.4 and the exam asks for all three, so keep asking for all three --- it costs four seconds per part and it keeps Section 2.4 alive. Say once, explicitly, that the compound inequality and the interval are the same object written twice.\\
+(2) \textbf{The check is two moves, not one:} endpoints for equality, then one interior point for direction. Do it at full speed in (a), then compress it in (b) and (c) to two substitutions and two checkmarks. This is exactly the check they learned in Section 2.4 --- say so, do not reintroduce it.\\
+(3) In (c), the students who split before isolating will get $-20 < b + 5 + 15 < 20$ or something worse. \textbf{Write the second line of the right-hand table now} --- $|u| < n$ $\rightarrow$ one piece, between --- and point out that the table's left column always has the absolute value \emph{alone}. Isolation is not a step, it is the price of admission.}
+\end{example}
+
+\youtry{$|2x + 1| \le 7$. \; Give the inequality, the graph, and the interval. \ans{$-7 \le 2x + 1 \le 7 \Rightarrow -8 \le 2x \le 6 \Rightarrow -4 \le x \le 3$. \; Interval $[-4,\,3]$; brackets at both ends, shaded between.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. An application: tolerance \pnote{the keeper}}{2 min}
+
+\begin{example}[Machine tolerance.]\label{ex:tolerance} When a 20-millimeter bolt is made for an engine, the actual length must be within $0.02$ mm of 20 mm. If $L$ is the actual length in millimeters, the acceptable lengths are modeled by
+\[
+|L - 20| \le 0.02
+\]
+Find the acceptable lengths.
+
+\ans{%
+\begin{align*}
+-0.02 &\le L - 20 \le 0.02 && \text{\small Rewrite as a compound inequality.}\\
+19.98 &\le L \le 20.02 && \text{\small Add 20 to all three parts.}
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[x=\nlu,y=\nlu,line cap=round]
+  \draw[<->,gray!70] (-7.9,0) -- (7.9,0);
+  \foreach \i in {-6,-3,0,3,6} \draw[gray!70,thin] (\i,-0.28) -- (\i,0.28);
+  \node[below,font=\tiny,text=black!70,inner sep=5.5pt] at (-6,0) {$19.96$};
+  \node[below,font=\tiny,text=black!70,inner sep=5.5pt] at (0,0) {$20$};
+  \node[below,font=\tiny,text=black!70,inner sep=5.5pt] at (6,0) {$20.04$};
+  \nlseg{-3}{3}\nlmark{-3}{$[$}\nlmark{3}{$]$}
+  \nlab{-3}{$19.98$}\nlab{3}{$20.02$}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\textbf{The bolt is acceptable when its length is between 19.98 mm and 20.02 mm, inclusive.}\\
+Interval: \; $[\,19.98,\;20.02\,]$.}
+\say{The algebra is two lines. \textbf{Spend the time on the translation, in the other direction.} Write the English sentence on the board --- ``$L$ is within $0.02$ of $20$'' --- and build the symbols from it a piece at a time: \emph{the difference} $L - 20$, \emph{how far off it is} $|L - 20|$, \emph{within} $\le 0.02$. Then say the general form out loud: \textbf{within a tolerance of a target means the absolute value of the difference is at most the tolerance.}\\[3pt]
+Then the sanity check, which is thirty seconds and worth it: is 20 itself in the answer? It had better be --- the ideal bolt is acceptable. A student who checks that the target sits inside the interval will catch a flipped symbol without redoing any algebra.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. ``Greater than'': the outside \pnote{never cut --- if the clock is bad, this is what you protect}}{6 min}
+
+\say{Point at the ``or'' number line from Section~2.4, the one with two rays going outward. ``Third and last question about the same picture. $|x| > 5$ asks which numbers are \emph{farther} than 5 units from zero. Not between --- \emph{outside}, in both directions, because far from zero happens on both sides.''}
+
+\ans{%
+\numline{-10}{10}{-8,-6,-4,-2,0,2,4,6,8}{%
+  \nlray{-5}{-9.2}
+  \nlray{5}{9.2}
+  \nlmark{-5}{$)$}\nlmark{5}{$($}
+  \nlab{-5}{$-5$}\nlab{5}{$5$}}}
+
+\begin{defbox}{Absolute value inequalities: ``greater than'' \; ($n > 0$)}
+$|u| > n$ \quad becomes \quad $u < -n$ \; \textbf{or} \; $u > n$\\[3pt]
+$|u| \ge n$ \quad becomes \quad $u \le -n$ \; \textbf{or} \; $u \ge n$\\[3pt]
+Farther than $n$ from zero means \textbf{outside} $-n$ and $n$: two
+separate inequalities joined by \emph{or}, \textbf{two pieces} on the
+graph, \textbf{two intervals} joined by $\cup$.\\[3pt]
+\textbf{The two symbols point in opposite directions, and they point
+away from each other.}
+\end{defbox}
+
+\begin{talkbox}{The error this box exists to prevent}
+The failure is not arithmetic, it is reflex: a student sees bars and
+writes $-n < u < n$ every time, because that is the rewrite they
+practiced most recently. Applied to $|x| > 5$ it produces
+$-5 < x < 5$, which is not just wrong --- it is exactly, precisely
+backwards, the complement of the right answer. Say that out loud, and
+give them the recovery: \textbf{if you are not sure, ask the picture.}
+Closer to zero is one piece in the middle; farther from zero is two
+pieces on the outside. You never have to remember which rewrite goes
+with which symbol if you can draw the number line.
+\end{talkbox}
+
+\begin{example}[Solve. Graph the solution set. Check.]\label{ex:absgreater}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $|x| > 2$
+  \item $|p + 4| > 3$
+  \item $|x - 2| + 7 \ge 10$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Already isolated. Two inequalities, pointing outward:
+\[
+x < -2 \quad\text{or}\quad x > 2
+\]
+\numline{-8}{8}{-6,-4,-2,0,2,4,6}{%
+  \nlray{-2}{-7.2}\nlray{2}{7.2}
+  \nlmark{-2}{$)$}\nlmark{2}{$($}
+  \nlab{-2}{$-2$}\nlab{2}{$2$}}
+\vspace{-4pt}
+Interval: \; $(-\infty,\,-2) \cup (2,\;\infty)$. \; \textbf{Check.} Endpoints give equality: $|-2| = 2$, $|2| = 2$ \checkmark. \; One test point \emph{in each piece}: $x = -6$ gives $6 > 2$ \checkmark; \; $x = 6$ gives $6 > 2$ \checkmark.\\[7pt]
+%
+\textbf{(b)} \; Isolated. Rewrite, then solve both.
+\begin{align*}
+p + 4 &< -3 && \text{or} & p + 4 &> 3\\
+p &< -7 &&& p &> -1
+\end{align*}
+\numline{-10}{6}{-10,-8,-6,-4,-2,0,2,4}{%
+  \nlray{-7}{-9.2}\nlray{-1}{5.2}
+  \nlmark{-7}{$)$}\nlmark{-1}{$($}
+  \nlab{-7}{$-7$}\nlab{-1}{$-1$}}
+\vspace{-4pt}
+Interval: \; $(-\infty,\,-7) \cup (-1,\;\infty)$. \; \textbf{Check.} Endpoints: $|-7+4| = 3$ \checkmark, $|-1+4| = 3$ \checkmark. \; Test $p = -10$: $|-6| = 6 > 3$ \checkmark; \; test $p = 0$: $|4| = 4 > 3$ \checkmark.\\[7pt]
+%
+\textbf{(c)} \; \textbf{Isolate first.}
+\begin{align*}
+|x - 2| + 7 &\ge 10\\
+|x - 2| &\ge 3 && \text{\small Subtract 7 from both sides.}
+\end{align*}
+\begin{align*}
+x - 2 &\le -3 && \text{or} & x - 2 &\ge 3\\
+x &\le -1 &&& x &\ge 5
+\end{align*}
+\numline{-8}{9}{-8,-6,-4,-2,0,2,4,6,8}{%
+  \nlray{-1}{-7.2}\nlray{5}{8.2}
+  \nlmark{-1}{$]$}\nlmark{5}{$[$}
+  \nlab{-1}{$-1$}\nlab{5}{$5$}}
+\vspace{-4pt}
+Interval: \; $(-\infty,\,-1\,] \cup [\,5,\;\infty)$. \; \textbf{Check.} Endpoints: $|-1-2| + 7 = 10$ \checkmark, $|5-2| + 7 = 10$ \checkmark. \; Test $x = -4$: $6 + 7 = 13 \ge 10$ \checkmark; \; test $x = 8$: $6 + 7 = 13 \ge 10$ \checkmark.}
+\say{\textbf{Speed here.} You have about six minutes and three parts, so (a) gets the full treatment and (b) and (c) get worked fast with two comments total.\\
+(1) In (b), the answer is $p < -7$ or $p > -1$ and \textbf{neither endpoint is symmetric about zero anymore}. Some students expect $\pm$ something. Point at the number line: the two pieces are still equally far from $-4$, which is what the expression inside the bars is measuring distance from. That is a real insight and it costs one sentence.\\
+(2) In (c), the $\ge$ carries through to \emph{both} pieces, so both marks are square brackets. Students switch one and not the other.\\
+(3) \textbf{The check now needs a test point in each piece}, not one overall, because there are two pieces to get wrong. Say that; it is the only thing about checking that changed today.\\[3pt]
+\textbf{Write the third line of the right-hand table} --- $|u| > n$ $\rightarrow$ two pieces, outside --- and stop. The table is now the close.}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{7. An application: birth weight \pnote{cut first}}{2 min}
+
+\begin{example}[Unusual birth weights.]\label{ex:birthweight} A baby's birth weight is considered unusually high or unusually low when
+\[
+|b - 118| > 30
+\]
+where $b$ is the birth weight in ounces. Find those weights.
+
+\ans{%
+\begin{align*}
+b - 118 &< -30 && \text{or} & b - 118 &> 30\\
+b &< 88 &&& b &> 148
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[x=\nlu,y=\nlu,line cap=round]
+  \draw[<->,gray!70] (-8.9,0) -- (8.9,0);
+  \foreach \i in {-8,-4,0,4,8} \draw[gray!70,thin] (\i,-0.28) -- (\i,0.28);
+  \node[below,font=\tiny,text=black!70,inner sep=5.5pt] at (-8,0) {$58$};
+  \node[below,font=\tiny,text=black!70,inner sep=5.5pt] at (0,0) {$118$};
+  \node[below,font=\tiny,text=black!70,inner sep=5.5pt] at (8,0) {$178$};
+  \nlray{-4}{-8.2}\nlray{4}{8.2}
+  \nlmark{-4}{$)$}\nlmark{4}{$($}
+  \nlab{-4}{$88$}\nlab{4}{$148$}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\textbf{A birth weight is unusually low below 88 ounces and unusually high above 148 ounces.} \; $(-\infty,\,88) \cup (148,\;\infty)$ --- or, honestly, $(0,\,88) \cup (148,\;\infty)$, since a baby has positive weight.}
+\say{Read the model backwards before you solve it, the same move as the tolerance problem: $|b - 118| > 30$ says ``more than 30 ounces away from 118,'' and 118 is the typical weight. \textbf{Same sentence pattern as the bolt, opposite symbol} --- within versus more than away --- and that pairing is the two-minute payoff. If you did Segment~5, point back at it; if you cut Segment~5, this problem inherits its job and gets an extra thirty seconds.\\[3pt]
+The domain note at the end is free and worth saying: negative ounces are not birth weights.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{8. Close}{2 min}
+
+\begin{defbox}{One picture, three questions \; ($n > 0$)}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Asks} & \textbf{Becomes} & \textbf{Looks like}\\
+\midrule
+$|u| = n$ & $u = n$ \; or \; $u = -n$ & two points\\
+$|u| < n$ & $-n < u < n$ & one piece, between\\
+$|u| > n$ & $u < -n$ \; or \; $u > n$ & two pieces, outside\\
+\bottomrule
+\end{tabular}\\[5pt]
+And before any of these: \textbf{isolate the absolute value.}
+\end{defbox}
+
+\begin{talkbox}{The sentences to close on}
+Equal to $n$ is two points; less than $n$ is the one piece between them; greater than $n$ is the two pieces outside them --- and those are the ``and'' and ``or'' shapes from the start of class, which is why we did them first.
+\\[3pt]
+None of the solving was new: isolate, rewrite, and then it is Section 2.4's problem.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it is better than another example: ``What is the solution set of $|x| < -3$? And of $|x| > -3$?'' Nothing, and everything. Distance is never negative, so nothing is closer to zero than $-3$ units, and \emph{every} real number is farther from zero than $-3$ units. Ask rather than tell; they can reason it out from the picture.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Six problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 2.5 --- More Absolute Value \vidtag}{video}
+
+\begin{example}[Solve \ $|2x-3|=7$. \vidtag]
+\ans{%
+$2x-3=7$ \ or \ $2x-3=-7$: \quad $\mathbf{x=5}$ \ or \ $\mathbf{x=-2}$. \quad Check: \ $|7|=7$ \checkmark, \ $|-7|=7$ \checkmark}
+\say{Video (not in class). Already isolated, so split right away: one equation with 7, one with $-7$.}
+\end{example}
+
+\begin{example}[Solve \ $3|x+1|-4=11$. \vidtag]
+\ans{%
+$3|x+1|=15$, \ $|x+1|=5$. \ Then \ $x+1=5$ \ or \ $x+1=-5$: \quad $\mathbf{x=4}$ \ or \ $\mathbf{x=-6}$.}
+\say{Video (not in class). Isolate first, then split. Never split while there is still something outside the bars.}
+\end{example}
+
+\begin{example}[Solve \ $|x-6|+9=4$. \vidtag]
+\ans{%
+$|x-6|=-5$. \ A distance cannot be negative: \ \textbf{no real solution.}}
+\say{Video (not in class). Stop as soon as you see the negative number. Nothing else to do.}
+\end{example}
+
+\begin{example}[Solve \ $|x+3|<5$. \ Give the inequality, the graph and the interval. \vidtag]
+\ans{%
+$-5<x+3<5$, \ $\mathbf{-8<x<2}$, \ $\mathbf{(-8,2)}$. \numline{-10}{4}{-10,-8,-6,-4,-2,0,2,4}{\nlseg{-8}{2}\nlmark{-8}{$($}\nlmark{2}{$)$}}}
+\say{Video (not in class). Less than: one piece, between. The middle of the piece is $-3$, which is what the bars measure from.}
+\end{example}
+
+\begin{example}[Solve \ $|2x-1|\ge7$. \vidtag]
+\ans{%
+$2x-1\le-7$ \ or \ $2x-1\ge7$: \quad $\mathbf{x\le-3}$ \ or \ $\mathbf{x\ge4}$. \quad $\mathbf{(-\infty,-3]\cup[4,\infty)}$. \numline{-7}{8}{-6,-4,-2,0,2,4,6,8}{\nlray{-3}{-7.8}\nlray{4}{8.8}\nlmark{-3}{$]$}\nlmark{4}{$[$}}}
+\say{Video (not in class). Greater than: two pieces, outside. Test one number from each piece.}
+\end{example}
+
+\begin{example}[A bag of flour is labeled 5 pounds, and its weight $w$ must be within 0.1 pound of that. Write an absolute value inequality and find the acceptable weights. \vidtag]
+\ans{%
+$|w-5|\le0.1$, \ so \ $-0.1\le w-5\le0.1$, \ $\mathbf{4.9\le w\le5.1}$ \textbf{pounds}.}
+\say{Video (not in class). Within a tolerance of a target: the absolute value of the difference is at most the tolerance.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

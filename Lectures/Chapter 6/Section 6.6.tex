@@ -1,0 +1,149 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 6.6 -- Solving Logarithmic Equations
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W16_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{6.6}{Solving Logarithmic Equations}
+\lecturetime{15}{13}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{Solving a log equation (Segment 1)}
+\pace{0:06}{0:13}{Answers without exponents (Segment 2)}
+\pace{0:13}{0:15}{Close (Segment 3)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Solving a log equation and Write it without exponents.}
+
+\begin{cutlist}{2}{13}
+  \item \cut{\textbf{Example~\ref{ex:noexp}(e)}} (1 min) --- $27^{2/3}$. If cut, say: ``Root first, then power: cube root of 27 is 3, squared is 9.''
+  \item \cut{\textbf{Example~\ref{ex:logeq}(c)}} (1 min) --- $3\log_2x=12$. If cut, say: ``Isolate the log the way you isolate the power: divide by 3 first.''
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition} (6.6 slide 5). ``6.5 rewrote an exponential as a log. 6.6 rewrites a log as an exponential. You did this last week: $\log_4x=5$ means $x=4^5$. Today, two things the final adds --- something attached to the $x$, and answers you have to simplify.''}
+
+%---------------------------------------------------------------
+\segment{1. Solving a log equation \pnote{never cut (a), (b)}}{6 min}
+
+\begin{defbox}{Solving a log equation \quad(6.6 slide 6, steps 1, 3, 4, 5)}
+\textbf{Isolate} the log, \; \textbf{rewrite} in exponential form (base to the outside $=$ inside), \; \textbf{solve}, \; \textbf{check}: the inside must be \textbf{positive}.
+\end{defbox}
+
+\begin{example}[Solve and check. \; (a) $\log(x+20)=2$ \quad (b) $\log_5(2x-1)=2$ \quad (c) \cuttable\ $3\log_2x=12$ \pnote{(a) is 6.6 Example 1, slides 7--8; (b), (c) board only}]\label{ex:logeq}
+\ans{%
+\textbf{(a)} \; $10^2=x+20 \;\Rightarrow\; 100=x+20 \;\Rightarrow\; x=80$. \quad Check: $\log(100)=2$ \checkmark \; inside $100>0$ \checkmark\\[4pt]
+\textbf{(b)} \; $5^2=2x-1 \;\Rightarrow\; 25=2x-1 \;\Rightarrow\; x=13$. \quad Check: $\log_5 25=2$ \checkmark \; inside $25>0$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $\log_2x=4 \;\Rightarrow\; x=2^4=16$. \quad Check: $3\log_216=3\cdot4=12$ \checkmark}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is taking the log apart}, in (a):
+\[ \nope{\log(x+20)=\log x+\log20} \]
+\textbf{Check}: last class's Example~6.4.3(a) --- no rule for the log of a sum. ``Don't touch the inside. Rewrite the whole thing; the inside comes out in one piece.''\\
+(2) \textbf{Common log means base 10} --- the base is invisible, and it's the most-missed step: $\log(x+20)=2$ is $10^2=x+20$, not $2^{10}$.\\
+(3) \textbf{The check is the domain.} Every answer today will pass, but the habit matters: the inside of a log must be positive. One sentence; don't stage an extraneous root.\\
+(4) If (c) is done: \textbf{isolate the log the way you isolated the power} --- divide by 3 first. Parallel to Section~6.5's box.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Answers without exponents \pnote{never cut (a)--(d) --- this is exam Q7}}{7 min}
+
+\begin{defbox}{Write it without exponents \quad(board only)}
+$b^{1/2}=\sqrt b$, \quad $b^{1/3}=\sqrt[3]b$, \quad $b^{-1}=\dfrac1b$, \quad $b^{m/n}=\big(\sqrt[n]b\big)^m$ --- \textbf{root first, then power.} \quad $10^k=1$ followed by $k$ zeros.
+\end{defbox}
+
+\begin{example}[Solve. Write the answer without exponents. \; (a) $\log x=5$ \quad (b) $\log_{25}x=\tfrac12$ \quad (c) $\log_8x=\tfrac13$ \quad (d) $\log_4x=-1$ \quad (e) \cuttable\ $\log_{27}x=\tfrac23$ \pnote{board only --- the deck never has a fraction or a negative}]\label{ex:noexp}
+\ans{%
+\textbf{(a)} \; $x=10^5=100{,}000$. \qquad
+\textbf{(b)} \; $x=25^{1/2}=\sqrt{25}=5$. \qquad
+\textbf{(c)} \; $x=8^{1/3}=\sqrt[3]8=2$. \qquad
+\textbf{(d)} \; $x=4^{-1}=\tfrac14$.\\[3pt]
+\hspace*{1em}Check (b): $\log_{25}5=\tfrac12$ because $\sqrt{25}=5$ \checkmark \quad Check (d): $4^{-1}=\tfrac14$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; $x=27^{2/3}=\big(\sqrt[3]{27}\big)^2=3^2=9$.}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is multiplying or dividing}, in (b):
+\[ \nope{x=\dfrac{25}2=12.5} \qquad\text{and}\qquad \nope{x=\left(\tfrac12\right)^{25}} \]
+\textbf{Check}: $\log_{25}12.5=\ln12.5/\ln25\approx0.785$, not $0.5$. ``Base raised to the outside. The base is 25; the outside is $\tfrac12$; $25^{1/2}$ is a square root.''\\
+(2) \textbf{``Without exponents'' is part of the answer.} $10^5$ and $25^{1/2}$ are correct and \emph{unfinished}. Say: ``If there's an exponent in your answer, you're not done.'' Counting zeros: $10^5$ has five.\\
+(3) \textbf{(d): a negative outside is fine} --- the \emph{answer} is the inside, $\tfrac14$, and it's positive. Last class: the output of a log can be anything.\\
+(4) \textbf{The calculator will not help with (b) or (c)} if they type \texttt{25\^{}1/2} --- that's $\tfrac{25}{2}$. Parentheses: \texttt{25\^{}(1/2)}. Better: know $\sqrt{25}$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Log equation} & Isolate the log; base to the outside $=$ inside; inside $>0$.\\
+\textbf{No exponents} & $10^5=100{,}000$; \; $25^{1/2}=5$; \; $4^{-1}=\tfrac14$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+To solve a log equation, isolate the log and rewrite it the other way --- the base raised to the outside equals the inside --- write the answer without exponents, and check that the inside of every log is positive.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 6.6 --- More Log Equations \vidtag}{video}
+
+\begin{example}[Solve and check: \ $\log_2(x+3)=5$ \vidtag]
+\ans{%
+$2^5=x+3$, \ $32=x+3$, \ $\mathbf{x=29}$. \quad Check: \ $\log_2 32=5$ \checkmark}
+\say{Video (not in class). Do not split the log. Rewrite the whole thing; the inside comes out in one piece.}
+\end{example}
+
+\begin{example}[Solve and check: \ $\log_3(4x-3)=3$ \vidtag]
+\ans{%
+$27=4x-3$, \ $30=4x$, \ $\mathbf{x=7.5}$. \quad Check: \ $\log_3 27=3$ \checkmark}
+\say{Video (not in class). Base to the outside equals the inside: $3^3$, which is 27 and not 9.}
+\end{example}
+
+\begin{example}[Solve: \ $2\log_5x=6$ \vidtag]
+\ans{%
+$\log_5x=3$, \ $x=5^3=\mathbf{125}$}
+\say{Video (not in class). Isolate the log before you rewrite.}
+\end{example}
+
+\begin{example}[Solve. Write the answer without exponents. \ (a) $\log_{49}x=\tfrac12$ \quad (b) $\log x=-2$ \quad (c) $\log_{16}x=\tfrac34$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\sqrt{49}=\mathbf{7}$ \qquad \textbf{(b)} \ $10^{-2}=\mathbf{\dfrac1{100}}$ \qquad \textbf{(c)} \ $\left(\sqrt[4]{16}\right)^3=2^3=\mathbf{8}$}
+\say{Video (not in class). Root first, then power. If there is still an exponent in your answer, you are not done.}
+\end{example}
+
+\begin{example}[Solve: \ $\ln(x-1)=0$ \vidtag]
+\ans{%
+$e^0=x-1$, \ $1=x-1$, \ $\mathbf{x=2}$}
+\say{Video (not in class). $\ln$ is base $e$, and anything to the zero is 1.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

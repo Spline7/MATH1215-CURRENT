@@ -1,0 +1,299 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.1 -- Solving Linear Equations
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W1_D1.tex, W1_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.1}{Solving Linear Equations}
+\lecturetime{55}{54}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{What ``solve'' means, and what a complete answer is (Segment 1)}
+\pace{0:04}{0:08}{The procedure (Segment 2)}
+\pace{0:08}{0:15}{A multi-step equation, start to finish (Segment 3)}
+\pace{0:15}{0:23}{Clearing fractions (Segment 4)}
+\pace{0:23}{0:28}{Decimals, and answers that are not exact (Segment 5)}
+\pace{0:28}{0:39}{Application: complete answers and reasonable rounding (Segment 6)}
+\pace{0:39}{0:48}{Application: cost, revenue, and profit (Segment 7)}
+\pace{0:48}{0:55}{Literal equations (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Two ideas to write down, Steps to solving a linear equation, Four business words, and Literal equations.}
+
+\begin{cutlist}{1}{54}
+  \item \cut{\textbf{Example \ref{ex:literal}(d)}} in Section~1.2 (1 min) --- $D=\tfrac12Gt^2$. The first three carry the idea.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What ``solve'' means, and what a complete answer is}{4 min}
+
+\begin{defbox}{Two ideas to write down}
+To \textbf{solve} an equation is to find every value of the variable that makes the equation true. The strategy is always the same: \emph{undo what was done to the variable, doing the same thing to both sides.}\\[3pt]
+A \textbf{complete answer} to an application problem is a sentence that includes
+(1) the number, (2) the \textbf{units}, and (3) what the number \emph{means} in the situation.
+\end{defbox}
+
+\say{Set the standard now and hold it all semester: ``$x = 196$'' loses points. ``You can drive 196 miles for \$175'' earns them. Tell them this is the single most common reason for lost points on the first exam.}
+
+%---------------------------------------------------------------
+\segment{2. The procedure}{4 min}
+
+\begin{defbox}{Steps to solving a linear equation}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Simplify each side \emph{independently}: distribute, clear fractions or decimals, combine like terms.
+  \item Move all variable terms to one side (addition/subtraction property of equality). Combine like terms.
+  \item Isolate the variable term (addition/subtraction property of equality).
+  \item Isolate the variable (multiplication/division property of equality).
+  \item \textbf{Check} the answer in the \emph{original} equation.
+\end{enumerate}
+\end{defbox}
+
+%---------------------------------------------------------------
+\segment{3. A multi-step equation, start to finish}{7 min}
+
+\begin{example}[Solve $5(x-3) + 2 = 3x + 9$. Check the answer.]
+\ans{%
+\begin{align*}
+5(x-3) + 2 &= 3x + 9 &&\\
+5x - 15 + 2 &= 3x + 9 && \text{Step 1: distribute.}\\
+5x - 13 &= 3x + 9 && \text{Combine like terms.}\\
+2x - 13 &= 9 && \text{Step 2: subtract } 3x \text{ from both sides.}\\
+2x &= 22 && \text{Step 3: add } 13 \text{ to both sides.}\\
+x &= 11 && \text{Step 4: divide both sides by } 2.
+\end{align*}
+\textbf{Step 5 --- check:} \; $5(11-3)+2 = 5(8)+2 = 42$ \; and \; $3(11)+9 = 42$. \; It checks.}
+\end{example}
+
+\say{Narrate each step by name the first time. After this example, stop naming them --- students should be reciting the steps back to you by Example~\ref{ex:n3}.}
+
+%---------------------------------------------------------------
+\segment{4. Clearing fractions}{8 min}
+
+\say{The move: multiply \emph{every term on both sides} by the LCD. Students who distribute the LCD to only some terms are the ones who get these wrong.}
+
+\begin{example}[Solve $\dfrac{2}{3}x + \dfrac{5}{6} = 7$.]
+\ans{%
+LCD of $3$ and $6$ is $6$.
+\begin{align*}
+6\left(\frac{2}{3}x + \frac{5}{6}\right) &= 6(7) && \text{Multiply both sides by the LCD.}\\
+6\cdot\frac{2}{3}x + 6\cdot\frac{5}{6} &= 42 && \text{Distribute the } 6.\\
+4x + 5 &= 42 && \text{Fractions are gone.}\\
+4x &= 37\\
+x &= \frac{37}{4} = 9.25
+\end{align*}
+\textbf{Check:} $\dfrac{2}{3}\cdot\dfrac{37}{4} + \dfrac{5}{6} = \dfrac{37}{6} + \dfrac{5}{6} = \dfrac{42}{6} = 7$. \; It checks.}
+\end{example}
+
+\begin{example}[Solve $\dfrac{1}{4}(x+5) = \dfrac{1}{2}x - 6$.]\label{ex:n3}
+\ans{%
+\begin{align*}
+\frac{1}{4}x + \frac{5}{4} &= \frac{1}{2}x - 6 && \text{Distribute the } \tfrac{1}{4}.\\
+4\cdot\frac{1}{4}x + 4\cdot\frac{5}{4} &= 4\cdot\frac{1}{2}x - 4(6) && \text{Multiply every term by the LCD } 4.\\
+x + 5 &= 2x - 24\\
+5 &= x - 24 && \text{Subtract } x \text{ from both sides.}\\
+29 &= x
+\end{align*}
+\textbf{Check:} $\dfrac{1}{4}(29+5) = \dfrac{34}{4} = 8.5$ \; and \; $\dfrac{1}{2}(29) - 6 = 14.5 - 6 = 8.5$. \; It checks.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Decimals, and answers that are not exact}{5 min}
+
+\begin{example}[Solve $4t - 2(3.4t + 7) = 5t - 17.3$.]
+\ans{%
+\begin{align*}
+4t - 6.8t - 14 &= 5t - 17.3 && \text{Distribute the } -2\text{.}\\
+-2.8t - 14 &= 5t - 17.3 && \text{Combine like terms.}\\
+-14 &= 7.8t - 17.3 && \text{Add } 2.8t \text{ to both sides.}\\
+3.3 &= 7.8t && \text{Add } 17.3 \text{ to both sides.}\\
+0.423 &\approx t && \text{Divide both sides by } 7.8.
+\end{align*}}
+\say{Point at the $\approx$ symbol. Because the answer was rounded, the check will not come out exactly equal --- and that is fine. Students need to see a legitimate check that does not land on the nose, or they will assume they made an error every time.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Application: complete answers and reasonable rounding}{11 min}
+
+\begin{example}[Truck rental.] A rental company charges \$24.95 for the day plus \$0.85 per mile driven. The total cost is modeled by
+\[
+R = 24.95 + 0.85m
+\]
+where $R$ is the total cost in dollars and $m$ is the number of miles driven.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item State the variables and their meanings.
+  \item How much does it cost to drive the truck $60$ miles?
+  \item You have a budget of \$150. How many miles can you drive?
+\end{enumerate}
+\ans{%
+\noindent\textbf{(a)} $m$ = number of miles driven; \; $R$ = total cost in dollars for the day.
+
+\noindent\textbf{(b)} \; $R = 24.95 + 0.85(60) = 24.95 + 51.00 = 79.95$.\\
+\emph{Renting the truck for a day and driving it 60 miles costs \$79.95.}
+
+\noindent\textbf{(c)}
+\begin{align*}
+150.00 &= 24.95 + 0.85m\\
+125.05 &= 0.85m && \text{Subtract } 24.95 \text{ from both sides.}\\
+147.1  &\approx m && \text{Divide both sides by } 0.85.
+\end{align*}
+\emph{Round \textbf{down} to 147 miles} --- driving 148 miles would push the total over \$150.\\
+\emph{With a budget of \$150, you can drive the truck 147 miles.}}
+\end{example}
+
+\say{This is the reasonableness lesson. Ask the class directly: ``Why did we round down here when every rule you learned in school says $147.1$ rounds to $147$ anyway --- what if it had been $147.9$?'' The answer is that the \emph{context}, not the decimal, decides the direction. Budget constraints round down. Requirements round up. Contrast this with part (d) of the next example.}
+
+%---------------------------------------------------------------
+\segment{7. Application: cost, revenue, and profit}{9 min}
+
+\begin{defbox}{Four business words}
+\begin{itemize}[leftmargin=1.3em]
+  \item \textbf{Revenue} --- money brought in by sales. \quad $R = (\text{price})(\text{quantity sold})$
+  \item \textbf{Cost} --- money spent to make and sell the product.
+        \quad $C = \text{fixed cost} + (\text{cost per item})(\text{quantity})$
+  \item \textbf{Profit} --- what is left over. \quad $P = R - C$
+  \item \textbf{Break-even point} --- where $R = C$, equivalently where $P = 0$.
+\end{itemize}
+\end{defbox}
+
+\begin{example}[Custom desk shop.] A shop has fixed costs of \$4{,}800 per month. Each desk costs \$65 in materials and sells for \$145. The shop can build at most $100$ desks per month. Let $q$ be the number of desks built and sold in a month.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Write equations for cost $C$, revenue $R$, and profit $P$.
+  \item Find the profit on $80$ desks.
+  \item How many desks must they sell to make \$3{,}200 profit?
+  \item How many desks must they sell to make \$10{,}000 profit?
+\end{enumerate}
+\ans{%
+\noindent\textbf{(a)}
+\begin{align*}
+C &= 65q + 4800\\
+R &= 145q\\
+P &= R - C = 145q - (65q + 4800) = 80q - 4800
+\end{align*}
+
+\noindent\textbf{(b)} $P = 80(80) - 4800 = 6400 - 4800 = 1600$.\\
+\emph{Building and selling 80 desks in a month gives a profit of \$1,600.}
+
+\noindent\textbf{(c)} Substitute $3200$ for $P$ and solve:
+\[
+3200 = 80q - 4800 \;\Rightarrow\; 8000 = 80q \;\Rightarrow\; q = 100
+\]
+\emph{They must build and sell 100 desks in a month to make \$3,200 profit.} (Exactly at capacity.)
+
+\noindent\textbf{(d)} Substitute $10000$ for $P$ and solve:
+\[
+10000 = 80q - 4800 \;\Rightarrow\; 14800 = 80q \;\Rightarrow\; q = 185
+\]
+\emph{This is not possible.} The shop can build at most 100 desks per month, so \$10,000 of monthly profit is out of reach at the current capacity and prices.}
+\end{example}
+
+\say{Part (d) is the whole point of the ``is your solution reasonable'' objective. The algebra is flawless and the answer is still wrong for the situation. Ask: ``What could the shop change?'' --- raise price, cut fixed costs, or expand capacity. Thirty seconds of that discussion makes the idea stick.}
+
+\say{Distributing the negative sign in part (a) is where they will slip: $-(65q + 4800)$ becomes $-65q - 4800$, not $-65q + 4800$. Write both and cross out the wrong one.}
+
+%---------------------------------------------------------------
+\segment{8. Literal equations}{7 min}
+
+\begin{defbox}{Literal equations}
+An equation with more than one variable is a \textbf{literal equation}.
+A \textbf{formula} is a literal equation relating physical quantities.\\[2pt]
+Solving for a different variable uses \emph{exactly} the same steps ---
+the only difference is that your answer contains letters instead of a number.
+\end{defbox}
+
+\begin{example}[Solve each for the indicated variable.]\label{ex:literal}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $D = rt$ \; for $r$. \hfill \ans{Divide both sides by $t$: \; $r = \dfrac{D}{t}$}
+  \item $P = 2L + 2W$ \; for $W$.
+        \hfill \ans{$P - 2L = 2W \;\Rightarrow\; W = \dfrac{P - 2L}{2}$}
+  \item $y = mx + b$ \; for $m$.
+        \hfill \ans{$y - b = mx \;\Rightarrow\; m = \dfrac{y-b}{x}$}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,start=4]
+  \item $D = \dfrac{1}{2}Gt^2$ \; for $G$. \cuttable
+        \hfill \ans{Multiply by $2$, then divide by $t^2$: \; $G = \dfrac{2D}{t^2}$}
+\end{enumerate}
+\end{optional}
+\end{example}
+
+\say{Motivate with (a): $D = rt$ is fine if you want distance, but if you are checking speeds on a road trip you would rather have $r = D/t$ sitting there ready to use. Rearranging the tool for the job you actually have.}
+
+\begin{example}[The one Section 1.2 uses.] Solve $2x + 5y = 20$ for $y$.\label{ex:solvey}
+\ans{%
+\begin{align*}
+5y &= -2x + 20 && \text{Subtract } 2x \text{ from both sides.}\\
+\frac{5y}{5} &= \frac{-2x + 20}{5} && \text{Divide \emph{every} term by } 5.\\
+y &= -\frac{2}{5}x + 4
+\end{align*}}
+\end{example}
+
+\say{Do not rush this one. Tell them: ``Hold onto this answer. In the next section I am going to hand you this exact equation again and ask you to read two facts about its graph straight off of it.'' Half the work of Section 1.2 and all of Section 1.3 is this single move.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Six problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.1 --- More Linear Equations \vidtag}{video}
+
+\begin{example}[Solve \ $3(2x-5)+4=2x+9$. \ Check the answer. \vidtag]
+\ans{%
+$6x-15+4=2x+9$, \ so \ $6x-11=2x+9$, \ $4x=20$, \ $\mathbf{x=5}$.\\ Check: \ $3(10-5)+4=19$ \ and \ $2(5)+9=19$ \checkmark}
+\say{Video (not in class). Simplify each side completely before anything crosses the equals sign.}
+\end{example}
+
+\begin{example}[Solve \ $\dfrac34x-\dfrac16=\dfrac53$. \vidtag]
+\ans{%
+Multiply \emph{every} term by the LCD, $12$: \ $9x-2=20$, \ $9x=22$, \ $\mathbf{x=\tfrac{22}{9}}$.\\ Check: \ $\tfrac34\cdot\tfrac{22}9=\tfrac{11}6$, \ and \ $\tfrac{11}6-\tfrac16=\tfrac{10}6=\tfrac53$ \checkmark}
+\say{Video (not in class). The LCD multiplies all three terms, not just the ones that look like fractions. Leave the answer as a fraction.}
+\end{example}
+
+\begin{example}[Solve \ $\dfrac13(x-4)=\dfrac12x+1$. \vidtag]
+\ans{%
+Multiply both sides by $6$: \ $2(x-4)=3x+6$, \ $2x-8=3x+6$, \ $\mathbf{x=-14}$.\\ Check: \ $\tfrac13(-18)=-6$ \ and \ $-7+1=-6$ \checkmark}
+\say{Video (not in class). Six times one-third is 2, and the 2 then distributes. Do not also multiply inside the parentheses by 6.}
+\end{example}
+
+\begin{example}[A gym charges a \$45 joining fee plus \$29 per month: \ $C=45+29m$. \ (a) What do 12 months cost? \ (b) You have \$250. How many months can you afford? \vidtag]
+\ans{%
+\textbf{(a)} \ $C=45+29(12)=393$. \ \textbf{Twelve months cost \$393.}\\ \textbf{(b)} \ $250=45+29m$, \ $205=29m$, \ $m\approx7.07$. \ \textbf{You can afford 7 months.}}
+\say{Video (not in class). Complete answers: number, units, meaning. A budget rounds \emph{down}, whatever the decimal says.}
+\end{example}
+
+\begin{example}[A candle maker has fixed costs of \$600 per month. Each candle costs \$4 to make and sells for \$10. \ (a) Write the profit equation for $n$ candles. \ (b) Find the break-even point. \ (c) How many candles make a \$900 profit? \vidtag]
+\ans{%
+\textbf{(a)} \ $P=10n-(4n+600)=6n-600$. \quad \textbf{(b)} \ $0=6n-600$, \ $n=100$: \ \textbf{100 candles.}\\ \textbf{(c)} \ $900=6n-600$, \ $1500=6n$, \ $n=250$: \ \textbf{250 candles.}}
+\say{Video (not in class). The minus sign distributes over the whole cost: $-(4n+600)=-4n-600$.}
+\end{example}
+
+\begin{example}[Solve for the indicated variable: \ (a) $A=\tfrac12bh$ for $h$ \quad (b) $3x-4y=12$ for $y$ \vidtag]
+\ans{%
+\textbf{(a)} \ $2A=bh$, \ $\mathbf{h=\dfrac{2A}{b}}$ \qquad \textbf{(b)} \ $-4y=-3x+12$, \ $\mathbf{y=\tfrac34x-3}$}
+\say{Video (not in class). In (b), divide \emph{every} term by $-4$; both signs change. This is the move that starts Section 1.2.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

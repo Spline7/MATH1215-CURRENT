@@ -1,0 +1,273 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.6 -- Using Data to Create Scatterplots
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W3_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.6}{Using Data to Create Scatterplots}
+\lecturetime{17}{15}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{From a table to a scatterplot (Segment 1)}
+\pace{0:05}{0:09}{Adjusting the data (Segment 2)}
+\pace{0:09}{0:12}{The eyeball best-fit line and extrapolation (Segment 3)}
+\pace{0:12}{0:16}{Domain, range, model breakdown (Segment 4)}
+\pace{0:16}{0:17}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Independent and dependent variables; Adjusting data before you graph; Model and extrapolation; and Domain and range of a model; model breakdown.}
+
+\begin{cutlist}{2}{15}
+  \item \cut{\textbf{Example \ref{ex:units}}} in Segment~2 (2 min) --- converting thousands to millions with unity fractions. The \emph{years-since} adjustment is the one they need; the unit conversion is arithmetic they can read.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Framing, fifteen seconds, do not skip it: ``Everything so far in this course, somebody handed you the equation or handed you two clean points. That is not where equations come from. They come from a pile of numbers somebody measured, and the numbers do not line up perfectly. This section and the next are the whole job: take a table nobody cleaned up, and end with a function you can ask questions of.''}
+
+%---------------------------------------------------------------
+\segment{1. From a table to a scatterplot}{5 min}
+
+\begin{defbox}{Independent and dependent variables}
+The \textbf{independent variable} is the \textbf{input}; it goes on the
+horizontal axis.\\
+The \textbf{dependent variable} is the \textbf{output}; it goes on the
+vertical axis.\\[3pt]
+Ask: which one depends on the other? Label both axes with units.
+\end{defbox}
+
+\begin{example}[U.S. adults with a bachelor's degree or higher.] The Census Bureau reports the number of people in the United States, in thousands, with a bachelor's degree or higher. Define the variables and decide which is which.
+
+\begin{center}\small
+\begin{tabular}{@{}cc@{}}
+\toprule
+Year & Number of people (thousands)\\
+\midrule
+2010 & 62{,}566\\
+2011 & 64{,}383\\
+2012 & 66{,}216\\
+2013 & 68{,}551\\
+2014 & 70{,}068\\
+2015 & 72{,}222\\
+2016 & 75{,}159\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{$t =$ the year. \; $N(t) =$ the number of U.S. people with a bachelor's degree or higher, in thousands.\\[3pt]
+The year does not depend on the number of graduates, so $t$ is the input and $N$ is the output. $t$ goes on the horizontal axis, $N$ on the vertical.}
+\end{example}
+
+\begin{talkbox}{The trick for deciding which is which}
+It is usually easier to spot the \emph{independent} one than the
+dependent one. Time is almost always independent. And ``depends on'' is
+not ``is caused by'' --- the year does not \emph{cause} anybody to
+graduate. It is the label we look the answer up by.
+\end{talkbox}
+
+\say{Twenty seconds, and it is worth it: put the bare table up with the header ``number of people'' and ask what these people could be. Military service? Pet owners? They cannot tell. Then tell them. The point lands in one breath --- \emph{a table without definitions is not data} --- and it is why the first modeling step is defining variables rather than computing anything.}
+
+%---------------------------------------------------------------
+\segment{2. Adjusting the data \pnote{the years-since move is the keeper}}{4 min}
+
+\begin{defbox}{Adjusting data before you graph}
+Let $t$ be \textbf{time in years since} some chosen year. Subtract that
+year from every year in the table.\\[3pt]
+Pick a round year: 2000, 2010, 2020. Then $t = 0$ is that year, later
+years are positive, earlier years are negative.\\[3pt]
+Rescale the outputs too if the numbers are unwieldy. Once the variables
+are defined, stay consistent.
+\end{defbox}
+
+\begin{example}[Adjust the bachelor's-degree data to years since 2010.]
+\ans{Subtract $2010$ from each year: $2010 \rightarrow 0$, $2014 - 2010 = 4$, and $2003 \rightarrow -7$.
+\[
+t = \text{years since 2010}, \qquad N(t) = \text{number of people, in \emph{millions}}
+\]
+\begin{center}\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$t$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+$N(t)$ & 62.6 & 64.4 & 66.2 & 68.6 & 70.1 & 72.2 & 75.2\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\say{The payoff is visible and worth naming: the horizontal axis now runs from 0 to 6 instead of from 2010 to 2016, so it can start at zero and no longer needs a break. Say the word ``break'' and draw the little zigzag on an axis --- they have all seen it, most have never been told it can lie to them.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Where the millions came from. \cuttable]\label{ex:units}
+\ans{Thousands to individuals, then individuals to millions, with unity fractions:
+\begin{align*}
+62{,}566 \text{ thousand} \cdot \frac{1000}{1 \text{ thousand}} &= 62{,}566{,}000\\[3pt]
+62{,}566{,}000 \cdot \frac{1 \text{ million}}{1{,}000{,}000} &= 62.566 \text{ million}
+\end{align*}
+Round to one or two decimals for graphing by hand; keep full precision on a calculator.}
+\end{example}
+\end{optional}
+
+\begin{talkbox}{Why a break in an axis is not innocent}
+A break makes a graph easier to draw, but a break on the vertical axis
+makes values look closer to zero than they are, and a break on the
+horizontal axis puts the vertical intercept somewhere it is not.
+Adjusting the data fixes both, which is the real reason we do it.
+\end{talkbox}
+
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% SCALING: horizontal is t itself (-3 to 11). Vertical is Y = (N-56)/2,
+% so Y=2 is N=60, Y=4 is N=64, ... Y=12 is N=80.
+  \foreach \i in {-3,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,14);
+  \foreach \j in {0,2,...,14} \draw[gray!22,very thin] (-3,\j) -- (11,\j);
+  \draw[<->,gray!70] (-3,0) -- (11.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,14.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/60,4/64,6/68,8/72,10/76,12/80} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \node[font=\tiny,text=black!70,below] at (5.5,-1.4) {$t$, years since 2010};
+  \node[font=\tiny,text=black!70,rotate=90] at (-2.6,8) {$N$, millions};
+  \gdot{0}{3.3} \gdot{1}{4.2} \gdot{2}{5.1} \gdot{3}{6.3}
+  \gdot{4}{7.05} \gdot{5}{8.1} \gdot{6}{9.6}
+\end{tikzpicture}
+\end{center}
+
+\say{\textbf{Draw this graph once and do not erase it.} It grows three more times before this section ends --- a line, then a prediction, then a domain and a range. If you redraw it each time you will spend four minutes drawing axes.}
+
+%---------------------------------------------------------------
+\segment{3. The eyeball best-fit line and extrapolation}{3 min}
+
+\begin{talkbox}{Drawing an eyeball best-fit line}
+Use a clear ruler. Get the line as close to \emph{all} the points as you
+can. It does not have to hit any of them. The points it misses should be
+balanced --- about as many above the line as below, and by about as much.
+\end{talkbox}
+
+\begin{defbox}{Model and extrapolation}
+A line drawn through a scatterplot is a \textbf{graphical model} of the
+data.\\[3pt]
+Using a model to predict \emph{outside} the data you were given is
+called \textbf{extrapolation}.
+\end{defbox}
+
+\begin{example}[Draw the best-fit line, then predict the 2020 figure.]
+\ans{The year 2020 is $t = 10$. Go up from $10$ on the horizontal axis to the line and read across: about $82$.\\[3pt]
+In 2020, about $82$ million people in the United States will have a bachelor's degree or higher.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% same scaling as the previous plot: Y = (N-56)/2
+  \foreach \i in {-3,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,14);
+  \foreach \j in {0,2,...,14} \draw[gray!22,very thin] (-3,\j) -- (11,\j);
+  \draw[<->,gray!70] (-3,0) -- (11.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,14.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/60,4/64,6/68,8/72,10/76,12/80} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \gseg{-2}{1.2}{10.5}{13.7}
+  \gdot{0}{3.3} \gdot{1}{4.2} \gdot{2}{5.1} \gdot{3}{6.3}
+  \gdot{4}{7.05} \gdot{5}{8.1} \gdot{6}{9.6}
+  \gvline{10}{0}{13.0}
+  \ghline{13.0}{0}{10}
+  \gnote{5.0}{13.8}{above}{$N \approx 82$ when $t = 10$}
+\end{tikzpicture}
+\end{center}}
+\say{Two sentences while you draw. First: ``I am not hitting the points, I am splitting them'' --- count the ones above and below out loud. Second, and this is the one that sticks: ``That 82 is a \emph{prediction from a picture}, so two of us would get 81 and 83. In Section 1.7 we will get an equation that gives the same answer to two decimals every time. That is why 1.7 exists.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Domain, range, model breakdown \pnote{never cut}}{4 min}
+
+\begin{defbox}{Domain and range of a model; model breakdown}
+The \textbf{domain of a model} is the set of inputs that give reasonable
+outputs. Extend it a little past the data, in both directions.\\[3pt]
+The \textbf{range of a model} is the set of outputs those inputs
+produce.\\[3pt]
+\textbf{Model breakdown} happens when an input gives an output that makes
+no sense in the situation --- a negative number of people, a percentage
+over 100\%.\\[3pt]
+Write both in interval notation: $[-2,\,9]$, or as $-2 \le t \le 9$.
+\end{defbox}
+
+\say{Introduce interval notation as notation only: ``$[-2,9]$ is how this book writes \emph{everything from $-2$ to $9$}.'' Resist teaching brackets versus parentheses today. That is a Chapter 2 conversation and it will eat four minutes you do not have.}
+
+\begin{example}[A reasonable domain and range for the degree model.]
+\ans{The data run from $t = 0$ to $t = 6$. Nothing on the graph breaks down --- no negative numbers of people --- so extend a little each way: \textbf{domain} $[-2,\,9]$, or $-2 \le t \le 9$.\\[3pt]
+Read the outputs at the two ends off the line: lowest is about $58$ million at $t = -2$, highest about $81$ million at $t = 9$. \textbf{Range} $[58,\,81]$, or $58 \le N \le 81$.
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+% same scaling again: Y = (N-56)/2. N=58 -> Y=1, N=81 -> Y=12.5
+  \foreach \i in {-3,...,11} \draw[gray!22,very thin] (\i,0) -- (\i,14);
+  \foreach \j in {0,2,...,14} \draw[gray!22,very thin] (-3,\j) -- (11,\j);
+  \draw[<->,gray!70] (-3,0) -- (11.6,0);
+  \draw[<->,gray!70] (0,0) -- (0,14.6);
+  \foreach \i in {-2,2,4,6,8,10} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j/\lab in {2/60,4/64,6/68,8/72,10/76,12/80} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\lab$};
+  \gseg{-2}{1.2}{9}{12.5}
+  \gdot{0}{3.3} \gdot{1}{4.2} \gdot{2}{5.1} \gdot{3}{6.3}
+  \gdot{4}{7.05} \gdot{5}{8.1} \gdot{6}{9.6}
+  \gvline{-2}{0}{1.2} \gvline{9}{0}{12.5}
+  \ghline{1.2}{-2}{0} \ghline{12.5}{0}{9}
+  \gnote{-2}{-0.8}{below}{$t=-2$} \gnote{9}{-0.8}{below}{$t=9$}
+  \gnote{4.5}{13.6}{above}{domain $[-2,9]$, \; range $[58,81]$}
+\end{tikzpicture}
+\end{center}}
+\say{Two things to say here, both short. One: the domain is a \emph{choice}, not a computation --- another instructor would pick $[-1,8]$ and be equally right, and there is a defensible range of answers. Two, and this is where 1.5's loose end gets tied: ``In Section 1.5 domain was a list, $\{1,5,7\}$. Now it is an interval. Same idea --- the set of legal inputs --- but a line has infinitely many, so we describe the ends instead of listing them.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{1 min}
+
+\begin{talkbox}{The sentence to close on}
+A scatterplot needs its variables defined first, and time is almost always the input.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Four problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.6 --- More Data and Scatterplots \vidtag}{video}
+
+\begin{example}[Name the independent and the dependent variable. \ (a) hours studied and test score \quad (b) the enrollment of a school each year \quad (c) the cost of gas for a trip and the miles driven \vidtag]
+\ans{%
+\textbf{(a)} \ independent: hours; \ dependent: score. \qquad \textbf{(b)} \ independent: year; \ dependent: enrollment.\\ \textbf{(c)} \ independent: miles; \ dependent: cost.}
+\say{Video (not in class). Ask which one depends on the other. Time is almost always the input. In (c) the problem lists them in the opposite order.}
+\end{example}
+
+\begin{example}[A college's enrollment: \ 2012: 1450; \ 2014: 1610; \ 2016: 1745; \ 2018: 1920; \ 2020: 2060. \ Define variables and adjust the data. \vidtag]\label{ex:venroll}
+\ans{%
+Let $t$ be years since 2010 and $E$ the enrollment in \emph{hundreds} of students:\\[3pt] \begin{tabular}{@{}l*{5}{c}@{}}\toprule $t$ & 2 & 4 & 6 & 8 & 10\\ $E$ & 14.5 & 16.1 & 17.45 & 19.2 & 20.6\\ \bottomrule\end{tabular}}
+\say{Video (not in class). Write the definitions down with units before you touch the numbers.}
+\end{example}
+
+\begin{example}[Draw the scatterplot for Example \ref{ex:venroll} with an eyeball best-fit line. Estimate the enrollment in 2023. \vidtag]
+\ans{%
+\begin{center}\begin{tikzpicture}\begin{axis}[datasketch,width=0.62\linewidth,height=5cm,xmin=0,xmax=15,ymin=12,ymax=25,xtick={0,2,...,14},ytick={12,14,...,24},xlabel={$t$ (years since 2010)},ylabel={$E$ (hundreds)}]\addplot[domain=0:14.5,thick]{0.76*x+13};\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(2,14.5)(4,16.1)(6,17.45)(8,19.2)(10,20.6)};\addplot[dashed] coordinates {(13,12)(13,22.9)(0,22.9)};\end{axis}\end{tikzpicture}\end{center} At $t=13$ the line is at about $23$: \ \textbf{about 2300 students in 2023.} \ This is an extrapolation.}
+\say{Video (not in class). The line splits the points; it does not have to hit any of them. Your reading may differ by a little, and that is fine.}
+\end{example}
+
+\begin{example}[Give a reasonable domain and range for the line in the last example. \vidtag]
+\ans{%
+One good answer: \ domain $[0,13]$. \ The line runs from about $13$ to about $23$, so the range is $[13,23]$.}
+\say{Video (not in class). The domain is a choice near the data. The range is not: it is whatever outputs that domain produces, lowest first.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

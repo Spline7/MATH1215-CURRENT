@@ -1,272 +1,41 @@
 %=====================================================================
 %  MATH 1215 -- Intermediate Algebra
-%  FINAL EXAM STUDY GUIDE  (student-facing, printable)
+%  FINAL EXAM STUDY GUIDE  (ordered by exam weight)
 %
-%  Built on the W6_D1 board-notes preamble. Same fonts, same geometry,
-%  same tablet/Letter toggle, same three-color logic, same tcolorbox
-%  vocabulary. What changed and why is documented below.
+%  Layout lives in math1215review.sty (same folder).
 %
-%  ---------------------------------------------------------------
-%  ONE CHANGE YOU SHOULD KNOW ABOUT BEFORE YOU POST THIS ANYWHERE
-%  ---------------------------------------------------------------
-%  In the board notes, \solutionsfalse typesets answers in WHITE so
-%  nothing moves on the page -- and you flagged the caveat yourself:
-%  select-all in the PDF gets them back. For a handout that goes to
-%  students on the LMS, that leak is fatal. So in THIS file \ans is a
-%  real conditional: when \solutionsfalse the answer text is never
-%  written to the PDF at all, and \workspace opens blank work space
-%  in its place.
-%
-%  Consequence: the two builds are NOT the same page count. That is
-%  intentional. Build twice:
-%      \solutionsfalse  -> the student copy. Post this one.
-%      \solutionstrue   -> the answer key. Your copy, or release later.
-%
-%  ---------------------------------------------------------------
-%  HOW THIS IS ORGANIZED, AND WHY IT IS NOT IN TEXTBOOK ORDER
-%  ---------------------------------------------------------------
-%  The nine modules are ordered by how heavily the departmental final
-%  actually tests them, not by chapter number. Module 7 (logarithms
-%  and inverses) is the single largest block on the exam and it is
-%  physically the longest module here. Modules students cannot touch
-%  yet are still included -- this is a semester-long companion, not a
-%  December cram sheet. Tell them to work each module as you reach it.
-%
-%  Every module header carries a \weight badge and every problem set
-%  carries a \finalref tag pointing at the matching problems on the
-%  official departmental review and the SP21 key, so a student who
-%  wants the department's own wording can go find it.
-%
-%  ---------------------------------------------------------------
-%  New macros versus W6_D1
-%  ---------------------------------------------------------------
-%      \module{title}{sections}{weight}  module header with badges
-%      \weight{n}{text}   exam-weight badge, used inside \module
-%      \finalref{text}    small right-aligned cross-reference tag
-%      \workspace{len}    blank work space; collapses in the key build
-%      \prob              problem counter environment (parallel to
-%                          \begin{example} but numbered P1, P2, ...)
-%      \parts             shorthand enumerate for (a) (b) (c)
-%  REPURPOSED: talkbox was "say it, do not write it." Here it is
-%      "watch out" -- the error that costs points. Same green, same
-%      dashed border, new title text.
-%  RETAINED UNCHANGED: defbox, \nope, \ans, \pnote, the tablet
-%      toggle, colors, header/footer, spacing block.
-%  UNUSED BUT KEPT for continuity: \say, \co, \fnbox, \un, \soap,
-%      \attempt, the example/excont environments.
+%  ORGANIZATION
+%    Nine modules, ordered by how heavily the departmental final tests
+%    them, not by chapter. Module 7 (logarithms and inverses) is the
+%    largest block on the exam and the longest module here.
+%    It is written as a semester-long companion: students work each
+%    module as the class reaches it.
+%    \finalref tags point at the matching problems on the departmental
+%    review and the SP21 key. They print on the key only.
+%    The version organized by concept is "Final Review_Updated.tex".
 %=====================================================================
 
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key, with your instructor notes
+%   student      student copy: no answers or notes, blank room to work.
+%                Post this one.
+%   camera       document-camera copy: answers in white, same pages as
+%                the key. Never post it (select-all shows the answers).
+%   nomap        key without the departmental cross-references
+%   nopatter     key without the instructor notes
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera]{math1215review}
+\usepackage[]{math1215review}
 
-%---------------------------- tablet toggle ------------------------------
-\newif\iftablet
-\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+\reviewtitle{Final Exam Study Guide}
+\reviewscope{Cumulative Review}
+\reviewtagline{Nine modules, ordered by how heavily the final actually tests them.}
 
-\iftablet
-  \documentclass[12pt]{article}
-\else
-  \documentclass[11pt]{article}
-\fi
-
-%---------------------------- packages ------------------------------
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\usepackage{mathptmx}
-\iftablet
-  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
-              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
-              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
-\else
-  \usepackage[letterpaper,margin=0.75in,%
-              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
-\fi
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage[most]{tcolorbox}
-\usepackage{needspace}
-\usepackage{array}
-\usepackage{booktabs}
-\usepackage[makeroom]{cancel}
-\usepackage{multicol}
-
-%---------------------------- toggles -------------------------------
-\newif\ifsolutions
-\solutionsfalse         % <-- \solutionstrue builds the ANSWER KEY
-
-\newif\ifpatter
-\pattertrue             % <-- instructor-facing margin notes; \patterfalse for students
-
-\newcommand{\boardstretch}{1.4}
-
-%---------------------------- colors --------------------------------
-\definecolor{solred}{HTML}{8B1A1A}
-\definecolor{optblue}{HTML}{123E7A}
-\definecolor{hidden}{HTML}{FFFFFF}
-\definecolor{rulegray}{HTML}{BFBFBF}
-\ifpatter
-  \definecolor{talkgreen}{HTML}{1B5E3A}
-\else
-  \colorlet{talkgreen}{hidden}
-\fi
-% The watch-out boxes are FOR STUDENTS, so they must survive \patterfalse.
-\definecolor{warngreen}{HTML}{1B5E3A}
-
-%---------------------------- header --------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textbf{MATH 1215}}
-\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Final Exam Study Guide\fi}}
-\rhead{\footnotesize Page \thepage}
-\lfoot{\footnotesize Intermediate Algebra -- Final Exam Preparation}
-\rfoot{\footnotesize Fall 2026}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
-%---------------------------- spacing -------------------------------
-\setlength{\parskip}{3pt}
-\setlength{\parindent}{0pt}
-\linespread{1.06}
-\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
-\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
-\abovedisplayskip=7pt \belowdisplayskip=7pt
-\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
-
-%---------------------------- commands ------------------------------
-\newcommand{\say}[1]{\par\vspace{6pt}%
-  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
-
-\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
-
-\newcommand{\answercolor}{solred}
-\newcommand{\ans}[1]{%
-  \ifsolutions
-    \par\vspace{3pt}{\color{\answercolor}\textbf{Answer.}~#1}\par\vspace{3pt}%
-  \fi}
-
-\newenvironment{optional}{%
-  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
-  {\par\endgroup}
-
-\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
-
-\newtcolorbox{defbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=black,
-  colbacktitle=white,coltitle=black,
-  fonttitle=\bfseries\small,title={#1},
-  titlerule=0.4pt,
-  boxrule=0.6pt,arc=0pt,
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-% REPURPOSED talkbox: now the "this is the error that costs points" box.
-\newtcolorbox{watchbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=warngreen,coltext=warngreen,
-  colbacktitle=white,coltitle=warngreen,
-  fonttitle=\bfseries\small,
-  title={#1\hfill\normalfont\itshape\scriptsize watch out},
-  titlerule=0.4pt,
-  boxrule=0.5pt,arc=0pt,
-  borderline={0.5pt}{2.5pt}{warngreen,dashed,opacity=0.35},
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-% Original talkbox kept so W6_D1 content can be pasted in unchanged.
-\newtcolorbox{talkbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=talkgreen,coltext=talkgreen,
-  colbacktitle=white,coltitle=talkgreen,
-  fonttitle=\bfseries\small,
-  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
-  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
-  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newcounter{exnum}
-\setcounter{exnum}{0}
-\newenvironment{example}[1][]{%
-  \par\vspace{9pt}\refstepcounter{exnum}%
-  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
-  \begingroup\leftskip=1.1em}
-  {\endgroup\par\vspace{6pt}}
-
-\newenvironment{excont}[2]{%
-  \par\vspace{9pt}\noindent
-  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
-  \begingroup\leftskip=1.1em}
-  {\endgroup\par\vspace{6pt}}
-
-\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
-
-%------------------------ retained from 3.2--3.5 ---------------------
-\newcommand{\un}[1]{\text{#1}}
-\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
-\newcommand{\co}[2]{\left(#1 \circ #2\right)}
-\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
-\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
-\newcommand{\attempt}[1]{\textbf{Attempt #1}}
-
-%------------------------ new for the study guide ---------------------
-% Exam-weight badge.
-\newcommand{\weight}[1]{{\small\bfseries[#1]}}
-
-% Module header: title, textbook sections, exam weight.
-\newcommand{\module}[3]{%
-  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
-  {\large\bfseries #1}\hfill\weight{#3}%
-  \par\nobreak\vspace{1pt}%
-  {\small\itshape Textbook: #2}%
-  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}%
-}
-
-% Cross-reference to the official departmental materials.
-\newcommand{\finalref}[1]{%
-  \par\vspace{-2pt}{\footnotesize\itshape\textcolor{optblue}{$\hookrightarrow$~#1}}\par\vspace{4pt}}
-
-% Blank work space for the student build; collapses in the key build.
-% Argument is a length, e.g. \workspace{1.5in}.
-% To switch to ruled lines instead of blank space, replace the \vspace{#1}
-% line with a loop of \hrule's -- but blank space is better for math work,
-% where students need room for fractions and radicals, not writing lines.
-\newcommand{\workspace}[1]{%
-  \ifsolutions
-    \vspace{2pt}%
-  \else
-    \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
-  \fi}
-
-% Problem environment, numbered P1, P2, ... and reset each module.
-\newcounter{probnum}
-\newenvironment{prob}[1][]{%
-  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
-  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
-  \begingroup\leftskip=1.1em}
-  {\endgroup\par\vspace{4pt}}
-
-\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
-  {\end{enumerate}}
-
-%=====================================================================
 \begin{document}
 
-\begin{center}
-  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
-  {\large\bfseries Final Exam Study Guide}\\[3pt]
-  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}\\[3pt]
-  {\small\itshape Nine modules, ordered by how heavily the final actually tests them.}
-\end{center}
-
-\vspace{3pt}\hrule\vspace{6pt}
-
 %=====================================================================
-\begin{center}\large\bfseries HOW TO USE THIS GUIDE\end{center}
-\vspace{-2pt}\hrule\vspace{6pt}
+\sectionbanner{HOW TO USE THIS GUIDE}
 
 \begin{defbox}{Read this page once, in September. It will save you in December.}
 This guide is a \textbf{semester-long companion}, not a cram sheet. It
@@ -346,11 +115,10 @@ Weak factoring does not cost you a factoring question --- it costs you
 the rational expressions questions.
 \end{defbox}
 
-\say{\textbf{Instructor note.} This page is the honest version and students respond well to it, but it does commit you publicly. If you would rather not hand students a list of what is not on the final, delete the third \texttt{defbox} above --- nothing else in the file references it. The \texttt{\textbackslash patterfalse} toggle hides this note and every other \texttt{\textbackslash say} without moving anything on the page.}
+\say{\textbf{Instructor note.} This page is the honest version and students respond well to it, but it does commit you publicly. If you would rather not hand students a list of what is not on the final, delete the third \texttt{defbox} above --- nothing else in the file references it. The \texttt{nopatter} toggle hides this note and every other \texttt{\textbackslash say}.}
 
 %=====================================================================
 \module{MODULE 1 \quad Linear Functions and Models}{Sections 1.2--1.4}{high}
-\setcounter{probnum}{0}
 
 \begin{defbox}{What you must be able to do}
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -423,7 +191,6 @@ Come back to them after Module 7.}
 
 %=====================================================================
 \module{MODULE 2 \quad Which Kind of Function Is This?}{Sections 1.6--1.7, 4.1, 5.1}{moderate}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The test, from a table of values}
 Look at what happens to the outputs as $x$ increases by 1 each time.
@@ -491,7 +258,6 @@ scatterplot has a high point or a low point in it.}
 
 %=====================================================================
 \module{MODULE 3 \quad Reading Graphs}{Sections 1.5, 2.5, 4.1, 5.3, 8.2}{moderate}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Four questions the exam asks about every graph}
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -571,7 +337,6 @@ negative.}
 
 %=====================================================================
 \module{MODULE 4 \quad Exponent Rules and Absolute Value Equations}{Sections 3.1, 2.5}{low}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The rules you need cold}
 \begin{align*}
@@ -654,7 +419,6 @@ if it is, you are done, and the answer is ``no solution.''
 
 %=====================================================================
 \module{MODULE 5 \quad Quadratics in Vertex Form}{Sections 4.1--4.2}{high}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Vertex form: $f(x) = a(x-h)^2 + k$}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -741,7 +505,6 @@ in the sentence --- the exam expects that translation.}
 
 %=====================================================================
 \module{MODULE 6 \quad Exponential Functions and Models}{Sections 5.1, 5.3, 5.5}{high}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Exponential models: $f(t) = a \cdot b^{\,t}$}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -831,7 +594,6 @@ doubling time never depends on how much you started with.}
 
 %=====================================================================
 \module{MODULE 7 \quad Inverses and Logarithms}{Sections 6.1--6.6}{highest --- work this one hardest}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Logarithms are inverses of exponentials}
 \[ \log_b(x) = y \qquad\text{means exactly}\qquad b^{\,y} = x \]
@@ -982,7 +744,6 @@ Fourteen years after 2008, so enrollment reached 14,610 students in
 
 %=====================================================================
 \module{MODULE 8 \quad Rational Expressions}{Sections 7.1--7.4}{low --- but cheap points}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Everything here starts with factoring}
 \textbf{Domain:} set the denominator equal to zero, solve, and exclude
@@ -1069,7 +830,6 @@ LCD is $(y+4)(y+7)$, so build up the second fraction:
 
 %=====================================================================
 \module{MODULE 9 \quad Radical Functions and Models}{Sections 8.1, 8.2, 8.5}{moderate}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Three skills, and they are independent of each other}
 \textbf{Simplify a radical.} Split the radicand into the largest
@@ -1167,9 +927,7 @@ $L(M) = 0.42\sqrt[3]{M}$ meters, where $M$ is body mass in kilograms.}]
 \end{prob}
 
 %=====================================================================
-\newpage
-\begin{center}\large\bfseries REFERENCE SHEET\end{center}
-\vspace{-2pt}\hrule\vspace{6pt}
+\summarypage{REFERENCE SHEET}
 
 \say{\textbf{Instructor note.} This page is designed to be printed separately and used as a one-page review. It deliberately contains no worked examples --- it is a memory aid, not an explanation. If your department allows a formula sheet on the final, this is a reasonable candidate; if not, students should be able to reproduce it from memory by December.}
 
@@ -1253,11 +1011,8 @@ exponential $\rightarrow$ all reals. Logarithm $\rightarrow$ argument $>0$.
 \end{enumerate}
 \end{watchbox}
 
-\vfill
-\begin{center}\small\itshape
-Answers to every problem in this guide are released separately.\\
+\closingnote{Answers to every problem in this guide are released separately.\\
 Work the problem first. Looking at a solution you have not attempted
-teaches you almost nothing.
-\end{center}
+teaches you almost nothing.}
 
 \end{document}
