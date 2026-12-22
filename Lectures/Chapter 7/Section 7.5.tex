@@ -1,0 +1,276 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 7.5 -- Solving Rational Equations
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W9_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{7.5}{Solving Rational Equations}
+\lecturetime{30}{23}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Equation versus expression (Segment 1)}
+\pace{0:03}{0:08}{Proportions (Segment 2)}
+\pace{0:08}{0:15}{The extraneous solution (Segment 3)}
+\optpace{0:15}{0:19}{When nothing gets rejected (Segment 4)}
+\pace{0:19}{0:28}{Shared work (Segment 5)}
+\pace{0:28}{0:30}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Steps to solve a rational equation and Shared work: rates add, times do not.}
+
+\begin{cutlist}{7}{23}
+  \item \cut{\textbf{Example~\ref{ex:prop}(b)}, the second proportion} (1 min) --- (a) is the whole technique.
+  \item \cut{\textbf{The \emph{You try} in Segment~5}} (2 min) --- cuttable standing at the board.
+  \item \cut{\textbf{Segment~4}, Example~\ref{ex:ratc2}} (4 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Equation versus expression \pnote{never cut}}{3 min}
+
+\begin{defbox}{Steps to solve a rational equation}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Determine the \textbf{excluded values} --- every $x$ that makes a denominator zero. \textbf{Factor the denominators first.}
+  \item Multiply \textbf{both sides} of the equation by the LCD --- \textbf{every term}.
+  \item Solve the remaining equation.
+  \item Check the answer(s): \textbf{reject any answer on the excluded list.}
+\end{enumerate}
+\textbf{An expression you simplify; an equation you solve.} Only an equation lets you clear the denominators.
+\end{defbox}
+
+\say{\textbf{Two notes; the second is the central sentence.}\\
+(1) \textbf{The error to write and cross out is clearing the fractions of an \emph{expression}}, which looks exactly like today's move:
+\[ \nope{\frac{2}{x}+\frac{3}{x+1} \;=\; 2(x+1)+3x \;=\; 5x+2} \]
+There is no equals sign in the problem, so there is nothing to multiply ``both sides'' of --- multiplying an expression by $x(x+1)$ changes its value. \textbf{Check with $x=1$}: the original is $2+\frac32=\frac72$; the wrong answer is $7$. (The right answer, by Section 7.4, is $\frac{5x+2}{x(x+1)}$ --- \emph{the denominator stays}.) Expect to see this on homework all week.\\
+(2) \textbf{Say the central sentence now}: ``An expression, you simplify: the LCD rewrites the fractions and the denominator stays. An equation, you solve: the LCD multiplies both sides and the denominator is gone --- and because it is gone, every answer gets checked against the excluded values.'' The second half pays off in Segment~3.}
+
+%---------------------------------------------------------------
+\segment{2. Proportions \pnote{never cut (a); (b) optional}}{5 min}
+
+\begin{example}[Solve. Check the answer in the original equation.]\label{ex:prop}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{12}{x+3}=\dfrac{7}{x-5}$
+  \item $\dfrac{4}{x-4}=\dfrac{3}{x+7}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; \excluded{x\neq-3,\;x\neq5} \quad \textbf{LCD $=(x+3)(x-5)$.}
+\[ (x+3)(x-5)\cdot\frac{12}{x+3} = \frac{7}{x-5}\cdot(x+3)(x-5) \]
+\[ \divout{(x+3)}(x-5)\cdot\frac{12}{\divout{x+3}} = \frac{7}{\divout{x-5}}\cdot(x+3)\divout{(x-5)} \]
+\[ 12(x-5)=7(x+3) \;\Longrightarrow\; 12x-60=7x+21 \;\Longrightarrow\; 5x=81 \;\Longrightarrow\; x=\frac{81}{5} \]
+$\frac{81}{5}$ is not excluded. \textbf{Check:} $x+3=\frac{96}{5}$ and $x-5=\frac{56}{5}$, so
+$\dfrac{12}{96/5}=\dfrac{60}{96}=\dfrac58$ and $\dfrac{7}{56/5}=\dfrac{35}{56}=\dfrac58$. \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; \excluded{x\neq4,\;x\neq-7} \quad Multiply by $(x-4)(x+7)$:
+\[ 4(x+7)=3(x-4) \;\Longrightarrow\; 4x+28=3x-12 \;\Longrightarrow\; x=-40 \]
+\textbf{Check:} $\dfrac{4}{-44}=-\dfrac1{11}$ and $\dfrac{3}{-33}=-\dfrac1{11}$. \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Write the \fbox{Excluded:} line first, every time, even here where nothing gets rejected.} It costs ten seconds and it is the step Segment~3 depends on. Same rule as Section 7.1: read the domain off the original.\\
+(2) \textbf{Students will say ``just cross-multiply.''} Agree --- for \emph{one fraction equals one fraction}, cross-multiplying is exactly what multiplying by the LCD produces: $12(x-5)=7(x+3)$. \textbf{It stops working the moment there are two terms on a side} (Segment~3). The LCD method always works; teach that one.\\
+(3) \textbf{The slides check (a) with decimals} ($0.625=0.625$). The exact check above is just as fast and shows the answer is \emph{exactly} right, not right to three places. Either is fine; do not let ``$x=16.2$'' replace $\frac{81}{5}$ as the answer.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. The extraneous solution \pnote{never cut}}{7 min}
+
+\begin{example}[Solve. Check the answer(s).]\label{ex:ratc}
+\[ \frac{7}{x+5}+\frac{3x}{x-2}=\frac{42}{x^2+3x-10} \]
+\ans{%
+Factor the denominator on the right first: $x^2+3x-10=(x+5)(x-2)$.
+\[ \frac{7}{x+5}+\frac{3x}{x-2}=\frac{42}{(x+5)(x-2)} \qquad \excluded{x\neq-5,\;x\neq2} \]
+\textbf{LCD $=(x+5)(x-2)$.} Multiply \textbf{every term} by it:
+\[ \divout{(x+5)}(x-2)\cdot\frac{7}{\divout{x+5}}+(x+5)\divout{(x-2)}\cdot\frac{3x}{\divout{x-2}}=\frac{42}{\divout{(x+5)(x-2)}}\cdot\divout{(x+5)(x-2)} \]
+\[ 7(x-2)+3x(x+5)=42 \]
+\[ 7x-14+3x^2+15x=42 \;\Longrightarrow\; 3x^2+22x-56=0 \]
+Factor (AC $=-168$; $28$ and $-6$):
+\[ (3x+28)(x-2)=0 \;\Longrightarrow\; x=-\frac{28}{3} \quad\text{or}\quad \reject{x=2} \]
+\textbf{$x=2$ is on the excluded list --- it is extraneous.} \quad The only solution is $x=-\dfrac{28}{3}$.}
+\say{\textbf{Three notes; the first is the reason this segment is never cut.}\\
+(1) \textbf{The error to write and cross out is reporting both answers}:
+\[ \nope{x=-\tfrac{28}{3}\ \text{or}\ x=2} \]
+Both came out of correct algebra, so students trust both. \textbf{Plug $x=2$ into the original}: $\frac{7}{7}+\frac{6}{0}$ --- undefined. Then say the central sentence again, all of it: ``An equation, you solve: the LCD multiplies both sides and the denominator is gone --- and because it is gone, every answer gets checked against the excluded values.'' \textbf{Multiplying by $(x-2)$ is multiplying by zero when $x=2$}, and multiplying both sides by zero makes any equation true. That is where the fake answer comes from.\\
+(2) \textbf{Point at the two kinds of X now}: the crossed-out line above is an \emph{error}; the red \reject{$x=2$} is \emph{correct work} --- found and thrown out on purpose.\\
+(3) \textbf{The slides skip the factoring} --- they go from $3x^2+22x-56=0$ straight to the roots (slide 12). Do the AC step on the board. And note the slides find out $x=2$ is bad by typing it into a calculator table and getting ERROR; \textbf{you already knew from the first line}. That is what the \fbox{Excluded:} line is for. (Cross-multiplying, from Segment~2, has nothing to cross here --- three terms.)}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. When nothing gets rejected \pnote{optional}}{4 min}
+
+\begin{example}[Solve. Check the answer(s).]\label{ex:ratc2}
+\[ \frac{2}{x+3}+\frac{7}{x+4}=\frac{4x-11}{x^2+7x+12} \]
+\ans{%
+$x^2+7x+12=(x+3)(x+4)$. \quad \excluded{x\neq-3,\;x\neq-4} \quad \textbf{LCD $=(x+3)(x+4)$.}
+\[ 2(x+4)+7(x+3)=4x-11 \]
+\[ 2x+8+7x+21=4x-11 \;\Longrightarrow\; 9x+29=4x-11 \;\Longrightarrow\; 5x=-40 \;\Longrightarrow\; x=-8 \]
+$-8$ is not excluded. \textbf{Check:} left side $\dfrac{2}{-5}+\dfrac{7}{-4}=-\dfrac{8}{20}-\dfrac{35}{20}=-\dfrac{43}{20}$; \;
+right side $\dfrac{-43}{(-5)(-4)}=-\dfrac{43}{20}$. \checkmark}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The point of this one: the answer survives.} Say it: ``Sometimes nothing gets rejected. The excluded list decides, not a pattern.'' A student who has only seen Example~\ref{ex:ratc} will start throwing out an answer every time.\\
+(2) \textbf{Have the room do the multiplying-through}; you only write the line $2(x+4)+7(x+3)=4x-11$ after someone tells you what each term becomes. If it comes out right, Segment~3 landed.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Shared work \pnote{never cut, the added-times error included; You try optional}}{9 min}
+
+\begin{defbox}{Shared work: rates add, times do not}
+\[ \text{work rate}=\frac{1}{\text{time to do the whole job}} \]
+If person 1 takes $a$ hours alone, person 2 takes $b$ hours alone, and together they take $t$ hours:
+\[ \frac1a+\frac1b=\frac1t \]
+\textbf{Together must be faster than either one alone:} $t$ is less than both $a$ and $b$.
+\end{defbox}
+
+\begin{example}[Tariq can paint a house alone in 30 hours. Natalya can paint it alone in 24 hours. How long will it take them working together?]\label{ex:work}
+\ans{%
+\textbf{Rates.} Tariq paints $\frac1{30}$ of the house per hour; Natalya, $\frac1{24}$; together, $\frac1t$.
+\[ \frac1{30}+\frac1{24}=\frac1t \qquad \excluded{t\neq0} \qquad \textbf{LCD}=120t \]
+\[ \overset{4}{\divout{120}}\,t\cdot\frac{1}{\divout{30}}+\overset{5}{\divout{120}}\,t\cdot\frac{1}{\divout{24}}=\frac{1}{\divout{t}}\cdot120\divout{t} \]
+\[ 4t+5t=120 \;\Longrightarrow\; 9t=120 \;\Longrightarrow\; t=\frac{120}{9}=\frac{40}{3}=13\tfrac13 \]
+\textbf{Reasonable?} $13\frac13<24<30$. \checkmark \quad \textbf{Check:} $\dfrac{4}{120}+\dfrac{5}{120}=\dfrac{9}{120}=\dfrac{3}{40}=\dfrac{1}{40/3}$. \checkmark\\[2pt]
+Working together, they paint the house in $13\frac13$ hours (13 hours 20 minutes).}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is adding the times}:
+\[ \nope{30+24=54\ \text{hours}} \]
+Ask the room: ``Two people, and it takes \emph{longer} than either one alone?'' Then the other common one, averaging: $\frac{30+24}{2}=27$ --- still slower than Natalya alone. \textbf{Times do not add; rates do.} A rate is ``how much of the house per hour,'' and that is what two painters pool.\\
+(2) \textbf{Why the reasonableness check matters more than the plug-in check here}: if you set up $30+24=t$, the answer $t=54$ checks perfectly against your own wrong equation. Plugging in only catches algebra errors; \textbf{it cannot catch a wrong setup}. This is the one problem today where ``does this make sense?'' is the check that matters.\\
+(3) \textbf{The LCD $120t$ includes the $t$.} Students find $120$ and forget the $t$ --- then the right side never clears. $t$ is a denominator like any other, and $t\neq0$ is today's least surprising excluded value.}
+\end{example}
+
+\youtry{One hose fills a pool in 6 hours; a second hose fills it in 3 hours. How long with both? \cuttable\ \ans{$\dfrac16+\dfrac13=\dfrac1t$; \; multiply by $6t$: \; $t+2t=6$, \; $t=2$ hours. Less than 3. \checkmark}}
+
+%---------------------------------------------------------------
+\segment{6. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Rational equation} & Excluded values \textbf{first}; multiply both sides by the LCD --- every term; solve; \textbf{reject excluded answers}.\\
+\textbf{Shared work} & Rates add, times do not: $\frac1a+\frac1b=\frac1t$. Together is faster than either alone.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+An expression, you simplify and the denominator stays; an equation, you solve, the LCD makes the denominator disappear --- and anything that disappears has to be checked for, so the excluded values are written first and every answer is checked against them.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 7.5 --- More Rational Equations \vidtag}{video}
+
+\begin{example}[(a) Add and simplify. \quad (b) Solve. \vidtag]
+(a)~$\dfrac2x+\dfrac3{x+1}$ \qquad\qquad (b)~$\dfrac2x+\dfrac3{x+1}=2$
+\ans{\\[4pt]
+\textbf{(a)} \; An expression. LCD $x(x+1)$; the denominator stays: \; $\dfrac{2(x+1)+3x}{x(x+1)}=\dfrac{5x+2}{x(x+1)}$\\[4pt]
+\textbf{(b)} \; An equation. Excluded: $x\neq0,\,-1$. \; Multiply every term by $x(x+1)$:\\[2pt]
+\hspace*{1em}$2(x+1)+3x=2x(x+1) \Rightarrow 2x^2-3x-2=0 \Rightarrow (2x+1)(x-2)=0$: \; $x=-\tfrac12$ or $x=2$.\\[2pt]
+\hspace*{1em}Check $x=2$: $1+1=2$ \checkmark \; Check $x=-\tfrac12$: $-4+6=2$ \checkmark}
+\end{example}
+
+\begin{example}[Solve. Check the answers. \vidtag]
+(a)~$\dfrac5{x-2}=\dfrac3{x+4}$ \qquad\qquad (b)~$x+\dfrac6x=5$
+\ans{\\[4pt]
+\textbf{(a)} \; Excluded: $x\neq2,\,-4$. \; $5(x+4)=3(x-2) \Rightarrow 2x=-26 \Rightarrow x=-13$. \; Check: $\tfrac5{-15}=-\tfrac13=\tfrac3{-9}$ \checkmark\\[3pt]
+\textbf{(b)} \; Excluded: $x\neq0$. \; $x^2+6=5x \Rightarrow (x-2)(x-3)=0$: \; $x=2$ or $x=3$. \; Both check.}
+\end{example}
+
+\begin{example}[Solve. Check every answer against the excluded values. \vidtag]
+(a)~$\dfrac{x}{x-3}+2=\dfrac3{x-3}$ \qquad\qquad (b)~$\dfrac{x}{x-4}-\dfrac3{x+1}=\dfrac{20}{x^2-3x-4}$
+\ans{\\[4pt]
+\textbf{(a)} \; Excluded: $x\neq3$. \; Multiply by $x-3$: \; $x+2(x-3)=3 \Rightarrow x=3$. \; $\xcancel{x=3}$ (extraneous). \quad \textbf{No solution.}\\[3pt]
+\textbf{(b)} \; $x^2-3x-4=(x-4)(x+1)$. \; Excluded: $x\neq4,\,-1$.\\[2pt]
+\hspace*{1em}$x(x+1)-3(x-4)=20 \Rightarrow x^2-2x-8=0 \Rightarrow (x-4)(x+2)=0$. \; $\xcancel{x=4}$ (extraneous). \quad \textbf{$x=-2$.}\\[2pt]
+\hspace*{1em}Check: $\dfrac{-2}{-6}-\dfrac3{-1}=\dfrac{10}3$ \; and \; $\dfrac{20}{6}=\dfrac{10}3$ \checkmark}
+\end{example}
+
+\begin{example}[Solve each work problem. \vidtag]
+(a)~One pipe fills a tank in 4 hours; a second pipe fills it in 12 hours. How long with both pipes?\\[3pt]
+(b)~Ana takes 5 hours longer than Ben to mow a large field. Together they take 6 hours. How long does each take alone?
+\ans{\\[4pt]
+\textbf{(a)} \; $\tfrac14+\tfrac1{12}=\tfrac1t$. LCD $12t$: \; $3t+t=12 \Rightarrow t=3$ hours. \; Less than $4$ \checkmark\\[3pt]
+\textbf{(b)} \; $\tfrac1x+\tfrac1{x+5}=\tfrac16$. LCD $6x(x+5)$: \; $6(x+5)+6x=x(x+5) \Rightarrow x^2-7x-30=0 \Rightarrow (x-10)(x+3)=0$.\\[2pt]
+\hspace*{1em}A time cannot be $-3$. \; \textbf{Ben 10 hours, Ana 15 hours.} \; Check: $\tfrac1{10}+\tfrac1{15}=\tfrac16$ \checkmark\\[3pt]
+Watch out, in (a): \; $\nope{4+12=16\text{ hours}}$ \; --- rates add, times do not.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W9_D1.tex, which covered
+%  7.5, 8.1. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Sixty minutes, two sections from two different chapters, joined by
+%  one idea each and one thread between them. Section 7.5 is W8_D2's
+%  LCD with an equals sign attached: multiply both sides by the LCD and
+%  the denominators disappear -- which is exactly why every answer must
+%  be checked against the excluded values. Section 8.1 opens Chapter 8:
+%  a rational exponent is a radical (the denominator is the index), and
+%  a radical is simplified by pulling out factors in groups of the
+%  index. The thread: W8_D1's "factors, not terms" rule comes back one
+%  last time -- the product property splits a product under a radical,
+%  never a sum.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "An expression, you simplify:
+%  the LCD rewrites the fractions and the denominator stays. An
+%  equation, you solve: the LCD multiplies both sides and the
+%  denominator is gone -- and because it is gone, every answer gets
+%  checked against the excluded values." Say it in Segment 1, say it
+%  again in Segment 3 when x = 2 gets thrown out, and say it exactly
+%  the same way both times.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- the LCD of rational expressions (W8_D2, 7.4)
+%    -- multiplying by the LCD to clear fractions (W8_D2 complex
+%       fractions, Segment 11) -- if the leftover was Example 16, they
+%       saw it fifteen minutes ago
+%    -- factoring trinomials with a != 1 (W6_D1) -- Example 18 needs it
+%    -- exponent rules, in particular (x^a)^b = x^{ab} -- 8.1 leans on it
+%    -- perfect squares to 15^2 and perfect cubes to 5^3
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked solution in both decks
+%  was checked. 7.5 is clean. 8.1 HAS ONE REAL MATH ERROR, and it must
+%  be corrected on the projector (Segment 8):
+%    -- 8.1 slide 23 writes sqrt((-5)^2) = -5. It is 5. The slide is
+%       trying to say "25 has two square roots, 5 and -5"; what it
+%       actually says contradicts its own next slide (slide 24, the
+%       principal-root box: the even root of a^n is |a|).
+%  Three smaller things, flagged in green where they come up:
+%    -- 8.1 slide 21's square-root definition omits b >= 0, so as
+%       written it allows sqrt(25) = -5. Same fix as slide 23.
+%    -- The 8.1 deck labels TWO DIFFERENT examples "Example 7"
+%       (evaluating radicals, slides 25-26; simplifying, slides 30-33).
+%    -- Two images have WRONG ALT TEXT (only matters to a student using
+%       a screen reader on the posted deck): 8.1 slide 22 reads b^n as
+%       b^2, and 8.1 slide 19 reads the horizontal line y = 5 as
+%       y = 6.15. The images themselves are correct. Worth one email to
+%       whoever posts decks.
+%  And one gap: the 7.5 deck goes from 3x^2+22x-56=0 straight to the
+%  two roots without factoring (slide 12). The factoring is on the
+%  board in Example 18.

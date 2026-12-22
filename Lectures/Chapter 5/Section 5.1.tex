@@ -1,0 +1,339 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 5.1 -- Exponential Functions: Patterns of Growth and Decay
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W13_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{5.1}{Exponential Functions: Patterns of Growth and Decay}
+\lecturetime{22}{20}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Warm-up: add the same, or multiply by the same (Segment 1)}
+\pace{0:03}{0:11}{An exponential growth pattern (Segment 2)}
+\pace{0:11}{0:20}{Finding an exponential model from data (Segment 3)}
+\pace{0:20}{0:22}{Close (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Exponential function and From a table.}
+
+\begin{cutlist}{2}{20}
+  \item \cut{\textbf{Example~\ref{ex:data}(b)}} (2 min) --- (a) already does the method; (b) only adds a decimal base.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Warm-up: add the same, or multiply by the same \pnote{never cut}}{3 min}
+
+\youtry{Each table starts at $7$. Describe what happens from one row to the next, and write a formula for each.
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+$x$ & $f(x)$\\
+\midrule
+\datarow{0}{7}
+\datarow{1}{10}
+\datarow{2}{13}
+\datarow{3}{16}
+\datarow{4}{19}
+\bottomrule
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{@{}rr@{}}
+\toprule
+$x$ & $g(x)$\\
+\midrule
+\datarow{0}{7}
+\datarow{1}{21}
+\datarow{2}{63}
+\datarow{3}{189}
+\datarow{4}{567}
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{%
+\textbf{$f$:} \; each row \textbf{adds} $3$ \; (subtract: $10-7=13-10=\dots=3$). \; $f(x)=7+3x$ --- linear, slope $3$.\\[2pt]
+\textbf{$g$:} \; each row \textbf{multiplies by} $3$ \; (divide: $\tfrac{21}{7}=\tfrac{63}{21}=\dots=3$). \; $g(x)=7\cdot3\cdot3\cdots3=7(3)^x$ --- the exponent counts the $3$'s.}}
+
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is multiplying before the exponent}:
+\[ \nope{g(x)=7(3)^x=21^x} \]
+\textbf{Check}: $x=0$. $21^0=1$, but the table says $7$. (And $x=2$: $441$, not $63$.) ``Exponents before multiplication --- the $3$ is squared, not the $21$.'' It agrees at $x=1$, which is why it survives.\\
+(2) \textbf{How to tell from a table}: subtract consecutive outputs --- constant means linear. Divide --- constant means exponential. Neither is constant for a quadratic (its \emph{second} differences are).\\
+(3) Write this corner line now: ``\emph{exponential} = repeated multiplication: $a$ = start (at $x=0$), $b$ = the multiplier.'' Say: ``$g$ is the whole of 5.1. The rest of today is this table, a graph of it, and how to undo it.''}
+
+%---------------------------------------------------------------
+\segment{2. An exponential growth pattern \pnote{never cut}}{8 min}
+
+\begin{defbox}{Exponential function \quad(5.1 slide 6)}
+$f(x)=a\cdot b^x$, \quad $a\neq0$, \; $b>0$, \; $b\neq1$. \quad $b$ is the \textbf{base}.\\[3pt]
+$f(0)=a\cdot b^0=a$: \quad $a$ is the \textbf{starting value}, and $(0,a)$ is the vertical intercept. \quad(5.1 slide 16)\\[3pt]
+The \textbf{variable is in the exponent}. That is what makes it exponential, not quadratic.
+\end{defbox}
+
+\begin{example}[A rumor: at 8:00\,A.M., 7 people have heard it. Each hour, 3 times as many have heard it. $R(t)$ = number who have heard, $t$ hours after 8:00\,A.M. \; (a) Write a model. \; (b) The college has about $15{,}000$ students. Estimate numerically when all have heard. \; (c) How many have heard by 8:00\,P.M.? \pnote{5.1 Example 1, slides 7--14}]\label{ex:rumor}
+\ans{%
+\textbf{(a)} \; Write the calculations, simplify later:\\[3pt]
+\hspace*{1em}\begin{tabular}{@{}l*{5}{c}@{}}
+$t$ & $0$ & $1$ & $2$ & $3$ & $t$\\
+$R(t)$ & $7$ & $7\cdot3$ & $7\cdot3\cdot3=7(3)^2$ & $7(3)^3$ & $7(3)^t$\\
+\end{tabular}\\[3pt]
+\hspace*{1em}The exponent is the input: \quad $R(t)=7(3)^t$.\\[4pt]
+\textbf{(b)} \; Table: \; $R(6)=5103$, \; $R(7)=15{,}309$. \; It passes $15{,}000$ between $t=6$ and $t=7$: \textbf{by 3:00\,P.M.}\\[4pt]
+\textbf{(c)} \; 8:00\,P.M. is $t=12$. \; $R(12)=7(3)^{12}=3{,}720{,}087$ people. \; \textbf{Model breakdown}: the campus has $15{,}000$.}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is swapping start and multiplier}, in (a):
+\[ \nope{R(t)=3(7)^t} \]
+\textbf{Check}: $t=0$ gives $3$ people at 8:00\,A.M., not $7$. ``The number out front is where you start. The base is what you multiply by.'' Point at the corner line.\\
+(2) \textbf{The error to write and cross out is reading the clock as $t$}, in (c):
+\[ \nope{\text{8:00\,P.M.}\;\Rightarrow\;t=8,\;R(8)=45{,}927} \]
+``$t$ counts hours \emph{after 8:00\,A.M.} 8 to 8 is twelve hours.'' Define the variable before you plug in.\\
+(3) \textbf{(b) is ``between 2:00 and 3:00''} --- $R(6)<15{,}000<R(7)$. The deck says ``by 3:00''; both are fine. Nothing is exactly $15{,}000$, and that is normal.\\
+(4) \textbf{Why the table first}: the deck builds it over four slides (9--12). The habit is the point --- \emph{write the products out, then count the factors.} Every model today comes from doing that.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Finding an exponential model from data \pnote{never cut (a), (c); (b) optional}}{9 min}
+
+\begin{defbox}{From a table \quad(5.1 slides 16--23)}
+1. $a$ = the output at input $0$. \; 2. $b$ = \textbf{divide} each output by the one before (check that the ratio is constant).\\[2pt]
+3. Inputs $1$ apart: $f(x)=a\cdot b^x$. \quad Inputs $k$ apart: $f(x)=a\cdot b^{x/k}$ --- one multiplication per $k$ units.\\[2pt]
+$b>1$: \textbf{growth}. \quad $0<b<1$: \textbf{decay}.
+\end{defbox}
+
+\begin{example}[Find an exponential function for each table. \pnote{5.1 Example 5, slides 17--23}]\label{ex:data}
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\multicolumn{2}{c}{(a)}\\
+\toprule
+$x$ & $f(x)$\\
+\midrule
+\datarow{0}{15}
+\datarow{1}{60}
+\datarow{2}{240}
+\datarow{3}{960}
+\datarow{4}{3840}
+\bottomrule
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{@{}rr@{}}
+\multicolumn{2}{c}{(b) \cuttable}\\
+\toprule
+$x$ & $f(x)$\\
+\midrule
+\datarow{0}{16}
+\datarow{1}{36}
+\datarow{2}{81}
+\datarow{3}{182.25}
+\datarow{4}{410.0625}
+\bottomrule
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{@{}rr@{}}
+\multicolumn{2}{c}{(c)}\\
+\toprule
+$t$ & $h(t)$\\
+\midrule
+\datarow{0}{1500}
+\datarow{4}{300}
+\datarow{8}{60}
+\datarow{12}{12}
+\datarow{16}{2.4}
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{%
+\textbf{(a)} \; $a=15$. \; $\ratio{60}{15}{4}$, \; $\ratio{240}{60}{4}$, \; $\ratio{960}{240}{4}$, \; $\ratio{3840}{960}{4}$. \; $b=4$.\\[2pt]
+\hspace*{1em}$f(x)=15(4)^x$. \quad Check: $f(3)=15(64)=960$ \checkmark \quad Growth: $b>1$.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $a=16$. \; $\ratio{36}{16}{2.25}$, \; $\ratio{81}{36}{2.25}$, \dots \; $f(x)=16(2.25)^x$. \quad Check: $f(2)=16(5.0625)=81$ \checkmark}
+\end{optional}
+\ans{%
+\textbf{(c)} \; $a=1500$. \; $\ratio{300}{1500}{0.2}$, \; $\ratio{60}{300}{0.2}$, \dots \; $b=0.2$ \textbf{per 4 units}. \; Decay: $b<1$.\\[3pt]
+\hspace*{1em}\begin{tabular}{@{}l*{5}{c}@{}}
+$t$ & $0$ & $4$ & $8$ & $12$ & $t$\\
+$h(t)$ & $1500$ & $1500(0.2)$ & $1500(0.2)^2$ & $1500(0.2)^3$ & $1500(0.2)^{t/4}$\\
+\end{tabular}\\[3pt]
+\hspace*{1em}$h(t)=1500(0.2)^{t/4}$. \quad Check: $h(8)=1500(0.2)^2=1500(0.04)=60$ \checkmark}
+\say{\textbf{Four notes; the fourth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is subtracting to find $b$}, in (a):
+\[ \nope{60-15=45\;\Rightarrow\;f(x)=15+45x} \]
+\textbf{Check}: $f(2)=105$, not $240$. And the differences are $45, 180, 720$ --- not constant. ``Subtracting finds a slope. This table isn't adding the same thing; it's multiplying.'' The warm-up again.\\
+(2) \textbf{The error to write and cross out is ignoring the spacing}, in (c):
+\[ \nope{h(t)=1500(0.2)^t} \]
+\textbf{Check}: $h(4)=1500(0.2)^4=2.4$, not $300$. ``The exponent counts multiplications, and one happens every 4 units --- at $t=8$ there have been 2, which is $8/4$.''\\
+(3) \textbf{The deck never says the word ``decay'' in 5.1.} (c) is decay: $b<1$, so every step makes it smaller. 5.3 draws it. If a student asks for a per-unit base: $(0.2)^{1/4}\approx0.669$, and $1500(0.669)^t$ is the same function, rounded.\\
+(4) \textbf{Say the central sentence now}: ``An exponential function is repeated multiplication: $a$ is the output at $x=0$, $b$ is what you multiply by for each one-unit step in $x$, and the exponent counts the steps.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Close}{2 min}
+
+\begin{summarybox}
+\textbf{From a table} & \textbf{Divide} consecutive outputs: $b$. Output at $0$: $a$. Inputs $k$ apart: exponent $x/k$.\\
+\textbf{Growth / decay} & $b>1$ growth; \; $0<b<1$ decay.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+An exponential function is repeated multiplication: $a$ is the output at $x=0$, $b$ is what you multiply by for each one-unit step in $x$, and the exponent counts the steps.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 5.1 --- More Exponential Patterns \vidtag}{video}
+
+\begin{example}[Linear or exponential? Write a formula for each table. \vidtag]
+\begin{center}\small\begin{tabular}{@{}rrrrr@{}}\toprule $x$ & 0 & 1 & 2 & 3\\ \midrule $f(x)$ & 6 & 12 & 24 & 48\\ $g(x)$ & 5 & 9 & 13 & 17\\ \bottomrule\end{tabular}\end{center}
+\ans{%
+$f$: each output is \emph{times} 2: \ exponential, \ $\mathbf{f(x)=6(2)^x}$. \qquad $g$: each output is \emph{plus} 4: \ linear, \ $\mathbf{g(x)=4x+5}$.}
+\say{Video (not in class). Subtract to test for linear; divide to test for exponential.}
+\end{example}
+
+\begin{example}[At noon a dish has 200 bacteria, and the number doubles every hour. \ (a) Write a model. \ (b) How many are there at 5:00\,P.M.? \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{B(t)=200(2)^t}$, \ $t$ hours after noon. \qquad \textbf{(b)} \ $B(5)=200(32)=\mathbf{6400}$ \textbf{bacteria}}
+\say{Video (not in class). Start out front, multiplier in the base. The exponent comes before the multiplication: not $400^t$.}
+\end{example}
+
+\begin{example}[Find an exponential function: \ $f(0)=80$, \ $f(1)=40$, \ $f(2)=20$, \ $f(3)=10$. \ Growth or decay? \vidtag]
+\ans{%
+$\tfrac{40}{80}=\tfrac12$ each time. \ $\mathbf{f(x)=80\left(\tfrac12\right)^x}$: \ \textbf{decay}, since $0<b<1$.}
+\say{Video (not in class). Divide each output by the one \emph{before} it, not after.}
+\end{example}
+
+\begin{example}[Find an exponential function: \ $f(0)=4$, \ $f(3)=12$, \ $f(6)=36$, \ $f(9)=108$. \ Then find $f(12)$. \vidtag]
+\ans{%
+Times 3 for every 3 units: \ $\mathbf{f(x)=4(3)^{x/3}}$. \quad $f(12)=4(3)^4=\mathbf{324}$}
+\say{Video (not in class). The exponent counts multiplications, and one happens every 3 units. Check $f(6)=4(3)^2=36$.}
+\end{example}
+
+\begin{example}[A cup of coffee puts 160 mg of caffeine in your body, and half of it is gone every 5 hours. How much is left after 15 hours? \vidtag]
+\ans{%
+$C(t)=160\left(\tfrac12\right)^{t/5}$. \quad $C(15)=160\left(\tfrac12\right)^3=\mathbf{20}$ \textbf{mg}}
+\say{Video (not in class). Fifteen hours is three half-lives: 80, 40, 20.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W13_D2.tex, which covered
+%  5.1, 5.2, 5.3. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes and three decks of 23, 27 and 34 slides. At
+%  slide pace that is two and a half days. It fits at board pace
+%  because the day has ONE IDEA seen three ways, plus TWO UNDO-MOVES:
+%      the one idea     an exponential is REPEATED MULTIPLICATION:
+%                       a = the start (output at x = 0), b = the
+%                       multiplier, the exponent counts the steps.
+%                       5.1 sees it in a table, 5.3 sees it in a graph.
+%      the undo-moves   5.2: variable in the BASE -> reciprocal power
+%                       (+/- if even, the square root property again);
+%                       variable in the EXPONENT -> same base, so the
+%                       exponents are equal.
+%  5.3 is the natural place to run out of time, so it is last, and it
+%  is written so that every segment of it ends at an honest stopping
+%  point.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "An exponential function is
+%  repeated multiplication: a is the output at x = 0, b is what you
+%  multiply by for each one-unit step in x, and the exponent counts the
+%  steps. To solve, isolate the power first: if the variable is in the
+%  base, undo it with the reciprocal power -- plus-or-minus if the power
+%  is even; if the variable is in the exponent, write both sides with
+%  the same base and set the exponents equal. a times b^x is never zero
+%  and never changes sign: a sets the starting height and the side, b
+%  sets growth or decay, and adding c moves the asymptote to y = c."
+%  Say the first sentence in Segment 3, the second in Segment 6, the
+%  third in Segment 9 (or at the end of Segment 8 if 9 is not reached),
+%  and all three, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- the rules of exponents, including rational exponents
+%       (x^(1/n) is the n-th root) and negative exponents -- from
+%       earlier in the term (5.2 slide 5 recaps them)
+%    -- the square root property with +/- (4.4), so "even root -> +/-"
+%       is not new, only generalized
+%    -- tables of values on the calculator; "estimate numerically"
+%    -- model breakdown, domain and range, interval notation
+%    -- linear functions: a constant DIFFERENCE per step (slope)
+%    -- 4.6: "no real solution" when a height is not in the range
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in the three
+%  decks was recomputed: 7(3)^t, R(6) = 5103, R(7) = 15309 (crosses
+%  15000 at t ~ 6.98), R(12) = 3,720,087; 15(4)^x; 16(2.25)^x with
+%  f(4) = 410.0625; 1500(0.2)^(t/4); 150m^4 = 22509.375 -> m^4 =
+%  150.0625 -> +/- 3.5; t^6 = 10000 -> +/- 4.642 (table 20.011 is
+%  4.642^6/500 = 20.0106, rounded); 2^4, 3^5, 10^-3, 2^-3; 5(3)^x table
+%  (1.67, 5, 15, 45, 135); 255(2/3)^x table (573.75 ... 33.58);
+%  3(2)^x + 4 table (5.5, 7, 10, 16, 28); -400(0.5)^x - 80 table (-880,
+%  -480, -280, -180, -130) -- all right.
+%  THREE things are not right:
+%    -- 5.2 SLIDES 10 and 15, Example 1(c). Slide 10 states
+%       3t^5 - 17 = 3055. Slide 15 solves -3t^5 - 17 = 3055 (a minus
+%       sign appears from nowhere), gets t = -4, and its calculator
+%       screen has Y1 = -3X^5 - 17. The work is right for the equation
+%       it solves; it is not the equation asked. As stated, t = 4.
+%       Board Example 25(c) does the stated one and uses the deck's
+%       version as the one-line "odd root keeps the sign" contrast.
+%    -- 5.3 SLIDE 16 gives the possible ranges of a*b^x as (-inf, 0)
+%       "or (0, -inf)". The second is (0, inf). (The alt text copies
+%       the typo.) Board Segment 8 box.
+%    -- 5.3 SLIDE 31, Example 4(a): "Range: y > 0 or (4, inf)". The
+%       interval is right; the inequality should be y > 4. Board
+%       Example 30(a).
+%  One thing that is not wrong but is worth knowing:
+%    -- 5.3 slide 29 says "a is positive, so the graph is above the
+%       horizontal axis" for 3(2)^x + 4. True here, but the reason is
+%       the asymptote: a > 0 puts the graph ABOVE y = c. With
+%       3(2)^x - 10 the graph crosses the x-axis. Segment 9 talkbox.
+%  Six things the decks leave out, flagged in green where they come up:
+%    -- NOTHING CONTRASTS exponential with linear. "Multiply by the
+%       same number" vs "add the same number" is never set side by
+%       side, so students subtract to find b. Warm-up; Example 24(a),
+%       crossed out.
+%    -- 5.1 NEVER SAYS b < 1 IS DECAY. Example 5(c) is decay (b = 0.2)
+%       and the deck does not name it. Example 24(c).
+%    -- NO EVEN POWER WITH A NEGATIVE RIGHT SIDE (x^4 = -81: no real
+%       solution) and no odd power with one (x^3 = -27: x = -3).
+%       Segment 4 You try (optional) and the 25(c) contrast.
+%    -- 5.2 DEFINES a*b^x = c BUT NEVER SOLVES ONE WITH a COEFFICIENT
+%       or a constant to move. Example 27, solved part (optional), and
+%       the crossed-out 4(5^x) = 20^x, which is the warm-up's error.
+%    -- NOTHING IN 5.2 SAYS b^x IS NEVER ZERO OR NEGATIVE, so 2^x = -8
+%       looks like it should have an answer. Segment 5 talkbox; it is
+%       5.3's range, previewed.
+%    -- 5.3 EXAMPLE 1 ASKS FOR "ALL INTERCEPTS" and never says out loud
+%       that there is no horizontal intercept, or why. Example 28,
+%       crossed out.
+%  Deck example numbers skip: 5.1 shows 1, 5; 5.2 shows 1, 2, 5;
+%  5.3 shows 1, 3, 4. ALL THREE decks have an Example 1, and 5.1 and
+%  5.2 both have an Example 5. See the talkbox.

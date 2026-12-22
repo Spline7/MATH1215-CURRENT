@@ -1,0 +1,408 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 4.4 -- Square Root Property and Completing the Square
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W11_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{4.4}{Square Root Property and Completing the Square}
+\lecturetime{41}{33}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{The square root property (Segment 1)}
+\pace{0:06}{0:09}{The library model from Section 4.3, solved exactly (Segment 2)}
+\pace{0:09}{0:15}{Right triangles and distance (Segment 3)}
+\pace{0:15}{0:27}{Solving by completing the square (Segment 4)}
+\pace{0:27}{0:34}{Converting to vertex form (Segment 5)}
+\pace{0:34}{0:39}{Graphing with horizontal intercepts (Segment 6)}
+\pace{0:39}{0:41}{Close (Segment 7)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Square root property, Pythagorean theorem and distance formula, Steps to solving by completing the square, and Standard form to vertex form.}
+
+\begin{cutlist}{8}{33}
+  \item \cut{\textbf{Example~\ref{ex:cts}(c)}, no real solution by completing the square} (3 min) --- Example~\ref{ex:sqrt}(b) already does ``no real solution,'' faster.
+  \item \cut{\textbf{Example~\ref{ex:dist}}, the distance formula} (2 min) --- the formula stays in the box; say ``it is the Pythagorean theorem with the run and the rise as the legs.''
+  \item \cut{\textbf{Example~\ref{ex:vf}(b)}, vertex form with fractions} (3 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Before Segment~1}, fifteen seconds: write this corner line and leave it up --- ``\emph{square root}: write $\pm$; the answers are twins across $x=h$.''}
+
+%---------------------------------------------------------------
+\segment{1. The square root property \pnote{never cut (a), (b); (b) not in the deck}}{6 min}
+
+\begin{defbox}{Square root property \quad(4.4 slides 7--8)}
+If $c\geq0$, the solutions of $x^2=c$ are $x=\pmroot{c}$. \quad If $c<0$: \textbf{no real solution}.\\[3pt]
+\textbf{Steps:} \; 1. Isolate the squared expression. \; 2. Take $\pm\sqrt{\phantom{c}}$ of the other side. \; 3. Split into two equations; solve. \; 4. Check --- and, in context, check the domain.
+\end{defbox}
+
+\begin{example}[Solve. Check the answers. \pnote{(a) is 4.4 Example 1, slides 9--11; (b) is board only}]\label{ex:sqrt}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $10=2(x-4)^2-8$ \qquad\qquad (b) \; $(x+1)^2+5=1$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $18=2(x-4)^2 \;\Rightarrow\; 9=(x-4)^2 \;\Rightarrow\; \pmroot{9}=x-4 \;\Rightarrow\; \pm3=x-4$\\[2pt]
+\hspace*{1em}$3=x-4\;\Rightarrow\;x=7$ \qquad or \qquad $-3=x-4\;\Rightarrow\;x=1$\\[2pt]
+\hspace*{1em}Check: \; $2(7-4)^2-8=18-8=10$ \checkmark \qquad $2(1-4)^2-8=18-8=10$ \checkmark\\[2pt]
+\hspace*{1em}Twins: \; $7$ and $1$ are each $3$ from $h=4$. \checkmark\\[4pt]
+\textbf{(b)} \; $(x+1)^2=-4$. \; A square is never negative. \; \textbf{No real solution.}\\[2pt]
+\hspace*{1em}Graph reason: \; $y=(x+1)^2+5$ opens up from vertex $(-1,5)$; range $y\geq5$. Height $1$ is never reached.}
+\say{\textbf{Four notes; the fourth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is the missing $\pm$}, in (a):
+\[ \nope{\sqrt{9}=x-4\;\Rightarrow\;x=7 \text{ only}} \]
+\textbf{Check by symmetry}: the axis is $x=4$, and $7$ is $3$ to the right of it --- so its twin, $1$, must also be at height $10$. Plug it in: it is. ``\textbf{Two answers are twins across $x=h$}. If you only have one, you dropped the $\pm$.'' Point at the corner line.\\
+(2) \textbf{The deck's check of $x=1$ (slide 11) reads ``$10=8$ \ldots Both answers check.''} The arithmetic gives $10=10$; the slide has a typo. Say it plainly, because the lesson a student draws from it is poison: \textbf{a check that comes out false is a fail}, every time. The answer is right; the line is wrong.\\
+(3) \textbf{(b) is not in the deck.} The deck's only ``no real solution'' is 7(c), after a page of fractions, settled by a calculator screen (slide 42). Here it is one line, and the reason is Section 4.2's range: ``the parabola never gets down to $1$.'' Fifteen seconds.\\
+(4) \textbf{Say the central sentence now}: ``Undoing a square gives two answers --- write $\pm$ the moment you take the root; the two answers are twins across $x=h$, and if the number under the root is negative, the parabola never reaches that height.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The library model from Section 4.3, solved exactly \pnote{never cut; the deck's missing context example}}{3 min}
+
+\begin{excont}{4.3.2(d)}{Use $B(t)=-10.11(t-10)^2+9308$ to find the year(s) with 9300 branches. \pnote{board only --- slide 8, Step 4, ``within the domain of the model,'' in context}}
+\ans{%
+$9300=-10.11(t-10)^2+9308 \;\Rightarrow\; -8=-10.11(t-10)^2 \;\Rightarrow\; (t-10)^2=\dfrac{8}{10.11}\approx0.7913$\\[3pt]
+$t-10=\pmroot{0.7913}\approx\pm0.89 \;\Rightarrow\; t\approx10.89 \quad\text{or}\quad t\approx9.11$\\[3pt]
+Domain $[5,16]$: \textbf{both} inside. \; Twins across $t=10$ \checkmark \; \textbf{About 2009 and again near the end of 2010 (call it 2011).}}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The error to write and cross out is taking the root before isolating}:
+\[ \nope{\sqrt{9300}=\sqrt{-10.11}\,(t-10)+\sqrt{9308}} \]
+\textbf{Check}: a square root does not split across a sum, and here it would take the root of a negative. Point at Step 1 of the box: \textbf{the square must be alone}.\\
+(2) \textbf{Close the loop with last class}: the twin estimate said ``2009 and 2011.'' The exact answer says $t\approx9.11$ and $10.89$ --- the twins were right, and now we know how close. Then Step 4 out loud: ``Both inside the domain $[5,16]$, so both count.'' \textbf{That domain check is the step the deck states and never does.}}
+\end{excont}
+
+%---------------------------------------------------------------
+\segment{3. Right triangles and distance \pnote{never cut Example \ref{ex:pyth}; Example \ref{ex:dist} optional}}{6 min}
+
+\begin{defbox}{Pythagorean theorem and distance formula \quad(4.4 slides 14, 20)}
+Right triangle, legs $a$, $b$, hypotenuse $c$ (opposite the right angle, the longest side): \quad $a^2+b^2=c^2$.\\[3pt]
+Distance between $(x_1,y_1)$ and $(x_2,y_2)$: \quad $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ \quad --- run and rise are the legs.
+\end{defbox}
+
+\begin{example}[Find the unknown side. Round to two decimal places if necessary. \pnote{4.4 Example 4, slides 15--19}]\label{ex:pyth}
+\begin{center}
+\begin{tikzpicture}[scale=0.13]
+  % (a) legs 12 and ?, hypotenuse 20
+  \draw[thick] (0,0) -- (16,0) -- (0,12) -- cycle;
+  \draw (0,1.5) -- (1.5,1.5) -- (1.5,0);
+  \node[left,font=\small] at (0,6) {$12$};
+  \node[below,font=\small] at (8,0) {$?$};
+  \node[above right,font=\small] at (8,6) {$20$};
+  \node[font=\small\bfseries] at (-4,13) {(a)};
+  % (b) legs 5 and 8, hypotenuse ?
+  \begin{scope}[xshift=34cm]
+  \draw[thick] (0,0) -- (8,0) -- (0,5) -- cycle;
+  \draw (0,1) -- (1,1) -- (1,0);
+  \node[left,font=\small] at (0,2.5) {$5$};
+  \node[below,font=\small] at (4,0) {$8$};
+  \node[above right,font=\small] at (4,2.5) {$?$};
+  \node[font=\small\bfseries] at (-4,13) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\ans{%
+\textbf{(a)} \; Missing side is a \emph{leg}: \; $12^2+b^2=20^2 \;\Rightarrow\; 144+b^2=400 \;\Rightarrow\; b^2=256 \;\Rightarrow\; b=\pm16$. \; Length: $b=16$.\\[3pt]
+\textbf{(b)} \; Missing side is the \emph{hypotenuse}: \; $5^2+8^2=c^2 \;\Rightarrow\; 89=c^2 \;\Rightarrow\; c=\sqrt{89}\approx9.43$.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is putting the unknown in the $c$ slot because it is unknown}, in (a):
+\[ \nope{12^2+20^2=b^2\;\Rightarrow\;b=\sqrt{544}\approx23.32} \]
+\textbf{Check}: a leg longer than the hypotenuse is impossible --- $23.32>20$. ``$c$ is the side across from the box, not the side with the question mark.''\\
+(2) \textbf{$\pm$, then throw one away.} Write $b=\pm16$ first, then say why $-16$ goes: a length. That is Step 4 of the box again --- the answer has to make sense in the problem.\\
+(3) \textbf{Exact, then approximate.} $\sqrt{89}$ is the answer; $9.43$ is its two-decimal stand-in. Rounding rule for today: \textbf{exact first, round once, at the end, to what the problem asks.} (The deck asks for two places here and three in Example 7 --- follow the problem.)}
+\end{example}
+
+\begin{optional}
+\begin{example}[Find the distance between $(-2,3)$ and $(4,11)$. \pnote{board only; slide 20 states the formula and shows no example}]\label{ex:dist}
+\ans{%
+Run $4-(-2)=6$; \; rise $11-3=8$. \quad $d=\sqrt{6^2+8^2}=\sqrt{36+64}=\sqrt{100}=10$.}
+\say{Sketch the two points and the right triangle under them --- run $6$ across, rise $8$ up. ``The distance formula \emph{is} the Pythagorean theorem; the slanted segment is the hypotenuse.'' The subtraction order does not matter: the differences get squared. Thirty seconds of talk, no more.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Solving by completing the square \pnote{never cut (a), (b); (c) optional}}{12 min}
+
+\begin{defbox}{Steps to solving by completing the square \quad(4.4 slides 23--24)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Variable terms on one side, constant on the other.
+  \item If the coefficient of $x^2$ is not $1$, divide both sides by it.
+  \item Take \textbf{half} the coefficient of $x$, \textbf{square} it, \textbf{add it to both sides}.
+  \item Factor: $x^2+bx+\left(\tfrac b2\right)^2=\left(x+\tfrac b2\right)^2$ \; --- the half goes in the binomial.
+  \item Square root property. \qquad 6. Check.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Solve by completing the square. Give exact answers and approximations to three decimal places. \pnote{4.4 Example 7, slides 25--42}]\label{ex:cts}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $5x^2+30x-35=0$ \qquad (b) \; $3x^2-15x=12$ \qquad (c) \; $6x^2+8=10x$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $5x^2+30x=35 \;\Rightarrow\; x^2+6x=7$. \; Half of $6$ is $3$; $3^2=9$.\\[2pt]
+\hspace*{1em}$x^2+6x+9=7+9 \;\Rightarrow\; (x+3)^2=16 \;\Rightarrow\; x+3=\pm4 \;\Rightarrow\; x=1 \text{ or } x=-7$\\[2pt]
+\hspace*{1em}Check: \; $5+30-35=0$ \checkmark \qquad $5(49)-210-35=0$ \checkmark \qquad Twins across $x=-3$ \checkmark\\[4pt]
+\textbf{(b)} \; $x^2-5x=4$. \; Half of $-5$ is $-\tfrac52$; $\left(-\tfrac52\right)^2=\tfrac{25}{4}$.\\[2pt]
+\hspace*{1em}$x^2-5x+\tfrac{25}{4}=\tfrac{16}{4}+\tfrac{25}{4} \;\Rightarrow\; \left(x-\tfrac52\right)^2=\tfrac{41}{4} \;\Rightarrow\; x-\tfrac52=\pm\tfrac{\sqrt{41}}{2}$\\[2pt]
+\hspace*{1em}$x=\dfrac{5\pm\sqrt{41}}{2}$ \quad(exact) \qquad $x\approx5.702$ \; or \; $x\approx-0.702$\\[2pt]
+\hspace*{1em}Check: \; $3(5.702)^2-15(5.702)\approx12.008\approx12$ \checkmark \qquad (same for $-0.702$)}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; $6x^2-10x=-8 \;\Rightarrow\; x^2-\tfrac53x=-\tfrac43$. \; Half of $-\tfrac53$ is $-\tfrac56$; $\left(-\tfrac56\right)^2=\tfrac{25}{36}$.\\[2pt]
+\hspace*{1em}$\left(x-\tfrac56\right)^2=-\tfrac{48}{36}+\tfrac{25}{36}=-\tfrac{23}{36}$. \; Negative. \; \textbf{No real solution.}}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is adding to one side only}, in (a):
+\[ \nope{x^2+6x+9=7\;\Rightarrow\;(x+3)^2=7} \]
+\textbf{Check}: that gives $x=-3\pm\sqrt7$, and $x\approx-0.354$ makes the original $\approx-45.4$, not $0$. ``Adding 9 to one side changes the equation. It has to go on both.''\\
+(2) \textbf{(b)'s check comes out $12.008$, not $12$.} That is rounding, not an error --- the exact answers check exactly. Say it once; otherwise someone will decide their right answer is wrong.\\
+(3) \textbf{(c), if you do it, ends the same way as Example~\ref{ex:sqrt}(b)}: a negative under the root. \textbf{If you post the deck}: slide 39 writes $\tfrac12\left(-\tfrac53\right)=\tfrac56$ --- the minus is dropped. The square is still $\tfrac{25}{36}$, but the sign is what goes into $\left(x-\tfrac56\right)$.\\
+(4) \textbf{Say the middle sentence of today now}: ``Completing the square turns any quadratic into vertex form: half the coefficient of $x$, squared, added. Then it's Segment~1.'' Point from the $(x+3)^2=16$ line back at the square root box.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Converting to vertex form \pnote{never cut (a); (b) is optional}}{7 min}
+
+\begin{defbox}{Standard form to vertex form \quad(4.4 slide 44)}
+Same move, but there is no ``other side'': \textbf{add and subtract} the number inside the parentheses, then \textbf{pay it back} outside --- multiplied by the number you factored out.
+\end{defbox}
+
+\begin{example}[Convert to vertex form. Give the vertex. \pnote{4.4 Example 8, slides 45--49 --- not board Example~4.3.2}]\label{ex:vf}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=2x^2+20x-6$ \qquad (b) \; $g(x)=5x^2+3x+20$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $f(x)=2(x^2+10x)-6$. \; Half of $10$ is $5$; $5^2=25$.\\[2pt]
+\hspace*{1em}$f(x)=2(x^2+10x+25-25)-6=2(x^2+10x+25)-2(25)-6=2(x+5)^2-56$\\[2pt]
+\hspace*{1em}Vertex $(-5,-56)$. \quad Check: \; $f(0)=2(25)-56=-6=c$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $g(x)=5\left(x^2+\tfrac35x\right)+20$. \; Half of $\tfrac35$ is $\tfrac{3}{10}$; $\left(\tfrac{3}{10}\right)^2=\tfrac{9}{100}$.\\[2pt]
+\hspace*{1em}$g(x)=5\left(x^2+\tfrac35x+\tfrac{9}{100}\right)-5\cdot\tfrac{9}{100}+20=5\left(x+\tfrac{3}{10}\right)^2-\tfrac{9}{20}+\tfrac{400}{20}=5\left(x+\tfrac{3}{10}\right)^2+\tfrac{391}{20}$\\[2pt]
+\hspace*{1em}Vertex $\left(-\tfrac{3}{10},\tfrac{391}{20}\right)=(-0.3,\;19.55)$. \quad Check: \; $g(0)=5(0.09)+19.55=20=c$ \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is paying back $25$ instead of $2\cdot25$}, in (a):
+\[ \nope{f(x)=2(x+5)^2-25-6=2(x+5)^2-31} \]
+\textbf{Check}: $f(0)$ must give back the constant of the original, $-6$. Here $2(25)-31=19$. ``The 25 was inside a parenthesis that gets multiplied by 2. So you added $50$; take back $50$.'' \textbf{The $f(0)$ check costs one line and catches every pay-back error.}\\
+(2) \textbf{Read the vertex with Section 4.2's rule}: $x+5$, so $h=-5$. Point at the vertex rule if it is still in anyone's notes; do not rewrite it.\\
+(3) \textbf{If you do (b)}: the deck's slide 49 writes $5\left(x^2+\tfrac35x+\tfrac{9}{100}\right)^2$ on two lines --- a square outside a trinomial. Wrong: \textbf{the trinomial is the square}, $\left(x+\tfrac3{10}\right)^2$. The last line of the slide is right. \textbf{If you skip (b)}, say: ``The half can be a fraction. Check with $f(0)$ either way.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Graphing with horizontal intercepts \pnote{never cut}}{5 min}
+
+\begin{talkbox}{The steps are Section 4.2's, plus one}
+Up or down; vertex and axis; $f(0)$; \textbf{new: horizontal intercepts ---
+set $f(x)=0$ and use Segment~1}; plot, plot the twins, smooth curve
+(4.4 slide 51). Say it pointing at the square root box. Do not write a new
+steps box.
+\end{talkbox}
+
+\begin{example}[Sketch the graph, including horizontal intercepts. Give the domain and range. \pnote{4.4 Example 9, slides 52--58}]\label{ex:graph}
+\[ f(x)=-1.5(x-2.5)^2+45.375 \]
+\ans{%
+Down ($a<0$). \; Vertex $(2.5,\,45.375)$; axis $x=2.5$. \; $f(0)=-1.5(6.25)+45.375=36$: \; $(0,36)$, twin $(5,36)$.\\[2pt]
+Intercepts: \; $0=-1.5(x-2.5)^2+45.375 \;\Rightarrow\; (x-2.5)^2=30.25 \;\Rightarrow\; x-2.5=\pm5.5 \;\Rightarrow\; x=8,\;x=-3$.\\[2pt]
+Domain $(-\infty,\infty)$; \quad Range $(-\infty,\,45.375]$, \; $y\leq45.375$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[parsketch,width=0.58\linewidth,height=5.2cm,
+  xmin=-4.5,xmax=9.5,ymin=-8,ymax=54,
+  xtick={2,4,6},ytick={10,20,30}]
+  \addplot[domain=-3.6:8.6,samples=80,thick]{-1.5*(x-2.5)^2+45.375};
+  \addplot[dashed] coordinates {(2.5,-6)(2.5,45.375)};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-3,0)(0,36)(2.5,45.375)(5,36)(8,0)};
+  \node[font=\tiny,text=\answercolor,anchor=south] at (axis cs:2.5,46.5) {$(2.5,\,45.375)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:-0.3,33) {$(0,36)$};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:5.2,37) {$(5,36)$};
+  \node[font=\tiny,text=\answercolor,anchor=north east] at (axis cs:-3.1,-0.5) {$(-3,0)$};
+  \node[font=\tiny,text=\answercolor,anchor=north west] at (axis cs:8.1,-0.5) {$(8,0)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is a sign slip dividing by $-1.5$}, in the intercepts:
+\[ \nope{(x-2.5)^2=-30.25\;\Rightarrow\;\text{no horizontal intercepts}} \]
+\textbf{Check against the picture}: the parabola opens down from height $45.375$, which is above the axis. It \emph{must} cross the axis twice. ``No real solution'' only happens when the target height is outside the range --- and $0$ is inside $(-\infty,45.375]$.\\
+(2) \textbf{The intercepts are twins.} $-3$ and $8$ are each $5.5$ from $2.5$. The deck never says it. Equivalently, \textbf{the axis is halfway between the intercepts}: $\tfrac{-3+8}{2}=2.5$. Section~4.5 uses that.\\
+(3) \textbf{Scale the axes} as in Section 4.2: $x$ by 2's, $y$ by 10's. The vertex label needs the three decimals; nothing else does.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Vertex form} & Isolate the square; $\pm\sqrt{\phantom{c}}$; two answers are twins across $x=h$. Negative under the root: no real solution.\\
+\textbf{Standard form} & Complete the square: half of $b$, squared, added to both sides (solving) or added and paid back (vertex form). Check $f(0)=c$.\\
+\textbf{Always} & Check. In context: is it in the domain?\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+Undoing a square gives two answers --- write $\pm$ the moment you take the root; the two answers are twins across $x=h$, and if the number under the root is negative, the parabola never reaches that height.
+\\[3pt]
+Completing the square turns any quadratic into vertex form: half the coefficient of $x$, squared, added --- and paid back.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 4.4 --- More Square Roots and Completing the Square \vidtag}{video}
+
+\begin{example}[Solve. Give exact answers, and approximations to three decimals where needed. \vidtag]
+(a)~$2(x+3)^2-5=27$ \qquad\qquad (b)~$(x-1)^2=12$
+\ans{\\[4pt]
+\textbf{(a)} \; $2(x+3)^2=32 \Rightarrow (x+3)^2=16 \Rightarrow x+3=\pm4$: \; $x=1$ or $x=-7$. \; Twins across $x=-3$ \checkmark\\[3pt]
+\textbf{(b)} \; $x-1=\pm\sqrt{12}=\pm2\sqrt3$: \; $x=1\pm2\sqrt3\approx4.464,\;-2.464$.\\[3pt]
+Watch out, in (a): \; $\nope{x+3=4\Rightarrow x=1\text{ only}}$ \; --- one answer with no twin means a dropped $\pm$.}
+\end{example}
+
+\begin{example}[A $13$-foot ladder has its base $5$ feet from a wall. How high up the wall does it reach? \vidtag]
+\ans{%
+$5^2+h^2=13^2 \Rightarrow h^2=144$, \; $h=12$ feet (a length, so not $-12$).}
+\end{example}
+
+\begin{example}[Solve by completing the square. Give exact answers and approximations to three decimals. \vidtag]
+(a)~$x^2+4x-1=0$ \qquad\qquad (b)~$x^2-5x+2=0$
+\ans{\\[4pt]
+\textbf{(a)} \; $x^2+4x=1$. Half of $4$ is $2$; add $4$ to both sides: \; $(x+2)^2=5$. \; $x=-2\pm\sqrt5\approx0.236,\;-4.236$.\\[3pt]
+\textbf{(b)} \; $x^2-5x=-2$. Half of $-5$ is $-\tfrac52$; add $\tfrac{25}4$: \; $\left(x-\tfrac52\right)^2=-\tfrac84+\tfrac{25}4=\tfrac{17}4$.\\[2pt]
+\hspace*{1em}$x=\dfrac{5\pm\sqrt{17}}{2}\approx4.562,\;0.438$.\\[3pt]
+Watch out, in (a): \; $\nope{x^2+4x+4=1}$ \; --- the $4$ goes on \emph{both} sides.}
+\end{example}
+
+\begin{example}[Solve by completing the square. \vidtag]
+(a)~$2x^2+6x-1=0$ \qquad\qquad (b)~$5x^2+2x+1=0$
+\ans{\\[4pt]
+\textbf{(a)} \; Divide by $2$: $x^2+3x=\tfrac12$. Add $\tfrac94$: \; $\left(x+\tfrac32\right)^2=\tfrac24+\tfrac94=\tfrac{11}4$. \; $x=\dfrac{-3\pm\sqrt{11}}{2}\approx0.158,\;-3.158$.\\[3pt]
+\textbf{(b)} \; $x^2+\tfrac25x=-\tfrac15$. Half of $\tfrac25$ is $\tfrac15$; add $\tfrac1{25}$: \; $\left(x+\tfrac15\right)^2=-\tfrac5{25}+\tfrac1{25}=-\tfrac4{25}$. \; \textbf{No real solution.}\\[3pt]
+Watch out, in (a): \; $\nope{2x^2+6x+9=1+9}$ \; --- divide by $a$ \emph{first}.}
+\end{example}
+
+\begin{example}[Convert to vertex form. Give the vertex. Check with $f(0)$. \vidtag]
+(a)~$g(x)=-2x^2-8x+1$ \qquad\qquad (b)~$h(x)=2x^2+6x-3$
+\ans{\\[4pt]
+\textbf{(a)} \; $-2(x^2+4x)+1=-2(x^2+4x+4)+8+1=-2(x+2)^2+9$. \; Vertex $(-2,9)$. \; Check: $-8+9=1$ \checkmark\\[3pt]
+\textbf{(b)} \; $2(x^2+3x)-3=2\left(x^2+3x+\tfrac94\right)-\tfrac92-\tfrac62=2\left(x+\tfrac32\right)^2-\tfrac{15}2$. \; Vertex $(-1.5,\,-7.5)$.\\[2pt]
+\hspace*{1em}Check: $2\cdot\tfrac94-\tfrac{15}2=-3$ \checkmark\\[3pt]
+Watch out, in (a): \; $\nope{-2(x+2)^2-4+1}$ \; --- you added $-2\cdot4=-8$, so pay back $+8$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W11_D2.tex, which covered
+%  4.4. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, the end of a 4.3 example, and two decks of 58
+%  and 40 slides. At slide pace that is two and a half days. It fits at
+%  board pace only because both sections answer ONE QUESTION -- given an
+%  output, find the input -- and the answer depends on which form the
+%  quadratic is in:
+%      vertex form      a(x - h)^2 + k   -> undo the square, with +/-
+%      standard form    ax^2 + bx + c    -> complete the square (it
+%                                           becomes vertex form), or
+%      factored form    a(x - r)(x - s)  -> zero factor property.
+%  4.4 does the first two; 4.5 does the third and reads it backward
+%  (zeros -> function) and sideways (where is it positive?). The
+%  carry-over is not a detour: its part (d) asks "when were there 9300
+%  branches?", which is a 4.4 equation. Last class estimated it with
+%  twins; today it is solved exactly in Segment 3.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Undoing a square gives two
+%  answers -- write +/- the moment you take the root; the two answers
+%  are twins across x = h, and if the number under the root is
+%  negative, the parabola never reaches that height. A product is zero
+%  only when a factor is zero -- get zero on one side before you factor;
+%  the zeros are the horizontal intercepts, and a polynomial can change
+%  sign only at a zero." Say the first sentence in Segment 2 and the
+%  second in Segment 8, and say both, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- Sections 4.1-4.2: vertex form, vertex (h, k) with h's sign
+%       flipped, axis x = h, twin points, range from k
+%    -- Section 4.3 through Example 8(b) or so (see the carry-over)
+%    -- factoring trinomials, including the AC method (grouping), and
+%       factoring out a GCF -- from earlier in the term
+%    -- simplifying a square root of a fraction: sqrt(41/4) = sqrt(41)/2
+%    -- interval notation; brackets vs parentheses
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in both decks was
+%  recomputed: x = 7, 1; b = 16; c = sqrt(89) ~ 9.43; x = 1, -7;
+%  x = (5 +/- sqrt 41)/2 ~ 5.702, -0.702 (checks 12.008); -23/36;
+%  2(x+5)^2 - 56; 5(x + 3/10)^2 + 391/20; f(0) = 36; 30.25; intercepts
+%  -3 and 8; x = 3/2, 9 (checks 31.5, 189); x = 0, -3, -5; a = -1, 1,
+%  -2 and the three standard forms; test values 14, -4, 36 -- all right.
+%  Three things are not right, all in the 4.4 deck, and the first one
+%  teaches a bad habit:
+%    -- 4.4 SLIDE 11, the check of x = 1 in Example 1, reads
+%       "10 = 8 ... Both answers check." The arithmetic is
+%       2(1-4)^2 - 8 = 18 - 8 = 10, so the answer is fine and the line
+%       is a typo. But a student reading it learns that a check which
+%       comes out FALSE is a pass. The board writes 10 = 10 and says
+%       why it matters. Segment 2, note (2).
+%    -- 4.4 SLIDE 39, Example 7(c): (1/2)(-5/3) = 5/6. The sign is
+%       dropped; it is -5/6. The next line squares (-5/6), so 25/36 is
+%       right -- but the SIGN is what goes into the binomial (x - 5/6).
+%       Board Example 12(c), optional. Note (3) in Segment 5.
+%    -- 4.4 SLIDE 49, Example 8(b): two lines write the trinomial with
+%       an exponent, 5(x^2 + (3/5)x + 9/100)^2. That is a fourth-degree
+%       polynomial. The trinomial IS the square (x + 3/10)^2; it is not
+%       squared again. The last line, 5(x + 3/10)^2 + 391/20, is right.
+%       Board Example 13(b), the hard call.
+%  The 4.5 deck has no mathematical errors.
+%  Five things the decks leave out, flagged in green where they come up:
+%    -- NO "NO REAL SOLUTION" BY THE SQUARE ROOT PROPERTY. Slide 7
+%       states the c < 0 case; the only example is 7(c), reached through
+%       a page of fractions and settled by a calculator picture
+%       (slide 42). Board Example 9(b) does it in one line and gives the
+%       reason from last class: the height is not in the range.
+%    -- 4.4 slide 8, Step 4, says to check that answers are "within the
+%       domain of the model" and the deck never does it in context.
+%       Board Example 8(d), solved exactly, is that check.
+%    -- 4.4 slide 20 states the distance formula and shows no example.
+%       Board Example 11 (optional).
+%    -- 4.4 Example 9 finds intercepts -3 and 8 and never notices they
+%       are twins across x = 2.5. That is the free check on every pair
+%       of solutions today. Segment 7, note (2).
+%    -- 4.5 Example 5 is ">" only. Nothing in the deck has "<=" or ">=",
+%       so nothing shows an endpoint INCLUDED. Segment 10 You try.
+%  Deck example numbers skip: 4.4 shows 1, 4, 7, 8, 9; 4.5 shows 1, 4, 5.
+%  The 4.4 deck's Example 8 is NOT board Example 8 -- see the talkbox.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct except where noted above:
+%    -- 4.4 slide 39: reads "(1/2)(negative 4/3) = 5/6" -- now two
+%       errors instead of one.
+%    -- 4.4 slide 45: Example 8(a) is read as "f(x) = 2x + 20x - 6";
+%       the square is missing. The image has 2x^2.
+%    -- 4.5 slide 22: the two graphs are described in swapped order;
+%       the description of (a) is the graph solved as (b).
+%    -- 4.5 slide 18: the vertical intercept is read as (0, -15); the
+%       function on slide 20 gives (0, -16).
+%  The first two change the mathematics.

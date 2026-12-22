@@ -1,0 +1,206 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 5.2 -- Solving Equations Using Exponent Rules
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W13_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{5.2}{Solving Equations Using Exponent Rules}
+\lecturetime{24}{19}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{Power equations (Segment 1)}
+\pace{0:09}{0:17}{Exponential equations by inspection (Segment 2)}
+\pace{0:17}{0:22}{Power or exponential? (Segment 3)}
+\pace{0:22}{0:24}{Close (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Power equation; Same base, same exponent; and Where is the variable?}
+
+\begin{cutlist}{5}{19}
+  \item \cut{\textbf{Example~\ref{ex:inspect}(e)}, $9^x=27$} (1 min) --- the bases are not the same until you rewrite both. Nice, not needed; not in the deck.
+  \item \cut{\textbf{The \emph{You try} in Segment~1}, negative right sides} (2 min)  If cut, say: ``An even power is never negative --- $x^4=-81$ has no real solution. An odd power can be: $x^3=-27$ is $x=-3$.''
+  \item \cut{\textbf{Solving Example~\ref{ex:identify}}} (2 min) --- the identifying is core; the solving is not. If cut, say: ``(c) is $5^x=364.5$ --- not a power of 5 you know. Inspection can't do it; we'll get a tool for that later in the chapter.''
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``Now run it backward. If you know the output, can you find the input? There are two kinds of equation here, and the only question is \emph{where the variable is}: down in the base, or up in the exponent.''}
+
+%---------------------------------------------------------------
+\segment{1. Power equations \pnote{never cut; You try optional}}{9 min}
+
+\begin{defbox}{Power equation \quad(5.2 slides 7--9)}
+$x^n=a$: \; the variable is in the \textbf{base}. \quad 1. Isolate $x^n$. \; 2. Raise both sides to $\tfrac1n$. \; 3. Check.\\[3pt]
+$n$ \textbf{even}: $x=\pm a^{1/n}$ --- two answers (none if $a<0$). \qquad $n$ \textbf{odd}: $x=a^{1/n}$ --- one answer, same sign as $a$.
+\end{defbox}
+
+\begin{example}[Solve. Check the answers. \pnote{5.2 Example 1, slides 10--15}]\label{ex:power}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $150m^4=22509.375$ \qquad (b) \; $\dfrac{t^6}{500}=20$ \qquad (c) \; $3t^5-17=3055$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $m^4=150.0625 \;\Rightarrow\; (m^4)^{1/4}=\pm(150.0625)^{1/4} \;\Rightarrow\; m=\pm3.5$\\[2pt]
+\hspace*{1em}Check: \; $3.5^2=12.25$, \; $12.25^2=150.0625$, \; $150(150.0625)=22509.375$ \checkmark \; --- and $(-3.5)^4$ is the same \checkmark\\[4pt]
+\textbf{(b)} \; $t^6=10000 \;\Rightarrow\; t=\pm10000^{1/6}\approx\pm4.642$\\[2pt]
+\hspace*{1em}Check: \; $4.642^6/500\approx20.01$ \checkmark \; (rounding; the stored value gives exactly $20$)\\[4pt]
+\textbf{(c)} \; $3t^5=3072 \;\Rightarrow\; t^5=1024 \;\Rightarrow\; t=1024^{1/5}=4$. \quad Odd: \textbf{one} answer.\\[2pt]
+\hspace*{1em}Check: \; $3(1024)-17=3055$ \checkmark\\[2pt]
+\hspace*{1em}Contrast: \; $-3t^5-17=3055 \;\Rightarrow\; t^5=-1024 \;\Rightarrow\; t=-4$. \; An odd root of a negative is negative.}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is losing the $\pm$}, in (a):
+\[ \nope{m^4=150.0625\;\Rightarrow\;m=3.5} \]
+\textbf{Check}: plug in $-3.5$ --- it works too, and it was thrown away. ``An even power hides the sign. This is the square root property from 4.4, with a 4 instead of a 2.''\\
+(2) \textbf{The error to write and cross out is the $\pm$ on an odd power}, in (c):
+\[ \nope{t^5=1024\;\Rightarrow\;t=\pm4} \]
+\textbf{Check}: $3(-4)^5-17=-3072-17=-3089$. ``An odd power keeps the sign, so only one number works.''\\
+(3) \textbf{The deck's (c) changes the problem.} Slide 10 states $3t^5-17=3055$. Slide 15 solves $-3t^5-17=3055$ and gets $t=-4$; its calculator screen agrees with \emph{that} equation. As stated, $t=4$. Say it plainly, then use it: the deck's version is the contrast line --- an odd root of a negative number is fine, and negative.\\
+(4) \textbf{Isolate first, then the root}, every time --- divide by $150$, multiply by $500$, add $17$ and divide by $3$. The rule from 4.6, ``get it ready before you use the tool.'' The exponent rule doing the work is $(x^m)^n=x^{mn}$: $(m^4)^{1/4}=m^1$.\\
+(5) \textbf{(b) on the calculator}: \texttt{10000\^{}(1/6)}, parentheses around $1/6$. Store it; the $20.011$ on slide 14 is from rounding to $4.642$ first.}
+\end{example}
+
+\begin{optional}
+\youtry{Solve $x^4=-81$ \; and \; $x^3=-27$. \ans{$x^4=-81$: \textbf{no real solution} --- a fourth power is never negative. \quad $x^3=-27$: \; $x=-3$, since $(-3)^3=-27$.}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. Exponential equations by inspection \pnote{never cut (a)--(d); (e) optional}}{8 min}
+
+\begin{defbox}{Same base, same exponent \quad(5.2 slides 17--18)}
+$a\cdot b^x=c$: \; the variable is in the \textbf{exponent}. \quad If $b^m=b^n$, then $m=n$.\\[3pt]
+1. Isolate $b^x$. \; 2. Write the other side as a power of the \textbf{same base} --- a fraction between $0$ and $1$ needs a \textbf{negative} exponent. \; 3. Set the exponents equal. \; 4. Check.
+\end{defbox}
+
+\begin{example}[Solve by inspection or trial and error. Check. \pnote{5.2 Example 2, slides 19--23; (e) board only}]\label{ex:inspect}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $2^x=16$ \qquad (b) \; $3^x=243$ \qquad (c) \; $\dfrac{1}{1000}=10^t$ \qquad (d) \; $2^x=\dfrac18$ \qquad (e) \; $9^x=27$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $2^x=2^4 \;\Rightarrow\; x=4$. \quad Check: $2^4=16$ \checkmark\\[3pt]
+\textbf{(b)} \; Trial: \; $3^3=27$, \; $3^4=81$, \; $3^5=243$. \; $3^x=3^5 \;\Rightarrow\; x=5$.\\[3pt]
+\textbf{(c)} \; $\dfrac{1}{10^3}=10^{-3}=10^t \;\Rightarrow\; t=-3$. \quad Check: $10^{-3}=\tfrac{1}{1000}$ \checkmark\\[3pt]
+\textbf{(d)} \; $2^x=\dfrac{1}{2^3}=2^{-3} \;\Rightarrow\; x=-3$. \quad Check: $2^{-3}=\tfrac18$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; Not the same base yet --- both are powers of $3$: \; $(3^2)^x=3^3 \;\Rightarrow\; 3^{2x}=3^3 \;\Rightarrow\; 2x=3 \;\Rightarrow\; x=\tfrac32$.\\[2pt]
+\hspace*{1em}Check: $9^{3/2}=(\sqrt9)^3=27$ \checkmark}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is dividing}, in (a):
+\[ \nope{2^x=16\;\Rightarrow\;x=\tfrac{16}{2}=8} \]
+\textbf{Check}: $2^8=256$. ``$x$ isn't multiplying the 2 --- it's \emph{counting} 2's. How many 2's multiply to 16?''\\
+(2) \textbf{The error to write and cross out is the size of the exponent}, in (d):
+\[ \nope{2^x=\tfrac18\;\Rightarrow\;x=-8} \]
+\textbf{Check}: $2^{-8}=\tfrac1{256}$. ``The negative sign makes the reciprocal; the exponent still counts the 2's, and $8=2^3$.''\\
+(3) \textbf{A number between $0$ and $1$ means a negative exponent} (base bigger than $1$). Bigger than $1$, positive. Exactly $1$, the exponent is $0$. \textbf{And $2^x$ is never $0$ or negative}: $2^x=-8$ has no solution at all. The deck never says so --- it is the range we'll see in 5.3.\\
+(4) \textbf{Inspection only works when you can find the power.} $5^x=364.5$ is coming in Example~\ref{ex:identify}, and it won't.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Power or exponential? \pnote{never cut the box; solving optional}}{5 min}
+
+\begin{defbox}{Where is the variable? \quad(5.2 slide 25)}
+\textbf{In the base, a number in the exponent}: power equation $\to$ reciprocal power ($\pm$ if even).\\[2pt]
+\textbf{A number in the base, in the exponent}: exponential equation $\to$ same base.\\[2pt]
+Either way, \textbf{isolate the power first}.
+\end{defbox}
+
+\say{Write this corner line now: ``variable in the \emph{base}: reciprocal power ($\pm$ if even); variable in the \emph{exponent}: same base.''}
+
+\begin{example}[Exponential or power equation? \pnote{5.2 Example 5, slides 26--27; the deck does not solve them}]\label{ex:identify}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3^x+5=32$ \qquad (b) \; $x^7+616=17000$ \qquad (c) \; $4(5^x)-23=1435$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Variable in the exponent: \textbf{exponential}. \quad
+\textbf{(b)} \; Variable in the base: \textbf{power}. \quad
+\textbf{(c)} \; Variable in the exponent: \textbf{exponential}.}
+\begin{optional}
+\ans{%
+\textbf{Solve them} \cuttable:\\[2pt]
+\hspace*{1em}(a) \; $3^x=27=3^3 \;\Rightarrow\; x=3$. \qquad
+(b) \; $x^7=16384 \;\Rightarrow\; x=16384^{1/7}=4$ \; (odd: one answer).\\[2pt]
+\hspace*{1em}(c) \; $4(5^x)=1458 \;\Rightarrow\; 5^x=364.5$. \; $5^3=125$, $5^4=625$: \; $x$ is between $3$ and $4$ --- not by inspection.}
+\end{optional}
+\say{\textbf{Three notes; the third is the central sentence.}\\
+(1) \textbf{The error to write and cross out is the warm-up's}, in (c):
+\[ \nope{4(5^x)=1458\;\Rightarrow\;20^x=1458} \]
+\textbf{Check}: $x=0$: $4(5^0)=4$, but $20^0=1$. ``Isolate $5^x$ first: subtract, then \emph{divide} by 4.'' The deck defines $a\cdot b^x=c$ on slide 17 and never solves one with an $a$ --- this is that.\\
+(2) \textbf{(c) has an answer} --- the outputs pass $364.5$ between $x=3$ and $x=4$ --- we just don't have the tool yet. ``Later in this chapter.'' Same idea as the 4.6 sign change.\\
+(3) \textbf{Say the central sentence now}: ``To solve, isolate the power first: if the variable is in the base, undo it with the reciprocal power --- plus-or-minus if the power is even; if the variable is in the exponent, write both sides with the same base and set the exponents equal.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Power equation} & Variable in the base. Isolate; reciprocal power; $\pm$ if even.\\
+\textbf{Exponential eq.} & Variable in the exponent. Isolate $b^x$; same base; exponents equal.\\
+\textbf{Always} & Check --- one line.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+To solve, isolate the power first: if the variable is in the base, undo it with the reciprocal power --- plus-or-minus if the power is even; if the variable is in the exponent, write both sides with the same base and set the exponents equal.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}: ``Name the kind, then solve in your head: $x^3=64$; \; $4^x=64$; \; $x^2=64$.'' Power, $x=4$; exponential, $x=3$; power, $x=\pm8$. \textbf{Where the variable sits tells you the move.}}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 5.2 --- More Power and Exponential Equations \vidtag}{video}
+
+\begin{example}[Solve: \ $2x^3=250$ \vidtag]
+\ans{%
+$x^3=125$, \ $x=125^{1/3}=\mathbf{5}$. \quad Check: \ $2(125)=250$ \checkmark}
+\say{Video (not in class). Isolate the power first. Odd power, one answer.}
+\end{example}
+
+\begin{example}[Solve: \ $x^4+19=100$ \vidtag]
+\ans{%
+$x^4=81$, \ $x=\pm81^{1/4}=\mathbf{\pm3}$. \quad Check: \ $81+19=100$ \checkmark}
+\say{Video (not in class). Even power, so plus-or-minus.}
+\end{example}
+
+\begin{example}[Solve. \ (a) $5^x=125$ \quad (b) $3^x=\dfrac1{81}$ \vidtag]
+\ans{%
+\textbf{(a)} \ $5^x=5^3$, \ $\mathbf{x=3}$ \qquad \textbf{(b)} \ $3^x=3^{-4}$, \ $\mathbf{x=-4}$}
+\say{Video (not in class). Same base on both sides, then set the exponents equal. A fraction needs a negative exponent.}
+\end{example}
+
+\begin{example}[Solve. \ (a) $4(2)^x=64$ \quad (b) $7(3)^x-2=61$ \vidtag]
+\ans{%
+\textbf{(a)} \ $2^x=16$, \ $\mathbf{x=4}$ \qquad \textbf{(b)} \ $7(3)^x=63$, \ $3^x=9$, \ $\mathbf{x=2}$}
+\say{Video (not in class). Do not multiply the 4 and the 2. Isolate the power, then match bases.}
+\end{example}
+
+\begin{example}[Power equation or exponential equation? Then solve. \ (a) $x^5=40$ \quad (b) $6^x=216$ \vidtag]
+\ans{%
+\textbf{(a)} \ Power (variable in the base): \ $x=40^{1/5}\approx\mathbf{2.091}$ \qquad \textbf{(b)} \ Exponential: \ $6^x=6^3$, \ $\mathbf{x=3}$}
+\say{Video (not in class). Find the variable first. In the base: reciprocal power. In the exponent: same base.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

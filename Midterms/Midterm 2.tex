@@ -1,0 +1,306 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  MIDTERM 2 : Chapters 4, 7, 8              (95 pts + 10 extra credit)
+%
+%  * Six pages = three sheets printed double-sided.
+%  * Sized for about 50 minutes for the average student.
+%  * Same skeleton as Midterm 1 and Quizzes 5-7: key/student versions,
+%    zero-height answer overlay, \work{} spacing in inches, same fonts
+%    and name line. The key and the student copy paginate identically.
+%  * Problems run in textbook order (4 -> 7 -> 8).
+%
+%  WEIGHTING (follows the Midterm 2 Study Guide's three parts)
+%  ------------------------------------------------------------
+%    Part I   -- returns on the final ......... 84 pts
+%    Part II  -- tools (4.4-4.6, 7.5) ......... 11 pts
+%    Part III -- midterm only (7.4) ............ 0 pts (complex fraction removed)
+%  Quadratic application with a "midway through" year: P3.
+%  Radical equation with no solution: P10.
+%
+%  REPEATS (on purpose)
+%  --------------------
+%    [Q6] Quiz 6, word for word        [Q7] Quiz 7 graph
+%    [SG] Midterm 2 Study Guide (P5 pre-factored, domain added)
+%    Everything else uses the same structure with new numbers.
+%    No problem is copied from the departmental final.
+%
+%  CONTENTS                                      pts   part  source
+%  --------                                      ---   ----  ------
+%   Page 1  P1  vertex form, all parts (4.1-4.2)   15   I    new #s
+%           P2  read a parabola graph (4.1-4.2)    10   I    [Q7] graph
+%   Page 2  P3  quadratic application (4.2)        10   I    new
+%           P4  square root property (4.4)          6   II   [SG]
+%   Page 3  P5  divide + domain (7.1-7.3)          12   I    [SG]
+%           P6  subtract rational exprs (7.4)      10   I    [Q6]
+%   Page 4  P7  rational equation (7.5)             6   II   [Q6]
+%           P8  simplify radical, rat. exp (8.1)    8   I    (a) [Q6]
+%   Page 5  P9  radical domain (8.2)                5   I    new #s
+%           P10 radical equation, no solution (8.5) 5   I    [SG]
+%   Page 6  P11 radical model -- CALCULATOR (8.5)   8   I    new
+%           --- Extra Credit (up to 10 pts), own EC numbering ---
+%           EC1 conjugate product (8.4)            +3        [Q7]
+%           EC2 radical equation (8.5)             +7        new
+%               sqrt(x^2+4x) = 2 -> x = -2 +- 2sqrt2, both valid
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Lower \workscale (e.g. 0.9) to shrink every \work{} space at once.
+%  The side-by-side boxes use fixed heights; edit those directly in
+%  the \begin{minipage}[t][HEIGHT] lines.
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key: answers in dark red, laid over the work space
+%   student      student copy; pages break exactly where the key's do
+%   Example:     \usepackage[student]{math1215exam}
+\usepackage[]{math1215exam}
+
+\examtitle{Midterm 2}
+\examchapters{4, 7, 8}
+\examdate{November 10, 2026}
+\examtime{75 minutes}
+\exampoints{100}
+
+\begin{document}
+
+\instructions{Show your work for full credit. Calculators are allowed.
+Write points as $(x,\,y)$ when a point is asked for.}
+
+%=====================  PAGE 1 : SECTIONS 4.1, 4.2  ===================
+
+\prob[15]{Let \;$f(x)=\tfrac{1}{2}(x+2)^{2}-8$. \;Use this function to answer each question below.}
+\vspace{4pt}
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+  (a)\; Does the graph open up or down? \hfill (2 pts)\\[5pt]
+  \gi\circled{up \,{\Large\smiley}} \qquad \textbf{down \,{\Large\frownie}}
+
+  \vspace{12pt}
+  (b)\; What point is the vertex? \hfill (2 pts)\\[6pt]
+  \gi$(x,y)=$ \blk[1.1in]{$(-2,\ -8)$}
+
+  \vspace{12pt}
+  (c)\; Equation of the axis of symmetry: \hfill (2 pts)\\[6pt]
+  \gi\blk[1.3in]{$x=-2$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+  (d)\; What point is the vertical intercept? \hfill (3 pts)
+  \key{$f(0)=\tfrac12(2)^2-8=2-8=-6$}
+  \vspace{0.45in}
+  \gi$(x,y)=$ \blk[1.1in]{$(0,\ -6)$}
+
+  \vspace{12pt}
+  (e)\; State the domain and range. \hfill (3 pts)\\[6pt]
+  \gi Domain: \blk[1.2in]{$(-\infty,\infty)$}\\[8pt]
+  \gi Range:\ \; \blk[1.2in]{$[-8,\infty)$}
+\end{minipage}
+
+\vspace{14pt}
+(f)\; Find the horizontal intercept(s). Write your answers as points. \hfill (3 pts)
+\key{\ai$\tfrac12(x+2)^2-8=0 \Rightarrow \tfrac12(x+2)^2=8 \Rightarrow (x+2)^2=16
+\Rightarrow x+2=\pm4 \Rightarrow x=2$ or $x=-6$}
+\work{1.25}
+\hfill \blk[2.2in]{$(2,\ 0)$ and $(-6,\ 0)$}
+
+%-----------------------------------------------------------------------
+% [Q7] graph from Quiz 7 P4, asked the way the final asks it.
+\prob[10]{Use the graph of $f(x)$ to answer the questions.}
+\vspace{2pt}
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}
+  \begin{axis}[
+      readgraph,
+      width=3.4in, height=3.55in,
+      xmin=-6, xmax=4, ymin=-3, ymax=11,
+      xtick={-6,-5,...,4}, ytick={-2,-1,...,10},
+      xticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$},
+      yticklabels={$-2$,,,,$2$,,$4$,,$6$,,$8$,,$10$},
+      tick label style={font=\footnotesize},]
+    \addplot[red, thick, domain=-4.6:2.6, samples=200] {-(x+1)^2+9};
+  \end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{6pt}
+  (a)\; Estimate $f(1)$. \hfill (2 pts)\\[8pt]
+  \gi$f(1)\approx$ \blk[1.1in]{$5$}
+
+  \vspace{16pt}
+  (b)\; Estimate the $x$-value(s) that make\\
+  \gi$f(x)=5$. \hfill (3 pts)\\[8pt]
+  \gi$x\approx$ \blk[1.3in]{$-3,\ 1$}
+
+  \vspace{16pt}
+  (c)\; Estimate the horizontal intercept(s).\\
+  \gi Write answers as points. \hfill (3 pts)\\[8pt]
+  \gi\blk[2.0in]{$(-4,\ 0)$ and $(2,\ 0)$}
+
+  \vspace{16pt}
+  (d)\; State the domain and range. \hfill (2 pts)\\[8pt]
+  \gi Domain: \blk[1.2in]{$(-\infty,\infty)$}\\[8pt]
+  \gi Range:\ \; \blk[1.2in]{$(-\infty,\,9]$}
+\end{minipage}
+
+\newpage
+%==================  PAGE 2 : SECTIONS 4.2, 4.4 - 4.6  ================
+
+\prob[10]{The number of visitors to a state park, in thousands, is modeled by
+\;$V(t)=-2(t-4.5)^{2}+60$, \;where $t$ is years since 2010.}
+
+\sub{a}{Find $V(7)$ and write a sentence explaining its meaning.}{5}
+\key{\ai$V(7)=-2(2.5)^2+60=-2(6.25)+60=-12.5+60=\mathbf{47.5}$\\[2pt]
+\ai In 2017, the park had about 47.5 thousand (47,500) visitors.}
+\work{1.75}
+
+\sub{b}{When did the number of visitors reach its maximum, and what was the
+    maximum? Answer in a complete sentence.}{5}
+\key{\ai Vertex $(4.5,\ 60)$. \textbf{Midway through 2014}, the number of visitors
+reached a maximum of 60 thousand (60,000).}
+\work{1.6}
+
+%-----------------------------------------------------------------------
+\prob[6]{Solve using the square root property. \quad $3(x-2)^{2}-27=0$}
+\key{\ai$3(x-2)^2=27 \Rightarrow (x-2)^2=9 \Rightarrow x-2=\pm3 \Rightarrow x=5$ or $x=-1$}
+\work{3.0}
+\hfill $x=$ \blk[1.6in]{$5,\ -1$}
+
+\newpage
+%==================  PAGE 3 : SECTIONS 7.1 - 7.4  =====================
+
+% [SG] Study Guide Module 4, P2(a), pre-factored, plus a domain question.
+\prob[12]{Use the expression below to answer both parts.
+\quad $\dfrac{w+2}{(w-7)(w+2)}\div\dfrac{w-3}{(w-7)(w+3)}$}
+
+\sub{a}{Divide. Simplify your answer completely.}{6}
+\key{\ai Multiply by the reciprocal:\;
+$\dfrac{w+2}{(w-7)(w+2)}\cdot\dfrac{(w-7)(w+3)}{w-3}=\mathbf{\dfrac{w+3}{w-3}}$}
+\work{1.55}
+\hfill \blk[1.4in]{$\dfrac{w+3}{w-3}$}
+
+\sub{b}{State the domain of the expression.}{6}
+\ai\textit{Hint: the domain comes from the \textbf{original} expression, not your
+    simplified answer.}\par
+\key{\ai Denominators: $(w-7)(w+2)$ and $(w-7)(w+3)$ give $w\ne7,\,-2,\,-3$.\\[2pt]
+\ai We divide by $\frac{w-3}{(w-7)(w+3)}$, so it cannot be zero: $w\ne3$ (also visible in the answer to (a)).}
+\work{1.0}
+\ai All real numbers except \blk[2.4in]{$w=7,\ -2,\ -3,\ 3$}
+
+% [Q6] Quiz 6 P1, word for word.
+\prob[10]{Subtract. Simplify your answer completely. \textbf{Show your work.}
+\quad $\dfrac{7g-7}{g^{2}-g-12}-\dfrac{3}{g-4}$}
+\key{\ai Factor: $g^{2}-g-12=(g-4)(g+3)$, so LCD $=(g-4)(g+3)$.\\[3pt]
+\ai$\dfrac{7g-7}{(g-4)(g+3)}-\dfrac{3(g+3)}{(g-4)(g+3)}
+=\dfrac{7g-7-3g-9}{(g-4)(g+3)}=\dfrac{4g-16}{(g-4)(g+3)}
+=\dfrac{4(g-4)}{(g-4)(g+3)}=\mathbf{\dfrac{4}{g+3}}$}
+
+\newpage
+%==================  PAGE 4 : SECTIONS 7.5, 8.1  ======================
+
+% [Q6] Quiz 6 P2, word for word.
+\prob[6]{Solve the rational equation. Check your answer(s) in the original equation.
+\quad $2x=\dfrac{-4}{x-3}$}
+\key{\ai Excluded value: $x=3$. Multiply both sides by $(x-3)$:\\[2pt]
+\ai$2x(x-3)=-4 \;\Rightarrow\; 2x^{2}-6x+4=0
+\;\Rightarrow\; x^{2}-3x+2=0 \;\Rightarrow\; (x-1)(x-2)=0$\\[2pt]
+\ai Check: $x=1$: $2=\tfrac{-4}{-2}$ \checkmark \qquad $x=2$: $4=\tfrac{-4}{-1}$ \checkmark}
+\work{4.0}
+\hfill $x=$ \blk[1.6in]{$1,\ 2$}
+
+%-----------------------------------------------------------------------
+\prob[8]{Simplify or evaluate. Assume all variables are nonnegative.}
+\vspace{4pt}
+
+\noindent
+\begin{minipage}[t][3.0in]{0.48\linewidth}
+  (a)\; $\sqrt{180x^{2}y^{6}}$ \hfill (4 pts)
+  \key{$180=36\cdot5$\\[2pt]
+  $\sqrt{36x^2y^6}\cdot\sqrt5$}
+
+  \vfill
+  \hfill \blk[1.5in]{$6xy^{3}\sqrt{5}$}
+\end{minipage}\hfill
+\begin{minipage}[t][3.0in]{0.48\linewidth}
+  (b)\; Evaluate: \;$16^{3/4}$ \hfill (4 pts)
+  \key{$\left(\sqrt[4]{16}\right)^3=2^3$}
+
+  \vfill
+  \hfill \blk[1.3in]{$8$}
+\end{minipage}
+
+\newpage
+%==================  PAGE 5 : SECTIONS 8.2, 8.5  ======================
+
+\prob[5]{State the domain of the function. \quad $g(x)=5-2\sqrt{3x-12}$}
+\key{\ai Even root: $3x-12\ge0 \Rightarrow 3x\ge12$. \;
+The $5$ and $-2$ outside do not matter.}
+\work{2.9}
+\hfill Domain: \blk[1.6in]{$x\ge4$ \ or \ $[4,\infty)$}
+
+%-----------------------------------------------------------------------
+% [SG] Study Guide Module 6, P2(b).
+\prob[5]{Find $x$ such that $f(x)=0$. If there is no solution, say so and explain why.
+\quad $f(x)=10+5\sqrt{x-1}$}
+\key{\ai$5\sqrt{x-1}=-10 \Rightarrow \sqrt{x-1}=-2$. A square root is never negative.\\[2pt]
+\ai (Squaring anyway gives $x=5$, but $10+5\sqrt4=20\ne0$: extraneous.)}
+\work{3.6}
+\hfill $x=$ \blk[1.6in]{no solution}
+
+\newpage
+%==================  PAGE 6 : SECTION 8.5 + EXTRA CREDIT  =============
+
+\prob[8]{\textit{(You may want to use a calculator for this question.)}\\[3pt]
+\hspace*{1.2em}On a clear day, the distance you can see to the horizon is modeled by
+$d(h)=1.22\sqrt{h}$ miles,\\
+\hspace*{1.2em}where $h$ is your height above sea level in feet.}
+
+\sub{a}{How far can you see from a lookout 150 feet above sea level?
+    Round to two decimal places.}{4}
+\key{\ai$d(150)=1.22\sqrt{150}\approx1.22(12.2474)\approx\mathbf{14.94}$ miles}
+\work{1.1}
+\hfill \blk[1.6in]{$14.94$ miles}
+
+\sub{b}{How high must you be to see 20 miles to the horizon? Round to the nearest
+    foot, and include units.}{4}
+\key{\ai$1.22\sqrt{h}=20 \Rightarrow \sqrt{h}=\dfrac{20}{1.22}\approx16.3934
+\Rightarrow h\approx(16.3934)^2\approx268.7$}
+\work{1.2}
+\hfill \blk[1.6in]{$269$ feet}
+
+%-----------------------------------------------------------------------
+\banner{Extra Credit}{(up to 10 points)}
+
+% [Q7]
+\ecprob[3]{Multiply and simplify. Your answer should be an integer.
+\quad $\bigl(7+\sqrt{13}\bigr)\bigl(7-\sqrt{13}\bigr)$}
+\key{\ai$7^{2}-\bigl(\sqrt{13}\bigr)^{2}=49-13=\mathbf{36}$}
+\work{0.9}
+
+\ecprob[7]{Solve \;$\sqrt{x^{2}+4x}=2$. \;Check every candidate in the original equation.}
+\vspace{4pt}
+\hspace*{1.2em}You may use the quadratic formula: \quad $x=\dfrac{-b\pm\sqrt{b^{2}-4ac}}{2a}$
+\key{\ai Square: $x^2+4x=4 \Rightarrow x^2+4x-4=0$, \;so $a=1,\ b=4,\ c=-4$.\\[3pt]
+\ai$x=\dfrac{-4\pm\sqrt{16+16}}{2}=\dfrac{-4\pm\sqrt{32}}{2}=\dfrac{-4\pm4\sqrt2}{2}=\mathbf{-2\pm2\sqrt2}$\\[3pt]
+\ai Check: both make $x^2+4x=4$, so $\sqrt4=2$ \checkmark\ for each.
+\;($x\approx0.83$ and $x\approx-4.83$.) \;\textbf{Both solutions work.}}
+
+\end{document}
+
+%=====================================================================
+%  SPARE BANK -- swap-ins if you want more (or fewer) repeats.
+%=====================================================================
+%
+% --- P1  [SG] f(x) = 2(x-1)^2 - 8: up; (1,-8); x=1; (0,-6);
+%         D (-inf,inf), R [-8,inf); x-ints (3,0), (-1,0)
+% --- P3  [SG] R(n) = -2.5(n-80)^2 + 16000: R(60) = $15,000;
+%         max $16,000 at 80 units
+% --- (old P7, removed) [SG] (1/x + 1/3)/(1/x - 1/3) = (3+x)/(3-x)
+% --- P8  [SG] 125^(2/3) = 25
+% --- P9  [SG] g(x) = 7 - 3 sqrt(4x+12): x >= -3
+% --- P11 [SG] skid marks S(d) = 5.5 sqrt(d): 120 ft -> 60.25 mph;
+%         45 mph -> 66.9 ft
+%=====================================================================

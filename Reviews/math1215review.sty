@@ -1,0 +1,296 @@
+%=====================================================================
+%  math1215review.sty  --  MATH 1215 Intermediate Algebra study guides
+%
+%  Layout for the Midterm 1, Midterm 2 and Final study guides. The guide
+%  files hold only content. Same look as the CCDM 114N study guides.
+%
+%  PACKAGE OPTIONS  (default: the ANSWER KEY, Letter paper)
+%    student    STUDENT COPY. Answers and every instructor note are left
+%               out of the PDF; \workspace opens blank room under each
+%               problem. Post this one.
+%    camera     DOCUMENT-CAMERA COPY. Answers and notes typeset in WHITE
+%               so the page matches the key and leaves room to work. The
+%               white text is recoverable by select-all -- never post it.
+%    nomap      Leaves out the \finalref cross-references, e.g. before
+%               sharing the key.
+%    nopatter   Leaves out the instructor notes (\say, \pnote, talkbox).
+%    tablet     12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+).
+%
+%  PREAMBLE SETUP (in each guide)
+%    \reviewtitle{Final Exam Study Guide}
+%    \reviewscope{Cumulative Review}      % or Chapters 1--3
+%    \reviewtagline{...}                  % optional italic line
+%  The title block prints itself at \begin{document}.
+%
+%  BODY COMMANDS
+%    \module{Title}{Sections}{Weight}  module heading, midterm style
+%    \module{Title}{description}       module heading, final style
+%                                      (both restart the P numbering)
+%    \parttitle{Title}{subtitle}       PART divider
+%    \begin{defbox}{..}  \begin{watchbox}{..}  \begin{talkbox}{..}
+%    \begin{example}[..] ... \end{example}    \begin{excont}{n}{..}
+%    \begin{prob}[..] \begin{parts} \item .. \end{parts} \end{prob}
+%    \begin{choices} \item .. \end{choices}   select-one check boxes
+%    \ans{..}  \workspace{1.2in}  \finalref{..}  \nope{..}  \youtry{..}
+%    \say{..}  \pnote{..}              instructor notes (key only)
+%    \co{f}{g}  \soap  \fnbox{..}  \attempt{n}
+%    gridgraph                         pgfplots axis style
+%    \sectionbanner{..}                centered heading with a rule
+%    \summarypage{One-Page Review}     new page, then that heading
+%    \closingnote{...}                 small italic line, page bottom
+%%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{math1215review}[2026/12/21 MATH 1215 study guides]
+
+\newif\iftablet      \tabletfalse
+\newif\ifsolutions   \solutionstrue
+\newif\ifkeeplayout  \keeplayoutfalse
+\newif\ifshowmap     \showmaptrue
+\newif\ifpatter      \pattertrue
+\DeclareOption{tablet}{\tablettrue}
+\DeclareOption{student}{\solutionsfalse\keeplayoutfalse}
+\DeclareOption{camera}{\solutionsfalse\keeplayouttrue}
+\DeclareOption{nomap}{\showmapfalse}
+\DeclareOption{nopatter}{\patterfalse}
+\ProcessOptions\relax
+
+%---------------------------- packages ------------------------------
+\iftablet
+  \RequirePackage[fontsize=12pt]{scrextend}
+\fi
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{mathptmx}
+\iftablet
+  \RequirePackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \RequirePackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage[makeroom]{cancel}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- guide data ----------------------------
+\newcommand{\@reviewtitle}{Study Guide}
+\newcommand{\@reviewscope}{}
+\newcommand{\@reviewtagline}{}
+\newcommand{\reviewtitle}[1]{\renewcommand{\@reviewtitle}{#1}}
+\newcommand{\reviewscope}[1]{\renewcommand{\@reviewscope}{#1}}
+\newcommand{\reviewtagline}[1]{\renewcommand{\@reviewtagline}{#1}}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\definecolor{fblue}{HTML}{1F4FBF}      % graph of f
+\definecolor{finvpink}{HTML}{C2189B}   % graph of its inverse
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else \@reviewtitle\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- \@reviewscope}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- title ---------------------------------
+\newcommand{\makereviewtitle}{%
+  \begin{center}
+    {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+    {\large\bfseries \@reviewtitle \quad$\bullet$\quad \@reviewscope}\\[3pt]
+    {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}%
+    \ifx\@reviewtagline\@empty\else\\[3pt]{\small\itshape \@reviewtagline}\fi
+  \end{center}
+  \vspace{3pt}\hrule\vspace{6pt}}
+\AtBeginDocument{\makereviewtitle}
+
+%---------------------------- answers -------------------------------
+\newcommand{\answercolor}{solred}
+
+% Everything inside a \hideall group is white, whatever color it asks for.
+\newcommand{\hideall}{%
+  \renewcommand{\answercolor}{hidden}%
+  \colorlet{black}{hidden}\colorlet{gray}{hidden}\colorlet{red}{hidden}%
+  \colorlet{blue}{hidden}\colorlet{solred}{hidden}\colorlet{optblue}{hidden}%
+  \colorlet{fblue}{hidden}\colorlet{finvpink}{hidden}\color{hidden}}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \hideall
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+% Blank work room. Suppressed when the whited-out answer already holds
+% the space open, so the two builds stay the same length.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+% \@instructor{text}: printed on the key, white on the camera copy (its
+% space is kept), and left out of the student copy completely.
+\newcommand{\@instructor}[1]{%
+  \ifsolutions #1\else\ifkeeplayout{\hideall #1}\fi\fi}
+
+% Cross-reference to the departmental review. Dropped by nomap.
+\newcommand{\finalref}[1]{\ifshowmap\@instructor{%
+  \par\vspace{-2pt}{\footnotesize\itshape\textcolor{optblue}{$\hookrightarrow$~#1}}\par\vspace{4pt}}\fi}
+
+% Instructor notes. Dropped by nopatter.
+\newcommand{\say}[1]{\ifpatter\@instructor{%
+  \par\vspace{6pt}{\small\itshape$\rhd$~#1}\par\vspace{6pt}}\fi}
+\newcommand{\pnote}[1]{\ifpatter\@instructor{\textnormal{\small(#1)}}\fi}
+
+%---------------------------- boxes ---------------------------------
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% Say it, do not write it: an instructor note in a box.
+\newtcolorbox{@talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+\NewDocumentEnvironment{talkbox}{m +b}{\ifpatter\@instructor{%
+  \begin{@talkbox}{#1}#2\end{@talkbox}}\fi}{}
+
+%---------------------------- examples ------------------------------
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+
+%---------------------------- graphing ------------------------------
+% Axis style for the graph-reading problems.
+\pgfplotsset{gridgraph/.style={
+  axis lines=middle, grid=both,
+  major grid style={gray!35}, minor grid style={gray!15},
+  minor tick num=1,
+  tick label style={font=\tiny},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={font=\small}, ylabel style={font=\small},
+  clip=true}}
+
+%---------------------------- structure -----------------------------
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+\newcounter{probnum}
+% \module{Title}{Textbook sections}{Weight}  or  \module{Title}{description}
+\NewDocumentCommand{\module}{m m g}{%
+  \setcounter{probnum}{0}%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}%
+  \IfValueT{#3}{\hfill\weight{#3}}%
+  \par\nobreak\vspace{1pt}{\small\itshape \IfValueT{#3}{Textbook: }#2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+% Select-one-option lists, with empty check boxes.
+\newenvironment{choices}{\begin{itemize}[label=$\square$,leftmargin=2.4em,itemsep=1pt,topsep=3pt]}%
+  {\end{itemize}}
+
+% PART divider.
+\newcommand{\parttitle}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \if\relax\detokenize{#2}\relax\else
+    \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}\fi
+  \vspace{-4pt}\hrule\vspace{4pt}}
+
+% Centered heading with a rule under it; \summarypage starts a new page.
+\newcommand{\sectionbanner}[1]{%
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-2pt}\hrule\vspace{6pt}}
+\newcommand{\summarypage}[1]{\newpage\sectionbanner{#1}}
+
+% Centered small italic closing line at the bottom of the page.
+\newcommand{\closingnote}[1]{\vfill\begin{center}\small\itshape #1\end{center}}
+
+\endinput

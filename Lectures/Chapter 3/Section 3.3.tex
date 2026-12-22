@@ -1,0 +1,257 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 3.3 -- Composing Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W5_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{3.3}{Composing Functions}
+\lecturetime{20}{17}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{What composition is (Segment 1)}
+\pace{0:04}{0:12}{Composing algebraically (Segment 2)}
+\pace{0:12}{0:18}{Composition in context: when does the chain hook up? (Segment 3)}
+\pace{0:18}{0:20}{Close (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: The functions for this section, Composition of functions, Composing algebraically, and Composition in applications.}
+
+\begin{cutlist}{3}{17}
+  \item \cut{\textbf{Part (c) of Example~\ref{ex:algcomp}}} (3 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition, and erase first.} Wipe Section 3.2's $f$, $g$, and $h$ off the board before you say anything --- the book redefines all three letters in this section and you cannot have both sets up at once. Then: ``New section, and one new idea, and it is not an operation on numbers. In Section 3.2, two functions went in and we did arithmetic on their outputs. Now we do something else: we take the output of one function and \emph{feed it into} the other one as input. Nothing gets added or multiplied. One machine's answer becomes the next machine's question.''}
+
+%---------------------------------------------------------------
+\segment{1. What composition is \pnote{never cut}}{4 min}
+
+\begin{defbox}{The functions for this section --- these are new}
+$f(x) = 3x+9$ \qquad $g(x) = 2x-7$ \qquad $h(x) = 3x^2+5x-10$
+\end{defbox}
+
+\begin{defbox}{Composition of functions}
+A \textbf{composition} runs two functions in sequence: the
+\textbf{output} of the first becomes the \textbf{input} of the second.\\[4pt]
+\[
+x \;\longrightarrow\; \fnbox{g} \;\longrightarrow\; g(x)
+  \;\longrightarrow\; \fnbox{f} \;\longrightarrow\; f(g(x))
+\]
+\[
+\co{f}{g}(x) = f(g(x))
+\]
+Read it ``$f$ composed with $g$'' or ``$f$ of $g$ of $x$.''\\[3pt]
+\textbf{Work from the inside out.} The function written on the
+\emph{inside} runs \emph{first}.\\[4pt]
+\textbf{To compose two functions, the output of the inner one must be
+the same quantity as the input the outer one needs.} That is the only
+thing that makes a composition legal --- and it is a question about
+units, not about algebra.
+\end{defbox}
+
+\begin{talkbox}{Composition is not multiplication, and the notation is nearly identical}
+They have spent a section on $(fg)(x) = f(x)\cdot g(x)$ and you
+are now writing $\co{f}{g}(x) = f(g(x))$ on the same board. One small
+ring is the entire visual difference and it means something completely
+different. Write $\nope{f(g(x)) = (3x+9)(2x-7)}$, cross it out, and say
+the distinction in one sentence: \textbf{multiplying runs both machines
+on the same input and multiplies the two answers; composing runs one
+machine on the other machine's answer.} Then say the thing that makes
+it concrete --- in a composition, only one of the two functions ever
+sees $x$ at all.
+\end{talkbox}
+
+\begin{example}[Compose numerically, given $f(x) = 3x+9$, \; $g(x) = 2x-7$, \; $h(x) = 3x^2+5x-10$.]\label{ex:numcomp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(g(4))$
+  \item $g(f(4))$
+  \item $h(g(1))$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Inside first: $g(4) = 2(4)-7 = 1$. \; Then $f(1) = 3(1)+9 = \mathbf{12}$.\\[5pt]
+\textbf{(b)} \; Inside first: $f(4) = 3(4)+9 = 21$. \; Then $g(21) = 2(21)-7 = \mathbf{35}$.\\[5pt]
+\textbf{(c)} \; Inside first: $g(1) = 2(1)-7 = -5$. \; Then $h(-5) = 3(-5)^2+5(-5)-10 = 75-25-10 = \mathbf{40}$.}
+\say{\textbf{Three minutes, no shortcuts, and do not let it feel like a warm-up.}\\
+(1) \textbf{Same input, two orders, two different answers.} (a) and (b) both start at 4 and they land twelve and thirty-five. Put those two numbers next to each other and leave them there. \textbf{That is the proof that $\co{f}{g} \neq \co{g}{f}$}, and it is a proof they can see, which the algebra in Example~\ref{ex:algcomp} is not.\\
+(2) \textbf{Write these three answers in a box in the corner and do not erase them.} They are the answer key for Example~\ref{ex:algcomp}. At the end of each part of 75 you will substitute back into the composed function and land on 12, 35, and 40 again --- which is the only self-check this section has, and the students who adopt it stop losing points to reversed order forever.\\
+(3) \textbf{In (c), say ``negative five squared is positive twenty-five'' out loud.} It is not today's topic and it will cost somebody the problem anyway.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Composing algebraically \pnote{never cut (a) and (b); (c) is optional}}{8 min}
+
+\say{\textbf{The one sentence that makes this segment easy, and say it before the first line goes up:} ``This is the same substitution you have done all semester. To find $f(4)$ you put a 4 wherever there was an $x$. To find $f(g(x))$ you put \emph{the whole function $g$} wherever there was an $x$. That is the only difference --- the thing going into the slot is bigger. Put parentheses around it, every time, without exception.''}
+
+\begin{defbox}{Composing algebraically}
+To find $f(g(x))$: take the \textbf{entire} function $g(x)$ and
+substitute it into \textbf{every} input variable of $f$.\\[3pt]
+\textbf{Put it in parentheses when you substitute.} Then simplify.\\[4pt]
+$\co{f}{g}(x) = f(g(x))$ \qquad and \qquad
+$\co{g}{f}(x) = g(f(x))$ \qquad are \textbf{not} the same function.
+\end{defbox}
+
+\begin{example}[Combine by composition, given $f(x) = 3x+9$, \; $g(x) = 2x-7$, \; $h(x) = 3x^2+5x-10$.]\label{ex:algcomp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(g(x))$
+  \item $\co{g}{f}(x)$
+  \item $h(g(x))$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Substitute all of $g(x)$ into the input of $f(x) = 3x+9$.
+\begin{align*}
+f(g(x)) &= 3(2x-7) + 9 && \text{\small $g(x)$ goes in the slot, in parentheses.}\\
+&= 6x - 21 + 9 && \text{\small Distribute the 3.}\\
+&= 6x - 12
+\end{align*}
+\hspace*{1em}{\small Check: $6(4)-12 = 12$, which is what $f(g(4))$ came out to in Example~\ref{ex:numcomp}(a).}\\[6pt]
+\textbf{(b)} \; Now the other order. Substitute $f(x)$ into the input of $g(x) = 2x-7$.
+\begin{align*}
+\co{g}{f}(x) = g(f(x)) &= 2(3x+9) - 7\\
+&= 6x + 18 - 7 && \text{\small Distribute the 2.}\\
+&= 6x + 11
+\end{align*}
+\hspace*{1em}{\small Check: $6(4)+11 = 35$, which is what $g(f(4))$ came out to in Example~\ref{ex:numcomp}(b).}\\[3pt]
+\hspace*{1em}{\small $6x-12$ and $6x+11$ are different functions. \textbf{The order of a composition matters.}}\\[6pt]
+\textbf{(c)} \; Substitute $g(x)$ into \emph{every} $x$ of $h(x) = 3x^2+5x-10$ --- there are two of them.
+\begin{align*}
+h(g(x)) &= 3(2x-7)^2 + 5(2x-7) - 10\\
+&= 3(2x-7)(2x-7) + 5(2x-7) - 10 && \text{\small A square is the binomial times itself.}\\
+&= 3(4x^2 - 14x - 14x + 49) + 10x - 35 - 10 && \text{\small Multiply out; distribute the 5.}\\
+&= 3(4x^2 - 28x + 49) + 10x - 45 && \text{\small Combine like terms inside.}\\
+&= 12x^2 - 84x + 147 + 10x - 45 && \text{\small\shortstack[l]{Distribute the 3 ---\\across all three terms.}}\\
+&= 12x^2 - 74x + 102 && \text{\small Combine like terms.}
+\end{align*}
+\hspace*{1em}{\small Check: $12(1)^2 - 74(1) + 102 = 40$, which is what $h(g(1))$ came out to in Example~\ref{ex:numcomp}(c).}}
+\say{\textbf{Four notes. The first two are the segment; the last two are (c).}\\
+(1) \textbf{Say ``in the slot'' every time you substitute, and always write the parentheses before you write what goes in them.} Students who write $3\cdot 2x-7+9$ have not made an algebra error, they have made a punctuation error, and it is unrecoverable.\\
+(2) \textbf{Put (a) and (b) side by side and ask which one is $\co{f}{g}$.} The answer is (a), and the reason is worth ten seconds: in $\co{f}{g}$, $g$ is written on the right, closest to the $x$, so $g$ touches the input first. \textbf{Right-to-left feels backwards and it is the single most common reason a student composes the wrong way around.} Tie it to the numbers in the corner --- 12 and 35 --- so the distinction has a consequence they have already seen.\\
+(3) \textbf{In (c), write the wrong substitution first and cross it out:} $\nope{h(g(x)) = 3(2x-7)^2 + 5x - 10}$. The second $x$ got left behind. Ask how many $x$'s are in $h$, get ``two,'' and then say the rule as a count rather than as a principle: \emph{two $x$'s in, two copies of $g$ out.}\\
+(4) \textbf{The squaring line is Section 3.1's warning coming home, and it is worth the fifteen seconds.} Before you expand, write $\nope{(2x-7)^2 = 4x^2 + 49}$ and cross it out. Exponents distribute over times and divide, never over plus and minus. \textbf{Write the square out as $(2x-7)(2x-7)$ on its own line} --- do not let anybody square it in their head, including you.\\[3pt]
+\textbf{Pacing note:} (a) and (b) together should take three minutes. If they take five, do (c) anyway and cut Example~\ref{ex:drywall}(a) instead --- (c) is the part the homework is built on.}
+\end{example}
+
+\youtry{Same $f$ and $g$: find $g(g(x))$. \cuttable\ \ans{$g(g(x)) = 2(2x-7)-7 = 4x-14-7 = 4x-21$.}}
+
+%---------------------------------------------------------------
+\segment{3. Composition in context: when does the chain hook up? \pnote{never cut part (b)}}{6 min}
+
+\begin{defbox}{Composition in applications}
+Two functions compose when the \textbf{output units of the inner
+function} are the \textbf{input units of the outer function}.\\[4pt]
+\hspace*{1em} $\un{hours} \;\longrightarrow\; \fnbox{D} \;\longrightarrow\;
+\un{square feet} \;\longrightarrow\; \fnbox{C} \;\longrightarrow\; \un{dollars}$\\[4pt]
+The composed function takes the \emph{first} input and returns the
+\emph{last} output --- here, hours in and dollars out. The middle
+quantity disappears from the final formula, but it is what made the
+chain legal in the first place.
+\end{defbox}
+
+\begin{example}[A leaking pipe.]\label{ex:drywall} The drywall damaged by a small leak in a pipe is modeled by
+\[
+D(h) = 0.75h + 1
+\]
+where $D(h)$ is the drywall damaged, in square feet, $h$ hours after the leak starts. The cost to repair water-damaged drywall is modeled by
+\[
+C(a) = 20a + 150
+\]
+where $C(a)$ is the cost in dollars to repair $a$ square feet of damaged drywall.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Find the cost to repair 3 square feet of damage. \cuttable
+  \item Find a function giving the repair cost in terms of how long the leak ran.
+  \item Use it to find the cost of a leak that ran for 2 days.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The damage is given, so this is ordinary evaluation --- no composition.
+\[ C(3) = 20(3) + 150 = 210 \]
+Repairing 3 square feet of damage costs about \textbf{\$210}.\\[6pt]
+\textbf{(b)} \; We want cost from \emph{hours}, but $C$ does not take hours --- it takes square feet.
+$D$ turns hours into square feet. So $D$'s output is exactly $C$'s input, and the two chain:
+\begin{align*}
+C(a) &= 20a + 150\\
+C(D(h)) &= 20(0.75h + 1) + 150 && \text{\small Substitute all of $D(h)$ in the slot.}\\
+&= 15h + 20 + 150 && \text{\small Distribute the 20.}\\
+&= 15h + 170
+\end{align*}
+$C(D(h)) = 15h+170$ is the repair cost in \textbf{dollars} after a leak of $h$ \textbf{hours}.\\[6pt]
+\textbf{(c)} \; The input must be in hours, and 2 days $= 48$ hours.
+\[ C(D(48)) = 15(48) + 170 = 720 + 170 = 890 \]
+A leak running for 2 days costs about \textbf{\$890} to repair.}
+\say{\textbf{Part (b) is the whole point of the section and part (c) is where they lose the points.}\\
+(1) \textbf{Do not start by composing. Start by asking what $C$ eats.} ``$C$ takes square feet. We were handed hours. Is there anything in this problem that turns hours into square feet?'' Let them find $D$. \textbf{That question --- not the substitution --- is what the exam is testing}, and it is the only place all day where the student assembles the chain instead of being handed it.\\
+(2) \textbf{Write the chain of units on the board before you write any algebra:} hours into $D$, square feet out; square feet into $C$, dollars out. Then point out that $a$ never appears in the answer. The middle quantity is scaffolding.\\
+(3) \textbf{In (c), the unit conversion is the trap and it is deliberate.} The problem says days; $h$ is in hours. A student who substitutes 2 gets \$200, which is a perfectly reasonable-looking number for a plumbing repair, and nothing about it announces itself as wrong. \textbf{Say that out loud} --- it is the same silent-error lesson as the minus sign in Section~3.2 and the reversed order in Segment~2, arriving a third time in a third costume.\\[3pt]
+\textbf{If you have a spare thirty seconds and only if you do:} check (c) the long way. $D(48) = 0.75(48)+1 = 37$ square feet, and $C(37) = 20(37)+150 = 890$. Same answer, two routes --- which is what a composed function \emph{is}, and it is the best thirty seconds available in this section.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Close}{2 min}
+
+\begin{talkbox}{The sentences to close on}
+Composing is the new idea, and it is not arithmetic on two answers; it is one function's output walking into the other function's input, which is why the inside one runs first and why the order changes the answer.
+\\[3pt]
+And every single error today --- the dropped negative, the reversed composition, the $x$ left behind, the days-for-hours --- produces something that \emph{looks like a right answer}, so the only defense is the habit: parentheses first, substitute second, and check one number.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``$f(x) = 3x+9$ and $g(x) = 2x-7$ are both degree one. What is the degree of $f(g(x))$? What was the degree of $h(g(x))$?'' One, and two. ``Can \emph{composing} two degree-one functions ever give you something that is not degree one?'' No: substituting a line into a line just scales and shifts it.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 3.3 --- More Composition \vidtag}{video}
+
+\begin{example}[Let $f(x)=4x-1$ and $g(x)=x+6$. Find \ (a) $f(g(2))$ \quad (b) $g(f(2))$ \vidtag]\label{ex:vcomp}
+\ans{%
+\textbf{(a)} \ $g(2)=8$, \ $f(8)=\mathbf{31}$ \qquad \textbf{(b)} \ $f(2)=7$, \ $g(7)=\mathbf{13}$}
+\say{Video (not in class). Inside first. Same input, two orders, two different answers.}
+\end{example}
+
+\begin{example}[With the same functions, find \ (a) $\co{f}{g}(x)$ \quad (b) $\co{g}{f}(x)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $f(x+6)=4(x+6)-1=\mathbf{4x+23}$ \qquad \textbf{(b)} \ $g(4x-1)=(4x-1)+6=\mathbf{4x+5}$\\ Check with $x=2$: \ $31$ \checkmark \ and \ $13$ \checkmark}
+\say{Video (not in class). Substitute the whole inside function, in parentheses. The numbers from Example \ref{ex:vcomp} are the answer key.}
+\end{example}
+
+\begin{example}[Let $h(x)=x^2-3x+2$ and $k(x)=2x+1$. Find $h(k(x))$. \vidtag]
+\ans{%
+$(2x+1)^2-3(2x+1)+2=4x^2+4x+1-6x-3+2=\mathbf{4x^2-2x}$\\ Check with $x=1$: \ $k(1)=3$, \ $h(3)=2$, \ and \ $4-2=2$ \checkmark}
+\say{Video (not in class). Two $x$'s in $h$, so two copies of $k$. Write the square out as $(2x+1)(2x+1)$.}
+\end{example}
+
+\begin{example}[A ripple on a pond has radius $r(t)=2t$ feet after $t$ seconds. The area of a circle is $A(r)=\pi r^2$. \ (a) Find the area as a function of time. \ (b) Find the area after 5 seconds. \vidtag]
+\ans{%
+\textbf{(a)} \ $A(r(t))=\pi(2t)^2=\mathbf{4\pi t^2}$ square feet \qquad \textbf{(b)} \ $4\pi(25)=100\pi\approx\mathbf{314.2}$ \textbf{square feet}}
+\say{Video (not in class). Seconds in, feet out; feet in, square feet out. The units tell you which function goes inside.}
+\end{example}
+
+\begin{example}[A coupon takes \$20 off: $D(x)=x-20$. Then 8\% tax is added: $T(x)=1.08x$. Find the function for the final price of an item marked $x$ dollars, and the final price of a \$100 item. \vidtag]
+\ans{%
+$T(D(x))=1.08(x-20)=\mathbf{1.08x-21.6}$. \quad For $x=100$: \ $108-21.60=\mathbf{\$86.40}$.}
+\say{Video (not in class). The coupon comes first, so it goes on the inside.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

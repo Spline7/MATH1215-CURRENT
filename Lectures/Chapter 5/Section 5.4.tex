@@ -1,0 +1,253 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 5.4 -- Finding Exponential Models
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W14_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{5.4}{Finding Exponential Models}
+\lecturetime{30}{28}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{An exponential through two points (Segment 1)}
+\pace{0:09}{0:19}{Modeling exponential data (Segment 2)}
+\pace{0:19}{0:22}{Domain and range of an exponential model (Segment 3)}
+\pace{0:22}{0:28}{When the vertical intercept is in the data (Segment 4)}
+\pace{0:28}{0:30}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Exponential through two points, Modeling steps for exponentials, Domain and range of a model, and Given the vertical intercept.}
+
+\begin{cutlist}{2}{28}
+  \item \cut{\textbf{Example~\ref{ex:weed}(c)}} (2 min) --- the domain and range of a model is Example~\ref{ex:iotdr}. If cut, say the answer: ``$[0,4]$, so $[2,7949]$.''
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``That's the picture from the function. Now backward: I give you the picture --- a couple of points, or data --- and you find $a$ and $b$. For a line you needed two points to get $m$ and $b$. Same here.''}
+
+%---------------------------------------------------------------
+\segment{1. An exponential through two points \pnote{never cut}}{9 min}
+
+\begin{defbox}{Exponential through two points \quad(5.4 slide 5)}
+1. Put each point into $y=a\cdot b^x$: two equations. \quad 2. \textbf{Divide} them (later over earlier): $a$ cancels, a power equation in $b$ is left.\\[2pt]
+3. Solve for $b$ --- reciprocal power; if even, \textbf{keep only $b>0$}. \quad 4. Put $b$ and one point back to find $a$. \quad 5. Write $f$; check the other point.
+\end{defbox}
+
+\say{Write this corner line now: ``two points: \emph{divide} $\to b$ (keep $b>0$); put back $\to a$.''}
+
+\begin{example}[Find the exponential function through the points. \pnote{5.4 Example 1, slides 6--10}]\label{ex:twopt}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $(2,24)$ and $(5,192)$ \qquad\qquad (b) \; $(1,900)$ and $(3,100)$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $24=a\,b^2$, \quad $192=a\,b^5$. \qquad
+$\dfrac{192}{24}=\dfrac{a\,b^5}{a\,b^2} \;\Rightarrow\; 8=b^3 \;\Rightarrow\; b=8^{1/3}=2$.\\[3pt]
+\hspace*{1em}$24=a(2)^2=4a \;\Rightarrow\; a=6$. \qquad $f(x)=6(2)^x$. \quad Check: $f(5)=6(32)=192$ \checkmark\\[5pt]
+\textbf{(b)} \; $900=a\,b$, \quad $100=a\,b^3$. \qquad
+$\dfrac{100}{900}=\dfrac{a\,b^3}{a\,b} \;\Rightarrow\; \tfrac19=b^2 \;\Rightarrow\; b=\pm\tfrac13 \;\Rightarrow\; b=\tfrac13$ \; (a base is positive).\\[3pt]
+\hspace*{1em}$900=a\left(\tfrac13\right) \;\Rightarrow\; a=2700$. \qquad $f(x)=2700\left(\tfrac13\right)^x$. \quad Check: $f(3)=2700/27=100$ \checkmark \quad Decay: $b<1$.}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is forgetting the exponent after dividing}, in (a):
+\[ \nope{\tfrac{192}{24}=8\;\Rightarrow\;b=8} \]
+\textbf{Check}: then $24=a(8)^2$ gives $a=0.375$, and $0.375(8)^5=12{,}288$, not $192$. ``Dividing gives $b^5/b^2=b^3$ --- three steps between $x=2$ and $x=5$. Eight is three multiplications' worth.''\\
+(2) \textbf{The error to write and cross out is keeping the minus}, in (b):
+\[ \nope{f(x)=2700\left(-\tfrac13\right)^x} \]
+\textbf{Check}: $f(1)=-900$, not $900$, and $f(\tfrac12)$ is not a real number at all. ``The $\pm$ is right for the equation $b^2=\tfrac19$. The base of an exponential has to be positive, so one of the two is thrown away.'' Same habit as rejecting a negative time.\\
+(3) \textbf{Why divide?} The two equations multiply their variables together, so subtracting doesn't remove anything. Dividing cancels $a$ --- the 4.6 elimination idea with $\div$ instead of $-$. And $192/24$ is the 5.1 move: \emph{divide outputs to find the multiplier}.\\
+(4) \textbf{What's left is a 5.2 power equation} --- reciprocal power, $\pm$ if even. Nothing new.\\
+(5) \textbf{Later over earlier} keeps the exponent positive. The other way gives $b^{-3}=\tfrac18$ --- also right, just harder.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Modeling exponential data \pnote{never cut}}{10 min}
+
+\begin{defbox}{Modeling steps for exponentials \quad(5.4 slide 13)}
+Same as linear and quadratic except steps 4--5: \quad 1. Define variables; adjust data. \; 2. Scatterplot. \; 3. Pick a model type.\\[2pt]
+4. Pick two points --- \textbf{far apart}, one flat, one steep --- and solve for $b$. \; 5. Use $b$ and a point to find $a$. \; 6. Write the model. \; 7. Graph it with the data.
+\end{defbox}
+
+\begin{example}[The internet of things: total devices connected to the internet. \; (a) Find a model. \; (b) Estimate the number of devices in 2020. \; (c) Cisco estimated $50.1$ billion for 2020. Compare. \pnote{5.4 Example 2, slides 14--24}]\label{ex:iot}
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year & Devices (billions)\\
+\midrule
+\datarow{1992}{0.001}
+\datarow{2003}{0.5}
+\datarow{2012}{8.7}
+\datarow{2013}{11.2}
+\datarow{2014}{14.2}
+\datarow{2015}{18.2}
+\datarow{2016}{22.9}
+\bottomrule
+\end{tabular}
+\qquad{\scriptsize Source: Cisco.}
+\end{center}
+\ans{%
+\textbf{(a)} \; $t$ = years since 1990; \; $I(t)$ = devices, in billions. \; Adjusted inputs: $2, 13, 22, 23, 24, 25, 26$.\\[2pt]
+\hspace*{1em}Scatterplot: flat on the left, steep on the right, nothing before 1990 $\Rightarrow$ \textbf{exponential}, not quadratic.\\[3pt]
+\hspace*{1em}Points $(13,0.5)$ and $(25,18.2)$: \quad $0.5=a\,b^{13}$, \; $18.2=a\,b^{25}$.\\[2pt]
+\hspace*{1em}$\dfrac{18.2}{0.5}=b^{12} \;\Rightarrow\; 36.4=b^{12} \;\Rightarrow\; b=36.4^{1/12}\approx1.349$ \; (keep $b>0$).\\[3pt]
+\hspace*{1em}$0.5=a(1.349)^{13}\approx48.995\,a \;\Rightarrow\; a\approx0.0102$. \qquad $I(t)=0.0102(1.349)^t$.\\[2pt]
+\hspace*{1em}Check: $I(13)\approx0.500$ \checkmark, \; $I(25)\approx18.15$ \checkmark
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.52\linewidth,height=4.6cm,
+  xmin=0,xmax=30,ymin=0,ymax=26,xtick={0,5,10,15,20,25,30},ytick={0,5,10,15,20,25},
+  xlabel={$t$ (years since 1990)},ylabel={$I$ (billions)}]
+  \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(2,0.001) (13,0.5) (22,8.7) (23,11.2) (24,14.2) (25,18.2) (26,22.9)};
+  \addplot[domain=0:26.6,samples=80,thick]{0.0102*1.349^x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; 2020 is $t=30$. \; $I(30)=0.0102(1.349)^{30}\approx81.1$ \textbf{billion devices}.\\[3pt]
+\textbf{(c)} \; $81.1$ is much more than Cisco's $50.1$. \; The growth is slowing --- \textbf{model breakdown} four years past the data.}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is plugging in the year}, in (b):
+\[ \nope{I(2020)=0.0102(1.349)^{2020}} \]
+\textbf{Check}: that's a number with 261 digits --- the calculator says \texttt{OVERFLOW}. ``$t$ counts years since 1990. Define the variable, then use it.'' Same error as 8:00\,P.M.\ in the rumor problem (Section 5.1).\\
+(2) \textbf{The deck rounds $a$ to $0.010$} (slide 21) and gets $I(30)\approx79.5$ (slide 23). With $0.010$ the model misses its own points: $I(13)=0.49$, $I(25)=17.8$. ``$a$ is tiny, so two decimal places is one significant digit. Keep three: $0.0102$ --- or store it.'' Same conclusion either way; tell them the book's answer is $79.5$.\\
+(3) \textbf{Why not $(2,0.001)$?} It's one significant digit --- the real value could be $0.0005$ or $0.0014$. And two points close together, like $(25,\,\cdot)$ and $(26,\,\cdot)$, magnify every rounding. Far apart, both trustworthy.\\
+(4) \textbf{Why not quadratic?} A parabola would turn and go back \emph{up} to the left of its vertex --- devices before 1990. The deck says this on slide 19; it's the model-type habit from 4.3.\\
+(5) \textbf{A different pair of points gives a slightly different model.} That's normal --- it's an eyeball fit, like the linear ones. Check it against the scatterplot.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Domain and range of an exponential model \pnote{never cut}}{3 min}
+
+\begin{defbox}{Domain and range of a model \quad(5.4 slides 26--27)}
+Domain: from the situation --- a little beyond the data, not far (exponentials explode). \quad Range: the outputs at the \textbf{endpoints} of the domain, lowest to highest.
+\end{defbox}
+
+\begin{example}[A reasonable domain and range for the model $I(t)=0.0102(1.349)^t$. \pnote{5.4 Example 3, slides 28--29}]\label{ex:iotdr}
+\ans{%
+Domain: $[2,\,28]$ \; (from 1992, two years past the data). \quad
+$I(2)\approx0.019$, \; $I(28)\approx44.6$. \quad Increasing, so \textbf{range $[0.019,\,44.6]$}.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the range of the function}:
+\[ \nope{\text{Range: }(0,\infty)} \]
+``That was the range of $a\cdot b^x$ on \emph{all} real numbers --- Section 5.3, and right then. A model lives on its domain. Plug in the two ends.''\\
+(2) \textbf{The deck's numbers} are $[0.018,\,43.685]$ --- from $a=0.010$. Same idea.\\
+(3) \textbf{Look at the left end}: the model says $0.019$ billion in 1992, and the data say $0.001$. Eighteen times too high. That's why the domain doesn't go further left --- and why it doesn't go much past 2018 on the right. If the model were decreasing, the left endpoint would be the \emph{top} of the range: still write low to high.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. When the vertical intercept is in the data \pnote{never cut (a), (b); (c) optional}}{6 min}
+
+\begin{defbox}{Given the vertical intercept \quad(5.4 slides 30--31)}
+If $(0,a)$ is in the data, \textbf{that output is $a$}. \; One more point --- far away --- gives one equation, and $b$ comes out of it. No dividing.
+\end{defbox}
+
+\begin{example}[Buckthorn plants on one acre. \; (a) Find a model. \; (b) Estimate the number after 4 years. \; (c) Find a reasonable domain and range. \pnote{5.4 Example 4, slides 32--38}]\label{ex:weed}
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Years & Plants\\
+\midrule
+\datarow{0}{2}
+\datarow{0.5}{6}
+\datarow{1}{16}
+\datarow{1.5}{45}
+\datarow{2}{126}
+\datarow{2.5}{355}
+\datarow{3}{1001}
+\bottomrule
+\end{tabular}
+\end{center}
+\ans{%
+\textbf{(a)} \; $t$ = years since the invasion began; \; $P(t)$ = plants on the acre. \; Flat then steep: exponential.\\[2pt]
+\hspace*{1em}$(0,2)$: $a=2$, \; $P(t)=2\,b^t$. \; $(3,1001)$: \; $1001=2\,b^3 \;\Rightarrow\; b^3=500.5 \;\Rightarrow\; b=500.5^{1/3}\approx7.94$.\\[2pt]
+\hspace*{1em}$P(t)=2(7.94)^t$. \quad Check: $P(1.5)=2(7.94)^{1.5}\approx44.7$ \; vs.\ $45$ \checkmark
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[datasketch,width=0.46\linewidth,height=4.4cm,
+  xmin=0,xmax=3.3,ymin=0,ymax=1100,xtick={0,0.5,1,1.5,2,2.5,3},ytick={0,250,500,750,1000},
+  xlabel={$t$ (years)},ylabel={$P$}]
+  \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(0,2) (0.5,6) (1,16) (1.5,45) (2,126) (2.5,355) (3,1001)};
+  \addplot[domain=0:3.05,samples=80,thick]{2*7.94^x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{(b)} \; $P(4)=2(7.94)^4\approx7949$ \textbf{plants}.}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; Starts at the invasion: $t=0$. \; Land and water run out, so not far past the data: $t=4$.\\[2pt]
+\hspace*{1em}Domain $[0,\,4]$; \; Range $[P(0),P(4)]=[2,\,7949]$.}
+\end{optional}
+\say{\textbf{Four notes; the fourth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is stopping at $b^3$}, in (a):
+\[ \nope{1001=2\,b^3\;\Rightarrow\;b=500.5} \]
+\textbf{Check}: $P(1)=2(500.5)=1001$ --- but at one year the table says $16$. ``$500.5$ is what three years multiply by. One year is the cube root.''\\
+(2) \textbf{The 5.1 way gets the same $b$.} The inputs are $0.5$ apart: $\ratio{16}{6}{2.67}$, $\ratio{45}{16}{2.81}$, $\ratio{126}{45}{2.80}$, $\ratio{355}{126}{2.82}$, $\ratio{1001}{355}{2.82}$ --- about $2.82$ per half year, and $2.82^2\approx7.95$ per year. The deck never makes the connection. (The early ratios wobble because $2$ and $6$ are small whole numbers.)\\
+(3) \textbf{Slide 34}: don't pick two points too close together --- $(0,2)$ and $(0.5,6)$ would give $b=9$.\\
+(4) \textbf{Say the central sentence now}: ``To find an exponential from two points, divide the two equations so that $a$ cancels, solve the power equation for $b$ and keep the positive root, then put $b$ back to find $a$ --- and if one point is the vertical intercept, that output is $a$.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Two points} & Divide $\to$ power equation for $b$; keep $b>0$; put back $\to a$.\\
+\textbf{Intercept given} & $(0,a)$ is $a$; one equation for $b$.\\
+\textbf{Model's range} & Plug in the ends of the domain --- not $(0,\infty)$.\\
+\textbf{Always} & Check --- one line.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+To find an exponential from two points, divide the two equations so that $a$ cancels, solve the power equation for $b$ and keep the positive root, then put $b$ back to find $a$ --- and if one point is the vertical intercept, that output is $a$.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Four problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 5.4 --- More Exponential Models \vidtag}{video}
+
+\begin{example}[Find the exponential function through $(1,10)$ and $(4,80)$. \vidtag]
+\ans{%
+$80=ab^4$ \ and \ $10=ab$. \ Divide: \ $b^3=8$, \ $b=2$. \ Then \ $10=2a$, \ $a=5$. \ $\mathbf{f(x)=5(2)^x}$. \quad Check: \ $5(16)=80$ \checkmark}
+\say{Video (not in class). Dividing cancels $a$. Eight is three multiplications' worth, so take the cube root.}
+\end{example}
+
+\begin{example}[Find the exponential function through $(2,45)$ and $(4,5)$. \vidtag]
+\ans{%
+Divide: \ $b^2=\tfrac{5}{45}=\tfrac19$, \ $b=\tfrac13$ (keep the positive root). \ Then \ $45=a\cdot\tfrac19$, \ $a=405$. \ $\mathbf{f(x)=405\left(\tfrac13\right)^x}$.\\ Check: \ $405\cdot\tfrac1{81}=5$ \checkmark}
+\say{Video (not in class). Going down means $0<b<1$. The base of an exponential is never negative.}
+\end{example}
+
+\begin{example}[Find the exponential function through $(0,12)$ and $(3,324)$. \vidtag]
+\ans{%
+$(0,12)$ gives $a=12$. \ Then \ $324=12b^3$, \ $b^3=27$, \ $b=3$. \ $\mathbf{f(x)=12(3)^x}$}
+\say{Video (not in class). The vertical intercept hands you $a$. No dividing two equations.}
+\end{example}
+
+\begin{example}[{A page's followers, by month: \ 0: 150; \ 1: 195; \ 2: 252; \ 3: 330; \ 4: 428; \ 5: 557. \ (a) Find a model using months 0 and 5. \ (b) Estimate month 8. \ (c) Give the range on the domain $[0,8]$.} \vidtag]
+\ans{%
+\textbf{(a)} \ $a=150$; \ $557=150b^5$, \ $b^5\approx3.7133$, \ $b\approx1.300$. \ $\mathbf{F(t)=150(1.3)^t}$.\\ \textbf{(b)} \ $F(8)=150(1.3)^8\approx\mathbf{1224}$ \textbf{followers} \qquad \textbf{(c)} \ $\mathbf{[150,\,1224]}$}
+\say{Video (not in class). Two points far apart. For a model's range, plug in the ends of the domain.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

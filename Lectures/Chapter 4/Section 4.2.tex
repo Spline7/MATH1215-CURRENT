@@ -1,0 +1,396 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 4.2 -- Graphing Quadratic Functions from Vertex Form
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W11_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{4.2}{Graphing Quadratic Functions from Vertex Form}
+\lecturetime{41}{32}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{Reading vertex form (Segment 1)}
+\pace{0:07}{0:13}{The axis of symmetry and twin points (Segment 2)}
+\pace{0:13}{0:24}{Graphing from vertex form (Segment 3)}
+\pace{0:24}{0:31}{Opening downward, $h$ negative (Segment 4)}
+\pace{0:31}{0:39}{Domain and range (Segment 5)}
+\pace{0:39}{0:41}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Vertex form, Symmetric points, Steps to graph from vertex form, and Domain and range of a quadratic function.}
+
+\begin{cutlist}{9}{32}
+  \item \cut{\textbf{Example~\ref{ex:read}(d)}, $k=0$} (2 min) --- (c) already does ``a missing letter is zero.''
+  \item \cut{\textbf{The \emph{You try} in Segment~2}} (2 min) --- cuttable standing at the board.
+  \item \cut{\textbf{Example~\ref{ex:dr}(c)}} (2 min) --- (a) and (b) already do up and down.
+  \item \cut{\textbf{Example~\ref{ex:drop}}, the dropped stone} (3 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Before Segment~1}, fifteen seconds: write two corner lines and leave them up --- ``\emph{vertex} $(h,k)$: $h$ flips its sign, $k$ does not'' and ``\emph{twin}: $d$ left of $x=h$ $\leftrightarrow$ $d$ right of $x=h$.'' Leave the second one half-written --- ``\emph{twin}:'' --- and finish it in Segment~2.}
+
+%---------------------------------------------------------------
+\segment{1. Reading vertex form \pnote{never cut (a)--(c), sign error included; (d) optional; not in the deck}}{7 min}
+
+\begin{defbox}{Vertex form}
+\[ f(x)=a(x-h)^2+k \qquad\text{vertex } (h,k) \qquad\text{axis of symmetry } x=h \]
+\textbf{$a>0$}: opens up, vertex is the minimum. \quad \textbf{$a<0$}: opens down, vertex is the maximum.\\[2pt]
+\textbf{$|a|>1$}: narrower than $y=x^2$. \quad \textbf{$|a|<1$}: wider than $y=x^2$. \quad \textbf{$|a|=1$}: same width.\\[2pt]
+\textbf{$h$ is the number that makes the parenthesis zero} --- so $x-5$ means $h=5$, and $x+2$ means $h=-2$.
+\end{defbox}
+
+\begin{example}[Give the vertex, the axis of symmetry, the direction, and the width compared with $y=x^2$. \pnote{board only --- slides 6--9 state the rules, then go straight to a full graph}]\label{ex:read}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=3(x-5)^2-7$ \qquad (b) \; $g(x)=-(x+2)^2+4$ \qquad (c) \; $p(x)=0.4x^2-6$ \qquad (d) \; $q(x)=-2(x-1.5)^2$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Vertex $(5,-7)$; \; axis $x=5$; \; $a=3>0$: up; \; $|a|>1$: narrower.\\[3pt]
+\textbf{(b)} \; $x+2=x-(-2)$, so $h=-2$. \; Vertex $(-2,4)$; \; axis $x=-2$; \; $a=-1$: down; \; $|a|=1$: same width.\\[3pt]
+\textbf{(c)} \; No parenthesis means $h=0$: $0.4(x-0)^2-6$. \; Vertex $(0,-6)$; \; axis $x=0$ (the $y$-axis); \; up; \; wider.}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; No $k$ written means $k=0$. \; Vertex $(1.5,0)$; \; axis $x=1.5$; \; down; \; narrower.}
+\end{optional}
+\say{\textbf{Three notes; the first is why this example exists.}\\
+(1) \textbf{The error to write and cross out is the sign of $h$}, in (b):
+\[ \nope{\text{vertex }(2,4)} \]
+\textbf{Check by plugging in}: the vertex's $x$ must give back $k$. \; $g(2)=-(4)^2+4=-12$, not $4$. \; $g(-2)=-(0)^2+4=4$. \checkmark\ Slide 5 says ``$h$ appears to have the opposite sign'' and moves on. Give them the test instead of the warning: \textbf{$h$ is whatever makes the parenthesis zero.} Point at the corner line.\\
+(2) \textbf{(b) has $|a|=1$}, which the slide 9 table has no column for. And say what ``wider'' is wider \emph{than}: the basic parabola $y=x^2$. The deck never says.\\
+(3) \textbf{(c) and (d) are ``a missing letter is zero.''} Students who see $0.4x^2-6$ often say ``no vertex form, no vertex.'' It is vertex form with $h=0$. Ten seconds each.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The axis of symmetry and twin points \pnote{never cut; You try optional}}{6 min}
+
+\begin{defbox}{Symmetric points}
+The parabola is a mirror image of itself across the vertical line $x=h$.\\[2pt]
+If a point is $d$ units \textbf{left} of $x=h$, its twin is $d$ units \textbf{right}, at the \textbf{same height}:
+\[ \twin{h-d,\;y}{h+d,\;y} \]
+\end{defbox}
+
+\begin{example}[For $f(x)=(x-4)^2-5$, find $f(3)$ and $f(0)$, and use symmetry to find two more points without evaluating. \pnote{4.2 slides 11--13}]\label{ex:twin}
+\ans{%
+Vertex $(4,-5)$, axis $x=4$.\\[3pt]
+$f(3)=(3-4)^2-5=1-5=-4$. \; $3$ is $1$ left of $4$, so the twin is $1$ right: \quad $\twin{3,-4}{5,-4}$\\[3pt]
+$f(0)=(0-4)^2-5=16-5=11$. \; $0$ is $4$ left of $4$, so the twin is $4$ right: \quad $\twin{0,11}{8,11}$}
+\say{\textbf{Two notes; the second is the central sentence.}\\
+(1) \textbf{The error to write and cross out is mirroring across the wrong line} --- the $y$-axis, out of habit:
+\[ \nope{\twin{3,-4}{-3,-4}} \]
+\textbf{Check}: $f(-3)=(-7)^2-5=44$, not $-4$. The mirror is $x=4$, not $x=0$. Count: ``three is one step left of four; one step right of four is five.'' Finish the \emph{twin} corner line now.\\
+(2) \textbf{Say the central sentence now}: ``Vertex form hands you the vertex $(h,k)$ --- $h$ with its sign flipped --- and the axis $x=h$. Every point has a twin the same distance across that axis, and the range stops at $k$.'' Point at the two corner lines. The last clause waits for Segment~5.}
+\end{example}
+
+\begin{optional}
+\youtry{For $f(x)=-2(x+1)^2+6$, the point $(1,-2)$ is on the graph. Find its twin. \ans{Axis $x=-1$. \; $1$ is $2$ right of $-1$, so the twin is $2$ left: $(-3,-2)$. \; Check: $f(-3)=-2(-2)^2+6=-8+6=-2$ \checkmark}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Graphing from vertex form \pnote{never cut}}{11 min}
+
+\begin{defbox}{Steps to graph from vertex form \quad(4.2 slide 14)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Up or down?} Sign of $a$.
+  \item \textbf{Vertex} $(h,k)$ and \textbf{axis} $x=h$.
+  \item \textbf{Vertical intercept}: $f(0)$.
+  \item \textbf{One extra point} on one side of the axis.
+  \item \textbf{Plot, then plot the twins.} Smooth curve through all of them.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Sketch the graph. Label and scale the axes. \pnote{4.2 Example 1, slides 15--23}]\label{ex:graph}
+\[ f(x)=2.5(x-6)^2+2 \]
+\ans{%
+\textbf{Step 1} \; $a=2.5>0$: up; $|a|>1$: narrow.\\[2pt]
+\textbf{Step 2} \; Vertex $(6,2)$; \; axis $x=6$.\\[2pt]
+\textbf{Step 3} \; $f(0)=2.5(0-6)^2+2=2.5(36)+2=90+2=92$. \quad $(0,92)$\\[2pt]
+\textbf{Step 4} \; $x=4$: \; $f(4)=2.5(-2)^2+2=2.5(4)+2=12$. \quad $(4,12)$\\[2pt]
+\textbf{Step 5} \; Twins: \; $\twin{4,12}{8,12}$ \;(2 left, 2 right); \quad $\twin{0,92}{12,92}$ \;(6 left, 6 right).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[parsketch,
+  xmin=-1,xmax=13.5,ymin=-6,ymax=105,
+  xtick={2,4,6,8,10,12},ytick={20,40,60,80,100}]
+  \addplot[domain=-0.15:12.15,samples=80,thick]{2.5*(x-6)^2+2};
+  \addplot[dashed] coordinates {(6,-4)(6,100)};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,92)(4,12)(6,2)(8,12)(12,92)};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:0.3,92) {$(0,92)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:11.7,92) {$(12,92)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:3.8,14) {$(4,12)$};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:8.2,14) {$(8,12)$};
+  \node[font=\tiny,text=\answercolor,anchor=north west] at (axis cs:6.2,1) {vertex $(6,2)$};
+  \node[font=\tiny,text=\answercolor,anchor=south] at (axis cs:6,100) {$x=6$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is multiplying before squaring}, in Step 3:
+\[ \nope{f(0)=\bigl(2.5(-6)\bigr)^2+2=(-15)^2+2=227} \]
+\textbf{Check}: the exponent belongs to the parenthesis only; $a$ multiplies \emph{after}. And the picture objects: $(0,227)$ would be more than twice as high as any other point at the same distance from the axis. Slide 17's ``use the order-of-operations agreement'' is right; say which order: \textbf{inside, square, times $a$, plus $k$.}\\
+(2) \textbf{Scale the axes before plotting.} $x$ runs $0$ to $12$; $y$ runs $2$ to $92$. Slide 21 says ``scale the axes differently'' --- show it: $x$ by 2's, $y$ by 20's. A student with equal scales draws a spike.\\
+(3) \textbf{Count the twins out loud}, pointing at the axis: ``four is two left of six; two right of six is eight.'' Five points, three evaluations. That is what symmetry buys. \textbf{Leave the steps box up}; Segment~4 uses it again.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Opening downward, $h$ negative \pnote{never cut; not in the deck}}{7 min}
+
+\begin{example}[Sketch the graph. Label and scale the axes. \pnote{board only --- the deck graphs only one parabola by hand, opening up with $h>0$}]\label{ex:down}
+\[ f(x)=-0.5(x+3)^2+8 \]
+\ans{%
+\textbf{Step 1} \; $a=-0.5<0$: down; $|a|<1$: wider.\\[2pt]
+\textbf{Step 2} \; $x+3=0$ at $x=-3$: \; vertex $(-3,8)$, the maximum; \; axis $x=-3$.\\[2pt]
+\textbf{Step 3} \; $f(0)=-0.5(3)^2+8=-0.5(9)+8=-4.5+8=3.5$. \quad $(0,3.5)$\\[2pt]
+\textbf{Step 4} \; $x=1$: \; $f(1)=-0.5(4)^2+8=-8+8=0$. \quad $(1,0)$ --- a horizontal intercept, as a bonus.\\[2pt]
+\textbf{Step 5} \; Twins across $x=-3$: \; $\twin{0,\,3.5}{-6,\,3.5}$ \;(3 right, 3 left); \quad $\twin{1,0}{-7,0}$ \;(4 right, 4 left).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[parsketch,
+  xmin=-8.5,xmax=2.5,ymin=-2.5,ymax=10,
+  xtick={-7,-6,-5,-4,-3,-2,-1,1,2},ytick={2,4,6,8}]
+  \addplot[domain=-7.6:1.6,samples=80,thick]{-0.5*(x+3)^2+8};
+  \addplot[dashed] coordinates {(-3,-2)(-3,9.5)};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-7,0)(-6,3.5)(-3,8)(0,3.5)(1,0)};
+  \node[font=\tiny,text=\answercolor,anchor=south west] at (axis cs:-2.9,8.1) {vertex $(-3,8)$};
+  \node[font=\tiny,text=\answercolor,anchor=west] at (axis cs:0.2,3.7) {$(0,3.5)$};
+  \node[font=\tiny,text=\answercolor,anchor=east] at (axis cs:-6.2,3.7) {$(-6,3.5)$};
+  \node[font=\tiny,text=\answercolor,anchor=south west] at (axis cs:1.05,0.1) {$(1,0)$};
+  \node[font=\tiny,text=\answercolor,anchor=south east] at (axis cs:-7.05,0.1) {$(-7,0)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is losing the minus on $a$}, in Step 3:
+\[ \nope{f(0)=0.5(3)^2+8=12.5} \]
+\textbf{Check against Step 1}: the parabola opens down, so the vertex is the \emph{highest} point. A point at height $12.5$ is above the maximum, $8$. \textbf{No point on a downward parabola is above $k$} --- that test costs nothing and catches every dropped sign.\\
+(2) \textbf{Step 2 is Example~\ref{ex:read}(b) again}: $x+3$, so $h=-3$. Point at the corner line, do not re-explain.\\
+(3) \textbf{Step 4 picked $x=1$ on purpose}: the output came out $0$, so the graph crosses the $x$-axis there and at the twin, $-7$. ``Pick a point where the square is easy'' --- $(1+3)^2=16$ and $0.5\cdot16$ is whole. The deck's slide 18 picks $x=4$ for the same reason and never says so.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Domain and range \pnote{never cut (a), (b); Example \ref{ex:dr}(c) optional; Example \ref{ex:drop} is optional}}{8 min}
+
+\begin{defbox}{Domain and range of a quadratic function \quad(no context)}
+\textbf{Domain}: all real numbers, $(-\infty,\infty)$.\\[2pt]
+\textbf{Range}: read off $k$, the \textbf{height} of the vertex. \quad Opens up: $[k,\infty)$, \; $y\geq k$. \quad Opens down: $(-\infty,k]$, \; $y\leq k$.\\[2pt]
+\textbf{Square bracket at $k$}: the vertex is on the graph.
+\end{defbox}
+
+\begin{example}[Give the domain and range. \pnote{4.2 Example 5, slides 27--33}]\label{ex:dr}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=2.5(x-6)^2+2$ \qquad (b) \; $f(x)=-0.25(x+8)^2+10$ \qquad (c) \; $g(x)=(x-3)^2-5$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Example~\ref{ex:graph}'s graph. Up, vertex height $2$. \quad Domain $(-\infty,\infty)$; \; Range $[2,\infty)$, \; $y\geq2$.\\[3pt]
+\textbf{(b)} \; Down, vertex $(-8,10)$. \quad Domain $(-\infty,\infty)$; \; Range $(-\infty,10]$, \; $y\leq10$.}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; Up, vertex $(3,-5)$. \quad Domain $(-\infty,\infty)$; \; Range $[-5,\infty)$, \; $y\geq-5$.}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is reading the range off the wrong coordinate}, in (a):
+\[ \nope{\text{Range: } y\geq6} \]
+\textbf{Check on the graph}: point at Example~\ref{ex:graph}. The lowest \emph{height} is $2$; $6$ is where it sits left-to-right. ``Range is heights. The vertex's height is $k$.'' That is the last clause of the central sentence --- ``the range stops at $k$'' --- say it now.\\
+(2) \textbf{Brackets.} $[2,\infty)$, not $(2,\infty)$: the vertex is a point of the graph. (If you post the deck, its slide 26 alt text reads the brackets as parentheses; the image is right.)\\
+(3) \textbf{(b) without a graph}: say ``down, so the vertex is the top, so everything is at or below ten.'' The deck draws it (slide 30); the board does not need to.}
+\end{example}
+
+\begin{optional}
+\begin{example}[\pnote{board only; slide 26 describes this and shows nothing --- optional; if you skip it, say slide 26's sentence}]\label{ex:drop}
+A stone is dropped from the top of a 144-foot cliff. Its height after $t$ seconds is $h(t)=-16t^2+144$ feet. Give a reasonable domain and range.
+\ans{%
+Vertex form: $h(t)=-16(t-0)^2+144$. \; Vertex $(0,144)$ --- the moment it is dropped, at the top.\\[2pt]
+Ground is height $0$: \; $h(3)=-16(9)+144=0$. \; The stone lands at $t=3$.\\[2pt]
+\textbf{Domain} $[0,3]$; \quad \textbf{Range} $[0,144]$. \quad Only the right half of the parabola: the vertex starts the domain.}
+\say{\textbf{The error to write and cross out is the no-context answer}:
+\[ \nope{\text{Domain: all real numbers}} \]
+Negative $t$ is before the stone was dropped, and $t>3$ is underground --- model breakdown on both sides. ``The box above is for a formula with no story. A story cuts the parabola.'' The range is now a closed interval with \emph{both} ends from the story: $0$ at the ground, $144$ at the vertex. Example~4.3.2(c) is the same idea with data.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Read} & $a(x-h)^2+k$: vertex $(h,k)$, $h$ makes the parenthesis zero. Sign of $a$: up or down.\\
+\textbf{Twin} & $d$ left of $x=h$ matches $d$ right, same height.\\
+\textbf{Graph} & Vertex, $f(0)$, one more point, then their twins. Square before multiplying by $a$.\\
+\textbf{Range} & Heights. Up: $[k,\infty)$. Down: $(-\infty,k]$. In context: check the vertex \emph{and} the ends.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+Vertex form hands you the vertex $(h,k)$ --- $h$ with its sign flipped --- and the axis $x=h$; every point has a twin the same distance across that axis, and the range stops at $k$.
+\\[3pt]
+Graphing is three evaluations and their twins, with the square done before the $a$.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``A parabola has vertex $(4,10)$ and passes through $(1,1)$. Where else does it pass at height $1$? Does it open up or down?'' Let the room work it. Someone computes $a$. Then: ``Did you need to?'' $(7,1)$ by symmetry; down, because $1<10$. \textbf{The students who answered without solving for $a$ have understood Segment~2.}}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 4.2 --- More Graphing from Vertex Form \vidtag}{video}
+
+\begin{example}[Give the vertex, the axis of symmetry, the direction, and the width compared with $y=x^2$. \vidtag]
+(a)~$g(x)=-0.5(x+7)^2-2$ \qquad\qquad (b)~$k(x)=-3x^2+9$
+\ans{\\[4pt]
+\textbf{(a)} \; $x+7=0$ at $x=-7$: \; vertex $(-7,-2)$; axis $x=-7$; down; wider.\\[3pt]
+\textbf{(b)} \; $h=0$: \; vertex $(0,9)$; axis $x=0$; down; narrower.\\[3pt]
+Watch out, in (a): \; $\nope{\text{vertex }(7,-2)}$. \; Check: $g(-7)=-2=k$ \checkmark}
+\end{example}
+
+\begin{example}[For $f(x)=2(x+1)^2-3$, find $f(1)$, $f(2)$, and $f(0)$. Use symmetry to find three more points without evaluating. \vidtag]
+\ans{%
+Vertex $(-1,-3)$, axis $x=-1$.\\[3pt]
+$f(1)=2(2)^2-3=5$: \; $(1,5)\leftrightarrow(-3,5)$ \qquad
+$f(2)=2(3)^2-3=15$: \; $(2,15)\leftrightarrow(-4,15)$ \qquad
+$f(0)=-1$: \; $(0,-1)\leftrightarrow(-2,-1)$\\[3pt]
+Watch out: \; $\nope{(1,5)\leftrightarrow(-1,5)}$ \; --- the mirror is $x=-1$, not the $y$-axis.}
+\end{example}
+
+\begin{example}[Sketch the graph of $g(x)=-2(x+1)^2+8$. Label the vertex, the axis, and at least four other points. \vidtag]
+\ans{%
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+\textbf{1.} $a=-2<0$: down, narrower.\\
+\textbf{2.} Vertex $(-1,8)$, axis $x=-1$.\\
+\textbf{3.} $g(0)=-2(1)^2+8=6$.\\
+\textbf{4.} $g(1)=-2(4)+8=0$.\\
+\textbf{5.} Twins: $(0,6)\leftrightarrow(-2,6)$; \; $(1,0)\leftrightarrow(-3,0)$.\\[4pt]
+Watch out: \; $\nope{g(0)=(-2\cdot1)^2+8=12}$ \; --- square, \emph{then} times $a$. And $12>8$ is above the maximum.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[vidpar,width=\linewidth,xmin=-4,xmax=2,ymin=-2,ymax=9.5,xtick={-3,-1,1},ytick={6,8}]
+\addplot[domain=-3.2:1.2,samples=60,thick]{-2*(x+1)^2+8};
+\addplot[dashed] coordinates {(-1,-1.5)(-1,9)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-3,0)(-2,6)(-1,8)(0,6)(1,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+\end{example}
+
+\begin{example}[Give the domain and range of $h(x)=-3(x-5)^2-2$. \vidtag]
+\ans{%
+Domain $(-\infty,\infty)$. \; Opens down, vertex height $-2$: \; range $(-\infty,-2]$, \; $y\leq-2$.\\[3pt]
+Watch out: \; $\nope{\text{Range } y\leq5}$ \; --- range is heights; $5$ is the vertex's left-right position.}
+\end{example}
+
+\begin{example}[Domain and range in context. \vidtag]
+(a)~A ball is thrown upward from a balcony. Its height in feet after $t$ seconds is $h(t)=-16(t-1)^2+64$. Find the starting height, show that $h(3)=0$, and give a reasonable domain and range.\\[4pt]
+(b)~A stone is dropped from a 256-foot cliff: $s(t)=-16t^2+256$. Show that $s(4)=0$, and give a reasonable domain and range.
+\ans{\\[4pt]
+\textbf{(a)} \; $h(0)=-16+64=48$ feet. \; $h(3)=-16(4)+64=0$: it lands at $t=3$.\\[2pt]
+\hspace*{1em}Domain $[0,3]$. Vertex $(1,64)$ is inside the domain: \textbf{range $[0,64]$}.\\[3pt]
+\textbf{(b)} \; $s(4)=0$. \; Vertex $(0,256)$ starts the domain --- only the right half. \; \textbf{Domain $[0,4]$; range $[0,256]$.}}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W11_D1.tex, which covered
+%  4.2, 4.3. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, two sections, and two decks of 33 slides each.
+%  At slide pace that is two days. It fits at board pace only because the
+%  two sections are ONE FORM READ IN TWO DIRECTIONS:
+%      f(x) = a(x - h)^2 + k.
+%  4.2 goes from the equation to the picture: read a, h, k, draw the
+%  parabola, read off the range. 4.3 goes from the picture to the
+%  equation: pick (h, k) off a scatterplot, use one more point to get a,
+%  and let the scatterplot judge the result. Every new idea today is a
+%  consequence of the vertex and of the axis of symmetry x = h.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Vertex form hands you the vertex
+%  (h, k) -- h with its sign flipped -- and the axis x = h; every point
+%  has a twin the same distance across that axis, and the range stops
+%  at k. To go backward from data, pick the vertex, use one more point
+%  to find a, and let the scatterplot judge the model -- trust it only
+%  near the data." Say the first sentence in Segment 2 and the second in
+%  Segment 7, and say both, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- Section 4.1: what a parabola is; the vertex as the maximum or
+%       minimum point; reading a vertex off a graph
+%    -- function notation and evaluating f(x) for a number
+%    -- order of operations, in particular: exponent BEFORE multiplying
+%       by a, and (-6)^2 = 36
+%    -- the linear modeling steps of Chapters 1-2: define variables,
+%       adjust the data, scatterplot, eyeball best-fit, model breakdown
+%    -- domain and range of a linear model, and interval notation
+%       (brackets for included endpoints)
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked number in both decks was
+%  recomputed: f(0)=92, f(4)=12, a=-2.3125, T(9)=49.8, T(2)=1.5,
+%  a=-91/9, B(12)=9267.56, B(5)=9055.25, B(16)=8944.04 -- all right.
+%  Two SENTENCES are not right, and both are in the 4.3 deck:
+%    -- 4.3 SLIDE 25 says the first data point (7, 9217) is chosen
+%       "because it is farther away from the vertex." It is 3 units from
+%       the vertex (10, 9308). The last point, (15, 9082), is 5 units
+%       away. The choice is fine; the stated reason is false. The board
+%       says the true reason (any reasonable point works; Step 7, the
+%       check, is the judge) and shows that the model misses the right
+%       side of the data. Segment 8, note (2).
+%    -- 4.3 SLIDE 14 says "the average temperature in Anchorage during
+%       September IS 49.8 F." That is the model's estimate. Two slides
+%       later part (d) gives the actual value, 48 F. The board says "the
+%       model estimates" every time. Segment 7, note (3).
+%  Five things the decks leave out, flagged in green where they come up:
+%    -- THE 4.2 DECK GRAPHS ONLY ONE PARABOLA BY HAND, and it opens UP
+%       with h POSITIVE. A student who learns from the deck has never
+%       drawn a downward parabola or read a vertex with x + 3 in it.
+%       Board Example 4 (not in the deck) is both. Never cut it.
+%    -- 4.2 slide 26 says that in context "only half of the parabola"
+%       may make sense, with the vertex as an endpoint of the domain,
+%       and shows no example. Board Example 6 is one (the hard call).
+%    -- 4.3 slides 16-17 describe adjusting a, h, k for a better fit
+%       and show no adjustment. Talk only; Segment 8, note (2).
+%    -- 4.2 slide 9 says |a| < 1 is "wider" and |a| > 1 is "narrow"
+%       without saying wider THAN WHAT (than y = x^2), and the table has
+%       no column for |a| = 1. Board Example 1(b) has a = -1.
+%    -- Rounding. 4.3 Example 1 rounds a = -2.3125 to -2.3; Example 3
+%       keeps a = -10.11. Neither says why. The board gives one rule:
+%       keep two decimals in a, round only the final answers.
+%       (Example 1 keeps the deck's -2.3 so the board matches slide 13.)
+%  One thing that is not an error but will mislead: the 4.3 slide 6 bar
+%  chart spaces August and October one bar apart. September is missing,
+%  and the bar chart hides the gap. The scatterplot (m = 8, then m = 10)
+%  shows it. Point at it.
+%  The deck numbers skip: 4.2 shows Examples 1 and 5, 4.3 shows 1 and 3.
+%  The skipped ones are where the missing material was.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct; these descriptions are not:
+%    -- 4.2 slide 26: the range box is read as "(negative infinity, k)"
+%       and "(k, infinity)" -- open intervals. The image has [ and ].
+%       Read literally, the vertex is excluded from the range.
+%    -- 4.3 slide 32: the table is read with 9388 at X = 10. The image
+%       shows 9308.
+%    -- 4.3 slides 24, 28, 30: "There are 7 solid dots" and then six
+%       coordinates; (15, 9082) is dropped.
+%  Three, and the first two change the mathematics.

@@ -1,0 +1,220 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 7.3 -- Multiplying and Dividing Rational Expressions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W8_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{7.3}{Multiplying and Dividing Rational Expressions}
+\lecturetime{23}{21}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Multiplying rational expressions (Segment 1)}
+\pace{0:05}{0:10}{Multiplying when you have to factor first (Segment 2)}
+\pace{0:10}{0:16}{Dividing rational expressions (Segment 3)}
+\pace{0:16}{0:21}{Dividing when you have to factor first (Segment 4)}
+\pace{0:21}{0:23}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Steps to multiply rational expressions and Steps to divide rational expressions.}
+
+\begin{cutlist}{2}{21}
+  \item \cut{\textbf{Example~\ref{ex:div}(a)}, $\frac23\div\frac57$} (1 min) --- say ``flip the second, multiply'' and go straight to (b).
+  \item \cut{\textbf{Example~\ref{ex:multfac}(b)}, the product that equals 1} (1 min) --- a payoff from Section~7.2, not new technique.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Multiplying rational expressions \pnote{never cut}}{5 min}
+
+\begin{defbox}{Steps to multiply rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Factor the numerator and denominator of each fraction (if possible).
+  \item Divide out any common factors --- top of either fraction against bottom of either fraction.
+  \item Rewrite as a single fraction.
+  \item Leave in factored form.
+\end{enumerate}
+\textbf{No common denominator is needed to multiply.}
+\end{defbox}
+
+\begin{example}[Multiply.]\label{ex:mult}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{3}{10}\cdot\dfrac{4}{7}$
+  \item $\dfrac{20x}{18y^2}\cdot\dfrac{6xy}{10}$
+  \item $\dfrac{x+5}{x-3}\cdot\dfrac{x+2}{x+7}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Factor, divide out, multiply what is left.
+\[ \frac{3}{\divout{2}\cdot 5}\cdot\frac{\divout{2}\cdot 2}{7} = \frac{6}{35} \]
+\textbf{(b)} \; Factor every number and variable into primes.
+\[ \frac{20x}{18y^2}\cdot\frac{6xy}{10}
+ = \frac{\divout{2}\cdot 2\cdot\divout{5}\cdot x}{\divout{2}\cdot\divout{3}\cdot 3\cdot\divout{y}\cdot y}\cdot\frac{\divout{2}\cdot\divout{3}\cdot x\cdot\divout{y}}{\divout{2}\cdot\divout{5}}
+ = \frac{2x^2}{3y} \]
+\textbf{(c)} \; Nothing factors further and no factor appears top and bottom. Rewrite as a single fraction:
+\[ \frac{x+5}{x-3}\cdot\frac{x+2}{x+7} = \frac{(x+5)(x+2)}{(x-3)(x+7)} \]}
+\say{\textbf{Three notes; the third is the central sentence.}\\
+(1) \textbf{(a) is thirty seconds}, and the question to ask is ``could I have multiplied first, $\frac{12}{70}$, and reduced after?'' Yes --- and for numbers it does not matter. \textbf{For polynomials it does}: once you multiply out, the factors are hidden inside a trinomial and you have to find them again. \textbf{So divide out first.} Same single-slash convention as Section 7.2: slash means divided out, X means wrong.\\
+(2) \textbf{(c) is ``done'' and students will not believe it.} Leave it factored; multiplying it out gains nothing and hides the factors. There are no common factors because the $x$'s are inside \emph{terms} --- Section 7.2's factors-versus-terms rule, again.\\
+(3) \textbf{Say the central sentence now}: ``Multiply and divide: factor everything and divide out \emph{before} you multiply.'' The second half arrives in Section 7.4.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Multiplying when you have to factor first \pnote{never cut (a); (b) optional}}{5 min}
+
+\begin{example}[Multiply. \pnote{board only --- not in the slides}]\label{ex:multfac}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x^2+2x-15}{x^2-4}\cdot\dfrac{x+2}{x+5}$
+  \item $\dfrac{2x^2-7x-4}{x^2-16}\cdot\dfrac{x+4}{2x+1}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Factor both trinomials, then divide out across the product.
+\[ \frac{x^2+2x-15}{x^2-4}\cdot\frac{x+2}{x+5}
+ = \frac{\divout{(x+5)}(x-3)}{(x-2)\divout{(x+2)}}\cdot\frac{\divout{(x+2)}}{\divout{(x+5)}}
+ = \frac{x-3}{x-2} \]}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; The numerator was factored in Section~7.2 (or by AC): $2x^2-7x-4=(2x+1)(x-4)$.
+\[ \frac{\divout{(2x+1)}\divout{(x-4)}}{\divout{(x-4)}\divout{(x+4)}}\cdot\frac{\divout{(x+4)}}{\divout{(2x+1)}} = 1 \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is cancelling terms before factoring:} $\nope{\frac{x^2+2x-15}{x^2-4}}$ with the two $x^2$'s ``cancelled.'' It is Section 7.2's trap with a bigger expression. \textbf{The $x^2$'s are terms; the things you may divide out are the factors you get after factoring.}\\
+(2) \textbf{Check (a) with a test value}, the way Section 7.2 did: $x=1$ gives $\frac{-12}{-3}\cdot\frac{3}{6}=2$ in the original and $\frac{-2}{-1}=2$ in the answer. Pick a value that is not excluded; $x=\pm2$ and $x=-5$ are.\\
+(3) \textbf{If you keep (b):} every factor divides out and the answer is $1$, not $0$ --- same as Section 7.2's $\frac{2x(x+7)}{x+7}$, where dividing out left a 1 behind. And that $2x^2-7x-4$ was factored by \emph{division}: Section 7.2 just paid for itself.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Dividing rational expressions \pnote{never cut (b)--(c); (a) optional}}{6 min}
+
+\begin{defbox}{Steps to divide rational expressions}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Multiply by the \textbf{reciprocal of the second fraction}. (Flip the fraction you are dividing by, and multiply.)
+  \item Factor the numerator and denominator of each fraction (if possible).
+  \item Divide out any common factors.
+  \item Rewrite as a single fraction; leave in factored form.
+\end{enumerate}
+\textbf{Flip first, then divide out.} Never divide out across a $\div$ sign.
+\end{defbox}
+
+\begin{example}[Divide.]\label{ex:div}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{2}{3}\div\dfrac{5}{7}$ \cuttable
+  \item $\dfrac{3a^5}{8b^3}\div\dfrac{6a^3}{4b^6}$
+  \item $\dfrac{x+3}{x-7}\div\dfrac{x-4}{x-7}$
+\end{enumerate}
+\begin{optional}
+\ans{%
+\textbf{(a)} \; $\dfrac{2}{3}\div\dfrac{5}{7} = \dfrac{2}{3}\cdot\dfrac{7}{5} = \dfrac{14}{15}$}
+\end{optional}
+\ans{%
+\textbf{(b)} \; Flip the second fraction, then factor and divide out.
+\[ \frac{3a^5}{8b^3}\div\frac{6a^3}{4b^6}
+ = \frac{3a^5}{8b^3}\cdot\frac{4b^6}{6a^3}
+ = \frac{\divout{3}\,a^5}{\divout{2}\cdot\divout{2}\cdot 2\cdot b^3}\cdot\frac{\divout{2}\cdot\divout{2}\cdot b^6}{2\cdot\divout{3}\cdot a^3}
+ = \frac{a^5b^6}{4a^3b^3} = \frac{a^2b^3}{4} \]
+\textbf{(c)} \; Flip the second fraction; $(x-7)$ now appears top and bottom.
+\[ \frac{x+3}{x-7}\div\frac{x-4}{x-7}
+ = \frac{x+3}{\divout{x-7}}\cdot\frac{\divout{x-7}}{x-4}
+ = \frac{x+3}{x-4} \]}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is flipping the wrong fraction}, in (b):
+\[ \nope{\frac{8b^3}{3a^5}\cdot\frac{6a^3}{4b^6}=\frac{4}{a^2b^3}} \]
+\textbf{Look at what it gives: exactly the right answer, upside down.} That is not a coincidence --- flipping the first fraction instead of the second computes the reciprocal of the quotient. ``The one you divide \emph{by} gets flipped.''\\
+(2) \textbf{The slides jump from the factored line straight to $\frac{a^2b^3}{4}$.} On the board, write the middle line, $\frac{a^5b^6}{4a^3b^3}$, and say the quotient rule out loud: $a^5$ over $a^3$ is $a^2$, subtract the exponents. Students who are shaky on it are lost exactly here and never ask.\\
+(3) \textbf{(c) is the one to slow down on.} Both $(x-7)$'s were on the bottom before the flip; one moves to the top \emph{because} of the flip. \textbf{That is why you flip first}: until you do, you cannot see which factors are actually top-against-bottom.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Dividing when you have to factor first \pnote{never cut, green box included; You try optional}}{5 min}
+
+\begin{example}[Divide. \pnote{board only --- not in the slides}]\label{ex:divfac}
+\[ \frac{x^2-x-12}{x^2-1}\div\frac{x-4}{x+1} \]
+\ans{%
+Flip, factor, divide out:
+\[ \frac{x^2-x-12}{x^2-1}\cdot\frac{x+1}{x-4}
+ = \frac{\divout{(x-4)}(x+3)}{(x-1)\divout{(x+1)}}\cdot\frac{\divout{(x+1)}}{\divout{(x-4)}}
+ = \frac{x+3}{x-1} \]}
+\say{\textbf{One note: this is the whole of 7.3 in one problem} --- flip (7.3), factor two trinomials (3.4), divide out (7.2). If the room does it with you, 7.3 is done. Ask them to factor $x^2-1$ themselves; it is the difference of squares, and someone will try $(x-1)^2$.}
+\end{example}
+
+\begin{talkbox}{The extra excluded value in a division --- the ``same function?'' question again}
+Section 7.2 ended on a question: are $\frac{x^2-4}{x-2}$ and $x+2$ the same
+function? No --- they differ at $x=2$. The same thing happens here, with
+a twist. The original problem is undefined at $x=\pm1$ (its
+denominators) \textbf{and at $x=4$}: at $x=4$ the second fraction is
+$\frac{0}{5}=0$, and you cannot divide by zero. The answer
+$\frac{x+3}{x-1}$ is perfectly happy at $x=4$. \textbf{In a division,
+the numerator of the fraction you divide by is also a forbidden
+value}, because flipping puts it in the denominator. Say this once; the
+book does not ask for restrictions on these problems, so do not assess
+it --- but it is the reason ``read the domain off the original'' is
+still the rule.
+\end{talkbox}
+
+\youtry{Divide $\dfrac{x^2-25}{3x}\div\dfrac{x+5}{6x^2}$. \cuttable\ \ans{$\dfrac{(x-5)\divout{(x+5)}}{\divout{3x}}\cdot\dfrac{\divout{3x}\cdot 2x}{\divout{(x+5)}} = 2x(x-5)$}}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Multiply} & Factor all; divide out top-against-bottom; leave factored.\\
+\textbf{Divide} & Flip the \textbf{second} fraction, then multiply. Never divide out across $\div$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+Multiplying and dividing never need a common denominator: factor everything, flip the divisor, and divide out before you multiply.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Four problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 7.3 --- More Multiplying and Dividing \vidtag}{video}
+
+\begin{example}[Multiply: \ $\dfrac{9x^2}{4y^3}\cdot\dfrac{8y}{3x^5}$ \vidtag]
+\ans{%
+$\dfrac{72x^2y}{12x^5y^3}=\mathbf{\dfrac{6}{x^3y^2}}$}
+\say{Video (not in class). Reduce the numbers, subtract the exponents. The leftover variables are on the bottom.}
+\end{example}
+
+\begin{example}[Multiply: \ $\dfrac{x^2-16}{x^2+3x}\cdot\dfrac{x+3}{x-4}$ \vidtag]
+\ans{%
+$\dfrac{(x+4)\divout{(x-4)}}{x\,\divout{(x+3)}}\cdot\dfrac{\divout{(x+3)}}{\divout{(x-4)}}=\mathbf{\dfrac{x+4}{x}}$}
+\say{Video (not in class). Factor everything first. Then stop: the $x$ in $x+4$ is a term, so nothing else divides out.}
+\end{example}
+
+\begin{example}[Divide: \ $\dfrac{x^2+6x+8}{x^2-1}\div\dfrac{x+2}{x-1}$ \vidtag]
+\ans{%
+$\dfrac{(x+4)\divout{(x+2)}}{(x+1)\divout{(x-1)}}\cdot\dfrac{\divout{(x-1)}}{\divout{(x+2)}}=\mathbf{\dfrac{x+4}{x+1}}$}
+\say{Video (not in class). Flip the second fraction, and only then divide out.}
+\end{example}
+
+\begin{example}[Divide: \ $\dfrac{2x^2-x-3}{x^2-4x}\div\dfrac{4x^2-9}{x^2-16}$ \vidtag]
+\ans{%
+$\dfrac{\divout{(2x-3)}(x+1)}{x\,\divout{(x-4)}}\cdot\dfrac{\divout{(x-4)}(x+4)}{\divout{(2x-3)}(2x+3)}=\mathbf{\dfrac{(x+1)(x+4)}{x(2x+3)}}$}
+\say{Video (not in class). Four factorings and one flip. Test with $x=1$ in the original and in the answer: both give 2.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

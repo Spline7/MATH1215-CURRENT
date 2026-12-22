@@ -1,0 +1,343 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 4.5 -- Solving Equations by Factoring
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W12_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{4.5}{Solving Equations by Factoring}
+\lecturetime{25}{21}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Warm-up: one equation, two ways (Segment 1)}
+\pace{0:03}{0:10}{The zero factor property (Segment 2)}
+\pace{0:10}{0:16}{A quadratic function from its graph (Segment 3)}
+\pace{0:16}{0:23}{Quadratic inequalities (Segment 4)}
+\pace{0:23}{0:25}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Zero factor property, From the graph, and Steps to solving a polynomial inequality.}
+
+\begin{cutlist}{4}{21}
+  \item \cut{\textbf{Example~\ref{ex:graph16}(b)}} (2 min) --- (a) already does the method; (b) only adds a negative $a$.
+  \item \cut{\textbf{The \emph{You try} in Segment~4}, the $\leq$ version} (2 min)  If cut, say the bracket sentence (Segment~4, note 3).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Warm-up: one equation, two ways \pnote{never cut, unless done last class}}{3 min}
+
+\youtry{Solve $(x-3)^2=25$ two ways: by the square root property, and by multiplying out, moving $25$ over, and factoring.
+\ans{\\[3pt]
+\textbf{Square root:} \; $x-3=\pm5 \;\Rightarrow\; x=8$ \; or \; $x=-2$.\\[2pt]
+\textbf{Factoring:} \; $x^2-6x+9=25 \;\Rightarrow\; x^2-6x-16=0 \;\Rightarrow\; (x-8)(x+2)=0 \;\Rightarrow\; x=8$ \; or \; $x=-2$.}}
+
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is squaring a difference term by term}:
+\[ \nope{(x-3)^2=x^2+9=25\;\Rightarrow\;x=\pm4} \]
+\textbf{Check}: $(4-3)^2=1$, not $25$. ``$(x-3)^2$ is $(x-3)(x-3)$ --- there's a middle term, $-6x$.''\\
+(2) \textbf{Ask: ``Which was faster? Why?''} The answer to want: ``it was already in vertex form.'' \textbf{The form tells you the method.}\\
+(3) \textbf{Then the question that opens 4.5}: ``In the factoring way, why does $(x-8)(x+2)=0$ mean $x$ is $8$ or $-2$? That step needs a rule.'' Write this corner line now: ``\emph{zero on one side first} --- before you factor, before you read $a,b,c$.'' }
+
+%---------------------------------------------------------------
+\segment{2. The zero factor property \pnote{never cut}}{7 min}
+
+\begin{defbox}{Zero factor property \quad(4.5 slides 7--8)}
+If $ab=0$, then $a=0$ or $b=0$ (or both). \quad \textbf{Only for zero.}\\[3pt]
+\textbf{Steps:} \; 1. Set the polynomial equal to $0$. \; 2. Factor completely. \; 3. Set each factor $=0$; solve. \; 4. Check.
+\end{defbox}
+
+\begin{example}[Solve by factoring. Check the answers. \pnote{4.5 Example 1, slides 9--15}]\label{ex:fact}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $2x^2+27=21x$ \qquad\qquad (b) \; $x^3+8x^2+15x=0$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $2x^2-21x+27=0$. \; AC: $2\cdot27=54=(-3)(-18)$, and $-3+(-18)=-21$.\\[2pt]
+\hspace*{1em}$2x^2-3x-18x+27=0 \;\Rightarrow\; x(2x-3)-9(2x-3)=0 \;\Rightarrow\; (2x-3)(x-9)=0$\\[2pt]
+\hspace*{1em}$x=\tfrac32$ \; or \; $x=9$. \qquad Check: \; $2\left(\tfrac94\right)+27=31.5=21\left(\tfrac32\right)$ \checkmark \qquad $162+27=189=21(9)$ \checkmark\\[4pt]
+\textbf{(b)} \; GCF first: \; $x(x^2+8x+15)=0 \;\Rightarrow\; x(x+3)(x+5)=0$\\[2pt]
+\hspace*{1em}$x=0$ \; or \; $x=-3$ \; or \; $x=-5$. \qquad Check: \; $-27+72-45=0$ \checkmark \quad $-125+200-75=0$ \checkmark \quad $0=0$ \checkmark}
+\say{\textbf{Four notes; the fourth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is factoring before setting to zero}, in (a):
+\[ \nope{x(2x-21)=-27\;\Rightarrow\;x=-27\;\text{or}\;2x-21=-27} \]
+\textbf{Check}: $x=-27$ gives $2(729)+27=1485$ on the left and $-567$ on the right. ``Two numbers can multiply to $-27$ a million ways. They can multiply to zero only one way: one of them is zero.'' Point at the corner line.\\
+(2) \textbf{The error to write and cross out is dividing by $x$}, in (b):
+\[ \nope{\tfrac{x^3+8x^2+15x}{x}=0\;\Rightarrow\;x=-3,\;-5} \]
+\textbf{Check}: plug in $x=0$ --- it works, and it was thrown away. ``Never divide by something that could be zero. Factor it out instead; it becomes an answer.''\\
+(3) \textbf{(b) has three answers.} A cubic can. The number of factors is the number of answers to look for.\\
+(4) \textbf{Say the central sentence now}: ``A product is zero only when a factor is zero --- get zero on one side before you factor; the zeros are the horizontal intercepts, and a polynomial can change sign only at a zero.'' The last clause waits for Segment~4.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. A quadratic function from its graph \pnote{never cut (a); (b) optional}}{6 min}
+
+\begin{defbox}{From the graph \quad(4.5 slide 21)}
+Zeros $r$, $s$ $\;\Rightarrow\;$ $f(x)=a(x-r)(x-s)$. \quad One more point gives $a$. \quad Multiply out: $ax^2+bx+c$.
+\end{defbox}
+
+\begin{example}[Find the quadratic function in standard form, $f(x)=ax^2+bx+c$. \pnote{4.5 Example 4, slides 22--30; slides 18--20 are the same method, unnumbered}]\label{ex:graph16}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,
+  xmin=-6,xmax=4.5,ymin=-15,ymax=15,
+  xtick={-5,-4,-3,-2,-1,1,2,3,4},ytick={-15,-10,-5,5,10,15},
+  title={\small (a)}]
+  \addplot[domain=-5.6:4.4,samples=80,thick]{x^2+x-12};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[givensketch,
+  xmin=-6,xmax=14,ymin=-100,ymax=40,
+  xtick={-4,-2,2,4,6,8,10,12},ytick={-100,-80,-60,-40,-20,20,40},
+  title={\small (b) \cuttable}]
+  \addplot[domain=-1.6:10.4,samples=80,thick]{-2*x^2+14*x-20};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ans{%
+\textbf{(a)} \; Zeros $-4$, $3$: \; $f(x)=a(x+4)(x-3)$. \; Point $(1,-10)$: \; $-10=a(5)(-2)=-10a \;\Rightarrow\; a=1$.\\[2pt]
+\hspace*{1em}$f(x)=(x+4)(x-3)=x^2+x-12$. \quad Check: $f(0)=-12$, and the graph crosses the $y$-axis at $-12$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Zeros $2$, $5$: \; $f(x)=a(x-2)(x-5)$. \; Point $(10,-80)$: \; $-80=a(8)(5)=40a \;\Rightarrow\; a=-2$.\\[2pt]
+\hspace*{1em}$f(x)=-2(x^2-7x+10)=-2x^2+14x-20$. \quad Check: $f(0)=-20$ \checkmark; \; $a<0$, opens down \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the factor signs}, in (a):
+\[ \nope{f(x)=a(x-4)(x+3)} \]
+\textbf{Check}: plug in a zero. $(-4-4)(-4+3)=8\neq0$. ``A zero at $-4$ comes from $x+4=0$ --- run the solving backward.'' It is the vertex-form sign rule again: the number in the factor has the opposite sign.\\
+(2) \textbf{Pick the extra point where the graph crosses a grid corner}, and do not use a zero --- a zero gives $0=0$ and no $a$. The deck uses $(1,-10)$ and $(10,-80)$; both are on grid lines. The $y$-intercept is the natural check \emph{afterward}.\\
+(3) \textbf{Point back at Example~4.4.6} (if anyone has it open): zeros $-3$ and $8$, point $(0,36)$: $36=a(3)(-8)=-24a$, so $a=-1.5$ --- the same $a$ as its vertex form. Same parabola, two forms. The axis is halfway between the zeros: for (a), $x=-\tfrac12$. Ten seconds.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Quadratic inequalities \pnote{never cut; You try optional}}{7 min}
+
+\begin{defbox}{Steps to solving a polynomial inequality \quad(4.5 slide 33)}
+1. Zero on the right. \; 2. Factor; find the zeros. \; 3. Zeros on a number line. \; 4. Test one point in each interval in the \textbf{original}. \; 5. Answer $=$ the true intervals.
+\end{defbox}
+
+\begin{example}[Solve $x^2+3x-4>0$. Give the solution on a number line, in interval notation, and in inequality notation. \pnote{4.5 Example 5, slides 34--40}]\label{ex:ineq}
+\ans{%
+$(x+4)(x-1)=0 \;\Rightarrow\; x=-4,\;x=1$. \quad Three intervals:\\[3pt]
+\begin{tabular}{@{}lccc@{}}
+Interval & $(-\infty,-4)$ & $(-4,1)$ & $(1,\infty)$\\
+Test point & $x=-6$ & $x=0$ & $x=5$\\
+$x^2+3x-4$ & $36-18-4=14$ & $-4$ & $25+15-4=36$\\
+$>0$? & true & false & true\\
+\end{tabular}\\[4pt]
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,color=\answercolor]
+  \draw[<->] (-9,0) -- (6,0);
+  \foreach \t in {-8,...,5} \draw (\t,0.12) -- (\t,-0.12) node[below,font=\tiny] {$\t$};
+  \draw[line width=2.2pt,<-] (-9,0) -- (-4.1,0);
+  \draw[line width=2.2pt,->] (1.1,0) -- (6,0);
+  \node[font=\large] at (-4.05,0.02) {)};
+  \node[font=\large] at (1.05,0.02) {(};
+\end{tikzpicture}
+\end{center}
+Interval: \; $(-\infty,-4)$ or $(1,\infty)$ \qquad Inequality: \; $x<-4$ or $x>1$}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is solving it like an equation}:
+\[ \nope{x+4>0\;\text{or}\;x-1>0\;\Rightarrow\;x>-4} \]
+\textbf{Check with a test point}: $x=0$ is in ``$x>-4$,'' and it makes the left side $-4$, which is not $>0$. The zero factor property is about \emph{zero}; it says nothing about ``positive.'' That is why we test.\\
+(2) \textbf{Why testing one point per interval is enough}: say the last clause of the central sentence --- \textbf{a polynomial can change sign only at a zero}. Between $-4$ and $1$ it is all one sign, so one test speaks for the whole interval. Then the picture: $y=x^2+3x-4$ opens up and crosses at $-4$ and $1$ --- \emph{above} the axis outside the zeros, \emph{below} between them. Sketch it in five seconds, over the number line. \textbf{This clause comes back twice in 4.6} --- in Example~4.6.1(b) and in reading tables in Section~4.6.\\
+(3) \textbf{Parentheses at $-4$ and $1$}: they make the left side $0$, and $0>0$ is false. The deck does only ``$>$'', so it never shows an endpoint included. \textbf{If the You try is cut, say}: ``With $\geq$ or $\leq$, the zeros \emph{are} solutions --- brackets.''\\
+(4) \textbf{The deck writes ``or'' between the intervals} (slide 40). $\cup$ means the same; accept either.}
+\end{example}
+
+\begin{optional}
+\youtry{Solve $x^2+3x-4\leq0$. \ans{Same zeros and tests; now the \emph{false} middle is the answer, and the zeros count ($0\leq0$). \; $[-4,1]$, \; $-4\leq x\leq1$. \; Brackets on the number line.}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Factored form} & Zero on one side \emph{first}; each factor $=0$. Never divide by $x$.\\
+\textbf{From a graph} & Zeros give the factors; one more point gives $a$.\\
+\textbf{Inequality} & Zeros on a line; one test point per interval; $>$ parentheses, $\geq$ brackets.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+A product is zero only when a factor is zero --- get zero on one side before you factor; the zeros are the horizontal intercepts, and a polynomial can change sign only at a zero.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 4.5 --- More Solving by Factoring \vidtag}{video}
+
+\begin{example}[Factor completely. \vidtag]
+(a)~$6x^2-x-2$ \qquad\qquad (b)~$x^3+2x^2-9x-18$
+\ans{\\[4pt]
+\textbf{(a)} \; AC $=-12$: $-4$ and $3$. \; $6x^2-4x+3x-2=2x(3x-2)+1(3x-2)=(3x-2)(2x+1)$\\[3pt]
+\textbf{(b)} \; Grouping: $x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-3)(x+3)$\\[3pt]
+Watch out, in (b): \; $\nope{(x+2)(x^2-9)}$ is not finished --- $x^2-9$ still factors.}
+\end{example}
+
+\begin{example}[Solve by factoring. Set each one equal to zero first. \vidtag]
+(a)~$3x^2+5x=2$ \qquad\qquad (b)~$x(x-4)=12$
+\ans{\\[4pt]
+\textbf{(a)} \; $3x^2+5x-2=0$. AC $=-6$: $6,-1$. \; $3x(x+2)-1(x+2)=(x+2)(3x-1)=0$: \; $x=-2$ or $x=\tfrac13$.\\[3pt]
+\textbf{(b)} \; $x^2-4x-12=0 \Rightarrow (x-6)(x+2)=0$: \; $x=6$ or $x=-2$. \; Check: $6(2)=12$ \checkmark, $-2(-6)=12$ \checkmark\\[3pt]
+Watch out, in (b): \; $\nope{x=12\text{ or }x-4=12}$ \; --- only a product equal to \emph{zero} splits.}
+\end{example}
+
+\begin{example}[Solve. Look for more than two answers. \vidtag]
+(a)~$2x^3+10x^2+12x=0$ \qquad\qquad (b)~$x^3+3x^2-4x-12=0$
+\ans{\\[4pt]
+\textbf{(a)} \; $2x(x^2+5x+6)=2x(x+2)(x+3)=0$: \; $x=0,\,-2,\,-3$.\\[3pt]
+\textbf{(b)} \; $x^2(x+3)-4(x+3)=(x+3)(x-2)(x+2)=0$: \; $x=-3,\,2,\,-2$.\\[3pt]
+Watch out, in (a): \; $\nope{\text{divide by } 2x}$ \; --- that loses $x=0$.}
+\end{example}
+
+\begin{example}[Find the quadratic function in standard form, $f(x)=ax^2+bx+c$. \vidtag]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,width=0.42\linewidth,height=5.0cm,
+  xmin=-4,xmax=2,ymin=-4,ymax=10,
+  xtick={-4,...,2},ytick={-4,-2,...,10}]
+  \addplot[domain=-3.4:1.4,samples=80,thick]{-2*x^2-4*x+6};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ans{%
+Zeros $-3$, $1$: \; $f(x)=a(x+3)(x-1)$. \; Point $(-1,8)$: \; $8=a(2)(-2)=-4a \Rightarrow a=-2$.\\[2pt]
+$f(x)=-2(x^2+2x-3)=-2x^2-4x+6$. \; Check: $f(0)=6$ \checkmark}
+\end{example}
+
+\begin{example}[Solve $2x^2+x-6\leq0$. Give the answer on a number line, in interval notation, and in inequality notation. \vidtag]
+\ans{%
+AC $=-12$: $4,-3$. \; $(2x-3)(x+2)=0$: zeros $-2$, $\tfrac32$.\\[2pt]
+Tests: $x=-3\to9$ (F), \; $x=0\to-6$ (T), \; $x=2\to4$ (F).\\[4pt]
+\nline{-3}{3}{\draw[line width=2.2pt] (-2,0)--(1.5,0); \node[font=\large] at (-2,0.02) {[}; \node[font=\large] at (1.5,0.02) {]}; \node[font=\tiny,above] at (1.5,0.15) {$\tfrac32$};}
+\quad $\left[-2,\tfrac32\right]$; \; $-2\leq x\leq\tfrac32$. \; Brackets: the zeros make it $=0$, and $0\leq0$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D1.tex, which covered
+%  4.5, 4.6. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes and two decks of 40 and 42 slides. At slide pace
+%  that is two days. It fits at board pace because the day has ONE NEW
+%  TOOL and ONE NEW QUESTION, and both reduce to things the room already
+%  owns:
+%      the new tool     the quadratic formula = completing the square,
+%                       done once, with letters (last class, Segment 5)
+%      the new question a system = "where are two outputs equal?"
+%                       = set them equal = an equation from today.
+%  4.5 (factoring) is first because it was not reached last class, and
+%  because its central rule -- ZERO ON ONE SIDE FIRST -- is also the
+%  first step of the quadratic formula and of every system. One corner
+%  line serves the whole hour.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "A product is zero only when a
+%  factor is zero -- get zero on one side before you factor; the zeros
+%  are the horizontal intercepts, and a polynomial can change sign only
+%  at a zero. The quadratic formula is completing the square done once,
+%  with letters: it solves every quadratic that is set to zero, its two
+%  answers are twins across x = -b/(2a), and b^2 - 4ac tells you how
+%  many there are. A system asks where two outputs are equal: set them
+%  equal, solve, and find y -- every answer is a point." Say the first
+%  sentence in Segment 2, the second in Segment 7, the third in
+%  Segment 10, and all three, the same way, in the close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- Sections 4.1-4.4: vertex form, twins across x = h, range from k,
+%       square root property with +/-, completing the square, "no real
+%       solution" when the height is not in the range
+%    -- factoring trinomials, including the AC method (grouping), and
+%       factoring out a GCF -- from earlier in the term
+%    -- simplifying a square root: sqrt(116) = 2 sqrt(29)
+%    -- linear systems by graphing, substitution, elimination (the 4.6
+%       deck says so on slide 31)
+%    -- interval notation; brackets vs parentheses
+%
+%  THE PUBLISHER SLIDES THIS TIME. The 4.5 deck was audited for
+%  W11_D2 and has no mathematical errors; that audit is not repeated.
+%  Every worked number in the 4.6 deck was recomputed: x = 4, -2
+%  (discriminant 324); t = 9/2, -5/2 (784; table 50, 50); 123.72,
+%  sqrt ~ 11.1229, x ~ 1.018, -2.253; x = 0, -7, -2/5 (table 133, 7.6);
+%  116, x ~ -0.615, -11.385; x = +/- sqrt 14 ~ +/- 3.742; x = 0, -3
+%  (table -12); (4, 2) and (-2, 14) from the graph (the curves are
+%  y = x^2 - 4x + 2 and y = 2x^2 - 6x - 6, which meet exactly there);
+%  (2, 10) and (5, 64) from the table (Y1 = 3x^2 - 3x + 4,
+%  Y2 = 2x^2 + 4x - 6); (-3, -3), (2, 17); 3x^2 + 5x - 3 = 0, sqrt 61,
+%  x ~ 0.468, -2.135, y ~ 9.03, 25.52 -- all right.
+%  ONE thing is not right:
+%    -- 4.6 SLIDE 35, Example 4(c): the second intersection is
+%       estimated at (-0.115, 2.48). The x is fine. The y is impossible:
+%       in the two rows that bracket the crossing (x = -0.12 and
+%       x = -0.11) every output in BOTH columns is between 2.414 and
+%       2.466, so the crossing height is too. 2.48 is above all four.
+%       The table's functions are Y1 = x^2 + 5x + 3, Y2 = -x^2 - 4x + 2;
+%       the exact crossing is x = (-9 + sqrt 73)/4 ~ -0.114, y ~ 2.443.
+%       Board Example 21(c). The first estimate, (-4.38, 0.3), is fine
+%       (exact: -4.386, 0.307).
+%  Two things that are not wrong but are worth knowing:
+%    -- Slide 23 leaves 3(b) as (-12 +/- sqrt 116)/2. It simplifies to
+%       -6 +/- sqrt 29. The board simplifies it.
+%    -- Slide 7 writes sqrt(4a^2) = 2a. Strictly it is 2|a|; the +/-
+%       absorbs the sign. Only if a student asks.
+%  Six things the deck leaves out, flagged in green where they come up:
+%    -- THE DISCRIMINANT GETS ONE SENTENCE (slide 29), negative case
+%       only, and no example. Nothing shows b^2 - 4ac = 0, and nothing
+%       says a perfect-square discriminant means "it would have
+%       factored." Board Example 19.
+%    -- NO TWIN CHECK. The formula is -b/(2a) +/- (a distance): the two
+%       answers are twins across x = -b/(2a). Every pair today checks
+%       that way. Segment 5 box, and every example after.
+%    -- NO DECISION RULE. Slides 18-19 list four methods; Example 3
+%       gives a one-line reason for each choice. Board Segment 8 box.
+%    -- NOTHING SHOWS WHAT GOES WRONG IF THE EQUATION IS NOT SET TO
+%       ZERO before reading a, b, c. Example 1(b) quietly does it right.
+%       That error produces "no real solution" -- an answer that looks
+%       finished. Example 18(b), crossed out.
+%    -- NO SYSTEM WITH FEWER THAN TWO SOLUTIONS. Segment 10 You try
+%       (optional).
+%    -- NOTHING WARNS that a graph of a system tempts students to read
+%       the horizontal intercepts. Example 21(a), crossed out.
+%  Deck example numbers skip: 4.6 shows 1, 3, 4, 5 (4.5 shows 1, 4, 5).
+%  Both decks have an Example 1, an Example 4 and an Example 5. See the
+%  talkbox.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct:
+%    -- 4.6 slide 15: reads "negative(negative 4.2)" in the formula;
+%       the image has -(4.2). b = 4.2 is positive, so -b = -4.2.
+%    -- 4.6 slide 33: Example 4(a) gives the shallower parabola's
+%       horizontal intercepts as about -0.8 and 3.5. They are about 0.6
+%       and 3.4 (2 +/- sqrt 2). The intersections it gives are right.
+%    -- 4.5 slide 22: the two graphs are described in swapped order.
+%    -- 4.5 slide 18: the vertical intercept is read as (0, -15); the
+%       function on slide 20 gives (0, -16).
+%  The first one changes the mathematics.

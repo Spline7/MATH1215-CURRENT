@@ -1,0 +1,172 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 6.3 -- Graphing Logarithmic Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W16_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{6.3}{Graphing Logarithmic Functions}
+\lecturetime{16}{13}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{The graph of a logarithm (Segment 1)}
+\pace{0:09}{0:14}{Domain and range of a logarithm (Segment 2)}
+\pace{0:14}{0:16}{Close (Segment 3)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Graph of $f(x)=\log_b x$ and Domain and range.}
+
+\begin{cutlist}{3}{13}
+  \item \cut{\textbf{Example~\ref{ex:loggraph}(b)}, the graph of $\log_{1/2}x$} (3 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition} (6.3 slide 5). ``Example~6.2.6(a): $\log_3x$ is the inverse of $3^x$. In 6.1 we learned what an inverse's graph is: the mirror over $y=x$, every point with its coordinates swapped. So we already know how to graph a log --- graph $3^x$ and swap.''}
+
+%---------------------------------------------------------------
+\segment{1. The graph of a logarithm \pnote{never cut (a); (b) is optional}}{9 min}
+
+\begin{defbox}{Graph of $f(x)=\log_b x$ \quad(6.3 slides 5, 8, 12)}
+Make a table for $b^x$, then \textbf{swap the columns}. \quad The graph is $b^x$ reflected over $y=x$.\\[3pt]
+\textbf{Every} $\log_b x$ passes through $(1,0)$ and $(b,1)$. \quad Vertical asymptote: the $y$-axis, $x=0$. \quad $b>1$: rises; \; $0<b<1$: falls.
+\end{defbox}
+
+\say{Write this corner line now; it stays all hour: ``every $\log_bx$: through $(1,0)$ and $(b,1)$; asymptote $x=0$; input $>0$.''}
+
+\needspace{20\baselineskip}
+\begin{example}[Sketch the graph. Label and scale the axes. \; (a) $f(x)=\log_3x$ \quad (b) \cuttable\ $g(x)=\log_{1/2}x$ \pnote{6.3 Example 1, slides 6--8; (b) is the deck's missing Example 2 --- board only}]\label{ex:loggraph}
+\ans{%
+\textbf{(a)} \; $3^x$: \; $(-2,\tfrac19)$, $(-1,\tfrac13)$, $(0,1)$, $(1,3)$, $(2,9)$. \; Swap for $\log_3x$: \; $(\tfrac19,-2)$, $(\tfrac13,-1)$, $(1,0)$, $(3,1)$, $(9,2)$, \; and $(27,3)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.50\linewidth,height=0.50\linewidth,
+  xmin=-3,xmax=10,ymin=-3,ymax=10,xtick={-2,2,4,6,8,10},ytick={-2,2,4,6,8,10},
+  title={\scriptsize\color{\answercolor}(a) $3^x$, $\log_3x$, and $y=x$}]
+  \addplot[domain=-3:2.09,samples=60,thin,dotted]{3^x};
+  \addplot[domain=-3:2.09,samples=60,thick] ({3^x},{x});
+  \addplot[domain=-3:10,dashed]{x};
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(0.111,-2) (0.333,-1) (1,0) (3,1) (9,2)};
+  \node[font=\tiny,color=\answercolor,anchor=west] at (axis cs:9.2,2.0) {$\log_3x$};
+  \node[font=\tiny,color=\answercolor,anchor=south] at (axis cs:2.0,10) {$3^x$};
+  \node[font=\tiny,color=\answercolor,anchor=west] at (axis cs:10,10) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\hspace*{1em}Check one: $\log_3 9=2$ \; because $3^2=9$ \checkmark \qquad Asymptote $x=0$; never touches the $y$-axis.}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $(\tfrac12)^x$: \; $(-3,8)$, $(-2,4)$, $(-1,2)$, $(0,1)$, $(1,\tfrac12)$, $(2,\tfrac14)$. \; Swap: \; $(8,-3)$, $(4,-2)$, $(2,-1)$, $(1,0)$, $(\tfrac12,1)$, $(\tfrac14,2)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.46\linewidth,height=0.40\linewidth,
+  xmin=-1,xmax=9,ymin=-4,ymax=4,xtick={2,4,6,8},ytick={-3,-2,-1,1,2,3},
+  title={\scriptsize\color{\answercolor}(b) $\log_{1/2}x$}]
+  \addplot[domain=-3.1:3.3,samples=60,thick] ({0.5^x},{x});
+  \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(8,-3) (4,-2) (2,-1) (1,0) (0.5,1) (0.25,2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\hspace*{1em}Falls left to right. \; Still through $(1,0)$ and $(b,1)=(\tfrac12,1)$; \; still asymptote $x=0$.}
+\end{optional}
+\say{\textbf{Five notes.}\\
+(1) \textbf{The error to write and cross out is copying the exponential's intercept}, in (a):
+\[ \nope{(0,1)\text{ on }\log_3x} \]
+\textbf{Check}: $\log_30$ asks ``what power of 3 gives 0?'' There isn't one --- the calculator says \texttt{ERROR}. ``$(0,1)$ is on $3^x$. Swapped, it's $(1,0)$ on the log.'' Every exponential crosses the $y$-axis at 1; every log crosses the $x$-axis at 1.\\
+(2) \textbf{The two anchor points are last class's properties}: $\log_b1=0$ gives $(1,0)$; $\log_bb=1$ gives $(b,1)$. The deck never names them. With those two and the asymptote, a sketch is done.\\
+(3) \textbf{The deck's window} (slide 8) runs the $x$-axis to 250 to fit $(243,5)$. At that scale the first four points are one dot. Draw the square window here, with $3^x$ dotted and $y=x$ dashed, so the mirror is visible. Then say: ``the log keeps rising forever --- just very slowly. To get to height 5 it needs $x=243$.''\\
+(4) \textbf{Horizontal becomes vertical.} $3^x$ has the horizontal asymptote $y=0$; swap and it's the vertical asymptote $x=0$ (slide 8).\\
+(5) If (b) is done: \textbf{base below 1 falls}, the mirror of a decay curve. Slide 12 draws it; no slide builds it.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Domain and range of a logarithm \pnote{never cut}}{5 min}
+
+\begin{defbox}{Domain and range \quad(6.3 slides 11--13)}
+$f(x)=b^x$: \; domain $(-\infty,\infty)$, \; range $(0,\infty)$. \qquad $\inv f(x)=\log_bx$: \; \textbf{domain $(0,\infty)$}, \; \textbf{range $(-\infty,\infty)$}.\\[3pt]
+The \textbf{input} of a log must be \textbf{positive}. \quad The \textbf{output} can be \textbf{anything} --- negative, zero, positive.
+\end{defbox}
+
+\begin{example}[\; (a) Find the domain and range of $f(x)=\log_7x$. \; (b) Which exist? \; $\log_70$, \quad $\log_7(-49)$, \quad $\log_7\tfrac1{49}$ \pnote{6.3 Example 3, slide 14; (b) board only}]\label{ex:domain}
+\ans{%
+\textbf{(a)} \; Domain: all positive reals, $(0,\infty)$. \; Range: all reals, $(-\infty,\infty)$.\\[3pt]
+\textbf{(b)} \; $\log_70$: \textbf{no} --- $7^m$ is never $0$. \quad
+$\log_7(-49)$: \textbf{no} --- $7^m$ is never negative. \quad
+$\log_7\tfrac1{49}=-2$: \textbf{yes} --- $7^{-2}=\tfrac1{49}$.}
+\say{\textbf{Five notes; the fifth is the central sentence.}\\
+(1) \textbf{The error to write and cross out is confusing a negative output with a negative input}, in (b):
+\[ \nope{\log_7\tfrac1{49}\text{ does not exist}} \]
+\textbf{Check}: $7^{-2}=\tfrac1{49}$. The inside is positive, so it exists; the \emph{answer} is negative, and that's allowed. ``The domain rule is about what goes \emph{in}. The range is everything.''\\
+(2) \textbf{Read it off the graph} (slide 12): the curve lives entirely right of the $y$-axis (domain), and goes down forever and up forever (range). Point at Example~\ref{ex:loggraph}.\\
+(3) \textbf{Why}: $2^x=-8$ had no solution in 5.2, and $\log_2(-8)$ doesn't exist --- same fact, read backward. The domain of the log \emph{is} the range of the exponential.\\
+(4) \textbf{The deck slips on slide 11}: it says $f(x)=a\cdot b^x$ has range ``all positive real numbers.'' Only when $a>0$ --- $-2(3)^x$ is never positive. The log's domain is still right, because the inverse is of $b^x$, where $a=1$. If anyone has the slide open, say it in one sentence.\\
+(5) \textbf{Say the central sentence now}: ``The graph of log base $b$ of $x$ is the graph of $b$ to the $x$ reflected over $y=x$: it passes through $(1,0)$ and $(b,1)$ and hugs the $y$-axis without touching it, so its domain is the positive numbers and its range is all real numbers --- the exponential's, swapped: the input of a log must be positive, the output can be anything.''}
+\end{example}
+
+\say{\textbf{Write the 6.3 assignment on the board now}, under the 6.2 one.}
+
+%---------------------------------------------------------------
+\segment{3. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Graph} & $b^x$ mirrored over $y=x$. Through $(1,0)$ and $(b,1)$; asymptote $x=0$.\\
+\textbf{Domain, range} & Domain $(0,\infty)$; range all reals. Input positive; output anything.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+The graph of log base $b$ of $x$ is the graph of $b$ to the $x$ reflected over $y=x$: it passes through $(1,0)$ and $(b,1)$ and hugs the $y$-axis without touching it, so its domain is the positive numbers and its range is all real numbers --- the exponential's, swapped: the input of a log must be positive, the output can be anything.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Four problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 6.3 --- More Graphs of Logarithms \vidtag}{video}
+
+\begin{example}[Sketch \ $f(x)=\log_2x$. \ Label four points and the asymptote. \vidtag]
+\ans{%
+From $2^x$, swapped: \ $\left(\tfrac12,-1\right)$, \ $(1,0)$, \ $(2,1)$, \ $(4,2)$, \ $(8,3)$. \ Asymptote $\mathbf{x=0}$. \begin{center}\begin{tikzpicture}\begin{axis}[expsketch,width=0.6\linewidth,xmin=-1,xmax=9.5,ymin=-3.5,ymax=4,xtick={1,2,4,8},ytick={-1,1,2,3}]\addplot[domain=0.1:9.2,samples=120,thick]{ln(x)/ln(2)};\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(0.5,-1)(1,0)(2,1)(4,2)(8,3)};\end{axis}\end{tikzpicture}\end{center}}
+\say{Video (not in class). Make the table for $2^x$ and swap the columns. The anchors are $(1,0)$ and $(2,1)$.}
+\end{example}
+
+\begin{example}[Sketch \ $g(x)=\log_{1/3}x$. \vidtag]
+\ans{%
+From $\left(\tfrac13\right)^x$, swapped: \ $(9,-2)$, \ $(3,-1)$, \ $(1,0)$, \ $\left(\tfrac13,1\right)$. \ Base below 1: \ \textbf{the graph falls.} \begin{center}\begin{tikzpicture}\begin{axis}[expsketch,width=0.6\linewidth,xmin=-1,xmax=10.5,ymin=-3,ymax=3.2,xtick={1,3,9},ytick={-2,-1,1}]\addplot[domain=0.05:10.2,samples=140,thick]{-ln(x)/ln(3)};\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(9,-2)(3,-1)(1,0)(0.3333,1)};\end{axis}\end{tikzpicture}\end{center}}
+\say{Video (not in class). Same asymptote and the same point $(1,0)$; only the direction changes.}
+\end{example}
+
+\begin{example}[Give the domain and range of \ $f(x)=\log_9x$. \vidtag]
+\ans{%
+Domain $\mathbf{(0,\infty)}$; \ range $\mathbf{(-\infty,\infty)}$.}
+\say{Video (not in class). The exponential's range is the log's domain. The same answer for every base.}
+\end{example}
+
+\begin{example}[Which exist? Evaluate the ones that do. \ (a) $\log_4 0$ \quad (b) $\log_4(-16)$ \quad (c) $\log_4\dfrac1{16}$ \quad (d) $\log_4 1$ \vidtag]
+\ans{%
+\textbf{(a)} \ does not exist \qquad \textbf{(b)} \ does not exist \qquad \textbf{(c)} \ $\mathbf{-2}$ \qquad \textbf{(d)} \ $\mathbf{0}$}
+\say{Video (not in class). The input must be positive. The output can be anything, including negative.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

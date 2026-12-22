@@ -1,0 +1,371 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 3.2 -- Combining Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W5_D1.tex, W5_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{3.2}{Combining Functions}
+\lecturetime{30}{20}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Polynomials, and what degree means (Segment 1)}
+\pace{0:05}{0:07}{What a function does, in one line (Segment 2)}
+\pace{0:07}{0:13}{Adding and subtracting functions (Segment 3)}
+\optpace{0:13}{0:17}{Which operation? Ask the units (Segment 4)}
+\pace{0:17}{0:24}{Multiplying and dividing functions (Segment 5)}
+\optpace{0:24}{0:28}{An application: supply and revenue (Segment 6)}
+\pace{0:28}{0:30}{Close (Segment 7)}
+\end{pacingplan}
+
+\colorkey[video]{Seven here: Term, coefficient, polynomial; Degree; The functions for this section; Adding and subtracting functions; Combining functions in applications; Multiplying and dividing functions; and Combining two functions.}
+
+\begin{cutlist}{10}{20}
+  \item \cut{\textbf{Segment~6}, the revenue application} (4 min) --- it is Example~\ref{ex:muldiv}(a) with a story attached, and the algebra is distribution they will have just done.
+  \item \cut{\textbf{The two \emph{You try} items}} (2 min) --- cuttable standing at the board.
+  \item \cut{\textbf{Segment~4}, units and function notation in context} (4 min) --- last. If you cannot afford all of it, parts (a), (b) and (e) carry it.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Transition, and say the promise plainly: ``Second half. Two functions go in, one function comes out. Here is the promise: there is no new algebra in this section. You will add like terms, distribute a negative, and multiply two binomials --- all things you did in Chapter 1. What is new is the notation for it, and one question you have never had to ask before, which is whether combining two particular functions means anything at all.''}
+
+%---------------------------------------------------------------
+\segment{1. Polynomials, and what degree means}{5 min}
+
+\begin{defbox}{Term, coefficient, polynomial}
+A \textbf{term} is a constant, a variable, or any product of constants
+and variables, including variables raised to exponents.
+\qquad $12$, \; $-3x$, \; $5xy^2$\\[3pt]
+The \textbf{coefficient} is the constant part of a term, \emph{including
+its sign}.\\[3pt]
+A \textbf{polynomial} is any combination of terms added together, where
+every variable exponent is a \textbf{whole number}.\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Polynomial} & \textbf{Not a polynomial}\\
+\midrule
+$5x^2y$ & $\dfrac{3}{x}$ \quad (that is $3x^{-1}$)\\[5pt]
+$3m^2 + 2m - 7$ & $3x^2 + \dfrac{5}{x} - 4$\\[5pt]
+& $3\sqrt{x} + 5$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{defbox}{Degree}
+The \textbf{degree of a term} is the \emph{sum} of the exponents on its
+variables.\\[3pt]
+\hspace*{1em} $20x^2$ has degree 2. \qquad $16x^3y^2$ has degree $3+2 = 5$.\\[4pt]
+The \textbf{degree of a polynomial} is the degree of its
+highest-degree term.\\[3pt]
+\hspace*{1em} $12x^3 + 7x^2 - 8$ has degree 3. \qquad
+$7x^4y + 2x^3y^8 + 5$ has degree $3+8 = 11$.
+\end{defbox}
+
+\begin{talkbox}{Why the non-examples are worth thirty seconds}
+The three non-polynomials are not trivia --- they are Section~3.1 coming
+back. $\frac{3}{x}$ is $3x^{-1}$ and $3\sqrt{x}$ is $3x^{1/2}$, and the
+reason neither is a polynomial is that $-1$ and $\frac{1}{2}$ are not
+whole numbers. Say exactly that, and you have made Section 3.1 pay for Section 3.2. It also answers the question nobody
+asks out loud: why does anyone care what counts as a polynomial?
+Because the whole rest of this chapter is about that family, and the
+membership rule is a rule about exponents.
+\end{talkbox}
+
+\say{\textbf{Run this as a sort, not a lecture.} Put four things on the board --- $5x^2y$, \; $3m^2+2m-7$, \; $3x^2+\frac{5}{x}-4$, \; $3\sqrt{x}+5$ --- and ask for in or out on each. It takes ninety seconds, it is good early participation before Segment~4, and it is a cheap way to find out whether Section~3.1 landed.\\[3pt]
+\textbf{On degree, the second example is the one that teaches.} $2x^3y^8$ having degree 11 surprises people; they expect 8, the biggest exponent in sight. Add the exponents, out loud, in front of them.}
+
+%---------------------------------------------------------------
+\segment{2. What a function does, in one line}{2 min}
+
+\begin{defbox}{The functions for this section}
+$f(x) = 5x+6$ \qquad $g(x) = 2x-9$ \qquad $h(x) = 3x+4$\\[3pt]
+$f(x)$ is read ``$f$ of $x$.'' It is one number --- the output of $f$
+when the input is $x$. Substituting is all evaluation ever is:\\[3pt]
+\hspace*{1em} $f(2) = 5(2)+6 = 16$ \qquad $g(0) = -9$ \qquad $h(-1) = 1$
+\end{defbox}
+
+\say{\textbf{Two minutes, and they buy the rest of the section.} Put those three functions in a reserved corner of the board and leave them there --- the examples below use them and you should never have to rewrite them. Evaluate $f(2)$ out loud, slowly, \textbf{narrating the substitution as substitution}: ``wherever there was an $x$, I put a 2.'' That sentence is the entire content of Section 3.3 and you are planting it here, early, for free.}
+
+%---------------------------------------------------------------
+\segment{3. Adding and subtracting functions \pnote{never cut --- the sign error lives here}}{6 min}
+
+\begin{defbox}{Adding and subtracting functions}
+To add or subtract terms they must be \textbf{like terms}: the same
+variables with the same exponents.\\[4pt]
+$(f+g)(x) = f(x) + g(x)$ \qquad\qquad $(f-g)(x) = f(x) - g(x)$\\[3pt]
+Both notations mean the same thing. \textbf{When subtracting, distribute
+the negative through \emph{every} term of the second function.}
+\end{defbox}
+
+\begin{example}[Combine, given $f(x) = 5x+6$, \; $g(x) = 2x-9$, \; $h(x) = 3x+4$.]\label{ex:addsub}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x) + g(x)$
+  \item $g(x) - f(x)$
+  \item $(h-g)(x)$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+f(x) + g(x) &= (5x+6) + (2x-9) && \text{\small Substitute both functions.}\\
+&= 7x - 3 && \text{\small Combine like terms.}
+\end{align*}
+\textbf{(b)}
+\begin{align*}
+g(x) - f(x) &= (2x-9) - (5x+6)\\
+&= 2x - 9 - 5x - 6 && \text{\small Distribute the negative through \emph{both} terms.}\\
+&= -3x - 15 && \text{\small Combine like terms.}
+\end{align*}
+\textbf{(c)} \; Same operation, different notation: $(h-g)(x)$ \emph{is} $h(x) - g(x)$.
+\begin{align*}
+(h-g)(x) &= (3x+4) - (2x-9)\\
+&= 3x + 4 - 2x + 9 && \text{\small Distribute: } -(-9) = +9.\\
+&= x + 13
+\end{align*}}
+\say{\textbf{This is the segment Section 3.2 is graded on. Three notes and the first one gets half the time.}\\
+(1) \textbf{Write the wrong version of (b) first and cross it out:} $\nope{g(x)-f(x) = 2x-9-5x+6}$. That is the error --- negative applied to the $5x$ and not to the $6$ --- and it is the single most common mistake in the section. \textbf{Say why it is dangerous rather than just wrong:} the $x$ term is correct, the answer looks like an answer, and nothing about it feels off. There is no self-check. The only defense is the habit of writing the parentheses on the first line and distributing on a separate line, which is why the worked solution above has that step on its own line. Do not skip it to save room.\\
+(2) \textbf{In (b), point out the order.} $g - f$ is not $f - g$. Ask what $f(x) - g(x)$ would have been ($3x+15$) and let them see that it is the opposite of everything. \textbf{Flag it as a rehearsal:} order will matter again in Section 3.3, for a completely different reason.\\
+(3) \textbf{(c) is thirty seconds and it is pure notation.} ``$(h-g)(x)$ is one function, named $h-g$, evaluated at $x$. The parentheses are not multiplication.'' Then work it and move; they already know the algebra.}
+\end{example}
+
+\youtry{With the same $f$ and $h$: find $(f-h)(x)$. \cuttable\ \ans{$(5x+6)-(3x+4) = 5x+6-3x-4 = 2x+2$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. Which operation? Ask the units \pnote{cut third}}{4 min}
+
+\begin{defbox}{Combining functions in applications}
+\textbf{Addition and subtraction:} the two functions must have the same
+\textbf{input units} \emph{and} the same \textbf{output units}.\\[4pt]
+\textbf{Multiplication and division:} same input units, and the output
+units must \textbf{make sense together} when combined:\\[3pt]
+\hspace*{1em} $\un{feet}\cdot\un{feet} = \un{square feet}$\\[2pt]
+\hspace*{1em} $\cancel{\un{lb}}\cdot\dfrac{\un{dollars}}{\cancel{\un{lb}}} = \un{dollars}$\\[2pt]
+\hspace*{1em} $\dfrac{\un{dollars}}{\un{people}} = \un{dollars per person}$
+\end{defbox}
+
+\begin{example}[Write each requested function in function notation.]\label{ex:context}
+Given:\\[3pt]
+\begin{tabular}{@{}ll@{}}
+$S(t)$ & total students at Clark State University, $t$ years since 2000\\
+$F(t)$ & full-time students at Clark State University, $t$ years since 2000\\
+$B(c)$ & average dollars a student pays for textbooks when taking $c$ credits\\
+$T(c)$ & average dollars a student pays for tuition and fees when taking $c$ credits\\
+$U(t)$ & population of the United States, $t$ years since 1900\\
+$W(t)$ & number of women in the United States, $t$ years since 1900\\
+$D(t)$ & U.S. national debt in dollars, $t$ years since 1900\\
+$A(t)$ & average dollars spent per person on dining out, $t$ years since 1900\\
+\end{tabular}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Average total a student pays for textbooks, tuition, and fees at $c$ credits.
+  \item Number of part-time students at Clark State, $t$ years since 2000.
+  \item Total spent by Americans on dining out, $t$ years since 1900. \cuttable
+  \item Number of men in the United States, $t$ years since 1900. \cuttable
+  \item Average amount each American would contribute to pay off the debt.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $B(c) + T(c)$ \hfill {\small Same input $c$; both outputs in dollars, so adding is legal and means something.}\\[5pt]
+\textbf{(b)} \; $S(t) - F(t)$ \hfill {\small Everybody, minus the full-timers, is the part-timers.}\\[5pt]
+\textbf{(c)} \; $U(t)\cdot A(t)$ \hfill {\small $\un{people}\cdot\dfrac{\un{dollars}}{\un{person}} = \un{dollars}$.}\\[5pt]
+\textbf{(d)} \; $U(t) - W(t)$ \hfill {\small Everybody, minus the women.}\\[5pt]
+\textbf{(e)} \; $\dfrac{D(t)}{U(t)}$ \hfill {\small $\dfrac{\un{dollars}}{\un{people}} = \un{dollars per person}$.}}
+\say{\textbf{Ask the units question out loud on every part, in the same four words: ``what would that mean?''} That is the entire segment. The algebra is zero and the reading comprehension is everything.\\[3pt]
+\textbf{The best thirty seconds here is a combination that is illegal.} Ask what $S(t) + B(c)$ would be. Students, plus dollars, indexed by two different inputs --- it is not wrong arithmetic, it is not arithmetic at all. That non-example does more for the rule than the five correct answers do, because it is the only place the rule has teeth.\\[3pt]
+\textbf{This segment is also the setup for Section~3.3, so land it that way:} today, matching units tells you \emph{whether} you may combine two functions at all. In Section 3.3, matching units will tell you \emph{which one goes inside the other}. Same question, asked twice, and you should use the same four words both times.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Multiplying and dividing functions \pnote{never cut --- Section 3.3 needs the binomial multiplication}}{7 min}
+
+\begin{defbox}{Multiplying and dividing functions}
+$(fg)(x) = f(x)\cdot g(x)$ \qquad\qquad
+$\left(\dfrac{f}{g}\right)\!(x) = \dfrac{f(x)}{g(x)}$\\[4pt]
+To multiply, use the \textbf{distributive property} --- every term of
+the first times every term of the second --- then combine like terms.\\[3pt]
+To divide, \textbf{write the quotient as a fraction}. If nothing
+factors out, that fraction is the answer.
+\end{defbox}
+
+\begin{example}[Combine, given $f(x) = 5x+6$, \; $g(x) = 2x-9$, \; $h(x) = 3x+4$.]\label{ex:muldiv}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)\,g(x)$
+  \item $\dfrac{g(x)}{h(x)}$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+f(x)\,g(x) &= (5x+6)(2x-9)\\
+&= 10x^2 - 45x + 12x - 54 && \text{\small Each term of the first times each term of the second.}\\
+&= 10x^2 - 33x - 54 && \text{\small Combine like terms.}
+\end{align*}
+\textbf{(b)} \; $\dfrac{g(x)}{h(x)} = \dfrac{2x-9}{3x+4}$ \hfill {\small Nothing cancels. That is the answer.}}
+\say{\textbf{Three notes, and the third is the one they will argue with.}\\
+(1) \textbf{The product rule from last time is what makes $5x\cdot 2x = 10x^2$}, not $10x$. Point at the running list of exponent rules from Section 3.1 if it is still up. Exponents count factors; two $x$'s piled up is $x^2$.\\
+(2) \textbf{The middle term is worth naming out loud.} Ask what would have happened if products distributed the lazy way --- they would have gotten $10x^2 - 54$ and lost $-33x$ entirely. That is the same missing middle term as $(x+y)^2 = x^2+y^2$, which is the wrong answer you crossed out in Section 3.1. \textbf{Say the callback}; it is free, and you will need this exact idea again in Example~3.3.2(c) when they square $(2x-7)$.\\
+(3) \textbf{(b) will feel like a trick.} They will want to cancel the $x$'s, or cancel something, because a fraction that just sits there does not feel like an answer. Write $\nope{\dfrac{2x-9}{3x+4} = \dfrac{2-9}{3+4}}$, cross it out, and say the rule: you cancel \emph{factors}, never \emph{terms}. Then say plainly that ``write it as a fraction'' really is the whole instruction.\\[3pt]
+\textbf{If you have a spare thirty seconds and only if you do:} $x = -\frac{4}{3}$ breaks part (b), because the denominator is zero there. Say it once as a remark and do not open the domain conversation --- that is Chapter 4, and it will eat four minutes you do not have today.}
+\end{example}
+
+\youtry{$h(x)f(x)$. \cuttable\ \ans{$(3x+4)(5x+6) = 15x^2 + 18x + 20x + 24 = 15x^2 + 38x + 24$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{6. An application: supply and revenue \pnote{cut first}}{4 min}
+
+\begin{example}[Portable speakers.]\label{ex:revenue} How willing producers are to make portable speakers depends on the price they can get. The situation is modeled by
+\[
+S(p) = 0.015p^2 - 1.5p + 80
+\]
+where $S(p)$ is the supply in \emph{thousands} of speakers at a price of $p$ dollars, for $p > 50$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item How many speakers will producers supply at a price of \$100?
+  \item Find a function for projected revenue if everything supplied sells at price $p$.
+  \item Estimate the projected revenue at a price of \$150. \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $S(100) = 0.015(10{,}000) - 1.5(100) + 80 = 150 - 150 + 80 = 80$.\\
+Producers will supply \textbf{80 thousand speakers} at \$100 each.\\[6pt]
+\textbf{(b)} \; Revenue is price times quantity sold, and $S(p)$ \emph{is} the quantity sold.
+\begin{align*}
+R(p) &= p\cdot S(p)\\
+&= p\,(0.015p^2 - 1.5p + 80) && \text{\small Multiply the function by the price.}\\
+&= 0.015p^3 - 1.5p^2 + 80p && \text{\small Distribute. Add the exponents.}
+\end{align*}
+$R(p)$ is revenue in \textbf{thousands of dollars} at price $p$.\\[6pt]
+\textbf{(c)} \; $R(150) = 0.015(3{,}375{,}000) - 1.5(22{,}500) + 80(150) = 50{,}625 - 33{,}750 + 12{,}000 = 28{,}875$.\\
+Revenue is about \textbf{\$28,875 thousand}, or about \textbf{\$28.9 million}, at \$150 per speaker.}
+\say{\textbf{Part (b) is why this problem is in the file} --- it is the only place in this section where the student has to \emph{choose} the combination rather than being handed it. Ask ``how do you get revenue?'' and wait for ``price times how many.'' Then the whole problem is $p\cdot S(p)$ and it is one line.\\[3pt]
+\textbf{The exponent moment in (b) is free and you should take it:} $p\cdot p^2 = p^3$, product rule, from Section 3.1.\\[3pt]
+\textbf{The units answer in (c) is the honest headache and it is worth naming.} $S$ was in thousands, so $R$ is in thousands of dollars, so the answer is 28,875 \emph{thousand} dollars. Convert it to \$28.9 million out loud. An answer of ``28,875'' with no unit attached is the most common way to lose this problem on an exam, and it is a cheap place to say that units are part of the answer and not decoration --- which comes back in Example~3.3.3(c).}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Close}{2 min}
+
+\begin{defbox}{Combining two functions}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$(f+g)(x)$ & combine like terms\\
+$(f-g)(x)$ & \textbf{distribute the negative through every term}, then combine\\
+$(fg)(x)$ & distribute --- each term times each term\\
+$\left(\dfrac{f}{g}\right)(x)$ & write the fraction; cancel factors, never terms\\
+\bottomrule
+\end{tabular}\\[4pt]
+And before you combine anything in an application: \textbf{do the units
+make sense?}
+\end{defbox}
+
+\begin{talkbox}{The sentences to close on}
+Combining functions introduced no new algebra at all: adding is like terms, multiplying is distributing, dividing is writing a fraction.
+\\[3pt]
+The only new \emph{risk} is the minus sign, and it lands on every term of the second function, every time.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``$f(x) = 5x+6$ and $g(x) = 2x-9$. What is the degree of $(f+g)(x)$? What is the degree of $(fg)(x)$?'' One and two. Then the follow-up that actually teaches: ``could adding two degree-one functions ever give you something that is \emph{not} degree one?'' Yes --- $5x+6$ and $-5x+1$ add to $7$. Adding can destroy the leading term; multiplying never can.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 3.2 --- More Combining Functions \vidtag}{video}
+
+\begin{example}[Is it a polynomial? If so, give its degree. \ (a) $4x^3-7x+2$ \quad (b) $\dfrac5x+2$ \quad (c) $6x^2y^3-xy$ \vidtag]
+\ans{%
+\textbf{(a) Yes}, degree 3. \qquad \textbf{(b) No}: $\tfrac5x=5x^{-1}$. \qquad \textbf{(c) Yes}, degree $2+3=5$.}
+\say{Video (not in class). In (c) add the exponents within a term; the biggest term decides.}
+\end{example}
+
+\begin{example}[Let $f(x)=3x^2-4x+1$ and $g(x)=x^2+5x-6$. Find \ (a) $(f+g)(x)$ \quad (b) $(f-g)(x)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{4x^2+x-5}$ \qquad \textbf{(b)} \ $3x^2-4x+1-x^2-5x+6=\mathbf{2x^2-9x+7}$}
+\say{Video (not in class). In (b) the minus sign changes all three signs of $g$. Write the parentheses first.}
+\end{example}
+
+\begin{example}[Let $f(x)=2x-3$ and $g(x)=4x+5$. Find $(fg)(x)$. \vidtag]
+\ans{%
+$8x^2+10x-12x-15=\mathbf{8x^2-2x-15}$}
+\say{Video (not in class). Every term times every term. The middle term is the one that gets lost.}
+\end{example}
+
+\begin{example}[Multiply: \ $(x+2)(x^2-3x+4)$ \vidtag]
+\ans{%
+$x^3-3x^2+4x+2x^2-6x+8=\mathbf{x^3-x^2-2x+8}$}
+\say{Video (not in class). Two terms times three terms gives six products before you combine.}
+\end{example}
+
+\begin{example}[A shop sells $n$ mugs for \$18 each. The cost in dollars of making them is $C(n)=6n+240$. \ (a) Find the revenue function. \ (b) Find the profit function. \ (c) Find the profit on 50 mugs. \vidtag]
+\ans{%
+\textbf{(a)} \ $R(n)=18n$ \qquad \textbf{(b)} \ $P(n)=R(n)-C(n)=18n-(6n+240)=\mathbf{12n-240}$\\ \textbf{(c)} \ $P(50)=600-240=360$: \ \textbf{a profit of \$360.}}
+\say{Video (not in class). Dollars minus dollars makes sense, so the functions may be subtracted. Distribute the minus.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W5_D2.tex, which covered
+%  3.2, 3.3. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Fifty minutes, two halves, and the halves are not the same kind of
+%  work. Part I is finishing 3.2, and there is no new algebra in it at
+%  all -- adding is like terms, subtracting is distributing a negative,
+%  multiplying is the distributive property, dividing is writing a
+%  fraction and stopping. Part II is composition, and it is the one
+%  genuinely new idea of the week: not a new operation on numbers, but
+%  a new thing to do with the machines themselves, which is to hook the
+%  output of one into the input of the other.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. Section 3.3 leans on the rest of
+%  3.2 through exactly one thing: multiplying two binomials, which you
+%  need the second you square (2x-7) in Example 75(c). It does not need
+%  the quotient of functions, it does not need the units segment, and
+%  it does not need the revenue problem. So if Part I goes long you can
+%  cut into it hard and composition still lands. What you cannot do is
+%  run Part I to 0:35 and leave composition to the reading. Three
+%  reasons, and the third is the real one:
+%      -- composition is the only new idea on the page
+%      -- the homework is mostly composition
+%      -- every characteristic error in 3.3 produces a clean, ordinary,
+%         plausible-looking answer. f(g(x)) done in the wrong order is
+%         a perfectly good linear function. Substituting into only the
+%         first x still simplifies. Nothing in a wrong answer here
+%         looks wrong, which means the room cannot self-correct from
+%         the back of the book.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- function notation, and evaluating f(a) by substitution
+%    -- combining like terms, distributing, multiplying binomials
+%    -- the distributive property applied to a leading negative
+%    -- from W5_D1: exponents do not distribute over addition
+%  The load-bearing one is evaluating f(a) by substitution, and it is
+%  load-bearing twice: once in Part I and once, much harder, in Part II
+%  when a is an entire function. Everything in Segment 7 is the
+%  substitution they already do, with something bigger than a number
+%  going into the slot. Say that sentence in those words at 0:24; it is
+%  worth more than the definition is.

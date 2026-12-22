@@ -1,0 +1,219 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.3 -- Intercepts and Graphing
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W2_D2.tex, W1_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.3}{Intercepts and Graphing}
+\lecturetime{20}{13}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{General form of a line (Segment 1)}
+\pace{0:03}{0:09}{Intercepts and what they mean (Segment 2)}
+\optpace{0:09}{0:12}{Intercepts when the input is a year (Segment 3)}
+\pace{0:12}{0:16}{Graphing a line using its intercepts (Segment 4)}
+\pace{0:16}{0:20}{Horizontal and vertical lines (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: General form of a line, Intercepts, and Horizontal and vertical lines.}
+
+\begin{cutlist}{7}{13}
+  \item \cut{\textbf{Segment~3}, intercepts when the input is a year, and the U-Haul aside in Segment~2} (3 min) --- Segment~2 already makes the ``does this intercept make sense'' point once.
+  \item \cut{\textbf{Example \ref{ex:int2}}} in Segment~4 (2 min) --- the second graph-by-intercepts problem.
+  \item \cut{\textbf{Example \ref{ex:genfrac}}} in Segment~1 (2 min) --- general form with fractions. Assign it instead.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Framing: ``Section 1.2 gave you one form and one way to graph. Section 1.3 gives you the other form and the faster way to graph, plus the two lines that break all the rules.''}
+
+%---------------------------------------------------------------
+\segment{1. General form of a line}{3 min}
+
+\begin{defbox}{General form of a line}
+\[
+Ax + By = C
+\]
+Both variables on one side, the constant on the other. $A$, $B$, $C$ are
+integers, $A$ is nonnegative, and $A$ and $B$ are not both zero. Clear
+fractions first by multiplying both sides by the LCD.
+\end{defbox}
+
+\begin{example}[Rewrite $y = -4x + 12$ in general form.]
+\ans{%
+\begin{align*}
+y &= -4x + 12\\
+4x + y &= 12 && \text{\small Add } 4x \text{ to both sides.}
+\end{align*}}
+\end{example}
+
+\begin{optional}
+\begin{example}[Rewrite $y = \frac{2}{3}x + \frac{2}{5}$ in general form. \cuttable]\label{ex:genfrac}
+\ans{%
+\begin{align*}
+15(y) &= 15\left(\tfrac{2}{3}x + \tfrac{2}{5}\right) && \text{\small LCD of 3 and 5 is 15.}\\
+15y &= 10x + 6\\
+-10x + 15y &= 6\\
+10x - 15y &= -6 && \text{\small Multiply by } -1 \text{ so that } A \ge 0.
+\end{align*}}
+\end{example}
+\end{optional}
+
+\begin{talkbox}{Two forms, two jobs}
+Slope-intercept is for \emph{reading} a line --- slope and starting
+value. General form is for \emph{graphing fast}, which is the next
+segment. Neither one is more correct than the other.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. Intercepts and what they mean \pnote{never cut}}{6 min}
+
+\begin{defbox}{Intercepts}
+The \textbf{vertical} ($y$-) intercept is where the graph crosses the
+vertical axis; the input is zero there: $(0,k)$.\\
+The \textbf{horizontal} ($x$-) intercept is where the graph crosses the
+horizontal axis; the output is zero there: $(k,0)$.\\[3pt]
+To find one, set the \emph{other} variable to zero and solve.
+\end{defbox}
+
+\begin{example}[Math enrollment.] Enrollment in math classes at a local college is modeled by $E = -17w + 600$, where $E$ is enrollment $w$ weeks after the start of the fall semester. Find both intercepts and say what each means.
+\ans{%
+\textbf{Vertical ($E$-) intercept.} The equation is in slope-intercept form, so it is $(0,600)$.
+At week zero, the start of the fall semester, $600$ students are enrolled in math classes.\\[4pt]
+\textbf{Horizontal ($w$-) intercept.} Set $E = 0$:
+\begin{align*}
+0 &= -17w + 600\\
+-600 &= -17w && \text{\small Subtract 600 from both sides.}\\
+35.29 &\approx w && \text{\small Divide both sides by } -17.
+\end{align*}
+The horizontal intercept is about $(35.29,\,0)$. About 35 weeks after the semester
+starts, no students would be enrolled --- which does not make sense in this
+situation. The semester is not 35 weeks long and enrollment does not fall to zero.}
+\say{This is the same reasonableness lesson as the desk shop, wearing a different hat. Both intercepts exist mathematically; one describes the situation and one does not. Require them to say which, every time. ``Does not make sense here'' is a complete answer and it is worth full credit.}
+\end{example}
+
+\begin{optional}
+\say{Second application if the room is quick. \cuttable\ U-Haul charges \$19.95 for the day plus \$0.79 per mile: $U = 19.95 + 0.79m$. The vertical intercept $(0,19.95)$ means renting the truck and driving it zero miles still costs \$19.95 --- odd, but meaningful. Setting $U = 0$ gives $m = -19.95/0.79 \approx -25.25$, so $(-25.25,\,0)$; you cannot drive negative miles, so that one is meaningless in context. \textbf{Heads up:} the publisher slide for this problem prints a horizontal intercept of $(-33.81,0)$, which comes from an older \$0.59 per-mile rate and does not match the equation printed beside it. Work it live rather than reading the slide.}
+\end{optional}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{3. Intercepts when the input is a year \pnote{optional}}{3 min}
+
+\begin{example}[Let $N = -315.9t + 4809.8$ model the number of homicides of 15- to 19-year-olds in the U.S., $t$ years after 1990. Find and interpret both intercepts. \cuttable]\label{ex:yearint}
+\ans{%
+\textbf{Vertical intercept} $(0, 4809.8)$: in 1990 there were about $4810$ such homicides. Round to a whole count --- $0.8$ of a homicide is not a thing.\\[3pt]
+\textbf{Horizontal intercept:} set $N = 0$ to get $t = 4809.8/315.9 \approx 15.23$, so about $(15.23, 0)$, meaning about 2005. \textbf{Does not make sense} --- the count did not reach zero in 2005. The model only describes the years it was built from.}
+\end{example}
+
+\say{Two ideas worth the three minutes: $t = 0$ means 1990, not year zero, so intercepts have to be translated back into real years; and a linear model run far past its data will eventually predict something false.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Graphing a line using its intercepts}{4 min}
+
+\begin{talkbox}{Steps to graph using intercepts}
+Set $y = 0$, solve for $x$ --- that is the horizontal intercept. Set
+$x = 0$, solve for $y$ --- that is the vertical intercept. Plot the two
+points and draw the line. When an equation arrives as $Ax + By = C$,
+this beats a table: no solving for $y$, no fractions, two easy points.
+\end{talkbox}
+
+\begin{example}[Find the intercepts and graph $2x - 5y = 20$.]
+\ans{Horizontal: set $y = 0$: \; $2x = 20 \Rightarrow x = 10$, giving $(10,0)$.\\
+Vertical: set $x = 0$: \; $-5y = 20 \Rightarrow y = -4$, giving $(0,-4)$.
+\plane{-1}{11}{-6}{2}{2,4,6,8}{-6,-2,2}{%
+  \gline{-1}{-4.4}{11}{0.4}
+  \gpt{10}{0}{above right}{$(10,0)$}
+  \gpt{0}{-4}{below left}{$(0,-4)$}}}
+\end{example}
+
+\begin{optional}
+\begin{example}[Find the intercepts and graph $5x + 3y = 40$. \cuttable]\label{ex:int2}
+\ans{Horizontal: $5x = 40 \Rightarrow x = 8$, so $(8,0)$. \;
+Vertical: $3y = 40 \Rightarrow y = \frac{40}{3} \approx 13.3$, so $\left(0,\frac{40}{3}\right)$.
+Keep the exact fraction in the answer; use the decimal only for plotting.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Horizontal and vertical lines \pnote{never cut --- 1.5 needs it}}{4 min}
+
+\say{Twenty seconds of derivation, on the board, out loud: go back to $Ax + By = C$ and ask what happens if a coefficient is zero. If $A = 0$ then $By = C$, so $y = k$. If $B = 0$ then $Ax = C$, so $x = k$. That is faster than asserting the box and it makes both cases obvious.}
+
+\begin{defbox}{Horizontal and vertical lines}
+\textbf{Horizontal line: } $y = k$. Every point has the same $y$. Slope $m = 0$.\\
+\textbf{Vertical line: } $x = k$. Every point has the same $x$. Slope is \textbf{undefined}.
+\end{defbox}
+
+\begin{example}[Why the slopes come out that way, and a sketch.]
+\ans{On $y = 3$, take $(-4,3)$ and $(2,3)$: \; $m = \dfrac{3-3}{2-(-4)} = \dfrac{0}{6} = 0$. No vertical change.\\[2pt]
+On $x = 3$, take $(3,5)$ and $(3,1)$: \; $m = \dfrac{5-1}{3-3} = \dfrac{4}{0}$, undefined. No horizontal change.
+\plane{-5}{5}{-5}{5}{-4,-2,2,4}{-4,-2,2,4}{%
+  \gline{2}{-5}{2}{5}
+  \gline{-5}{-4}{5}{-4}
+  \gnote{2}{4.3}{right}{$x=2$}
+  \gnote{-4.6}{-4}{above right}{$y=-4$}}}
+\say{The reliable confusion: students match $x = 2$ with the horizontal axis because $x$ is horizontal. Say the counter out loud --- ``$x = 2$ means $x$ is stuck at $2$; the only thing free to move is $y$, and $y$ moves vertically.'' Then make them say ``zero'' and ``undefined,'' not ``no slope,'' which they will use for both. Flag it: ``That vertical line comes back in Section 1.5 and it will be the one graph in this course that is not a function.''}
+\end{example}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.3 --- More Intercepts and Lines \vidtag}{video}
+
+\begin{example}[Rewrite \ $y=\dfrac34x-2$ \ in general form. \vidtag]
+\ans{%
+Multiply by $4$: \ $4y=3x-8$. \ Then \ $-3x+4y=-8$, \ and multiplying by $-1$: \ $\mathbf{3x-4y=8}$.}
+\say{Video (not in class). Integers, and $A$ nonnegative. Clear the fraction first.}
+\end{example}
+
+\begin{example}[Find the intercepts and graph \ $3x+4y=12$. \vidtag]
+\ans{%
+$y=0$: \ $3x=12$, \ $x=4$, \ $(4,0)$. \qquad $x=0$: \ $4y=12$, \ $y=3$, \ $(0,3)$. \plane{-3}{7}{-3}{6}{-2,2,4,6}{-2,2,4}{\gline{-2.8}{5.1}{6.8}{-2.1}\gpt{4}{0}{above right}{$(4,0)$}\gpt{0}{3}{above right}{$(0,3)$}}}
+\say{Video (not in class). Set the \emph{other} variable to zero. Two points, one line, no solving for $y$.}
+\end{example}
+
+\begin{example}[Find both intercepts of \ $5x-2y=15$. \vidtag]
+\ans{%
+$y=0$: \ $5x=15$, \ $\mathbf{(3,0)}$. \qquad $x=0$: \ $-2y=15$, \ $y=-7.5$, \ $\mathbf{(0,-7.5)}$.}
+\say{Video (not in class). An intercept is a point, and it does not have to be a whole number.}
+\end{example}
+
+\begin{example}[A tank is draining. After $t$ minutes it holds $W=-12t+300$ gallons. Find both intercepts and say what each one means. \vidtag]
+\ans{%
+$t=0$: \ $W=300$, \ $(0,300)$: \ \textbf{the tank starts with 300 gallons.}\\ $W=0$: \ $12t=300$, \ $t=25$, \ $(25,0)$: \ \textbf{the tank is empty after 25 minutes.} \ Both make sense here.}
+\say{Video (not in class). Always finish by saying whether each intercept makes sense in the situation. Here both do.}
+\end{example}
+
+\begin{example}[Write the equation and give the slope: \ (a) the horizontal line through $(-2,5)$ \quad (b) the vertical line through $(-3,1)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{y=5}$, \ slope $0$. \qquad \textbf{(b)} \ $\mathbf{x=-3}$, \ slope undefined.}
+\say{Video (not in class). Horizontal: $y$ is stuck. Vertical: $x$ is stuck. Say ``zero'' and ``undefined,'' never ``no slope.''}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

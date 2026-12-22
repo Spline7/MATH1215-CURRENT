@@ -1,0 +1,287 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  MIDTERM 2 RETAKE : Chapters 4, 7, 8                     (110 pts)
+%
+%  * Six pages = three sheets printed double-sided.
+%  * Same skeleton as Midterm 2: key/student versions, zero-height answer
+%    overlay, \work{} spacing in inches, same fonts and name line.
+%  * The former extra credit now counts toward the score.
+%  * Problems total 95 + 10 = 105 points, but the exam is scored out of
+%    110 on purpose (graded by points lost), matching the original.
+%  * Grading: each problem and each lettered part is all-or-nothing.
+%
+%  WHAT CHANGED FROM THE ORIGINAL (structure, not just numbers)
+%  ------------------------------------------------------------
+%    1   parabola opens DOWN: direction, range flip
+%    2   graph opens UP; asks f(x) = -8 (not a value given in (a))
+%    3   model has a MINIMUM instead of a maximum
+%    4   answers are irrational: radical must be simplified
+%    5   trinomials are NOT pre-factored
+%    6   trinomial term is subtracted second; subtracting a negative
+%    7   rational equation has an EXTRANEOUS solution
+%    8   (a) odd exponent stays under the radical; (b) negative exponent
+%    9   domain inequality reverses: (-inf, 5]
+%    10  radical equation now HAS a solution
+%    11  new context (skid marks), same skills
+%    12  coefficient on the radical in the conjugate product
+%    13  new numbers, both solutions still valid
+%
+%  CONTENTS                                      pts
+%  --------                                      ---
+%   Page 1  P1  vertex form, all parts (4.1-4.2)   15
+%           P2  read a parabola graph (4.1-4.2)    10
+%   Page 2  P3  quadratic application (4.2)        10
+%           P4  square root property (4.4)          6
+%   Page 3  P5  divide + domain (7.1-7.3)          12
+%           P6  subtract rational exprs (7.4)      10
+%   Page 4  P7  rational equation (7.5)             6
+%           P8  simplify radical, rat. exp (8.1)    8
+%   Page 5  P9  radical domain (8.2)                5
+%           P10 radical equation (8.5)              5
+%   Page 6  P11 radical model -- CALCULATOR (8.5)   8
+%           --- Challenge Problems (counted in the 110) ---
+%           P12 conjugate product (8.4)             3
+%           P13 radical equation (8.5)              7
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Lower \workscale (e.g. 0.9) to shrink every \work{} space at once.
+%  The side-by-side boxes use fixed heights; edit those directly in
+%  the \begin{minipage}[t][HEIGHT] lines.
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key: answers in dark red, laid over the work space
+%   student      student copy; pages break exactly where the key's do
+%   retake       tighter header for a retake (leave this one on)
+%   Example:     \usepackage[retake,student]{math1215exam}
+\usepackage[retake]{math1215exam}
+
+\examtitle{Midterm 2 Retake}
+\examchapters{4, 7, 8}
+\examdate{Fall 2026}
+\examtime{80 minutes}
+\exampoints{110}
+
+\begin{document}
+
+\instructions{Show your work. Write points as $(x,\,y)$ when a point is asked for.
+\textbf{Every problem and every lettered part is graded all-or-nothing: no partial credit.}}
+
+%=====================  PAGE 1 : SECTIONS 4.1, 4.2  ===================
+
+\prob[15]{Let \;$f(x)=-\tfrac{1}{2}(x+2)^{2}+8$. \;Use this function to answer each question below.}
+\vspace{4pt}
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+  (a)\; Does the graph open up or down? \hfill (2 pts)\\[5pt]
+  \gi\textbf{up \,{\Large\smiley}} \qquad \circled{down \,{\Large\frownie}}
+
+  \vspace{12pt}
+  (b)\; What point is the vertex? \hfill (2 pts)\\[6pt]
+  \gi$(x,y)=$ \blk[1.1in]{$(-2,\ 8)$}
+
+  \vspace{12pt}
+  (c)\; Equation of the axis of symmetry: \hfill (2 pts)\\[6pt]
+  \gi\blk[1.3in]{$x=-2$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+  (d)\; What point is the vertical intercept? \hfill (3 pts)
+  \key{$f(0)=-\tfrac12(2)^2+8=-2+8=6$}
+  \vspace{0.45in}
+  \gi$(x,y)=$ \blk[1.1in]{$(0,\ 6)$}
+
+  \vspace{12pt}
+  (e)\; State the domain and range. \hfill (3 pts)\\[6pt]
+  \gi Domain: \blk[1.2in]{$(-\infty,\infty)$}\\[8pt]
+  \gi Range:\ \; \blk[1.2in]{$(-\infty,\,8]$}
+\end{minipage}
+
+\vspace{14pt}
+(f)\; Find the horizontal intercept(s). Write your answers as points. \hfill (3 pts)
+\key{\ai$-\tfrac12(x+2)^2+8=0 \Rightarrow \tfrac12(x+2)^2=8 \Rightarrow (x+2)^2=16
+\Rightarrow x+2=\pm4 \Rightarrow x=2$ or $x=-6$}
+\work{1.25}
+\hfill \blk[2.2in]{$(2,\ 0)$ and $(-6,\ 0)$}
+
+%-----------------------------------------------------------------------
+\prob[10]{Use the graph of $f(x)$ to answer the questions.}
+\vspace{2pt}
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}
+  \begin{axis}[
+      readgraph,
+      width=3.4in, height=3.55in,
+      xmin=-6, xmax=4, ymin=-10, ymax=4,
+      xtick={-6,-5,...,4}, ytick={-10,-9,...,4},
+      xticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$},
+      yticklabels={$-10$,,$-8$,,$-6$,,$-4$,,$-2$,,,,$2$,,$4$},
+      tick label style={font=\footnotesize},]
+    \addplot[red, thick, domain=-4.6:2.6, samples=200] {(x+1)^2-9};
+  \end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{6pt}
+  (a)\; Estimate $f(1)$. \hfill (2 pts)\\[8pt]
+  \gi$f(1)\approx$ \blk[1.1in]{$-5$}
+
+  \vspace{16pt}
+  (b)\; Estimate the $x$-value(s) that make\\
+  \gi$f(x)=-8$. \hfill (3 pts)\\[8pt]
+  \gi$x\approx$ \blk[1.3in]{$-2,\ 0$}
+
+  \vspace{16pt}
+  (c)\; Estimate the horizontal intercept(s).\\
+  \gi Write answers as points. \hfill (3 pts)\\[8pt]
+  \gi\blk[2.0in]{$(-4,\ 0)$ and $(2,\ 0)$}
+
+  \vspace{16pt}
+  (d)\; State the domain and range. \hfill (2 pts)\\[8pt]
+  \gi Domain: \blk[1.2in]{$(-\infty,\infty)$}\\[8pt]
+  \gi Range:\ \; \blk[1.2in]{$[-9,\,\infty)$}
+\end{minipage}
+
+\newpage
+%==================  PAGE 2 : SECTIONS 4.2, 4.4  ======================
+
+\prob[10]{The number of visitors to a state park, in thousands, is modeled by
+\;$V(t)=2(t-6.5)^{2}+20$, \;where $t$ is years since 2010.}
+
+\sub{a}{Find $V(9)$ and write a sentence explaining its meaning.}{5}
+\key{\ai$V(9)=2(2.5)^2+20=2(6.25)+20=12.5+20=\mathbf{32.5}$\\[2pt]
+\ai In 2019, the park had about 32.5 thousand (32,500) visitors.}
+\work{1.75}
+
+\sub{b}{When was the number of visitors at its minimum, and what was the
+    minimum? Answer in a sentence.}{5}
+\key{\ai Vertex $(6.5,\ 20)$, and the parabola opens up. \textbf{Midway through 2016},
+the number of visitors reached a minimum of 20 thousand (20,000).}
+\work{1.6}
+
+%-----------------------------------------------------------------------
+\prob[6]{Solve using the square root property. Simplify any radicals. \quad $2(x+3)^{2}-36=0$}
+\key{\ai$2(x+3)^2=36 \Rightarrow (x+3)^2=18 \Rightarrow x+3=\pm\sqrt{18}=\pm3\sqrt2
+\Rightarrow x=-3\pm3\sqrt2$}
+\work{3.0}
+\hfill $x=$ \blk[1.6in]{$-3\pm3\sqrt{2}$}
+
+\newpage
+%==================  PAGE 3 : SECTIONS 7.1 - 7.4  =====================
+
+\prob[12]{Use the expression below to answer both parts.
+\quad $\dfrac{w+4}{w^{2}-w-20}\div\dfrac{w+1}{w^{2}-7w+10}$}
+
+\sub{a}{Divide. Simplify your answer completely.}{6}
+\key{\ai Factor: $w^2-w-20=(w-5)(w+4)$, \ $w^2-7w+10=(w-5)(w-2)$. Multiply by the reciprocal:\\[2pt]
+\ai$\dfrac{w+4}{(w-5)(w+4)}\cdot\dfrac{(w-5)(w-2)}{w+1}=\mathbf{\dfrac{w-2}{w+1}}$}
+\work{1.55}
+\hfill \blk[1.4in]{$\dfrac{w-2}{w+1}$}
+
+\sub{b}{State the domain of the expression.}{6}
+\ai\textit{Hint: the domain comes from the \textbf{original} expression, not your
+    simplified answer.}\par
+\key{\ai Denominators: $(w-5)(w+4)$ and $(w-5)(w-2)$ give $w\ne5,\,-4,\,2$.\\[2pt]
+\ai We divide by $\frac{w+1}{(w-5)(w-2)}$, so it cannot be zero: $w\ne-1$ (also visible in the answer to (a)).}
+\work{1.0}
+\ai All real numbers except \blk[2.4in]{$w=5,\ -4,\ 2,\ -1$}
+
+\prob[10]{Subtract. Simplify your answer completely. \textbf{Show your work.}
+\quad $\dfrac{5}{g+3}-\dfrac{2g-19}{g^{2}+g-6}$}
+\key{\ai Factor: $g^{2}+g-6=(g+3)(g-2)$, so LCD $=(g+3)(g-2)$.\\[3pt]
+\ai$\dfrac{5(g-2)}{(g+3)(g-2)}-\dfrac{2g-19}{(g+3)(g-2)}
+=\dfrac{5g-10-2g+19}{(g+3)(g-2)}=\dfrac{3g+9}{(g+3)(g-2)}
+=\dfrac{3(g+3)}{(g+3)(g-2)}=\mathbf{\dfrac{3}{g-2}}$}
+
+\newpage
+%==================  PAGE 4 : SECTIONS 7.5, 8.1  ======================
+
+\prob[6]{Solve the rational equation. Check your answer(s) in the original equation.
+\quad $\dfrac{x^{2}+x}{x-3}=\dfrac{12}{x-3}$}
+\key{\ai Excluded value: $x=3$. Multiply both sides by $(x-3)$:\\[2pt]
+\ai$x^{2}+x=12 \;\Rightarrow\; x^{2}+x-12=0 \;\Rightarrow\; (x+4)(x-3)=0$\\[2pt]
+\ai$x=3$ is excluded (extraneous). \quad Check $x=-4$: $\tfrac{16-4}{-7}=\tfrac{12}{-7}$ \checkmark}
+\work{4.0}
+\hfill $x=$ \blk[1.6in]{$-4$}
+
+%-----------------------------------------------------------------------
+\prob[8]{Simplify or evaluate. Assume all variables are nonnegative.}
+\vspace{4pt}
+
+\noindent
+\begin{minipage}[t][3.0in]{0.48\linewidth}
+  (a)\; $\sqrt{98x^{5}y^{4}}$ \hfill (4 pts)
+  \key{$98=49\cdot2$, \ $x^5=x^4\cdot x$\\[2pt]
+  $\sqrt{49x^4y^4}\cdot\sqrt{2x}$}
+
+  \vfill
+  \hfill \blk[1.5in]{$7x^{2}y^{2}\sqrt{2x}$}
+\end{minipage}\hfill
+\begin{minipage}[t][3.0in]{0.48\linewidth}
+  (b)\; Evaluate: \;$27^{-2/3}$ \hfill (4 pts)
+  \key{$\dfrac{1}{27^{2/3}}=\dfrac{1}{\left(\sqrt[3]{27}\right)^2}=\dfrac{1}{3^2}$}
+
+  \vfill
+  \hfill \blk[1.3in]{$\dfrac{1}{9}$}
+\end{minipage}
+
+\newpage
+%==================  PAGE 5 : SECTIONS 8.2, 8.5  ======================
+
+\prob[5]{State the domain of the function. \quad $g(x)=1+4\sqrt{10-2x}$}
+\key{\ai Even root: $10-2x\ge0 \Rightarrow -2x\ge-10 \Rightarrow x\le5$
+(dividing by $-2$ reverses the inequality). The $1$ and $4$ outside do not matter.}
+\work{2.9}
+\hfill Domain: \blk[1.6in]{$x\le5$ \ or \ $(-\infty,5]$}
+
+%-----------------------------------------------------------------------
+\prob[5]{Find $x$ such that $f(x)=0$. If there is no solution, say so and explain why.
+\quad $f(x)=5\sqrt{x-1}-10$}
+\key{\ai$5\sqrt{x-1}=10 \Rightarrow \sqrt{x-1}=2 \Rightarrow x-1=4 \Rightarrow x=5$.\\[2pt]
+\ai Check: $5\sqrt4-10=10-10=0$ \checkmark}
+\work{3.6}
+\hfill $x=$ \blk[1.6in]{$5$}
+
+\newpage
+%==================  PAGE 6 : SECTION 8.5 + CHALLENGE  ================
+
+\prob[8]{\textit{(You may want to use a calculator for this question.)}\\[3pt]
+\hspace*{1.2em}After a car brakes on dry pavement, its speed before braking is modeled by
+$S(d)=5.5\sqrt{d}$ mph,\\
+\hspace*{1.2em}where $d$ is the length of the skid marks in feet.}
+
+\sub{a}{How fast was a car going if it left skid marks 150 feet long?
+    Round to two decimal places.}{4}
+\key{\ai$S(150)=5.5\sqrt{150}\approx5.5(12.2474)\approx\mathbf{67.36}$ mph}
+\work{1.1}
+\hfill \blk[1.6in]{$67.36$ mph}
+
+\sub{b}{How long would the skid marks be for a car going 50 mph? Round to the nearest
+    foot, and include units.}{4}
+\key{\ai$5.5\sqrt{d}=50 \Rightarrow \sqrt{d}=\dfrac{50}{5.5}\approx9.0909
+\Rightarrow d\approx(9.0909)^2\approx82.6$}
+\work{1.2}
+\hfill \blk[1.6in]{$83$ feet}
+
+%-----------------------------------------------------------------------
+\banner{Challenge Problems}{(10 points, counted in the 110)}
+
+\prob[3]{Multiply and simplify. Your answer should be an integer.
+\quad $\bigl(2\sqrt{5}+3\bigr)\bigl(2\sqrt{5}-3\bigr)$}
+\key{\ai$\bigl(2\sqrt5\bigr)^{2}-3^{2}=4(5)-9=20-9=\mathbf{11}$}
+\work{0.9}
+
+\prob[7]{Solve \;$\sqrt{x^{2}+2x}=3$. \;Check every candidate in the original equation.}
+\vspace{4pt}
+\hspace*{1.2em}You may use the quadratic formula: \quad $x=\dfrac{-b\pm\sqrt{b^{2}-4ac}}{2a}$
+\key{\ai Square: $x^2+2x=9 \Rightarrow x^2+2x-9=0$, \;so $a=1,\ b=2,\ c=-9$.\\[3pt]
+\ai$x=\dfrac{-2\pm\sqrt{4+36}}{2}=\dfrac{-2\pm\sqrt{40}}{2}=\dfrac{-2\pm2\sqrt{10}}{2}=\mathbf{-1\pm\sqrt{10}}$\\[3pt]
+\ai Check: both make $x^2+2x=9$, so $\sqrt9=3$ \checkmark\ for each.
+\;($x\approx2.16$ and $x\approx-4.16$.) \;\textbf{Both solutions work.}}
+
+\end{document}

@@ -1,0 +1,281 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 1.5 -- Functions and Function Notation
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W3_D1.tex, W2_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{1.5}{Functions and Function Notation}
+\lecturetime{24}{16}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Relations, domain, and range (Segment 1)}
+\pace{0:03}{0:07}{What makes a relation a function (Segment 2)}
+\pace{0:07}{0:11}{The vertical line test (Segment 3)}
+\pace{0:11}{0:19}{Function notation (Segment 4)}
+\optpace{0:19}{0:23}{Domain and range of a function (Segment 5)}
+\pace{0:23}{0:24}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Relation, domain, range; Function; The vertical line test; and Function notation.}
+
+\begin{cutlist}{8}{16}
+  \item \cut{\textbf{Segment~5}, domain and range from an equation} (4 min) --- Section 1.6 and Section 4.2 both come back to it.
+  \item \cut{\textbf{Example \ref{ex:plusminus}}} in Segment~3 (1.5 min) --- the $\pm$ non-function.
+  \item \cut{\textbf{Example \ref{ex:fn2}}} in Segment~4 (1.5 min) --- the second function-notation interpretation.
+  \item \cut{\textbf{Example \ref{ex:relB}}} in Segment~1 (1 min) --- but leave the set $B$ on the board; Segment~2 needs it.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Transition, and make it a real one --- this is the conceptual hinge of the course: ``Put the lines down for a minute. Every equation we have written takes something in and gives something back. There is a word for the well-behaved ones, and from here to the end of the book almost everything is that word.''}
+
+%---------------------------------------------------------------
+\segment{1. Relations, domain, and range}{3 min}
+
+\begin{defbox}{Relation, domain, range}
+A \textbf{relation} is any connection between a set of inputs and a set
+of outputs. It can be given as ordered pairs, a table, a graph, or an
+equation.\\[3pt]
+\textbf{Domain} $=$ the set of all inputs (the first coordinates).\\
+\textbf{Range} $=$ the set of all outputs (the second coordinates).
+\end{defbox}
+
+\begin{example}[Give the domain and range of $S = \{(1,3),\,(5,7),\,(7,9),\,(15,17)\}$.]
+\ans{Domain: $\{1,5,7,15\}$. \qquad Range: $\{3,7,9,17\}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Give the domain and range of $B = \{(2,8),\,(2,7),\,(3,16),\,(4,11)\}$. \cuttable]\label{ex:relB}
+\ans{Domain: $\{2,3,4\}$ --- list a repeated input only once. \qquad Range: $\{7,8,11,16\}$.}
+\end{example}
+\end{optional}
+
+\say{Whether or not you work $B$, \emph{write $B$ on the board and leave it there.} It is the counterexample in the next segment and you will want to point at it rather than re-copy it. This is also the only time all hour that ``domain'' means a bare list of numbers --- in Section 1.6 it will mean an interval, and that shift is worth one sentence when you get there.}
+
+%---------------------------------------------------------------
+\segment{2. What makes a relation a function \pnote{never cut}}{4 min}
+
+\begin{defbox}{Function}
+A \textbf{function} is a relation in which each input is related to
+\textbf{only one} output. For every input value in the domain there is
+one and only one output value in the range.
+\end{defbox}
+
+\begin{talkbox}{The one question to ask}
+``Is there an input that goes to two different places?'' If yes, not a
+function. Outputs are allowed to repeat --- two inputs may share an
+output and it is still a function. Inputs may not.
+\end{talkbox}
+
+\begin{example}[Function or not? Say why.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $S = \{(1,3),(5,7),(7,9),(15,17)\}$ \hfill \ans{Function --- every input appears once.}
+  \item $B = \{(2,8),(2,7),(3,16),(4,11)\}$ \hfill \ans{Not --- the input $2$ has outputs $8$ and $7$.}
+  \item Day of the month $\rightarrow$ height of a plant that day \hfill \ans{Function --- one height per day.}
+  \item Age of a student $\rightarrow$ their grade level \hfill \ans{Not --- 7-year-olds are in 2nd \emph{and} 3rd grade.}
+  \item Advertised prices of Sony 32-inch TVs this Sunday \hfill \ans{Not --- many stores, many prices.}
+\end{enumerate}
+\say{Do (a) and (b) yourself, naming the rule. Make them call out (c) through (e) --- do not narrate those, just write what they say. Part (d) is the one to slow down on: it is not a function even though every 7-year-old has exactly one grade, because the \emph{relation as given} sends the input $7$ to two grades. The moral, and say it in these words: a function is a property of the pairing, not of the world.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. The vertical line test}{4 min}
+
+\begin{defbox}{The vertical line test}
+If \textbf{any} vertical line intersects a graph in at most one point,
+the graph represents a function.
+\end{defbox}
+
+\say{Say why it works, in one sentence, before you use it: a vertical line is the set of all points with one particular input, so if it hits the graph twice, that input has two outputs. That sentence is the whole test, and it is the only justification they need.}
+
+\begin{example}[Do these graphs represent functions?]
+\ans{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,4} \draw[gray!22,very thin] (\i,-4) -- (\i,4);
+  \foreach \j in {-4,...,4} \draw[gray!22,very thin] (-4,\j) -- (4,\j);
+  \draw[<->,gray!70] (-4,0) -- (4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,4);
+  \draw[\answercolor,thick,smooth,samples=60,domain=-2.6:2.6]
+       plot ({\x},{\x*\x-3});
+  \gvline{-2}{-4}{4}
+  \gvline{1.4}{-4}{4}
+  \gnote{0}{-4.6}{below}{passes --- a function}
+\end{tikzpicture}
+\hspace{2em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,4} \draw[gray!22,very thin] (\i,-4) -- (\i,4);
+  \foreach \j in {-4,...,4} \draw[gray!22,very thin] (-4,\j) -- (4,\j);
+  \draw[<->,gray!70] (-4,0) -- (4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,4);
+  \draw[\answercolor,thick,smooth,samples=60,domain=-2.6:2.6,variable=\y]
+       plot ({\y*\y-3},{\y});
+  \gvline{1}{-4}{4}
+  \gnote{0}{-4.6}{below}{fails --- not a function}
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+On the left every vertical line crosses once. On the right the line at $x = 1$ crosses twice, so one input has two outputs.}
+\say{The cheapest payoff available all hour: the vertical line $x = 2$ is itself the cleanest non-function there is --- infinitely many outputs for one input. You drew it in Section 1.3; point back at it. Ten seconds, and it ties the two sections together.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Equation or graph, function or not? \cuttable]\label{ex:plusminus}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $P = 2.57t + 65$ \hfill \ans{Function --- linear, one output per $t$.}
+  \item $W = 2g^2 + 5g - 9$ \hfill \ans{Function --- not linear, but still one $W$ per $g$.}
+  \item $y = 2x \pm (6x - 9)$ \hfill \ans{Not a function.}
+\end{enumerate}
+\ans{For (c), take $x = 5$: \; $y = 10 \pm 21$, so $y = 31$ \emph{and} $y = -11$. One input, two outputs.}
+\say{If you keep only one line of this, keep the (b) point: ``not linear'' and ``not a function'' are different accusations. (b) is curved and perfectly fine.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Function notation \pnote{never cut}}{8 min}
+
+\begin{defbox}{Function notation}
+\[
+f(x) \quad\text{is read ``}f\text{ of }x\text{''}
+\]
+It names a function $f$ whose input is $x$. The letter inside the
+parentheses is the \textbf{input}; the value of $f(x)$ is the
+\textbf{output}. \\[3pt]
+$f(x)$ is \textbf{not} $f$ times $x$.
+\end{defbox}
+
+\say{Say the last line twice. It is the single misreading that wrecks this section, and once it takes hold it survives until Chapter 3. It matters again in Section 1.7, where they will see $P(t) = 0.58t + 24.68$ and have to not read that as $P$ times $t$.}
+
+\begin{example}[Interpreting the notation.] Let $G(t)$ be the number of guests at a beach resort during year $t$. Write a sentence for $G(2010) = 1600$.
+\ans{$2010$ is inside the parentheses, so it is the input: the year. $1600$ is what $G$ equals, so it is the output: guests.\\[3pt]
+\emph{In 2010 there were 1600 guests at this beach resort.}}
+\say{Make the location argument explicitly --- inside the parentheses is the input, on the other side of the equals sign is the output. That is the entire skill, and it is worth more exam points than evaluating.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Interpreting the notation. \cuttable] Let $P(b)$ be the profit, in millions of dollars, from selling $b$ boats. Write a sentence for $P(10) = 7$.\label{ex:fn2}
+\ans{The profit from the sale of 10 boats is \$7 million.}
+\end{example}
+\end{optional}
+
+\begin{example}[Evaluating.] Let $f(x) = -3x + 5$ and $h(x) = 4x^2 - 19$. Find $f(7)$ and $h(3)$.
+\ans{%
+\begin{align*}
+f(7) &= -3(7) + 5 = -21 + 5 = -16\\
+h(3) &= 4(3)^2 - 19 = 4(9) - 19 = 36 - 19 = 17
+\end{align*}}
+\say{Nothing here is new --- it is substitution, which they have done since Chapter R. Say that out loud; the notation is the only unfamiliar part. In $h(3)$, insist on the parentheses around the $3$: $4(3)^2$, not $43^2$. Exponent before multiply.}
+\end{example}
+
+\begin{example}[Going backwards.] Let $g(x) = 2.5x - 9.7$. Find $x$ such that $g(x) = 12.3$.
+\ans{%
+\begin{align*}
+12.3 &= 2.5x - 9.7 && \text{\small Set } g(x) = 12.3.\\
+22 &= 2.5x && \text{\small Add 9.7 to both sides.}\\
+8.8 &= x && \text{\small Divide both sides by 2.5.}
+\end{align*}
+Check: \; $g(8.8) = 2.5(8.8) - 9.7 = 12.3$ \checkmark}
+\say{This is the segment's real content and the likeliest quiz item, so protect the time for it. Put the two directions side by side on the board and label them: ``given the input, find the output'' is arithmetic; ``given the output, find the input'' is an equation to solve. Ask which one $f(7)$ was and which one this is.}
+\end{example}
+
+\youtry{$f(x) = -3x + 5$. \; Find $f(-2)$: \ans{$11$} \qquad and find $x$ such that $f(x) = 11$: \ans{$11 = -3x+5 \Rightarrow 6 = -3x \Rightarrow x = -2$}}
+
+\say{Those two answers are the same pair of numbers in opposite roles. If nobody notices, point it out --- it is the cleanest possible illustration of what ``backwards'' means.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. Domain and range of a function \pnote{optional}}{4 min}
+
+\begin{talkbox}{Domain and range from an equation or a graph}
+Start with all real numbers and look for what breaks: division by zero,
+or a negative under a square root. Nothing else restricts a domain in
+this chapter. On a graph, read the domain left to right and the range
+bottom to top.
+\end{talkbox}
+
+\begin{example}[Give the domain and range.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x) = 5x + 2$ \hfill \ans{Domain $(-\infty,\infty)$; range $(-\infty,\infty)$.}
+  \item $g(x) = -0.24x + 9$ \hfill \ans{Domain $(-\infty,\infty)$; range $(-\infty,\infty)$.}
+  \item $h(x) = 10$ \hfill \ans{Domain $(-\infty,\infty)$; range $\{10\}$.}
+\end{enumerate}
+\ans{Any slanted line is defined everywhere and eventually reaches every height, so both are all real numbers. A horizontal line is the exception: the output never changes.}
+\say{Introduce interval notation as notation only --- ``$(-\infty,\infty)$ is how this book writes \emph{all real numbers}'' --- and resist the urge to teach brackets versus parentheses today. That is a Chapter 2 conversation and it will eat four minutes you do not have.}
+\end{example}
+
+\begin{optional}
+\say{If you have a spare thirty seconds, close the loop on the vertical line: $x = 4$ is not a function, but as a relation its domain is $\{4\}$ and its range is all real numbers. It ties Section~1.3, Segment~3 and this segment together in one line.}
+\end{optional}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Close}{1 min}
+
+\begin{talkbox}{The sentences to close on}
+A function gives exactly one output for each input; a vertical line through the graph is how you check.
+\\[3pt]
+$f(x)$ is a name for the output, not a multiplication.
+\end{talkbox}
+
+\say{\textbf{If you have spare minutes}, spend them on function notation in the backwards direction: you invent $f(x)=$ something and an output, they find the input, out loud, as fast as they can. That is the bottleneck skill for the rest of the semester.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 1.5 --- More Functions \vidtag}{video}
+
+\begin{example}[Give the domain and range of \ $\{(-2,4),\,(0,1),\,(3,4),\,(5,-2)\}$. \ Is it a function? \vidtag]
+\ans{%
+Domain $\{-2,0,3,5\}$; \ range $\{-2,1,4\}$. \ \textbf{Yes}: each input has exactly one output.}
+\say{Video (not in class). The output 4 repeats, and that is allowed. Inputs may not repeat with different outputs. List a repeated output once.}
+\end{example}
+
+\begin{example}[Function or not? \ (a) $\{(1,2),\,(1,5),\,(3,7)\}$ \quad (b) person $\rightarrow$ date of birth \quad (c) the graph of $x=4$ \vidtag]
+\ans{%
+\textbf{(a) No}: the input 1 has two outputs. \qquad \textbf{(b) Yes}: each person has one date of birth. \qquad \textbf{(c) No}: a vertical line hits it everywhere.}
+\say{Video (not in class). The one question: is there an input that goes to two different places?}
+\end{example}
+
+\begin{example}[Let $C(n)$ be the cost, in dollars, of printing $n$ T-shirts. Write a sentence for $C(50)=425$. \vidtag]
+\ans{%
+\textbf{Printing 50 T-shirts costs \$425.}}
+\say{Video (not in class). Inside the parentheses is the input; on the other side of the equals sign is the output.}
+\end{example}
+
+\begin{example}[Let $f(x)=-2x+7$ and $g(x)=x^2-3x$. Find \ (a) $f(-4)$ \quad (b) $g(5)$ \quad (c) $g(-2)$ \vidtag]
+\ans{%
+\textbf{(a)} \ $-2(-4)+7=\mathbf{15}$ \qquad \textbf{(b)} \ $5^2-3(5)=\mathbf{10}$ \qquad \textbf{(c)} \ $(-2)^2-3(-2)=4+6=\mathbf{10}$}
+\say{Video (not in class). Parentheses around every input. In (c), $(-2)^2$ is positive 4.}
+\end{example}
+
+\begin{example}[Let $f(x)=4x-9$. \ (a) Find $f(15)$. \ (b) Find $x$ so that $f(x)=15$. \vidtag]
+\ans{%
+\textbf{(a)} \ $4(15)-9=\mathbf{51}$ \qquad \textbf{(b)} \ $4x-9=15$, \ $4x=24$, \ $\mathbf{x=6}$}
+\say{Video (not in class). (a) gives the input; (b) gives the output. Decide which one you have before you write anything.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

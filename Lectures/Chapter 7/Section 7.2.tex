@@ -1,0 +1,368 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 7.2 -- Simplifying Rational Expressions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W8_D1.tex, W8_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{7.2}{Simplifying Rational Expressions}
+\lecturetime{34}{28}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{Simplifying by factoring (Segment 1)}
+\pace{0:07}{0:16}{Long division of polynomials (Segment 2)}
+\pace{0:16}{0:21}{Synthetic division: the same problem, without the variables (Segment 3)}
+\pace{0:21}{0:28}{Using synthetic division (Segment 4)}
+\optpace{0:28}{0:32}{Division and factoring (Segment 5)}
+\pace{0:32}{0:34}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Four here: Steps to simplify a rational expression, Long division of polynomials, Synthetic division, and Division with remainder zero gives a factorization.}
+
+\begin{cutlist}{6}{28}
+  \item \cut{\textbf{The $458\div 6$ review}} at the top of Segment~2 (1 min) --- say ``same as dividing numbers'' and start the polynomial.
+  \item \cut{\textbf{The \emph{You try} in Segment~1}} (1 min) --- cuttable standing at the board.
+  \item \cut{\textbf{Segment~5}, division and factoring} (4 min) --- if you skip it, do not assign ``use division to factor'' problems.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``We just found holes by noticing a factor on the top and the bottom. Dividing out that factor is called \emph{simplifying}, and it works exactly like reducing $\frac{6}{8}$ to $\frac34$: factor both, cancel what matches. The rest of today is that, plus what to do when the bottom is not a factor of the top.''}
+
+%---------------------------------------------------------------
+\segment{1. Simplifying by factoring \pnote{never cut, including both warnings}}{7 min}
+
+\begin{defbox}{Steps to simplify a rational expression}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Factor the numerator and denominator (if possible).
+  \item Divide out any common \textbf{factors}.
+  \item Leave in factored form, or multiply the remaining factors together.
+\end{enumerate}
+\textbf{Caution: do not reduce before factoring.} You can divide out
+\emph{factors} (things multiplied); you cannot divide out \emph{terms}
+(things added).
+\[
+\frac{5\divout{(x+2)}}{(x+3)\divout{(x+2)}} \;\;\text{reduces}
+\qquad\qquad
+\frac{5+(x+2)}{(x+3)(x+2)} \;\;\text{does not reduce}
+\]
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:simplify}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{5x^2}{10x}$
+  \item $\dfrac{2x(x+7)}{x+7}$
+  \item $\dfrac{(x+3)(x-5)}{(x-2)(x+3)}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Factor completely, then divide out common factors.
+\[ \frac{5x^2}{10x} = \frac{\divout{5}\cdot \divout{x}\cdot x}{2\cdot\divout{5}\cdot\divout{x}} = \frac{x}{2} \]
+\textbf{(b)} \; Already factored; divide out $(x+7)$. When every factor on the bottom divides out, a 1 is left.
+\[ \frac{2x\divout{(x+7)}}{\divout{(x+7)}} = \frac{2x}{1} = 2x \]
+\textbf{(c)} \; Divide out $(x+3)$. The remaining $x$'s are \emph{terms}, not factors --- they do not divide out.
+\[ \frac{\divout{(x+3)}(x-5)}{(x-2)\divout{(x+3)}} = \frac{x-5}{x-2} \]}
+\say{\textbf{Three notes; the second and third are the two traps.}\\
+(1) \textbf{Say the slash-versus-X difference once}: the single slash means ``divided out, correct''; the X means ``this is the wrong answer.'' On a whiteboard they look alike.\\
+(2) \textbf{Factors versus terms, on (c).} Write $\nope{\frac{x-5}{x-2}=\frac{-5}{-2}=\frac52}$ and cross it out. \textbf{Then show them the check}: plug in $x=0$. The original gives $\frac{-5}{-2}=\frac52$ --- so far so good --- but $x=1$ gives $\frac{-4}{-1}=4$, not $\frac52$. \textbf{Plugging in a test value is today's check for any simplification}; pick one that is not an excluded value, and try two.\\
+(3) \textbf{If you project the publisher slides (7.2, slide 9):} the solution to (b) drops the $x$ and gets $2$. The answer is $2x$.}
+\end{example}
+
+\begin{talkbox}{Domain first, then simplify --- the bridge to 7.1}
+Go back to Example~7.1.4(b). Simplified,
+$h(x)=\dfrac{x+4}{(x+4)(x-7)}=\dfrac{1}{x-7}$. A student who simplifies
+\emph{first} and finds the domain afterward says ``all reals except 7''
+--- and the hole at $x=-4$ is gone without a trace. \textbf{The
+simplified form agrees with the original everywhere except at the
+factor you divided out.} So: factor, read the domain off the original,
+then divide out. Whatever divided out was a hole. Same sentence as
+Section~7.1, on purpose.
+\end{talkbox}
+
+\youtry{Simplify $\dfrac{x^2-9}{x^2+5x+6}$. \cuttable\ \ans{$\dfrac{(x-3)\divout{(x+3)}}{(x+2)\divout{(x+3)}}=\dfrac{x-3}{x+2}$, \; $x\neq -2,-3$.}}
+
+%---------------------------------------------------------------
+\segment{2. Long division of polynomials \pnote{never cut (a)--(b); number review optional}}{9 min}
+
+\begin{optional}
+\textbf{Warm-up: the same process with numbers.} \cuttable
+\ans{%
+\[
+\begin{array}{r@{\,}r}
+ & 76\\ \cline{2-2}
+6\,\big) & 458\\
+ & -42\phantom{8}\\ \cline{2-2}
+ & 38\\
+ & -36\\ \cline{2-2}
+ & 2
+\end{array}
+\qquad\qquad
+458\div 6 = 76\tfrac{2}{6} = 76\tfrac13
+\]}
+\say{Thirty seconds, narrated: divide, multiply, subtract, bring down, repeat. \textbf{Stop when what is left is smaller than the divisor}, and write the remainder over the divisor. Polynomial long division is the same four words.}
+\end{optional}
+
+\begin{defbox}{Long division of polynomials}
+Write both polynomials in descending powers. Repeat:
+\textbf{divide} the leading term by the divisor's leading term;
+\textbf{multiply} the whole divisor by that result;
+\textbf{subtract} (distribute the negative!);
+\textbf{bring down} the next term.\\[3pt]
+Stop when the remainder has \textbf{lower degree than the divisor}. Write
+\[
+\frac{\text{dividend}}{\text{divisor}} = \text{quotient} + \frac{\text{remainder}}{\text{divisor}}.
+\]
+\end{defbox}
+
+\begin{example}[Divide.]\label{ex:longdiv}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3x^2+17x+20$ by $x+4$ \quad\pnote{leave this one on the board through Segment~3}
+  \item $10x^2+7x-19$ by $2x+3$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $3x^2\div x = 3x$; multiply $3x(x+4)$ and subtract. Bring down 20. Then $5x\div x=5$; multiply $5(x+4)$ and subtract.
+\[ \polylongdiv{3x^2+17x+20}{x+4} \]
+The remainder is zero:
+\[ \frac{3x^2+17x+20}{x+4} = 3x+5 \]
+\textbf{Check:} $(x+4)(3x+5) = 3x^2+5x+12x+20 = 3x^2+17x+20$. \checkmark\\[6pt]
+\textbf{(b)} \; $10x^2\div 2x = 5x$; then $-8x\div 2x = -4$.
+\[ \polylongdiv{10x^2+7x-19}{2x+3} \]
+The remainder $-7$ has lower degree than $2x+3$, so stop. Write the remainder over the divisor:
+\[ \frac{10x^2+7x-19}{2x+3} = 5x-4-\frac{7}{2x+3} \]
+\textbf{Check:} $(2x+3)(5x-4)+(-7) = 10x^2+7x-12-7 = 10x^2+7x-19$. \checkmark}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Subtracting is where every error lives.} On the board, write the subtracted line in parentheses with a minus sign first, $-(3x^2+12x)$, then rewrite it distributed, $-3x^2-12x$ --- that is what the slides do and what the typeset version above shows already distributed. In (b) the second subtraction is $-(-8x-12)$, which becomes $+8x+12$; slow down there, it is the sign students drop.\\
+(2) \textbf{Only ever divide by the divisor's \emph{leading term}} ($x$ in (a), $2x$ in (b)). Students try to divide by the whole binomial at each step.\\
+(3) \textbf{The check for a division:} quotient times divisor, plus remainder, equals the dividend. \textbf{Do it for (b) in full}; it is the check that will catch a sign error in the subtraction.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Synthetic division: the same problem, without the variables \pnote{never cut}}{5 min}
+
+\begin{defbox}{Synthetic division}
+A shortcut for dividing a one-variable polynomial by a binomial of the
+form \textbf{$x-c$}. Use only the coefficients.
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Write $c$ in the box, then the dividend's coefficients in order
+        (a \textbf{0} for any missing power).
+  \item Bring down the first coefficient.
+  \item Multiply it by $c$; write the product under the next coefficient; add.
+  \item Repeat until every column is filled.
+\end{enumerate}
+The last number is the \textbf{remainder}. The others are the quotient's
+coefficients, starting one degree \textbf{lower} than the dividend.
+\end{defbox}
+
+\ans{%
+\textbf{Example~\ref{ex:longdiv}(a) again:} \; $x+4 = x-(-4)$, so $c=-4$.
+\[
+\begin{array}{r|rrr}
+-4 & 3 & 17 & 20\\
+   &   & -12 & -20\\ \cline{2-4}
+\multicolumn{1}{r}{} & 3 & 5 & \rem{0}
+\end{array}
+\qquad\Longrightarrow\qquad 3x+5, \;\text{ remainder } 0.
+\]}
+\say{\textbf{Do this one right next to the long division still on the board, and point column by column.}\\
+(1) \textbf{The $-12$ and $-20$ are the same numbers that appeared in the long division}, already negated. That is the whole secret: \textbf{using $c=-4$ instead of $+4$ is what lets synthetic division add where long division subtracted.} Say it explicitly, because ``why is it negative four?'' is the question everyone has.\\
+(2) \textbf{The $3$ and $5$ in the bottom row are the $3x+5$ on top of the long division}, and the boxed $0$ is the same remainder. The dividend was degree 2, so the quotient starts at degree 1.\\
+(3) \textbf{Say the limitation once:} synthetic division only works when the divisor is $x-c$. Example~\ref{ex:longdiv}(b), dividing by $2x+3$, still needs long division.}
+
+%---------------------------------------------------------------
+\segment{4. Using synthetic division \pnote{never cut, (b) especially}}{7 min}
+
+\begin{example}[Use synthetic division.]\label{ex:synth}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Divide $3x^3-10x^2-13x+20$ by $x-4$.
+  \item Divide $5x^4+2x^3-x-50$ by $x+2$.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x-4$ is $x-c$ with $c=4$. Coefficients: $3,\,-10,\,-13,\,20$.
+\[
+\begin{array}{r|rrrr}
+4 & 3 & -10 & -13 & 20\\
+  &   & 12 & 8 & -20\\ \cline{2-5}
+\multicolumn{1}{r}{} & 3 & 2 & -5 & \rem{0}
+\end{array}
+\]
+The dividend is degree 3, so the quotient starts at degree 2. Remainder 0.
+\[ \frac{3x^3-10x^2-13x+20}{x-4} = 3x^2+2x-5 \]
+\textbf{(b)} \; $x+2 = x-(-2)$, so $c=-2$. \textbf{There is no $x^2$ term --- write a 0 in its place.} Coefficients: $5,\,2,\,0,\,-1,\,-50$.
+\[
+\begin{array}{r|rrrrr}
+-2 & 5 & 2 & 0 & -1 & -50\\
+   &   & -10 & 16 & -32 & 66\\ \cline{2-6}
+\multicolumn{1}{r}{} & 5 & -8 & 16 & -33 & \rem{16}
+\end{array}
+\]
+The dividend is degree 4, so the quotient starts at degree 3. The remainder is 16.
+\[ \frac{5x^4+2x^3-x-50}{x+2} = 5x^3-8x^2+16x-33+\frac{16}{x+2} \]}
+\say{\textbf{(a): narrate the first column-and-a-half, then let the room call out the rest.} ``Bring down 3. Three times four is twelve; $-10$ plus 12 is 2. Two times four is\ldots?'' By the last column they should be ahead of you.\\[4pt]
+\textbf{(b) is the reason this segment is never cut. Two notes.}\\
+(1) \textbf{Write the wrong version first, with the zero missing}, run it, and cross it out:
+\[
+\nope{\begin{array}{r|rrrr} -2 & 5 & 2 & -1 & -50\\ & & -10 & 16 & -30\\ \cline{2-5} \multicolumn{1}{r}{} & 5 & -8 & 15 & -80\end{array}}
+\]
+It produces a clean, believable answer, $5x^2-8x+15-\frac{80}{x+2}$ --- \textbf{degree 2, when dividing a degree-4 polynomial by a degree-1 polynomial must give degree 3.} Counting degrees is the fastest alarm for a missing zero.\\
+(2) \textbf{Sign of $c$:} $x+2$ means $c=-2$. Using $+2$ is the other common error, and it also produces a tidy wrong answer. Both errors are why ``multiply back out'' is still the last step, even for a shortcut.}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. Division and factoring \pnote{optional}}{4 min}
+
+\begin{defbox}{Division with remainder zero gives a factorization}
+\begin{gather*}
+\frac{\text{dividend}}{\text{divisor}} = \text{quotient} + \frac{\text{remainder}}{\text{divisor}}\\[2pt]
+\big\downarrow\;\text{\small remainder} = 0\\[2pt]
+\text{dividend} = (\text{divisor})(\text{quotient})
+\end{gather*}
+\end{defbox}
+
+\begin{example}[Use division to factor.]\label{ex:divfactor}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Divide $\dfrac{2x^2-7x-4}{x-4}$.
+  \item Write the factorization of $2x^2-7x-4$.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; By synthetic division with $c=4$:
+\[
+\begin{array}{r|rrr}
+4 & 2 & -7 & -4\\
+  &   & 8 & 4\\ \cline{2-4}
+\multicolumn{1}{r}{} & 2 & 1 & \rem{0}
+\end{array}
+\qquad\Longrightarrow\qquad \frac{2x^2-7x-4}{x-4} = 2x+1.
+\]
+\textbf{(b)} \; Multiply both sides by $(x-4)$ to solve for the dividend:
+\[ (x-4)\cdot\frac{2x^2-7x-4}{\divout{x-4}} = (2x+1)(x-4) \]
+\[ 2x^2-7x-4 = (2x+1)(x-4) \]}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The slides do (a) by long division; synthetic is faster and the divisor is $x-c$, so use it.} Either is correct.\\
+(2) \textbf{The payoff, if you have forty seconds:} point back at Segment~4, part (a). Remainder zero, so $3x^3-10x^2-13x+20=(x-4)(3x^2+2x-5)$ --- and the quadratic factors by Section 3.4's AC method into $(3x+5)(x-1)$. \textbf{Division just factored a cubic completely.} That is the answer to ``why do we care whether the remainder is zero?'' \textbf{Leave (b)'s factorization on the board}; Example~7.3.2(b) uses it in the next section.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Simplify} & Factor top and bottom; divide out common \textbf{factors}, never terms.\\
+\textbf{Divide} & Long division for any divisor; synthetic for $x-c$ (0 for missing terms).\\
+\textbf{Check} & Simplifying: plug in a test value. \; Dividing: (divisor)(quotient) $+$ remainder.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+Every wrong answer here still looks finished --- cancelled terms, a lost hole, a missing zero --- so the check is the last step of every problem, not just the hard ones.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``$\frac{x^2-4}{x-2}$ simplifies to $x+2$. Are $\frac{x^2-4}{x-2}$ and $x+2$ the same function?'' No --- they agree everywhere except $x=2$, where one has a hole and the other has a perfectly good point. \textbf{Let them argue about it.}}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 14 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 7.2 --- More Simplifying and Dividing \vidtag}{video}
+
+\begin{example}[Simplify. \ (a) $\dfrac{6x^3}{15x}$ \quad (b) $\dfrac{x^2+5x}{x^2-25}$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{\dfrac{2x^2}{5}}$ \qquad \textbf{(b)} \ $\dfrac{x\divout{(x+5)}}{(x-5)\divout{(x+5)}}=\mathbf{\dfrac{x}{x-5}}$}
+\say{Video (not in class). Factor before you divide anything out. The $x^2$'s in (b) are terms, not factors.}
+\end{example}
+
+\begin{example}[Simplify: \ $\dfrac{2x^2-5x-3}{x^2-9}$ \vidtag]
+\ans{%
+$\dfrac{(2x+1)\divout{(x-3)}}{(x+3)\divout{(x-3)}}=\mathbf{\dfrac{2x+1}{x+3}}$}
+\say{Video (not in class). AC method on top, difference of squares on the bottom. Test with $x=0$: both give one-third.}
+\end{example}
+
+\begin{example}[Simplify: \ $\dfrac{3-x}{x^2-9}$ \vidtag]
+\ans{%
+$3-x=-1(x-3)$, \ so \ $\dfrac{-1\divout{(x-3)}}{(x+3)\divout{(x-3)}}=\mathbf{-\dfrac{1}{x+3}}$}
+\say{Video (not in class). $3-x$ and $x-3$ are opposites. Factor out $-1$ and they match.}
+\end{example}
+
+\begin{example}[Divide: \ $(6x^2+5x-9)\div(3x-2)$ \vidtag]
+\ans{%
+\polylongdiv[style=C]{6x^2+5x-9}{3x-2}\\[4pt] $\mathbf{2x+3-\dfrac{3}{3x-2}}$. \quad Check: \ $(3x-2)(2x+3)-3=6x^2+5x-6-3$ \checkmark}
+\say{Video (not in class). Subtract the whole line each time: distribute the minus.}
+\end{example}
+
+\begin{example}[Use synthetic division to divide \ $x^3-7x-6$ \ by \ $x+1$. \ Then factor completely. \vidtag]
+\ans{%
+\[\begin{array}{r|rrrr} -1 & 1 & 0 & -7 & -6\\ & & -1 & 1 & 6\\ \cline{2-5} \multicolumn{1}{r}{} & 1 & -1 & -6 & \rem{0}\end{array}\] $x^2-x-6$, \ remainder 0. \ So \ $x^3-7x-6=(x+1)(x^2-x-6)=\mathbf{(x+1)(x-3)(x+2)}$}
+\say{Video (not in class). Two traps: the 0 for the missing $x^2$ term, and $c=-1$ because the divisor is $x+1$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W8_D2.tex, which covered
+%  7.2, 7.3, 7.4. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, the tail of 7.2 and two full sections, and one
+%  contrast that runs under both sections: multiplying and dividing
+%  rational expressions need NO common denominator, while adding and
+%  subtracting need nothing else. Section 7.3 is W8_D1's simplifying
+%  with a second fraction attached -- factor everything, divide out,
+%  done. Section 7.4 is numeric fraction addition with polynomials:
+%  find the LCD, rewrite, combine the numerators, and only then factor
+%  and reduce. Complex fractions close the day by using both: the LCD
+%  from 7.4 to clear the small fractions, the factoring from 7.3 to
+%  reduce what is left.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Multiply and divide: factor
+%  everything and divide out BEFORE you multiply. Add and subtract:
+%  build the LCD and combine the numerators FIRST -- you may not divide
+%  anything out until the numerator is one factored polynomial." Say it
+%  in Segment 4, say it again in Segment 9 with both step boxes side by
+%  side on the board, and say it exactly the same way both times. It is
+%  W8_D1's "factor first" sentence, sharpened: what you do after you
+%  factor depends on the operation.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- simplifying a rational expression by factoring (W8_D1, 7.2)
+%    -- factoring trinomials, including a != 1 (W6_D1, 3.4--3.5)
+%    -- multiplying binomials (FOIL / distributing) -- 7.4 needs it a lot
+%    -- the quotient rule for exponents, a^5/a^3 = a^2 (Example 11(b))
+%    -- numeric fraction arithmetic -- every section today opens on it
+%  If the room is rusty on a != 1 trinomials, the detour goes in
+%  Segment 8, right before Example 13(b) (2x^2+9x+9) -- not earlier.
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked solution in both decks
+%  was checked; there are NO math errors to correct on the projector.
+%  Two things to know anyway, both flagged in green where they come up:
+%    -- The decks number their own examples (7.3: Ex 1, 3; 7.4: Ex 2,
+%       3, 5, 6). Board numbers differ -- see the map in front matter.
+%    -- Two images have WRONG ALT TEXT (only matters to a student using
+%       a screen reader on the posted deck): 7.3 slide 12 reads
+%       8b^3 as 2*2*5*b^3, and 7.4 slide 12 reads 84x as 84. The images
+%       themselves are correct. Worth one email to whoever posts decks.
+%  And one gap: the 7.3 deck has no example that factors a trinomial
+%  (it jumps from its Example 1 to its Example 3). Segments 5 and 7 are
+%  board-only problems written to fill that gap; they are the bridge
+%  from W8_D1.

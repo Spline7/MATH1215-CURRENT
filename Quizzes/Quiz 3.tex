@@ -1,0 +1,246 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  QUIZ 3 : Systems of Linear Equations       (50 pts + 5 extra credit)
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * One problem per page, plus extra credit at the foot of page 2.
+%  * Same skeleton as the earlier quizzes: key/student versions, zero-height
+%    answer overlay, \work{} spacing in inches, same header.
+%
+%  CONTENTS
+%  --------
+%    P1  (25)  solve by ELIMINATION; lines are already drawn, the
+%              student identifies which is which and marks the solution
+%    P2  (25)  solve by SUBSTITUTION; the student draws both lines
+%    EC  ( 5)  graph y = |x + 1| - 2 from a table of values
+%
+%  ONE NEW PACKAGE
+%  ---------------
+%  This file loads tikz, which draws the coordinate planes. Everything
+%  else is the same as Quiz 1 and Quiz 2. Two macros do the drawing:
+%
+%      \planebig{...}    17 x 17 grid, x and y from -8 to 8
+%      \planesmall{...}  13 x 13 grid, x and y from -6 to 6
+%
+%  Whatever you put in the braces is drawn on top of the grid, in
+%  TikZ coordinates -- so \planebig{\draw (0,3)--(4,0);} draws that
+%  segment. Anything wrapped in \ifkey ... \fi inside those braces
+%  appears only on the answer key, which is how the solution dots and
+%  the graded-in lines work. The picture is the same size either way,
+%  so the two versions stay identical in length.
+%
+%  To resize a grid, change \gridunit -- it is the length of one
+%  square. Bigger unit, bigger picture, less room for everything else.
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Cut Problem 1(c) first (marking the solution, 4 pts) -- part (a)
+%  already establishes it. The extra credit is designed to be skipped
+%  wholesale by anyone who runs out of time.
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key: answers in dark red, laid over the work space
+%   student      student copy; pages break exactly where the key's do
+%   makeup       adds the Date / Time Limit / Notes box (testing center)
+%   Example:     \usepackage[student,makeup]{math1215quiz}
+\usepackage[]{math1215quiz}
+
+\quiztitle{Quiz 3}
+\quizsections{2.1--2.3, 2.5}
+\quizdate{September 17, 2026}
+\quizpoints{50}
+\quiztime{15 minutes}
+
+\begin{document}
+
+%=====================  PAGE 1 : ELIMINATION  ========================
+
+\prob[25]{Consider the system \quad
+$\begin{aligned}[t]
+  2x + 3y &= 12\\
+  x - 3y  &= -3
+\end{aligned}$}
+
+\sub{a}{Solve the system using \textbf{elimination}. Show your work.}{15}
+\key{\vspace{2pt}
+The $y$-terms are already opposites, so add the two equations:\\[2pt]
+$(2x + 3y) + (x - 3y) = 12 + (-3) \;\Rightarrow\; 3x = 9 \;\Rightarrow\; x = 3$.\\[2pt]
+Substitute $x = 3$ into the second equation: $3 - 3y = -3 \;\Rightarrow\; -3y = -6
+\;\Rightarrow\; y = 2$.\\[2pt]
+Solution: $\mathbf{(3,2)}$. \quad \textit{Check:} $2(3) + 3(2) = 12$ \checkmark \;
+and \; $3 - 3(2) = -3$ \checkmark}
+\work{3.2}
+
+\sub{b}{The two equations are graphed below. Write each equation next to its
+    letter.}{6}
+\vspace{3pt}
+\ai Line A: \blk[1.5in]{$2x + 3y = 12$} \hspace{0.35in}
+Line B: \blk[1.5in]{$x - 3y = -3$}
+
+\vspace{2pt}
+\sub{c}{Mark the solution on the graph with a dot and label it with its
+    ordered pair.}{4}
+
+\vspace{4pt}
+\begin{center}
+\planebig{%
+  % Line A: 2x + 3y = 12, drawn edge to edge
+  \draw[plotline] (-6,8) -- (8,-1.3333)
+      node[pos=0.07, above right=0pt, linetag] {A};
+  % Line B: x - 3y = -3, dashed so the two are easy to tell apart
+  \draw[plotline, dashed] (-8,-1.6667) -- (8,3.6667)
+      node[pos=0.93, above left=0pt, linetag] {B};
+  \ifkey
+    \fill[keydot] (3,2) circle (2.2pt);
+    \node[solred, font=\small\bfseries, above right=1pt] at (3,2) {$(3,2)$};
+  \fi
+}
+\end{center}
+
+\newpage
+%=====================  PAGE 2 : SUBSTITUTION  =======================
+
+% gathered (not aligned) centers the two equations on each other. The
+% left sides here are very different lengths -- "y" against "x + 2y" --
+% so aligning on the equals sign leaves the block looking lopsided.
+\prob[25]{Consider the system \quad
+$\begin{gathered}[t]
+  y = 2x + 5\\
+  x + 2y = 0
+\end{gathered}$}
+
+\sub{a}{Solve the system using \textbf{substitution}. Show your work.}{15}
+\key{\vspace{2pt}
+The first equation is already solved for $y$, so replace $y$ in the second equation:\\[2pt]
+$x + 2(2x + 5) = 0 \;\Rightarrow\; x + 4x + 10 = 0 \;\Rightarrow\; 5x = -10
+\;\Rightarrow\; x = -2$.\\[2pt]
+Then $y = 2(-2) + 5 = 1$. \quad Solution: $\mathbf{(-2,1)}$.\\[2pt]
+\textit{Check:} $-2 + 2(1) = 0$ \checkmark}
+\work{2.0}
+
+\sub{b}{Fill in a table of values for each equation, then graph both lines and
+    label each one with its equation.}{10}
+
+% Graph on the left, the two tables stacked on the right. To hand the
+% students empty tables instead, replace the $-3$, $-2$, ... in the left
+% column of each with \blkc{} -- the widths are already set.
+\vspace{4pt}
+\noindent
+\begin{minipage}[t]{0.60\linewidth}
+\vspace{0pt}
+\planebig{%
+  \ifkey
+    % y = 2x + 5
+    \draw[keyline] (-6.5,-8) -- (1.5,8);
+    \node[keylbl] at (2.9,7.2) {$y = 2x + 5$};
+    % x + 2y = 0
+    \draw[keyline] (-8,4) -- (8,-4);
+    \node[keylbl] at (4.3,-3.4) {$x + 2y = 0$};
+    \fill[keydot] (-2,1) circle (2.2pt);
+    \node[solred, font=\small\bfseries, above left=1pt] at (-2,1) {$(-2,1)$};
+  \fi
+}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{6pt}
+{\footnotesize\renewcommand{\arraystretch}{1.2}
+\begin{center}
+$y = 2x + 5$\\[3pt]
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-3$ & \blkc[0.5in]{$-1$} \\ \hline
+$-2$ & \blkc[0.5in]{$1$}  \\ \hline
+$-1$ & \blkc[0.5in]{$3$}  \\ \hline
+$0$  & \blkc[0.5in]{$5$}  \\ \hline
+\end{tabular}
+
+\vspace{9pt}
+$x + 2y = 0$\\[3pt]
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $y$ \\
+\hline
+$-2$ & \blkc[0.5in]{$1$}  \\ \hline
+$0$  & \blkc[0.5in]{$0$}  \\ \hline
+$2$  & \blkc[0.5in]{$-1$} \\ \hline
+$4$  & \blkc[0.5in]{$-2$} \\ \hline
+\end{tabular}
+\end{center}}
+\end{minipage}
+
+%-----------------------------  EXTRA CREDIT  ------------------------
+\vspace{2pt}
+\ecprob[5]{Graph \; $y = |x + 1| - 2$.}
+
+\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.38\linewidth}
+  \vspace{0pt}
+  {\footnotesize Complete the table of values, then plot the points and connect
+  them.}\\[4pt]
+  {\renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{|c|c|}
+  \hline
+  $x$ & $y = |x + 1| - 2$ \\
+  \hline
+  $-4$ & \blkc{$1$}  \\ \hline
+  $-3$ & \blkc{$0$}  \\ \hline
+  $-2$ & \blkc{$-1$} \\ \hline
+  $-1$ & \blkc{$-2$} \\ \hline
+  $0$  & \blkc{$-1$} \\ \hline
+  $1$  & \blkc{$0$}  \\ \hline
+  $2$  & \blkc{$1$}  \\ \hline
+  \end{tabular}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.58\linewidth}
+  \vspace{0pt}
+  \begin{center}
+  \planesmall{%
+    \ifkey
+      \draw[keyline] (-6,3) -- (-1,-2) -- (4,3);
+      \fill[keydot] (-1,-2) circle (2.0pt);
+      \node[solred, font=\scriptsize, below right=0pt] at (-1,-2) {$(-1,-2)$};
+    \fi
+  }
+  \end{center}
+\end{minipage}
+
+\end{document}
+
+%=====================================================================
+%  SPARE BANK -- swap any of these in. Each is written to occupy about
+%  the same room as what it replaces.
+%=====================================================================
+%
+% --- Elimination that actually needs a multiplier, if the system on
+% --- page 1 is too friendly. Solution (2,-1).
+% \prob[25]{Consider the system \quad
+% $\begin{aligned}[t] 3x + 4y &= 2\\ 5x + 2y &= 8 \end{aligned}$}
+% \key{Multiply the second equation by $-2$: $-10x - 4y = -16$. Add:
+% $-7x = -14 \Rightarrow x = 2$. Then $3(2) + 4y = 2 \Rightarrow y = -1$.
+% Solution $\mathbf{(2,-1)}$.}
+%
+% --- Substitution where a variable must be isolated first. Solution (4,1).
+% \prob[25]{Consider the system \quad
+% $\begin{aligned}[t] x - 3y &= 1\\ 2x + y &= 9 \end{aligned}$}
+% \key{Solve the first for $x$: $x = 3y + 1$. Substitute:
+% $2(3y+1) + y = 9 \Rightarrow 7y = 7 \Rightarrow y = 1$, so $x = 4$.
+% Solution $\mathbf{(4,1)}$.}
+%
+% --- A system with no solution, if you want the parallel-lines case.
+% \prob[25]{Consider the system \quad
+% $\begin{aligned}[t] y &= -3x + 4\\ 6x + 2y &= 5 \end{aligned}$}
+% \key{$6x + 2(-3x+4) = 5 \Rightarrow 8 = 5$, which is false.
+% \textbf{No solution}; the lines are parallel and the system is inconsistent.}
+%
+% --- Absolute value with a vertical stretch, for harder extra credit.
+% \exprob[5]{Graph \; $y = 2|x| - 3$.}
+% \key{Vertex $(0,-3)$; from there the graph rises 2 for every 1 across,
+% through $(1,-1)$, $(2,1)$, $(-1,-1)$, $(-2,1)$.}
+%=====================================================================

@@ -1,0 +1,236 @@
+%=====================================================================
+%  math1215exam.sty  --  MATH 1215 Intermediate Algebra midterms
+%
+%  Layout for the midterms and their retakes. The exam files hold only
+%  content. Header and footer match the quizzes (math1215quiz.sty) and
+%  the CCDM 114N repo.
+%
+%  PACKAGE OPTIONS
+%    student   Student copy. Default is the answer key (answers in
+%              dark red, laid over the page so nothing moves).
+%    retake    Retake header spacing (slightly tighter).
+%
+%  PREAMBLE SETUP (in each exam file)
+%    \examtitle{Midterm 2}
+%    \examsubtitle{...}           % optional line under the title
+%    \examchapters{4, 7, 8}       % footer, right
+%    \examdate{November 10, 2026} % footer, left
+%    \examtime{75 minutes}        % footer, page 1
+%    \exampoints{100}             % the "Score: ___/100" line
+%  The title block prints itself at \begin{document}; the page count
+%  in the header ("Page 1 of 6") is automatic.
+%
+%  BODY COMMANDS
+%    \instructions{...}             the small-print directions
+%    \prob[pts]{text}               numbered problem
+%    \contprob{n}{text}             "3. (continued)" at the top of a page
+%    \ecprob[pts]{text}             extra-credit problem (EC 1, EC 2, ...)
+%    \sub{a}{text}{pts}             lettered part
+%    \key{answer}                   answer overlay (key copy only)
+%    \work{inches}                  blank work space (\workscale scales all)
+%    \blk[width]{answer}            answer blank
+%    \yesno{yes|no}                 Yes / No, key boxes the right one
+%    \truefalse{true|false}         True / False, same look
+%    \circled{choice}  \choicek{choice}   the correct circle-one choice
+%    \banner{Extra Credit}{(up to 10 points)}  ruled section banner
+%    \ki  \ai  \gi                  indents: 3em, 2em, 1.5em (beside a graph)
+%    \hintbox{...}                  centered, framed hint
+%    \cgrid{tikz}                   plane -8..8 (resize: \gridunit)
+%    readgraph                      pgfplots axis style for given graphs
+%%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{math1215exam}[2026/12/21 MATH 1215 midterms]
+
+\newif\ifkey \keytrue
+\newif\ifretake \retakefalse
+\DeclareOption{student}{\keyfalse}
+\DeclareOption{key}{\keytrue}
+\DeclareOption{retake}{\retaketrue}
+\ProcessOptions\relax
+
+%---------------------------- packages -------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\RequirePackage{newtxtext,newtxmath}}
+  {\RequirePackage{mathptmx}}
+\RequirePackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\RequirePackage[nointegrals]{wasysym}   % \smiley and \frownie
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{lastpage}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- exam data ------------------------------
+\newcommand{\@examtitle}{Midterm}
+\newcommand{\@examsubtitle}{}
+\newcommand{\@examchapters}{}
+\newcommand{\@examdate}{Fall 2026}
+\newcommand{\@examtime}{75 minutes}
+\newcommand{\@exampoints}{100}
+\newcommand{\examtitle}[1]{\renewcommand{\@examtitle}{#1}}
+\newcommand{\examsubtitle}[1]{\renewcommand{\@examsubtitle}{#1}}
+\newcommand{\examchapters}[1]{\renewcommand{\@examchapters}{#1}}
+\newcommand{\examdate}[1]{\renewcommand{\@examdate}{#1}}
+\newcommand{\examtime}[1]{\renewcommand{\@examtime}{#1}}
+\newcommand{\exampoints}[1]{\renewcommand{\@exampoints}{#1}}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215: Intermediate Algebra}}
+\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
+\rhead{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\lfoot{\footnotesize \textbf{\@examdate}}
+\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \@examtime\fi}
+\rfoot{\footnotesize Chapters \@examchapters}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%---------------------------- title block ----------------------------
+\newcommand{\makeexamtitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@examtitle}\\[3pt]
+    \if\relax\detokenize\expandafter{\@examsubtitle}\relax\else{\small\itshape \@examsubtitle}\fi
+  \end{center}
+  \ifretake\vspace{4pt}\else\vspace{8pt}\fi
+  \noindent
+  \textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+  \textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/\@exampoints}\par}
+\AtBeginDocument{\makeexamtitle}
+
+\newcommand{\instructions}[1]{\par\vspace{6pt}{\small #1}\par}
+
+%---------------------------- problems -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 \ifnum#1=1 pt\else pts\fi)}\par\nobreak}
+
+% Extra-credit problem: its own counter, prints (+n pts).
+\newcounter{ecprob}
+\newcommand{\ecprob}[2][3]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
+  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
+
+% A problem that carries over from the previous page.
+\newcommand{\contprob}[2]{\noindent\textbf{#1.} \textit{(continued)} \quad #2\par}
+
+% Lettered part: \sub{a}{text}{pts}. Long text wraps under itself.
+% An empty {pts} prints no point tag.
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}{\hangindent=3.0em \hangafter=1
+  \noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2%
+  \if\relax\detokenize{#3}\relax\else\hfill(#3 \ifnum#3=1 pt\else pts\fi)\fi\par}\nobreak}
+
+% Blank work space, in inches. Lower \workscale (e.g. 0.9) if it runs long.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \else
+    % empty zero-height box: keeps page breaks identical to the key
+    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
+  \fi}
+
+% \blk[width]{answer}: rule on the student copy, answer on the key.
+% \smash keeps a tall answer from making the key's line taller.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
+
+% Indents: \ki = under a lettered part, \ai = answers and key text,
+% \gi = answers beside a graph.
+\newcommand{\ki}{\hspace*{3.0em}}
+\newcommand{\ai}{\hspace*{2.0em}}
+\newcommand{\gi}{\hspace*{1.5em}}
+
+%---------------------------- circle-one choices ---------------------
+% \choicek{answer}: boxed in red on the key, plain on the student copy.
+\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
+% \circled{choice}: the same idea for bold circle-one choices.
+\newcommand{\circled}[1]{\ifkey{\color{solred}\fbox{\textbf{#1}}}\else\textbf{#1}\fi}
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
+    \else #2\fi
+    \else #2\fi}}
+% \yesno{yes} or \yesno{no}: the argument is the correct answer.
+\newcommand{\yesno}[1]{%
+  \def\ynarg{#1}\def\ynyes{yes}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\ynarg\ynyes \ynbox{1}{Yes}\ynbox{0}{No}%
+    \else            \ynbox{0}{Yes}\ynbox{1}{No}\fi}%
+  \ignorespaces}
+% \truefalse{true} or \truefalse{false}: same look as \yesno.
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+
+% Ruled banner: \banner{Extra Credit}{(up to 12 points)}
+\newcommand{\banner}[2]{%
+  \par\vspace{2pt}%
+  \begin{center}
+  \rule{\linewidth}{0.4pt}\\[3pt]
+  {\large\bfseries #1} \quad {\small #2}\\[-2pt]
+  \rule{\linewidth}{0.4pt}
+  \end{center}}
+
+% Centered, framed hint.
+\newcommand{\hintbox}[1]{%
+  \begin{center}\fbox{\parbox{0.85\linewidth}{\centering #1}}\end{center}}
+
+%---------------------------- grid -----------------------------------
+% \cgrid{extra tikz}: -8..8 coordinate plane, integer grid, ticks
+% labeled every 2. Anything in the argument is drawn on top in grid
+% coordinates; marks for the key only go inside \ifkey ... \fi.
+\newcommand{\gridunit}{0.25in}
+\newcommand{\cgrid}[1]{%
+  \begin{tikzpicture}[x=\gridunit,y=\gridunit,>=stealth]
+    \draw[gray!55, line width=0.35pt] (-8,-8) grid[step={(1,1)}] (8,8);
+    \draw[->, line width=0.7pt] (-8.6,0) -- (8.7,0) node[right] {\small $x$};
+    \draw[->, line width=0.7pt] (0,-8.6) -- (0,8.7) node[above] {\small $y$};
+    \foreach \t in {-8,-6,-4,-2,2,4,6,8} {
+      \node[font=\scriptsize, below] at (\t,-0.15) {$\t$};
+      \node[font=\scriptsize, left] at (-0.1,\t) {$\t$};
+    }
+    #1
+  \end{tikzpicture}}
+
+%---------------------------- pgfplots graphs ------------------------
+% \begin{axis}[readgraph, width=.., height=.., xmin=.., ...]: the
+% gridded plane used for "use the graph of f(x)" problems.
+\pgfplotsset{compat=1.16,
+  readgraph/.style={axis lines=middle, grid=both,
+    major grid style={gray!35},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    tick label style={font=\footnotesize}}}
+
+\endinput

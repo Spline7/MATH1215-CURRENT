@@ -2,21 +2,9 @@
 %  MATH 1215 -- Intermediate Algebra
 %  MIDTERM 2 STUDY GUIDE  (Chapters 4, 7, 8)
 %
-%  Identical preamble and three-part structure to the Midterm 1 guide.
-%  Drop straight into Overleaf.
+%  Layout lives in math1215review.sty (same folder).
 %
-%  ---------------------------------------------------------------
-%  THREE BUILDS FROM THIS ONE FILE
-%  ---------------------------------------------------------------
-%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY  -- post this
-%      \solutionstrue                        ANSWER KEY
-%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
-%          (white text, pagination identical to the key, room to work
-%           the problem preserved. Never post this build.)
-%
-%  ---------------------------------------------------------------
 %  HOW THIS ONE IS WEIGHTED -- IT IS NOT LIKE MIDTERM 1
-%  ---------------------------------------------------------------
 %  On Midterm 1, about 58% of the material came back on the final.
 %  Here it is roughly 68%, and the Part III leftovers are small
 %  scattered sections rather than whole chapters. Chapters 4, 7 and 8
@@ -37,235 +25,23 @@
 %  blueprint AND for the one scheduling problem this midterm creates.
 %=====================================================================
 
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key, with your instructor notes
+%   student      student copy: no answers or notes, blank room to work.
+%                Post this one.
+%   camera       document-camera copy: answers in white, same pages as
+%                the key. Never post it (select-all shows the answers).
+%   nomap        key without the departmental cross-references
+%   nopatter     key without the instructor notes
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera]{math1215review}
+\usepackage[]{math1215review}
 
-%---------------------------- tablet toggle ------------------------------
-\newif\iftablet
-\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+\reviewtitle{Midterm 2 Study Guide}
+\reviewscope{Chapters 4, 7, 8}
 
-\iftablet
-  \documentclass[12pt]{article}
-\else
-  \documentclass[11pt]{article}
-\fi
-
-%---------------------------- packages ------------------------------
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\usepackage{mathptmx}
-\iftablet
-  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
-              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
-              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
-\else
-  \usepackage[letterpaper,margin=0.75in,%
-              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
-\fi
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage[most]{tcolorbox}
-\usepackage{needspace}
-\usepackage{array}
-\usepackage{booktabs}
-\usepackage[makeroom]{cancel}
-
-%---------------------------- toggles -------------------------------
-\newif\ifsolutions
-\solutionstrue         % <-- \solutionstrue builds the ANSWER KEY
-
-\newif\ifkeeplayout
-\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
-
-% \ifpatter controls EVERY instructor-only annotation in this file:
-%   \say{}      teaching notes and the exam blueprint
-%   \finalref{} the blue "this is Final Review #12" cross-references
-%   \pnote{}    parenthetical margin notes
-%   \cuttable   the blue "(optional)" markers
-% When \patterfalse, all of them are OMITTED FROM THE PDF ENTIRELY --
-% not typeset in white -- so nothing is recoverable by select-all.
-% Students must never see which problems map to the departmental review.
-\newif\ifpatter
-\patterfalse            % <-- \pattertrue for YOUR copy; leave false for students
-
-\newcommand{\boardstretch}{1.4}
-
-%---------------------------- colors --------------------------------
-\definecolor{solred}{HTML}{8B1A1A}
-\definecolor{optblue}{HTML}{123E7A}
-\definecolor{hidden}{HTML}{FFFFFF}
-\ifpatter
-  \definecolor{talkgreen}{HTML}{1B5E3A}
-\else
-  \colorlet{talkgreen}{hidden}
-\fi
-\definecolor{warngreen}{HTML}{1B5E3A}
-
-%---------------------------- header --------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textbf{MATH 1215}}
-\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Midterm 2 Study Guide\fi}}
-\rhead{\footnotesize Page \thepage}
-\lfoot{\footnotesize Intermediate Algebra -- Chapters 4, 7, 8}
-\rfoot{\footnotesize Fall 2026}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
-%---------------------------- spacing -------------------------------
-\setlength{\parskip}{3pt}
-\setlength{\parindent}{0pt}
-\linespread{1.06}
-\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
-\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
-\abovedisplayskip=7pt \belowdisplayskip=7pt
-\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
-
-%---------------------------- commands ------------------------------
-% Instructor note. Omitted entirely unless \pattertrue.
-% (\keeplayouttrue restores the old white-text behavior for the doc camera.)
-\newcommand{\say}[1]{%
-  \ifpatter
-    \par\vspace{6pt}{\small\itshape$\rhd$~#1}\par\vspace{6pt}%
-  \else
-    \ifkeeplayout
-      \par\vspace{6pt}{\small\itshape\color{hidden}$\rhd$~#1}\par\vspace{6pt}%
-    \fi
-  \fi}
-
-\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
-
-\newcommand{\answercolor}{solred}
-
-\newcommand{\ans}[1]{%
-  \ifsolutions
-    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
-  \else
-    \ifkeeplayout
-      \par\vspace{3pt}%
-      \begingroup
-        \renewcommand{\answercolor}{hidden}%
-        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
-        \color{hidden}\textbf{Answer.}~#1%
-      \endgroup
-      \par\vspace{3pt}%
-    \fi
-  \fi}
-
-\newcommand{\workspace}[1]{%
-  \ifsolutions
-    \vspace{2pt}%
-  \else
-    \ifkeeplayout
-      \vspace{2pt}%
-    \else
-      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
-    \fi
-  \fi}
-
-\newenvironment{optional}{%
-  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
-  {\par\endgroup}
-
-\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
-
-\newtcolorbox{defbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=black,
-  colbacktitle=white,coltitle=black,
-  fonttitle=\bfseries\small,title={#1},
-  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newtcolorbox{watchbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=warngreen,coltext=warngreen,
-  colbacktitle=white,coltitle=warngreen,
-  fonttitle=\bfseries\small,
-  title={#1\hfill\normalfont\itshape\scriptsize watch out},
-  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
-  borderline={0.5pt}{2.5pt}{warngreen,dashed,opacity=0.35},
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newtcolorbox{talkbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=talkgreen,coltext=talkgreen,
-  colbacktitle=white,coltitle=talkgreen,
-  fonttitle=\bfseries\small,
-  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
-  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
-  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newcounter{exnum}\setcounter{exnum}{0}
-\newenvironment{example}[1][]{%
-  \par\vspace{9pt}\refstepcounter{exnum}%
-  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
-  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
-
-\newenvironment{excont}[2]{%
-  \par\vspace{9pt}\noindent
-  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
-  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
-
-\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
-
-%------------------------ retained macros ----------------------------
-\newcommand{\un}[1]{\text{#1}}
-\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
-\newcommand{\co}[2]{\left(#1 \circ #2\right)}
-\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
-\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
-\newcommand{\attempt}[1]{\textbf{Attempt #1}}
-
-%------------------------ study guide macros -------------------------
-\newcommand{\weight}[1]{{\small\bfseries[#1]}}
-
-\newcommand{\module}[3]{%
-  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
-  {\large\bfseries #1}\hfill\weight{#3}%
-  \par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}%
-  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
-
-% Cross-reference to the departmental review. INSTRUCTOR ONLY -- these
-% tell a student exactly which final-exam problem each item mirrors, which
-% is not something to hand out. Gated on \ifpatter; omitted when false.
-\newcommand{\finalref}[1]{%
-  \ifpatter
-    \par\vspace{-2pt}{\footnotesize\itshape\textcolor{optblue}{$\hookrightarrow$~#1}}\par\vspace{4pt}%
-  \fi}
-
-\newcounter{probnum}
-\newenvironment{prob}[1][]{%
-  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
-  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
-  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
-
-\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
-  {\end{enumerate}}
-
-\newcommand{\parttitle}[2]{%
-  \par\vspace{16pt}\needspace{6\baselineskip}
-  \begin{center}\large\bfseries #1\end{center}
-  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
-  \vspace{-4pt}\hrule\vspace{4pt}}
-
-%=====================================================================
 \begin{document}
-
-\begin{center}
-  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
-  {\large\bfseries Midterm 2 Study Guide \quad$\bullet$\quad Chapters 4, 7, 8}\\[3pt]
-  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
-\end{center}
-
-\vspace{3pt}\hrule\vspace{6pt}
 
 \begin{defbox}{How this guide is organized --- and how it differs from Midterm 1}
 Same three parts as last time:\\[5pt]
@@ -341,7 +117,6 @@ effective.}
 
 %---------------------------------------------------------------
 \module{MODULE 1 \quad Quadratics in Vertex Form}{Sections 4.1--4.2}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Vertex form: $f(x) = a(x-h)^2 + k$}
 \small
@@ -425,7 +200,6 @@ axis does so twice.\\
 
 %---------------------------------------------------------------
 \module{MODULE 2 \quad Quadratic Applications: Maximum and Minimum}{Section 4.2}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Reading a vertex in context}
 When a quadratic models a real situation, the vertex $(h,k)$ answers
@@ -495,7 +269,6 @@ fuel price reached a minimum of about \$2.40 per gallon.}
 
 %---------------------------------------------------------------
 \module{MODULE 3 \quad Rational Functions: Domain and Simplifying}{Sections 7.1--7.2}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Two separate questions about the same expression}
 \textbf{Domain:} factor the \textbf{original} denominator, set it equal
@@ -544,7 +317,6 @@ except $-2$ and $-3$.}\\
 
 %---------------------------------------------------------------
 \module{MODULE 4 \quad Operations with Rational Expressions}{Sections 7.3--7.4}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Four operations, one first step}
 \textbf{Factor everything before you do anything else.} Then:
@@ -601,7 +373,6 @@ the LCD is $(x+4)(x+5)$:
 
 %---------------------------------------------------------------
 \module{MODULE 5 \quad Simplifying Radicals and Rational Exponents}{Section 8.1}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Two conversions and one procedure}
 \[ x^{m/n} = \sqrt[n]{x^m} = \left(\sqrt[n]{x}\right)^m \]
@@ -645,7 +416,6 @@ result in radical notation.]
 
 %---------------------------------------------------------------
 \module{MODULE 6 \quad Radical Functions: Domain and Solving}{Sections 8.2, 8.5}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Domain, and solving}
 \textbf{Domain of an even root:} the radicand cannot be negative. Set
@@ -709,7 +479,6 @@ checking is the only thing that separates them.}
 
 %---------------------------------------------------------------
 \module{MODULE 7 \quad Radical Models}{Sections 8.1, 8.5}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The two questions}
 A radical model is always asked both directions.
@@ -767,7 +536,6 @@ $r(V) = 0.62\sqrt[3]{V}$ centimeters, where $V$ is volume in cubic centimeters.}
 
 %---------------------------------------------------------------
 \module{MODULE 8 \quad Solving Quadratic Equations}{Sections 4.4--4.6}{Part II}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Three methods, and how to choose}
 \textbf{Square root property} --- use when the equation is already (or
@@ -830,7 +598,6 @@ Vertex $(3,\,-8)$.}
 
 %---------------------------------------------------------------
 \module{MODULE 9 \quad Solving Rational Equations}{Section 7.5}{Part II}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The procedure}
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -877,7 +644,6 @@ Not excluded, so it is valid.}
 
 %---------------------------------------------------------------
 \module{MODULE 10 \quad Finding Quadratic Models}{Section 4.3}{Part III}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Building a quadratic model from a vertex and one point}
 When a situation has a clear maximum or minimum, that point is the
@@ -935,7 +701,6 @@ The smaller is 8, so the range is $\boxed{[\,8,\,40\,]}$.}
 
 %---------------------------------------------------------------
 \module{MODULE 11 \quad Variation, Division, and Complex Fractions}{Sections 7.1--7.2, 7.4}{Part III}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Three small topics}
 \textbf{Direct variation:} $y = kx$. As $x$ grows, $y$ grows.\\
@@ -972,7 +737,6 @@ Complex fraction: multiply top and bottom by the LCD, $3x$:
 
 %---------------------------------------------------------------
 \module{MODULE 12 \quad Radical Arithmetic}{Sections 8.3--8.4}{Part III}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Combining radicals}
 \textbf{Add or subtract} radicals only when they are \emph{like} ---
@@ -998,9 +762,7 @@ difference of two terms.
 \end{prob}
 
 %=====================================================================
-\newpage
-\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
-\vspace{-2pt}\hrule\vspace{6pt}
+\summarypage{ONE-PAGE REVIEW}
 
 \begin{defbox}{Quadratics}
 \[ \text{Vertex form } f(x) = a(x-h)^2+k \qquad
@@ -1052,10 +814,7 @@ no solution.
 \end{enumerate}
 \end{watchbox}
 
-\vfill
-\begin{center}\small\itshape
-Work the problem before you look at the answer.\\
-About seven-tenths of this midterm returns in December.
-\end{center}
+\closingnote{Work the problem before you look at the answer.\\
+About seven-tenths of this midterm returns in December.}
 
 \end{document}

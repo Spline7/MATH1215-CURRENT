@@ -1,0 +1,572 @@
+%=====================================================================
+%  math1215lecture.sty  --  MATH 1215 Intermediate Algebra board notes
+%
+%  One section per file. Every lecture file loads this package and
+%  contains no layout code of its own. Same format and same options
+%  as ccdm114lecture.sty, plus the MATH 1215 graphing macros.
+%
+%  MASTER COPY: Lectures/math1215lecture.sty. Each chapter folder holds
+%  an identical copy so every file compiles from its own folder
+%  (Overleaf included). After editing the master, run
+%      Lectures/sync-sty.sh
+%  (or copy it into each "Chapter N" folder by hand).
+%
+%  ---------------------------------------------------------------
+%  PACKAGE OPTIONS  (all independent; any combination compiles)
+%  ---------------------------------------------------------------
+%    tablet       12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+).
+%                 Default: 11pt on US Letter, 0.75 in margins.
+%    nosolutions  Worked answers (dark red) turn white. They keep
+%                 their space, opened up by \boardstretch.
+%    nopatter     Instructor notes turn white: every \say line, every
+%                 green talkbox, the "(optional)"/"(video)" tags. The
+%                 front matter (pacing plan, colors key, cut list) is
+%                 dropped entirely.
+%    camera       Shortcut for nosolutions + nopatter: the
+%                 document-camera copy.
+%    novideo      Drops the purple video extras entirely.
+%
+%  Example:  \usepackage[tablet,camera]{math1215lecture}
+%
+%  CAVEAT: white text is invisible but it is still TEXT. Select-all or
+%  a screen reader gets the answers back. Do not post a solutions
+%  copy of graded homework.
+%
+%  ---------------------------------------------------------------
+%  PER-FILE SETUP (in the preamble of each lecture file)
+%  ---------------------------------------------------------------
+%    \lecturesection{4.4}{Square Root Property ...}
+%    \lecturetime{39}{31}   % minutes: with every optional item / with
+%                           % every blue item cut
+%    \lecturehasvideo       % only if the file has video extras
+%  The title block prints itself at \begin{document}.
+%
+%  ---------------------------------------------------------------
+%  WHAT GOES IN THE BODY
+%  ---------------------------------------------------------------
+%    \begin{frontmatter} ... \end{frontmatter}
+%        Instructor-only planning pages. Vanish with nopatter.
+%        Inside: \begin{pacingplan} \pace{0:00}{0:08}{...} ...
+%                \end{pacingplan},  \colorkey{...},
+%                \begin{cutlist}{slack}{total} \item ... \end{cutlist}
+%    \segment{1. Title \pnote{never cut}}{8 min}
+%    \begin{defbox}{Title} ... \end{defbox}      write it (black)
+%    \begin{talkbox}{Title} ... \end{talkbox}    say it (green)
+%    \begin{example}[Problem] \ans{answer} \say{patter} \end{example}
+%    \begin{optional} ... \end{optional}         blue, cuttable
+%    \cuttable  \pnote{..}  \youtry{..}
+%    \begin{videoextras}[about 12 minutes of recording]
+%        ... purple problems for a Canvas recording ...
+%    \end{videoextras}
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{math1215lecture}[2026/12/21 MATH 1215 lecture notes]
+
+%---------------------------- options -------------------------------
+\newif\iftablet    \tabletfalse
+\newif\ifsolutions \solutionstrue
+\newif\ifpatter    \pattertrue
+\newif\ifvideo     \videotrue
+\DeclareOption{tablet}{\tablettrue}
+\DeclareOption{nosolutions}{\solutionsfalse}
+\DeclareOption{nopatter}{\patterfalse}
+\DeclareOption{camera}{\solutionsfalse\patterfalse}
+\DeclareOption{novideo}{\videofalse}
+\ProcessOptions\relax
+
+%---------------------------- packages ------------------------------
+\iftablet
+  \RequirePackage[fontsize=12pt]{scrextend}
+\fi
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{newtxtext,newtxmath}   % Times. Must come AFTER amsmath.
+\iftablet
+  \RequirePackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \RequirePackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage[makeroom]{cancel}
+\RequirePackage{polynom}   % long division (Section 7.2)
+\RequirePackage{tikz}      % coordinate planes, number lines
+\RequirePackage{pgfplots}  % curves
+\pgfplotsset{compat=1.16}
+\RequirePackage{environ}
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting. 1.0 = exactly the typeset height. No effect with
+% solutions on.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- section label -------------------------
+\newcommand{\sectionnumber}{?.?}
+\newcommand{\sectiontitle}{Untitled}
+\newcommand{\lectureterm}{Fall 2026}
+\newcommand{\lecturesection}[2]{%
+  \renewcommand{\sectionnumber}{#1}\renewcommand{\sectiontitle}{#2}}
+% What the headings call this file: "Section 4.2" or "Chapter 6 Review".
+\newcommand{\sectionlabel}{Section \sectionnumber}
+% \lecturereview{6}{In the Format of the Final}: a chapter review, not a section
+\newcommand{\lecturereview}[2]{%
+  \lecturesection{#1.R}{#2}\renewcommand{\sectionlabel}{Chapter #1 Review}}
+% \lecturehasvideo in the preamble = this file ends with video extras
+\newif\ifhasvideo \hasvideofalse
+\newcommand{\lecturehasvideo}{\hasvideotrue}
+\newcommand{\minutesall}{}
+\newcommand{\minutescut}{}
+\newcommand{\lecturetime}[2]{%
+  \renewcommand{\minutesall}{#1}\renewcommand{\minutescut}{#2}}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{vidpurple}{HTML}{5B2A86}
+\definecolor{hidden}{HTML}{FFFFFF}
+\definecolor{gridgray}{HTML}{C4C4C4}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+% Everything typeset inside a \hideall group is white, whatever color it
+% asks for: crossed-out errors, graph axes, optional (blue) parts.
+\newcommand{\hideall}{%
+  \renewcommand{\answercolor}{hidden}%
+  \colorlet{black}{hidden}\colorlet{gray}{hidden}\colorlet{gridgray}{hidden}%
+  \colorlet{red}{hidden}\colorlet{blue}{hidden}\colorlet{solred}{hidden}%
+  \colorlet{optblue}{hidden}\colorlet{vidpurple}{hidden}\colorlet{talkgreen}{hidden}%
+  \color{hidden}}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{MATH 1215}}
+\chead{\footnotesize\textbf{\sectionlabel}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Intermediate Algebra -- \sectionlabel: \sectiontitle}
+\rfoot{\footnotesize \lectureterm}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+\iftablet \AtBeginDocument{\tolerance=3000 \emergencystretch=3.5em}\fi   % narrow page
+
+%---------------------------- title ---------------------------------
+\newcommand{\lecturetimeline}{%
+  \ifx\minutesall\empty\else
+    \par{\small\itshape Whole section: \textbf{\minutesall\ min}%
+    \ifx\minutesall\minutescut
+      .%
+    \else
+      \ with all optional content, \textbf{\minutescut\ min} with every blue item cut.%
+    \fi
+    \ifvideo\ifhasvideo\ Video extras (purple) are not timed.\fi\fi}%
+  \fi}
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
+    {\large\bfseries \sectionlabel:} {\large \sectiontitle}%
+    \lecturetimeline
+  \end{center}
+  \vspace{3pt}\hrule\vspace{5pt}}
+\AtBeginDocument{\makelecturetitle}
+
+% Banner that opens the lesson proper, after the front matter.
+\newcommand{\lessonbanner}{%
+  \begin{center}\large\bfseries \sectionlabel: \sectiontitle%
+    \ifx\minutesall\empty\else\ (\minutesall\ Minutes)\fi\end{center}
+  \vspace{-2pt}\hrule height 0.8pt\relax}
+
+%---------------------------- front matter --------------------------
+% Instructor-only planning pages. Dropped entirely by nopatter.
+\NewEnviron{frontmatter}{%
+  \ifpatter
+    \BODY
+    \clearpage
+    \lessonbanner
+  \else
+    \vspace{4pt}%
+  \fi}
+
+% Pacing plan:  \pace{0:00}{0:08}{What happens (Segment 1)}
+%               \optpace{...}{...}{...}  for a segment that is all blue
+\newenvironment{pacingplan}{%
+  \begin{defbox}{Pacing Plan --- Minutes into the Section, Not the Wall Clock}
+  \begin{tabular}{@{}r>{\raggedright\arraybackslash}p{\dimexpr\linewidth-1.15in}@{}}}%
+  {\end{tabular}\end{defbox}}
+\newcommand{\pace}[3]{\textbf{+#1--#2} & #3\\}
+\newcommand{\optpace}[3]{\textbf{+#1--#2} & \textcolor{optblue}{#3 --- optional}\\}
+
+% Colors key. #1 = the black boxes to write in this section.
+% \colorkey[video]{...} adds the purple line.
+\newcommand{\colorkey}[2][]{%
+  \begin{defbox}{Reading the Colors and the Boxes}
+  \textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+  \textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+  without breaking anything later in this file.\\[2pt]
+  \ifx&#1&\else
+  \textcolor{vidpurple}{\textbf{Dark purple is video only.}} The last page(s),
+  after the close. Not timed; nothing in class depends on it.\\[3pt]
+  \fi
+  \ifx&#2&\else\textbf{Black box} $=$ \textbf{write it.}\ #2\\[2pt]\fi
+  \textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+  Point at the worked example instead. About 25 seconds each.
+  \end{defbox}}
+
+% Cut list.  \begin{cutlist}{minutes of slack}{minutes with all cut}
+%   \item \cut{\textbf{Example \ref{ex:ball}}} in Segment 4 (2 min) --- ...
+\newcommand{\cut}[1]{\textcolor{optblue}{#1}}
+\newcommand{\cl@slack}{}\newcommand{\cl@total}{}
+\newenvironment{cutlist}[2]{%
+  \renewcommand{\cl@slack}{#1}\renewcommand{\cl@total}{#2}%
+  \begin{defbox}{Cut List, in the Order You Should Cut}
+  \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]}%
+  {\end{enumerate}
+  That is \cl@slack\ minutes of slack: with all of it cut, the section
+  runs \cl@total\ minutes. Anything you cut is a good candidate for the
+  videos.
+  \end{defbox}}
+
+%---------------------------- commands ------------------------------
+% Keep a segment heading off the bottom of a page: start a new page
+% only if less than #1 of the page is left.
+\newcommand{\keepnext}[1]{\par\penalty\z@
+  \begingroup
+    \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+    \ifdim\pagegoal<\maxdimen
+      \ifdim\dimen@ii<#1\relax \newpage\fi
+    \fi
+  \endgroup}
+\newcommand{\segment}[2]{%
+  \keepnext{9\baselineskip}\vspace{16pt}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% A banner on a fresh page.  #1 = banner text, #2 = subtitle.
+\newcommand{\sectionpage}[2]{%
+  \clearpage
+  \begin{center}{\large\bfseries #1}\\[2pt]{\small\itshape #2}\end{center}
+  \vspace{-4pt}\hrule height 0.8pt\vspace{4pt}%
+}
+
+% Smaller banner for a sub-heading on the same page.
+\newcommand{\partline}[1]{%
+  \begin{center}\normalsize\bfseries #1\end{center}\vspace{-8pt}}
+
+% Instructor patter. White (but still spaced) with nopatter.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\hideall\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. nosolutions does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \hideall
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% Video extras. Purple text, purple answers.
+\newenvironment{videoextra}{%
+  \par\begingroup\color{vidpurple}\renewcommand{\answercolor}{vidpurple}}%
+  {\par\endgroup}
+\newcommand{\vidtag}{\ifpatter\textnormal{\small\textcolor{vidpurple}{(video)}}\fi}
+
+% The video page(s) at the end of a section. Dropped by novideo.
+% Optional argument: the subtitle, e.g. [about 12 minutes of recording].
+\NewEnviron{videoextras}[1][]{%
+  \ifvideo
+    \begin{videoextra}
+    \sectionpage{Video Extras --- \sectionlabel: \sectiontitle}%
+      {Not timed\if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+    \BODY
+    \end{videoextra}
+  \fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  before upper={\ifpatter\else\hideall\fi},
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% Examples are numbered within the section: Example 9.1.1, 9.1.2, ...
+\newcounter{exnum}
+\renewcommand{\theexnum}{\sectionnumber.\arabic{exnum}}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%---------------------------- math shorthands -----------------------
+\newcommand{\df}[2]{\dfrac{#1}{#2}}
+% "Fails the check" mark, the opposite of \checkmark.
+\newcommand{\fails}{\text{\ \ \textbf{false}}}
+% A side note after a step: x = 3 \rest{reject}
+\newcommand{\rest}[1]{\qquad\text{\small($#1$)}}
+% ---- wrong work, shown on purpose, crossed out with an X ----
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+\newcommand{\un}[1]{\text{#1}}                      % units inside math
+\newcommand{\sn}[2]{#1\times 10^{#2}}               % scientific notation
+\newcommand{\co}[2]{\left(#1 \circ #2\right)}       % composition
+\newcommand{\inv}[1]{#1^{-1}}                       % inverse function
+\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}   % function machine
+\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
+\newcommand{\attempt}[1]{\textbf{Attempt #1}}       % trial and error
+\newcommand{\divout}[1]{\cancel{#1}}                % factor divided out
+\newcommand{\rem}[1]{\boxed{#1}}                    % synthetic remainder
+\newcommand{\formone}[1]{\dfrac{#1}{#1}}            % a form of 1
+\newcommand{\excluded}[1]{\fbox{\textbf{Excluded:}~$#1$}}
+\newcommand{\reject}[1]{{\color{\answercolor}\xcancel{#1}\,\textup{\scriptsize(extraneous)}}}
+\newcommand{\domainline}[1]{\fbox{\textbf{Domain:}~$#1$}}
+\newcommand{\yearline}[3]{\fbox{\textbf{Year:}~$#1+#2=#3$}}
+\newcommand{\twin}[2]{(#1)\;\longleftrightarrow\;(#2)}  % symmetric points
+\newcommand{\pmroot}[1]{\pm\sqrt{#1}}
+\newcommand{\qformula}{x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}}
+\newcommand{\disc}{b^2-4ac}
+\newcommand{\calcrow}[3]{$#1$ & $#2$ & $#3$\\}
+\newcommand{\datarow}[2]{$#1$ & $#2$\\}
+\newcommand{\ratio}[3]{\tfrac{#1}{#2}=#3}
+
+% Come back to an example from an earlier section without using up a
+% number: \begin{excont}{4.3.2(d)}{statement} ... \end{excont}
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% The one-board summary that closes a section.
+\newenvironment{summarybox}{%
+  \begin{defbox}{This section on one board}%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}%
+  \toprule}
+  {\bottomrule\end{tabular}\end{defbox}}
+
+%---------------------------- coordinate planes (TikZ) --------------
+% \plane{xmin}{xmax}{ymin}{ymax}{x labels}{y labels}{drawing}
+%   Inside: \gline{x1}{y1}{x2}{y2}   line with arrows
+%           \gseg{x1}{y1}{x2}{y2}    segment
+%           \gsl{m}{b}{x1}{x2}       y = mx + b from x1 to x2
+%           \gpt{x}{y}{above left}{label}   \gdot{x}{y}
+%           \gnote{x}{y}{right}{text}
+%           \gvline{x}{y1}{y2}  \ghline{y}{x1}{x2}   dashed guides
+\iftablet \newcommand{\gu}{0.38cm} \else \newcommand{\gu}{0.48cm} \fi
+\newcommand{\plane}[7]{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {#1,...,#2} \draw[gray!22,very thin] (\i,#3) -- (\i,#4);
+  \foreach \j in {#3,...,#4} \draw[gray!22,very thin] (#1,\j) -- (#2,\j);
+  \draw[<->,gray!70] (#1,0) -- (#2,0);
+  \draw[<->,gray!70] (0,#3) -- (0,#4);
+  \foreach \i in {#5} \node[below,font=\tiny,text=black!70,inner sep=1.6pt] at (\i,0) {$\i$};
+  \foreach \j in {#6} \node[left,font=\tiny,text=black!70,inner sep=1.6pt] at (0,\j) {$\j$};
+  #7
+\end{tikzpicture}
+\end{center}}
+% straight line through two points, arrows on both ends
+\newcommand{\gline}[4]{\draw[<->,\answercolor,thick] (#1,#2) -- (#3,#4);}
+% line from slope and intercept: \gsl{m}{b}{xmin}{xmax}
+\newcommand{\gsl}[4]{\draw[<->,\answercolor,thick]
+  (#3,{(#1)*(#3)+(#2)}) -- (#4,{(#1)*(#4)+(#2)});}
+% plain segment, no arrows -- also the two halves of an absolute value V
+\newcommand{\gseg}[4]{\draw[\answercolor,thick] (#1,#2) -- (#3,#4);}
+% plotted point with a label: \gpt{x}{y}{placement}{label}
+\newcommand{\gpt}[4]{\fill[\answercolor] (#1,#2) circle (2.1pt);
+  \node[#3,font=\scriptsize,text=\answercolor,inner sep=2.5pt] at (#1,#2) {#4};}
+% plotted data point, no label
+\newcommand{\gdot}[2]{\fill[\answercolor] (#1,#2) circle (2.0pt);}
+% floating label, no dot: \gnote{x}{y}{placement}{text}
+\newcommand{\gnote}[4]{\node[#3,font=\scriptsize,text=\answercolor,
+  inner sep=2pt] at (#1,#2) {#4};}
+% dashed vertical test line: \gvline{x}{ymin}{ymax}
+\newcommand{\gvline}[3]{\draw[\answercolor,dashed,thin] (#1,#2) -- (#1,#3);}
+% dashed horizontal guide: \ghline{y}{xmin}{xmax}
+\newcommand{\ghline}[3]{\draw[\answercolor,dashed,thin] (#2,#1) -- (#3,#1);}
+
+% \scaledplane[x=..,y=..]{xmin}{xmax}{ymin}{ymax}{xstep}{ystep}{drawing}
+%   Same idea when the axes need different scales. \dt{(x,y)} = a dot.
+\iftablet \newcommand{\gsc}{1.0}\else \newcommand{\gsc}{1.2}\fi
+\newcommand{\scaledplane}[8][x=0.5cm,y=0.5cm]{%
+  \begin{center}
+  \begin{tikzpicture}[#1,scale=\gsc]
+  \pgfmathsetmacro{\xnext}{#2+#6}%
+  \pgfmathsetmacro{\ynext}{#4+#7}%
+  \draw[xstep=#6,ystep=#7,black!20,very thin] (#2,#4) grid (#3,#5);
+  \draw[<->,black,thin] (#2,0) -- (#3,0);
+  \draw[<->,black,thin] (0,#4) -- (0,#5);
+  \foreach \xv in {#2,\xnext,...,#3}{%
+    \pgfmathtruncatemacro{\lab}{\xv}%
+    \ifnum\lab=0\relax\else
+      \node[below,font=\scriptsize,inner sep=1.6pt,black] at (\xv,0) {\lab};\fi}%
+  \foreach \yv in {#4,\ynext,...,#5}{%
+    \pgfmathtruncatemacro{\lab}{\yv}%
+    \ifnum\lab=0\relax\else
+      \node[left,font=\scriptsize,inner sep=1.6pt,black] at (0,\yv) {\lab};\fi}%
+  #8
+  \end{tikzpicture}
+  \end{center}}
+\newcommand{\dt}[1]{\fill[\answercolor] #1 circle (2.2pt);}
+
+%---------------------------- number lines (TikZ) -------------------
+% \numline{min}{max}{labels}{drawing}
+%   Inside: \nlray{from}{to} \nlseg{from}{to} \nlmark{x}{[ or (}
+%           \nlab{x}{label} \nlpt{x} \nlspan{x1}{x2}{text}
+\iftablet \newcommand{\nlu}{0.40cm} \else \newcommand{\nlu}{0.52cm} \fi
+\newcommand{\numline}[4]{%
+\begin{center}
+\begin{tikzpicture}[x=\nlu,y=\nlu,line cap=round]
+  \draw[<->,gray!70] ({#1-0.9},0) -- ({#2+0.9},0);
+  \foreach \i in {#1,...,#2} \draw[gray!70,thin] (\i,-0.28) -- (\i,0.28);
+  \foreach \i in {#3} \node[below,font=\tiny,text=black!70,inner sep=5.5pt]
+     at (\i,0) {$\i$};
+  #4
+\end{tikzpicture}
+\end{center}}
+% shaded ray, arrowhead at the "to" end
+\newcommand{\nlray}[2]{\draw[\answercolor,line width=1.4pt,->] (#1,0) -- (#2,0);}
+% shaded segment, no arrowheads -- compound inequalities
+\newcommand{\nlseg}[2]{\draw[\answercolor,line width=1.4pt] (#1,0) -- (#2,0);}
+% bracket or parenthesis at x: \nlmark{-3}{$]$}
+\newcommand{\nlmark}[2]{\node[text=\answercolor,font=\bfseries,
+  fill=white,inner sep=0.7pt] at (#1,0) {#2};}
+% small label above the line: \nlab{-3}{$-3$}
+\newcommand{\nlab}[2]{\node[above,font=\scriptsize,text=\answercolor,
+  inner sep=6.5pt] at (#1,0) {#2};}
+% solid point ON the line -- solutions of |u| = n
+\newcommand{\nlpt}[1]{\fill[\answercolor] (#1,0) circle (2.2pt);}
+% measured span above the line: \nlspan{0}{8}{8 units}
+\newcommand{\nlspan}[3]{%
+  \draw[\answercolor,thin,|<->|] (#1,1.15) -- (#2,1.15);
+  \node[above,font=\tiny,text=\answercolor,inner sep=1.5pt]
+    at ({(#1+#2)/2},1.15) {#3};}
+% \nline{min tick}{max tick}{drawing}: the small number line used in
+% the video extras.
+\newcommand{\nline}[3]{%
+  \begin{tikzpicture}[x=0.55cm,color=\answercolor]
+    \draw[<->] (#1-0.9,0) -- (#2+0.9,0);
+    \foreach \t in {#1,...,#2} \draw (\t,0.1) -- (\t,-0.1) node[below,font=\tiny] {$\t$};
+    #3
+  \end{tikzpicture}}
+
+%---------------------------- pgfplots styles -----------------------
+% radsketch, parsketch, datasketch, expsketch: answer graphs. They take
+%   \answercolor, so they vanish with nosolutions.
+% givensketch, givengraph: graphs that ARE the question. Always black.
+% vidpar: parsketch at the size used in the video extras.
+\pgfplotsset{givengraph/.style={%
+  width=0.5\linewidth,height=5.2cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  grid=major,grid style={black!15},
+  every axis plot/.append style={color=black,thick},
+  axis line style={color=black}}}
+
+\pgfplotsset{radsketch/.style={%
+  width=0.46\linewidth,height=3.9cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor!60!black}}}
+
+\pgfplotsset{parsketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny,color=\answercolor},
+  label style={color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  clip=false}}
+
+\pgfplotsset{datasketch/.style={%
+  width=0.62\linewidth,height=5.6cm,
+  axis lines=left,
+  tick label style={font=\tiny,color=\answercolor},
+  label style={font=\scriptsize,color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/1000 sep={}}}}
+
+\pgfplotsset{givensketch/.style={%
+  width=0.46\linewidth,height=5.0cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny},
+  grid=major,grid style={gray!30},
+  every axis plot/.append style={color=black},
+  clip=false}}
+
+\pgfplotsset{expsketch/.style={%
+  width=0.46\linewidth,height=5.0cm,
+  axis lines=middle,
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$},
+  tick label style={font=\tiny,color=\answercolor},
+  label style={color=\answercolor},
+  every axis plot/.append style={color=\answercolor},
+  axis line style={color=\answercolor},
+  clip=false}}
+
+\pgfplotsset{vidpar/.style={parsketch,height=4.6cm}}
+
+\endinput

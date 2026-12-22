@@ -1,0 +1,176 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  QUIZ 4 : Exponent Rules and Polynomials           (50 pts)
+%           Sections 3.1 and 3.2
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * Page 1 = Section 3.1 (exponent rules), 20 pts.
+%  * Page 2 = Section 3.2 (polynomials), 30 pts.
+%  * Same skeleton as Quiz 3: key/student versions, zero-height answer overlay,
+%    \work{} spacing in inches. No tikz needed this time.
+%
+%  CONTENTS
+%  --------
+%    P1  (20)  simplify with exponent rules, no negative exponents
+%    P2  ( 6)  is it a polynomial? (yes / no)
+%    P3  ( 8)  number of terms, constant terms, variable terms, coefficients
+%    P4  ( 8)  degree of each term and of the polynomial
+%    P5  ( 8)  add and subtract polynomials
+%
+%  Every problem mirrors a homework problem with the numbers changed.
+%  The exact homework versions are in the SPARE BANK after \end{document}.
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Lower \workscale (e.g. 0.9) to shrink every work space at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key: answers in dark red, laid over the work space
+%   student      student copy; pages break exactly where the key's do
+%   makeup       adds the Date / Time Limit / Notes box (testing center)
+%   Example:     \usepackage[student,makeup]{math1215quiz}
+\usepackage[]{math1215quiz}
+
+\quiztitle{Quiz 4}
+\quizsections{3.1, 3.2}
+\quizdate{September 24, 2026}
+\quizpoints{50}
+\quiztime{15 minutes}
+
+\begin{document}
+
+%=====================  PAGE 1 : SECTION 3.1  ========================
+
+\prob[15]{Simplify each expression using the order of operations and exponent
+rules. Write your answer without negative exponents. (Assume no division by zero.)}
+
+\sub{a}{$\left(\dfrac{3}{4}\right)^{-2}$}{5}
+\key{\ai Flip the fraction to make the exponent positive:
+$\left(\dfrac{3}{4}\right)^{-2} = \left(\dfrac{4}{3}\right)^{2} = \mathbf{\dfrac{16}{9}}$}
+\work{1.25}
+
+\sub{b}{$\left(5x^{4}yz^{3}\right)^{-1}$}{5}
+   \key{\ai A power of $-1$ flips the expression:
+   $\left(5x^{4}yz^{3}\right)^{-1} = \mathbf{\dfrac{1}{5x^{4}yz^{3}}}$}
+\work{1.75}
+
+\sub{c}{$\left(\dfrac{9a^{3}b^{8}c}{36ab^{5}c^{7}}\right)^{0}$}{5}
+\key{\ai Any nonzero expression raised to the zero power is 1, so the answer is $\mathbf{1}$.}
+\work{1.05}
+
+\subec{d}{$\left(\dfrac{5m^{6}n^{3}}{3m^{2}n^{3}}\right)^{-2}$}{5}
+\key{\ai Simplify inside the parentheses first:
+$\dfrac{5m^{6}n^{3}}{3m^{2}n^{3}} = \dfrac{5m^{4}}{3}$ \; (since $n^{3}/n^{3}=1$).\\[4pt]
+\ai Flip to make the exponent positive:
+$\left(\dfrac{5m^{4}}{3}\right)^{-2} = \left(\dfrac{3}{5m^{4}}\right)^{2}
+= \mathbf{\dfrac{9}{25m^{8}}}$}
+\work{2.3}
+
+\newpage
+%=====================  PAGE 2 : SECTION 3.2  ========================
+
+\prob[9]{Determine whether each expression is a polynomial. Circle
+\textbf{Yes} or \textbf{No}.}
+
+\begin{enumerate}[label=(\alph*),itemsep=6pt,topsep=5pt]
+  \item $3x^{2} - 7x + 12$
+        \yesno{yes}
+  \item $-9a^{2}b^{3} + 2ab^{4}$
+        \yesno{yes}
+  \item $5p - \sqrt[3]{q}$
+        \yesno{no}
+\end{enumerate}
+\vspace{20pt}
+
+%-----------------------------------------------------------------------
+\prob[8]{For the polynomial, $x^{3}y^{2} + 4x^{2}y - 7xy^{3} + 2$, label the following:}
+\vspace{5pt}
+
+% {\small List the terms as constant terms or variable terms, and give the
+% coefficient of each variable term. Use commas between answers.
+% If an answer does not exist, write DNE.}
+
+\vspace{10pt}
+\ai Number of terms: \blk[0.7in]{$4$} \hfill
+Constant terms: \blk[1.2in]{$2$} \hspace*{0.3in}
+
+\vspace{18pt}
+\ai Variable terms: \blk[2.3in]{$x^{3}y^{2},\ 4x^{2}y,\ -7xy^{3}$} \hfill
+Coefficients: \blk[1.2in]{$1,\ 4,\ -7$} \hspace*{0.3in}
+\vspace{20pt}
+
+%-----------------------------------------------------------------------
+\vspace{6pt}
+\prob[8]{For the polynomial, $14x^{4}y^{3} - 5x^{2}y + 8y^{5}$, label the following:}
+
+% \vspace{8pt}
+% \ai$14x^{4}y^{3} - 5x^{2}y + 8y^{5}$
+
+\vspace{12pt}
+
+\ai Degree of $14x^{4}y^{3}$: \blk[0.7in]{$7$} \hfill
+Degree of $-5x^{2}y$: \blk[0.7in]{$3$} 
+
+\vspace{18pt}
+\ai Degree of $8y^{5}$: \blk[0.7in]{$5$} \hfill 
+Degree of the \textbf{WHOLE} polynomial: \blk[0.7in]{$7$}
+
+%-----------------------------------------------------------------------
+\vspace{20pt}
+
+\prob[10]{Simplify $(12x^{2} - 3x - 8) - (-9x^{2} - 5x + 14)$}
+   \key{\ai Distribute the minus sign to every term in the second polynomial:\\[3pt]
+   \ai$12x^{2} - 3x - 8 + 9x^{2} + 5x - 14$\\[3pt]
+   \ai Combine like terms: $\mathbf{21x^{2} + 2x - 22}$}
+
+% \begin{enumerate}[label=(\alph*)]
+%   \item $(6x + 9) + (4x - 2)$ \hfill (4 pts)
+% \end{enumerate}
+% \key{\ai Combine like terms: $(6x + 4x) + (9 - 2) = \mathbf{10x + 7}$}
+% \work{2.0}
+
+% \begin{enumerate}[label=(\alph*),start=2]
+%   \item $(12x^{2} - 3x - 8) - (-9x^{2} - 5x + 14)$ \hfill (6 pts)
+% \end{enumerate}
+% \key{\ai Distribute the minus sign to every term in the second polynomial:\\[3pt]
+% \ai$12x^{2} - 3x - 8 + 9x^{2} + 5x - 14$\\[3pt]
+% \ai Combine like terms: $(12 + 9)x^{2} + (-3 + 5)x + (-8 - 14)
+% = \mathbf{21x^{2} + 2x - 22}$}
+% \work{3.2}
+
+\end{document}
+
+%=====================================================================
+%  SPARE BANK -- the exact homework versions, if you would rather use
+%  them. Each drops into the same spot as the problem it mirrors.
+%=====================================================================
+%
+% --- 1(a)  (5/6)^{-2} = 36/25
+%   \item $\left(\dfrac{5}{6}\right)^{-2}$
+%
+% --- 1(b)  (7a^5bc^6)^{-3} = 1/(343 a^15 b^3 c^18)
+%   \item $\left(7a^{5}bc^{6}\right)^{-3}$
+%
+% --- 1(c)  zero power = 1
+%   \item $\left(\dfrac{6a^{6}b^{14}c}{48ab^{7}c^{4}}\right)^{0}$
+%
+% --- 1(d)  = 64/(49c^6)
+%   \item $\left(\dfrac{7c^{5}d^{5}}{8c^{2}d^{5}}\right)^{-2}$
+%
+% --- 2  polynomial?  5x^2+4x-40 (yes), -16m^3n-8m^2n^2 (yes), 2s - 4th-root(t) (no)
+%
+% --- 3  m^3n^2 - 8m^2n + 3mn^3 - 3n
+%        4 terms; constant DNE; variable m^3n^2, -8m^2n, 3mn^3, -3n; coeffs 1,-8,3,-3
+%
+% --- 4  23a^5b^2 - 62a^3b + 9b^4   degrees 7, 4, 4; polynomial 7
+%
+% --- 5(a) (8x+7)+(5x+6) = 13x+13
+% --- 5(b) (15x^2-5x-7)-(-17x^2-4x+19) = 32x^2 - x - 26
+%
+% --- Optional extra credit (5 pts), fits under 5(b) if you drop
+% --- \work{3.2} to \work{1.8}:
+% \prob[5]{\textbf{Extra Credit.} Simplify $\dfrac{(2x^{3})^{2}\,x^{-4}}{8x^{5}}$.}
+% \key{$\dfrac{4x^{6}x^{-4}}{8x^{5}} = \dfrac{4x^{2}}{8x^{5}} = \dfrac{1}{2x^{3}}$}
+%=====================================================================

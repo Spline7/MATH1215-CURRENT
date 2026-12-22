@@ -1,0 +1,483 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 3.1 -- Rules for Exponents
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W5_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{3.1}{Rules for Exponents}
+\lecturetime{38}{30}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:02}{An exponent counts factors (Segment 1)}
+\pace{0:02}{0:10}{Multiplying and dividing: add and subtract the counts (Segment 2)}
+\pace{0:10}{0:17}{Raising a power to a power (Segment 3)}
+\pace{0:17}{0:26}{Negative exponents (Segment 4)}
+\pace{0:26}{0:28}{Zero as an exponent (Segment 5)}
+\optpace{0:28}{0:34}{Scientific notation (Segment 6)}
+\optpace{0:34}{0:37}{Operations in scientific notation (Segment 7)}
+\pace{0:37}{0:38}{Close (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{Eleven here: Base and exponent; The product rule for exponents; The quotient rule for exponents; The power rule for exponents; Powers of products and quotients; Negative exponents; Zero as an exponent; Scientific notation; Converting, both directions; Multiplying and dividing numbers in scientific notation; and An exponent counts factors.}
+
+\begin{cutlist}{8}{30}
+  \item \cut{\textbf{Segment~7}, operations in scientific notation} (3 min) --- assign it. If you cut it, spend ten seconds on one sentence only: exponent rules apply to multiplying and dividing, and \emph{not} to adding. That sentence is the part of Segment~7 that they cannot get from the book without getting it wrong first.
+  \item \cut{\textbf{Part (e) of Example~\ref{ex:power}}} (1 min) and \cut{\textbf{two parts of Example~\ref{ex:negexp}}} (2 min) --- the big ugly ones. In Example~\ref{ex:negexp}, cut from (d) and (e); \textbf{never cut (b) or (c)}, which are the two that carry the segment.
+  \item \cut{\textbf{Half of Segment~6}} (3 min) --- do parts (a) and (d) of Example~\ref{ex:convert} only. One conversion each direction, one big number and one small one, is the whole lesson; (b) and (c) are practice.
+  \item \cut{\textbf{The \emph{You try} in Segment~3}} (1 min) --- cuttable standing at the board.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. An exponent counts factors}{2 min}
+
+\begin{defbox}{Base and exponent}
+A natural number exponent means \textbf{repeated multiplication}. In
+$5^3$, the \textbf{base} is the number being multiplied and the
+\textbf{exponent} is how many of them there are.\\[3pt]
+$2\cdot2\cdot2\cdot2\cdot2\cdot2 = 2^6 = 64$
+\qquad $x\,x\,x\,x\,x = x^5$
+\qquad $x\,x\,x\,y\,y = x^3y^2$\\[3pt]
+Throughout this section, assume every variable is \textbf{not zero}.
+That rules out division by zero.
+\end{defbox}
+
+\begin{talkbox}{The sentence the whole section runs on}
+Say \textbf{``an exponent counts factors''} and then say it again at
+each of the next three rules, in those words, so it is audibly the same
+sentence and not four sentences. The rules in this section are not six
+facts; they are one fact and five pieces of bookkeeping. A student who
+believes they are six facts will add exponents where they should
+multiply them, because there is nothing in their head making one
+choice more natural than the other. A student who can write $x^7x^2$ as
+nine $x$'s in a row has the product rule permanently and can rebuild
+the rest in four seconds at the top of an exam.
+\end{talkbox}
+
+\say{\textbf{Board management, and it pays off in the close.} Reserve a clean column --- far right if your board allows --- and write the header now: \textbf{An exponent counts factors.} Six lines will go under it, one per rule, across Segment~2 through 5. Leave the empty space visible. Students watch a list fill and start anticipating the next line, which is free attention you are not paying for.}
+
+%---------------------------------------------------------------
+\segment{2. Multiplying and dividing: add and subtract the counts \pnote{never cut --- Section 3.2 needs the product rule}}{8 min}
+
+\say{Do the expansion before the rule, and do it once: ``Seven $x$'s, then two more $x$'s. How many $x$'s?'' Write $x^7x^2 = \underbrace{x\,x\,x\,x\,x\,x\,x}\,\underbrace{x\,x} = x^9$ and let somebody say ``nine'' out loud before you write the rule. Then the rule is a summary of something they just did, not an announcement.}
+
+\begin{defbox}{The product rule for exponents}
+$x^m x^n = x^{m+n}$\\[3pt]
+When multiplying exponential expressions \textbf{with the same base},
+\textbf{add} the exponents. \qquad $x^5x^3 = x^8$\\[3pt]
+With more than one base, rearrange first (commutative and associative
+properties), then add exponents base by base and multiply the
+coefficients.
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:product}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^5x^2x^3$
+  \item $(3f^4g^5)(7f^2g^7)$
+  \item $(a^2b^5c)(a^3b^4c^3)$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x^5x^2x^3 = x^{5+2+3} = x^{10}$ \hfill {\small Add the exponents.}\\[6pt]
+\textbf{(b)}
+\begin{align*}
+(3f^4g^5)(7f^2g^7) &= 3\cdot 7\cdot f^4f^2\cdot g^5g^7 && \text{\small Rearrange: coefficients together, like bases together.}\\
+&= 21f^6g^{12} && \text{\small Multiply coefficients, add exponents.}
+\end{align*}
+\textbf{(c)}
+\begin{align*}
+(a^2b^5c)(a^3b^4c^3) &= a^2a^3\cdot b^5b^4\cdot c\,c^3 && \text{\small Rearrange the bases.}\\
+&= a^5b^9c^4 && \text{\small Add the exponents of like bases.}
+\end{align*}}
+\say{Two things and then move.\\
+(1) In (c) the lone $c$ is the whole point of part (c). \textbf{Write $c = c^1$ above it} rather than saying it --- the invisible exponent of 1 is where this part goes wrong, and it goes wrong silently.\\
+(2) \textbf{Do not let (b) become a coefficient lesson.} $3\cdot7 = 21$ is multiplication, and the exponents add; that asymmetry looks arbitrary and someone will ask. One sentence: the 3 and the 7 are not powers of anything, they are just factors, so they just multiply.}
+\end{example}
+
+\begin{defbox}{The quotient rule for exponents}
+$\dfrac{x^m}{x^n} = x^{m-n}$\\[3pt]
+When dividing exponential expressions with the same base,
+\textbf{subtract} the exponents --- \textbf{top minus bottom}, in that
+order. \qquad $\dfrac{x^7}{x^3} = x^4$
+\end{defbox}
+
+\begin{example}[Simplify.]\label{ex:quotient}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{x^{12}}{x^5}$
+  \item $\dfrac{a^5b^3c^4}{a^3b^2c}$
+  \item $\dfrac{35m^2n^4}{7mn}$
+  \item $\dfrac{10k^7p^3}{8k^4p}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\dfrac{x^{12}}{x^5} = x^{12-5} = x^7$\\[6pt]
+\textbf{(b)} \; $\dfrac{a^5b^3c^4}{a^3b^2c} = a^{5-3}b^{3-2}c^{4-1} = a^2bc^3$ \hfill {\small Subtract exponents of like bases.}\\[6pt]
+\textbf{(c)} \; $\dfrac{35m^2n^4}{7mn} = 5m^{2-1}n^{4-1} = 5mn^3$ \hfill {\small Subtract the exponents; reduce the coefficients.}\\[6pt]
+\textbf{(d)} \; $\dfrac{10k^7p^3}{8k^4p} = \dfrac{5k^3p^2}{4} = \dfrac{5}{4}k^3p^2$ \hfill {\small The coefficients reduce; they do not subtract.}}
+\say{\textbf{The error to prevent is in (c) and (d), and it is not about exponents.} Somebody will write $\frac{35}{7} = 5$ and then, one problem later, write $\frac{10}{8} = 2$ by subtracting. \textbf{Say ``top minus bottom'' for the exponents and ``reduce'' for the coefficients, in the same breath, twice.} Coefficients divide; exponents subtract. Those are different operations happening in the same fraction and that is genuinely confusing for about a third of the room.}
+\end{example}
+
+\youtry{$(4x^3y^5)(6x^2y)$ \; and \; $\dfrac{24a^6b^4}{18a^2b}$. \ans{$24x^5y^6$ \; and \; $\dfrac{4}{3}a^4b^3$.}}
+
+%---------------------------------------------------------------
+\segment{3. Raising a power to a power \pnote{never cut --- the non-distribution warning lives here}}{7 min}
+
+\begin{defbox}{The power rule for exponents}
+$(x^m)^n = x^{mn}$\\[3pt]
+When raising an exponential expression to another power,
+\textbf{multiply} the exponents. \qquad $(x^4)^7 = x^{28}$
+\end{defbox}
+
+\begin{defbox}{Powers of products and quotients}
+$(xy)^m = x^my^m$ \qquad\qquad $\left(\dfrac{x}{y}\right)^{\!m} = \dfrac{x^m}{y^m}$\\[3pt]
+A power applies across \textbf{multiplication and division} ---
+and across the coefficient too.
+\qquad $(xy)^5 = x^5y^5$ \qquad $\left(\dfrac{x}{y}\right)^{\!4} = \dfrac{x^4}{y^4}$\\[5pt]
+\textbf{A power does NOT apply across addition or subtraction.}\\[3pt]
+In general \; $\nope{(x+y)^2 = x^2 + y^2}$ \qquad
+Correct: \; $(x+y)^2 = (x+y)(x+y) = x^2+2xy+y^2$
+\end{defbox}
+
+\begin{talkbox}{Kill it with numbers, not with a rule}
+Do not argue this one symbolically --- they will nod and then do it
+anyway on the homework, because $x^2+y^2$ looks like what a distributed
+exponent ought to produce. Argue it with arithmetic, on the board, in
+fifteen seconds: $(3+4)^2 = 7^2 = 49$, and $3^2+4^2 = 9+16 = 25$. Then
+say the only sentence that generalizes: \textbf{exponents distribute
+over times and divide, never over plus and minus.} Come back to this
+in Section~3.2, when they multiply $(5x+6)(2x-9)$ and see where the
+middle term actually comes from --- $2xy$ and $-33x$ are the same
+missing piece.
+\end{talkbox}
+
+\begin{example}[Simplify.]\label{ex:power}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $(w^3)^5$
+  \item $(a^3b^2c)^3$
+  \item $(5m^5n^3)^2$
+  \item $\left(\dfrac{m^2}{n^4}\right)^{\!3}$
+  \item $\left(\dfrac{2xy^2}{3z^5}\right)^{\!4}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $(w^3)^5 = w^{15}$ \hfill {\small Multiply the exponents.}\\[6pt]
+\textbf{(b)} \; $(a^3b^2c)^3 = (a^3)^3(b^2)^3(c)^3 = a^9b^6c^3$ \hfill {\small Apply the exponent to each base, then multiply.}\\[6pt]
+\textbf{(c)} \; $(5m^5n^3)^2 = (5)^2(m^5)^2(n^3)^2 = 25m^{10}n^6$ \hfill {\small The coefficient gets the exponent too.}\\[6pt]
+\textbf{(d)} \; $\left(\dfrac{m^2}{n^4}\right)^{\!3} = \dfrac{(m^2)^3}{(n^4)^3} = \dfrac{m^6}{n^{12}}$\\[6pt]
+\textbf{(e)} \; $\left(\dfrac{2xy^2}{3z^5}\right)^{\!4}
+= \dfrac{2^4x^4(y^2)^4}{3^4(z^5)^4} = \dfrac{16x^4y^8}{81z^{20}}$}
+\say{\textbf{(c) is the one to slow down on for ten seconds.} The most common wrong answer is $5m^{10}n^6$ --- exponent applied to the variables, coefficient left alone. Write $\nope{(5m^5n^3)^2 = 5m^{10}n^6}$, cross it out, and ask what the 5 did wrong to be left out. Then $5^2 = 25$, not $5\cdot 2 = 10$, which is the second half of the same mistake and worth naming in the same breath.\\[3pt]
+\textbf{(a), (b), and (d) get written fast and almost silently.} They are three applications of one rule and the room does not need narration for all three. If you are behind at this point, this is where you buy the time back --- not by cutting, by not talking.}
+\end{example}
+
+\youtry{$(2x^4y)^3$. \cuttable\ \ans{$2^3(x^4)^3y^3 = 8x^{12}y^3$.}}
+
+%---------------------------------------------------------------
+\segment{4. Negative exponents \pnote{never cut --- this is the only new idea in 3.1}}{9 min}
+
+\say{Frame it as a problem the rules created, not as a new rule: ``The quotient rule says subtract. Nothing stops the answer from coming out negative. So what on earth would $x^{-2}$ mean? We are going to make the rules answer that question themselves.''}
+
+\ans{%
+Two ways to do the same division:
+\[
+\frac{x^3}{x^5}
+= \frac{\cancel{x}\,\cancel{x}\,\cancel{x}}{\cancel{x}\,\cancel{x}\,\cancel{x}\,x\,x}
+= \frac{1}{x^2}
+\qquad\text{and}\qquad
+\frac{x^3}{x^5} = x^{3-5} = x^{-2}
+\]
+Both are correct, so they must be the same thing:
+\[
+x^{-2} = \frac{1}{x^2}
+\]}
+
+\begin{defbox}{Negative exponents}
+$x^{-n} = \dfrac{1}{x^{n}}$\\[3pt]
+A negative exponent means the \textbf{reciprocal of the base}, raised to
+the \emph{positive} version of that exponent.\\[3pt]
+$x^{-3} = \dfrac{1}{x^3}$ \qquad
+$\left(\dfrac{1}{2}\right)^{\!-1} = 2$ \qquad
+$\dfrac{2}{x^{-4}} = 2x^4$\\[5pt]
+A base with a negative exponent in the \textbf{denominator} moves to the
+\textbf{numerator}, for the same reason.\\[3pt]
+\textbf{Write all final answers without negative exponents.}
+\end{defbox}
+
+\begin{talkbox}{The misreading that survives to the final exam}
+A negative exponent \textbf{moves the base. It does not make the base
+negative.} Say that sentence, then prove it with a number, because the
+sentence alone does not stick: $2^{-3} = \frac{1}{8}$, which is small
+and positive --- it is not $-8$ and it is not $-\frac{1}{8}$. The
+exponent is a set of instructions about \emph{where the base goes}, and
+the sign of the answer has nothing to do with it. This is the
+misreading that shows up on the final in April, so spend the ninety
+seconds here rather than re-teaching it in Section~3.2 when it is
+someone else's problem.
+\end{talkbox}
+
+\begin{example}[Simplify. Write all answers without negative exponents.]\label{ex:negexp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^{-5}y^2$
+  \item $\dfrac{a^5b}{a^3b^4}$
+  \item $-2x^{-4}$
+  \item $\dfrac{21m^3n^{-2}}{7m^{-5}n^3}$ \cuttable
+  \item $\dfrac{25a^3b^{-7}c^{-2}}{15a^8b^3c^5}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $x^{-5}y^2 = \dfrac{y^2}{x^5}$ \hfill {\small Only the $x$ has a negative exponent, so only the $x$ moves.}\\[6pt]
+\textbf{(b)}
+\begin{align*}
+\frac{a^5b}{a^3b^4} &= a^{5-3}b^{1-4} = a^2b^{-3} && \text{\small Subtract first. Everything lands on top.}\\
+&= \frac{a^2}{b^3} && \text{\small Then move what has a negative exponent.}
+\end{align*}
+\textbf{(c)} \; $-2x^{-4} = \dfrac{-2}{x^4}$ \hfill {\small The $-2$ stays put --- it has no negative \emph{exponent}.}\\[6pt]
+\textbf{(d)}
+\begin{align*}
+\frac{21m^3n^{-2}}{7m^{-5}n^3} &= 3m^{3-(-5)}n^{-2-3} = 3m^8n^{-5} && \text{\small Watch the signs. Results go on top.}\\
+&= \frac{3m^8}{n^5}
+\end{align*}
+\textbf{(e)}
+\begin{align*}
+\frac{25a^3b^{-7}c^{-2}}{15a^8b^3c^5} &= \frac{5a^{-5}b^{-10}c^{-7}}{3} && \text{\small Subtract exponents; reduce } \tfrac{25}{15}.\\
+&= \frac{5}{3a^5b^{10}c^7} && \text{\small Move every negative exponent down.}
+\end{align*}}
+\say{\textbf{The order of operations inside this example is the whole segment.} There are two moves and students try to do them at once.\\
+(1) \textbf{Subtract first. Move second.} In (b), write $a^2b^{-3}$ and \emph{leave it there} for a beat before rewriting. Students who try to decide where each base is going while they are still subtracting exponents get the sign of the exponent wrong roughly half the time. Say: ``every answer lands on the top line first, and then we clean up.''\\
+(2) \textbf{(c) is not a throwaway.} $\nope{-2x^{-4} = \frac{1}{-2x^4}}$ is the wrong answer worth writing and crossing out. Ask which thing has the negative exponent. The $-2$ does not, so it does not move. This is the same misreading as the talkbox, arriving in disguise.\\
+(3) \textbf{(d) has $3 - (-5)$ in it and that is why (d) is in the file.} Say the subtraction out loud as ``three minus negative five.'' If you are cutting, cut (e) before (d).}
+\end{example}
+
+\youtry{$\dfrac{12x^{-3}y^5}{18x^2y^{-1}}$ \ans{$= \dfrac{2}{3}x^{-5}y^6 = \dfrac{2y^6}{3x^5}$.}}
+
+%---------------------------------------------------------------
+\segment{5. Zero as an exponent}{2 min}
+
+\ans{%
+\[
+\frac{x^5}{x^5} = 1 \qquad\text{and}\qquad \frac{x^5}{x^5} = x^{5-5} = x^0
+\qquad\Longrightarrow\qquad x^0 = 1
+\]}
+
+\begin{defbox}{Zero as an exponent}
+$x^0 = 1$, \quad $x \neq 0$.\\[3pt]
+Any nonzero base raised to the zero power equals 1.
+\qquad $25^0 = 1$ \qquad $(-17.4)^0 = 1$\\[3pt]
+$0^0$ is undefined.
+\end{defbox}
+
+\say{Two minutes, and most of it is the derivation above --- which is the same derivation as Segment~4 with different numbers, so \textbf{say that it is}: ``same move, and this time the answer is 1 instead of a reciprocal.'' \textbf{Then write the sixth and last line of the running list} and step back from it. That column is now the whole of Section 3.1 and it is the thing you will point at in the close. Do not re-read it now.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{6. Scientific notation \pnote{cut fourth --- or cut in half}}{6 min}
+
+\begin{defbox}{Scientific notation}
+A number written as \; $\sn{a}{n}$, \; where $1 \le |a| < 10$ and $n$ is
+an integer, is in \textbf{scientific notation}.\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Standard notation} & \textbf{Scientific notation}\\
+\midrule
+$0.000000001$ meter (one nanometer) & $\sn{1}{-9}$ meter\\
+$400{,}000{,}000{,}000$ (400 billion stars) & $\sn{4}{11}$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{defbox}{Converting, both directions}
+\textbf{Standard $\rightarrow$ scientific.} Move the decimal point until
+it sits just to the right of the first nonzero digit. Count the places
+moved; call it $n$.\\[2pt]
+\hspace*{1em} Number bigger than 1 (moved \emph{left}): exponent is $+n$.\\
+\hspace*{1em} Number between 0 and 1 (moved \emph{right}): exponent is $-n$.\\[4pt]
+\textbf{Scientific $\rightarrow$ standard.} Positive exponent $n$: move
+the decimal $n$ places \emph{right}. Negative exponent: move $|n|$
+places \emph{left}.
+\end{defbox}
+
+\begin{example}[Convert as indicated.]\label{ex:convert}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item To scientific notation: one light year is about 5.878 trillion miles.
+  \item To standard notation: a national debt of $\$\sn{1.9940}{13}$. \cuttable
+  \item To scientific notation: a monarch butterfly weighs about $0.0095$ oz. \cuttable
+  \item To standard notation: a mustard seed weighs about $\sn{2.0}{-6}$ kg.
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $5.878$ trillion $= 5{,}878{,}000{,}000{,}000 = \sn{5.878}{12}$ miles. \hfill {\small Decimal moved 12 places left.}\\[6pt]
+\textbf{(b)} \; $\$\sn{1.9940}{13} = \$19{,}940{,}000{,}000{,}000$. \hfill {\small Decimal moved 13 places right.}\\[6pt]
+\textbf{(c)} \; $0.0095 = \sn{9.5}{-3}$ ounces. \hfill {\small Moved 3 places right, so the exponent is negative.}\\[6pt]
+\textbf{(d)} \; $\sn{2.0}{-6} = 0.000002$ kg. \hfill {\small Moved 6 places left.}}
+\say{\textbf{Do not teach a left-right rule. Teach a size check.} The rule about which way the decimal moves is the part they will invert under pressure, and it is also the part they do not need: a negative exponent means a small number, a positive exponent means a big one, and that is checkable in one glance at the answer. Ask it out loud on every part --- ``is this a big number or a small one?'' --- and the direction takes care of itself.\\[3pt]
+\textbf{The other thing to say once:} $\sn{62}{4}$ is not in scientific notation, and neither is $\sn{0.4}{7}$. The front number has to sit between 1 and 10. They will produce both of these in Segment~7 as intermediate steps, which is fine --- but they are not finished answers.\\[3pt]
+If you are cutting this segment in half, \textbf{do (a) and (d)}: one direction each, one big number and one small one.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{7. Operations in scientific notation \pnote{cut first}}{3 min}
+
+\begin{defbox}{Multiplying and dividing numbers in scientific notation}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Multiply or divide the \textbf{coefficients}.
+  \item Use the exponent rules on the \textbf{powers of 10}.
+  \item \textbf{Adjust} so the coefficient sits between 1 and 10 again.
+\end{enumerate}
+\vspace{3pt}
+Addition and subtraction are different: \textbf{exponent rules do not
+apply}. Convert to standard form, add, convert back.
+\end{defbox}
+
+\begin{example}[Perform the operations. Write each answer in scientific notation.]\label{ex:snops}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $80\,(\sn{4.53}{5})$
+  \item $\dfrac{\sn{6.22}{-4}}{20}$
+  \item $(\sn{3.1}{5}) + (\sn{2.4}{4})$
+\end{enumerate}
+\ans{%
+\textbf{(a)}
+\begin{align*}
+80\,(\sn{4.53}{5}) &= \sn{362.4}{5} && \text{\small Multiply the coefficient by 80.}\\
+&= \sn{3.624}{7} && \text{\small Decimal 2 places left, so the exponent goes up by 2.}
+\end{align*}
+\textbf{(b)}
+\begin{align*}
+\frac{\sn{6.22}{-4}}{20} &= \sn{0.311}{-4} && \text{\small Divide the coefficient by 20.}\\
+&= \sn{3.11}{-5} && \text{\small Decimal 1 place right, so the exponent goes down by 1.}
+\end{align*}
+\textbf{(c)} \; This is addition, so the exponent rules do not apply.
+\begin{align*}
+(\sn{3.1}{5}) + (\sn{2.4}{4}) &= 310{,}000 + 24{,}000 && \text{\small Write both in standard form.}\\
+&= 334{,}000 = \sn{3.34}{5} && \text{\small Add, then convert back.}
+\end{align*}}
+\say{\textbf{Part (c) is the reason this segment exists.} If you are cutting the segment, keep ten seconds and say its sentence anyway while you erase: exponent rules are rules about multiplying and dividing, and there is no rule for adding them. The instinct to add the exponents in (c) is very strong and completely wrong, and every student who has one will find out on the homework at 11pm.\\[3pt]
+In (a) and (b), \textbf{say the trade out loud}: every place the decimal moves left, the exponent goes up one; every place right, down one. The total value is not changing, so one has to pay for the other.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{8. Close}{1 min}
+
+\begin{defbox}{An exponent counts factors}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Rule} & \textbf{Says} & \textbf{Because}\\
+\midrule
+$x^mx^n = x^{m+n}$ & multiply $\rightarrow$ add the counts & the factors pile up\\
+$\dfrac{x^m}{x^n} = x^{m-n}$ & divide $\rightarrow$ subtract the counts & the factors cancel\\[4pt]
+$(x^m)^n = x^{mn}$ & power of a power $\rightarrow$ multiply & $n$ copies of $m$ factors\\
+$(xy)^m = x^my^m$ & spreads over $\times$ and $\div$ \textbf{only} & never over $+$ or $-$\\
+$x^{-n} = \dfrac{1}{x^n}$ & negative $\rightarrow$ reciprocal & \emph{not} a negative number\\[4pt]
+$x^0 = 1$ \; $(x\neq 0)$ & anything over itself & is 1\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The sentence to close on}
+An exponent counts factors, so every rule in 3.1 is bookkeeping on a count --- and the one genuinely new idea was that a negative exponent moves the base to the other side of the fraction bar without making anything negative.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Six problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 3.1 --- More Exponent Rules \vidtag}{video}
+
+\begin{example}[Simplify. \ (a) $(-4x^3y)(6x^2y^5)$ \quad (b) $\dfrac{18a^7b^4}{12a^2b}$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{-24x^5y^6}$ \qquad \textbf{(b)} \ $\mathbf{\dfrac{3a^5b^3}{2}}$}
+\say{Video (not in class). Coefficients multiply or reduce; exponents add or subtract. The lone $y$ and the lone $b$ have exponent 1.}
+\end{example}
+
+\begin{example}[Simplify. \ (a) $(3x^2y^4)^3$ \quad (b) $\left(\dfrac{2a^3}{b^2}\right)^{\!4}$ \vidtag]
+\ans{%
+\textbf{(a)} \ $3^3x^6y^{12}=\mathbf{27x^6y^{12}}$ \qquad \textbf{(b)} \ $\mathbf{\dfrac{16a^{12}}{b^8}}$}
+\say{Video (not in class). The power hits the coefficient too: $3^3=27$, not 9 and not 3.}
+\end{example}
+
+\begin{example}[Write without negative exponents. \ (a) $5x^{-3}y^2$ \quad (b) $-3a^{-2}$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{\dfrac{5y^2}{x^3}}$ \qquad \textbf{(b)} \ $\mathbf{-\dfrac{3}{a^2}}$}
+\say{Video (not in class). Only the base with the negative exponent moves. The 5 and the $-3$ stay put, and nothing turns negative.}
+\end{example}
+
+\begin{example}[Simplify. Write without negative exponents: \ $\dfrac{8x^{-2}y^3}{12x^4y^{-1}}$ \vidtag]
+\ans{%
+$\tfrac{8}{12}\,x^{-2-4}\,y^{3-(-1)}=\tfrac23x^{-6}y^4=\mathbf{\dfrac{2y^4}{3x^6}}$}
+\say{Video (not in class). Subtract first, move second. Say $3-(-1)$ out loud: ``three minus negative one.''}
+\end{example}
+
+\begin{example}[Simplify. \ (a) $(7x^5y)^0$ \quad (b) $4x^0$ \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{1}$ \qquad \textbf{(b)} \ $4\cdot1=\mathbf{4}$}
+\say{Video (not in class). In (b) the zero exponent belongs to the $x$ only.}
+\end{example}
+
+\begin{example}[(a) Write $0.00052$ in scientific notation. \ (b) Write $\sn{3.07}{6}$ in standard notation. \ (c) Multiply $(\sn{4}{5})(\sn{3}{-2})$. \vidtag]
+\ans{%
+\textbf{(a)} \ $\mathbf{\sn{5.2}{-4}}$ \qquad \textbf{(b)} \ $\mathbf{3{,}070{,}000}$ \qquad \textbf{(c)} \ $\sn{12}{3}=\mathbf{\sn{1.2}{4}}$}
+\say{Video (not in class). Size check: small number, negative exponent; big number, positive exponent. In (c), 12 is too big for the front, so adjust.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W5_D1.tex, which covered
+%  3.1, 3.2. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Two sections, one period, and they are not equally expensive. 3.1 is
+%  six rules and one genuinely new idea. 3.2 is vocabulary, notation,
+%  and two pieces of algebra they have done since Chapter 1. The whole
+%  trick to the hour is refusing to spend on 3.1 what 3.1 does not need:
+%      -- five of the six exponent rules are bookkeeping and can be
+%         written at speed, almost silently
+%      -- the negative exponent is the one that costs, and it costs
+%         nine minutes, and it is worth all nine
+%      -- scientific notation is an objective, not a prerequisite. It
+%         is the cheapest thing in the file to move to the homework.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. Section 3.2 depends on Section
+%  3.1 through exactly one rule: the product rule, which you need the
+%  moment you multiply two binomials in Segment 11. Nothing in 3.2
+%  needs negative exponents, and nothing in 3.2 needs scientific
+%  notation. That is unusual and you should exploit it. If the clock
+%  goes bad in Part I, you can cut deep into the back half of 3.1 --
+%  Segments 6 and 7 -- and Part II still lands intact. What you cannot
+%  do is run 3.1 long and leave 3.2 to the reading, because the one
+%  error that defines this section (dropping the negative across the
+%  second function) is invisible to the student making it. Their first
+%  term is always right.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- function notation, and evaluating f(a) by substitution
+%    -- combining like terms, distributing, and multiplying binomials
+%    -- the distributive property applied to a leading negative
+%  The load-bearing one is function notation. Everything in Part II is
+%  notation wearing a costume. If your last meeting with this class was
+%  the Chapter 2 exam rather than a working day, add thirty seconds at
+%  the top of Segment 9 and read "f of x" out loud twice before you use
+%  it in a sentence.

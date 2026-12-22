@@ -1,0 +1,212 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 8.5 -- Solving Radical Equations
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W10_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{8.5}{Solving Radical Equations}
+\lecturetime{24}{19}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Isolate, then square (Segment 1)}
+\pace{0:03}{0:09}{Answers that do not check (Segment 2)}
+\pace{0:09}{0:16}{Two square roots (Segment 3)}
+\pace{0:16}{0:22}{Higher roots (Segment 4)}
+\pace{0:22}{0:24}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Solving a radical equation.}
+
+\begin{cutlist}{5}{19}
+  \item \cut{\textbf{Example~\ref{ex:two}(c)}} (2 min) --- (b) already squares twice; (c) does it with a minus sign.
+  \item \cut{\textbf{Example~\ref{ex:pend}}, the pendulum} (3 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``So far we have only rewritten radicals. Now an equation has one in it, and we want it gone. Slide 5's idea: $\sqrt x=x^{1/2}$, and you undo a power of $\tfrac12$ by squaring.''}
+
+%---------------------------------------------------------------
+\segment{1. Isolate, then square \pnote{never cut}}{3 min}
+
+\begin{defbox}{Solving a radical equation}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Isolate} a radical on one side.
+  \item \textbf{Raise both sides to the index} \;(square for $\sqrt{\ \ }$, cube for $\sqrt[3]{\ \ }$, \dots).
+  \item A radical still there? Isolate it and do Step 2 again.
+  \item Solve.
+  \item \textbf{Check every answer in the original equation.} Even powers can create answers that are not solutions: \textbf{extraneous}. Reject them.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Solve. Check.]\label{ex:one}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt x=5$ \qquad (b) \; $\sqrt{x+2}-3=0$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Already isolated. \; $(\sqrt x)^2=5^2$, \; $x=25$. \quad Check: $\sqrt{25}=5$ \checkmark\\[3pt]
+\textbf{(b)} \; Isolate: $\sqrt{x+2}=3$. \; Square: $x+2=9$, \; $x=7$. \quad Check: $\sqrt{9}-3=0$ \checkmark}
+\say{\textbf{Two notes.}\\
+(1) \textbf{Why isolate first, in one sentence, pointing at Example~8.4.2(d)}: squaring $\sqrt{x+2}-3$ as it stands is FOIL, and the middle term $-6\sqrt{x+2}$ still has the radical in it. Isolating is what makes the square \emph{remove} the radical instead of copying it.\\
+(2) \textbf{Both answers check. Say: ``Both checked. They will not always.''} That is the setup for Segment~2; do not explain it yet.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Answers that do not check \pnote{never cut; not in the deck}}{6 min}
+
+\begin{example}[Solve. Check every answer. \pnote{board only --- the 8.5 deck never shows an extraneous answer}]\label{ex:extr}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{x+6}=x$ \qquad (b) \; $\sqrt{2x+3}+4=1$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Isolated. Square: \; $x+6=x^2$ \; $\Rightarrow$ \; $x^2-x-6=0$ \; $\Rightarrow$ \; $(x-3)(x+2)=0$ \; $\Rightarrow$ \; $x=3$ or $x=-2$.\\[2pt]
+\hspace*{1em}Check $x=3$: \; $\sqrt9=3$ \checkmark\\[2pt]
+\hspace*{1em}Check $x=-2$: \; $\sqrt4=2\neq-2$. \quad $\reject{x=-2}$\\[2pt]
+\hspace*{1em}\textbf{Solution: $x=3$ only.}\\[4pt]
+\textbf{(b)} \; Isolate: \; $\sqrt{2x+3}=-3$. \; \textbf{Stop}: a principal square root is never negative. \quad \textbf{No solution.}\\[2pt]
+\hspace*{1em}(Square anyway: $2x+3=9$, $x=3$.\\[2pt]
+\hspace*{1em}\phantom{(}Check: $\sqrt9+4=7\neq1$. \quad $\reject{x=3}$ \; Same verdict.)}
+\say{\textbf{Three notes; the third is the central sentence.}\\
+(1) \textbf{The error to write and cross out is stopping before the check}, in (a):
+\[ \nope{x=3\ \text{and}\ x=-2} \]
+Both came out of honest algebra. Only one solves the equation. \textbf{Why}: $x=-2$ makes the original say $2=-2$ --- false. Squaring turns that into $4=4$ --- true. \textbf{Squaring forgets the sign}, so it can turn a false statement true, and the answer it produces belongs to the squared equation, not the original.\\
+(2) \textbf{Say why the deck did not prepare them}: ``The slides check nine answers and all nine pass. That does not mean the check is decoration. This is what it is for.'' The mark is 7.5's --- found honestly, thrown out on purpose. In 7.5 the cause was a zero denominator; today it is the square.\\
+(3) \textbf{Say the central sentence now}: ``Squaring both sides can manufacture an answer, so every answer gets checked in the original equation.'' And for (b), the faster test: an isolated square root equal to a negative number --- no solution, no algebra needed.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Two square roots \pnote{never cut (a), (b); (c) optional}}{7 min}
+
+\begin{example}[Solve. Check.]\label{ex:two}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{x+1}=\sqrt{2x}$ \qquad (b) \; $\sqrt{x+10}=3+\sqrt x$ \qquad (c) \; $\sqrt{3x+5}=2-\sqrt{3x+2}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Square: \; $x+1=2x$, \; $x=1$. \quad Check: $\sqrt2=\sqrt2$ \checkmark\\[4pt]
+\textbf{(b)} \; One radical is isolated. Square --- the right side is Example~8.4.2(d):
+\[ x+10=9+6\sqrt x+x \;\Rightarrow\; 1=6\sqrt x \;\Rightarrow\; \sqrt x=\tfrac16 \;\Rightarrow\; x=\tfrac1{36} \]
+\hspace*{1em}Check: \; $\sqrt{\tfrac1{36}+10}=\sqrt{\tfrac{361}{36}}=\tfrac{19}6$ \quad and \quad $3+\tfrac16=\tfrac{19}6$ \checkmark\\[3pt]}
+\begin{optional}
+\ans{%
+\textbf{(c)} \; Square; the right side is $(2-\sqrt{3x+2})^2=4-4\sqrt{3x+2}+(3x+2)$:
+\[ \begin{aligned} 3x+5&=6+3x-4\sqrt{3x+2} \;\Rightarrow\; -1=-4\sqrt{3x+2} \;\Rightarrow\; \sqrt{3x+2}=\tfrac14\\ 3x+2&=\tfrac1{16} \;\Rightarrow\; 3x=-\tfrac{31}{16} \;\Rightarrow\; x=-\tfrac{31}{48} \end{aligned} \]
+\hspace*{1em}Check: \; $3x=-\tfrac{31}{16}$, so $\sqrt{\tfrac{49}{16}}=\tfrac74$ \quad and \quad $2-\sqrt{\tfrac1{16}}=2-\tfrac14=\tfrac74$ \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Remind them before you square (b)}: $(3+\sqrt x)^2=9+6\sqrt x+x$, not $9+x$ --- crossed out in Section 8.4. If you square term by term here, the $x$'s cancel and you get $10=9$: ``no solution,'' and wrong. \\
+(2) \textbf{(b) squares twice. The first square removes the left radical and the FOIL brings a new one in}; isolate it ($6\sqrt x=1$) and square again --- Step 3 of the box. Say ``isolate, square, repeat until no radical is left.''\\
+(3) \textbf{Check exactly, not on a table.} The slides check (b) and (c) with rounded decimals on a calculator (slides 21, 24). The exact check is as fast: $\tfrac{19}6=\tfrac{19}6$. A negative answer in (c) is fine --- the radicands, not $x$, must be nonnegative (Section 8.2's first error, if anyone remembers it).}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Higher roots \pnote{never cut Example \ref{ex:higher}(a), (c); Example \ref{ex:pend} is optional}}{6 min}
+
+\begin{example}[Solve. Check.]\label{ex:higher}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt[3]{2x}=5$ \qquad (b) \; $\sqrt[5]{4x-9}=2$ \qquad (c) \; $5\sqrt[3]{x-7}=40$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Cube: \; $2x=125$, \; $x=\tfrac{125}2=62.5$. \quad Check: $\sqrt[3]{125}=5$ \checkmark\\[3pt]
+\textbf{(b)} \; Fifth power: \; $4x-9=32$, \; $x=\tfrac{41}4=10.25$. \quad Check: $\sqrt[5]{32}=2$ \checkmark\\[3pt]
+\textbf{(c)} \; Isolate: \; $\sqrt[3]{x-7}=8$. \; Cube: \; $x-7=512$, \; $x=519$. \quad Check: $5\sqrt[3]{512}=5\cdot8=40$ \checkmark}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The error to write and cross out is cubing one factor}, in (c), when someone skips the isolate step:
+\[ \nope{5(x-7)=40^3} \]
+\textbf{Check}: that gives $x=12807$, and $5\sqrt[3]{12800}\approx117\neq40$. Raise both \emph{sides}, not one factor. (Cubing the whole left side, $125(x-7)=64000$, is legal and gives $519$ --- but isolating first is shorter.) Say (b) out loud; do not write it.\\
+(2) \textbf{Odd powers do not manufacture answers}: cubing keeps the sign, so $-2$ cannot become $2$. Even powers --- squares, fourth powers --- can. ``Check anyway; it costs ten seconds.'' Slide 27's $\sqrt[7]x=3$, $x=3^7=2187$, is the same move with index 7.}
+\end{example}
+
+\begin{optional}
+\begin{example}[\pnote{8.5 slides 11--15; assign it if you skip it}]\label{ex:pend}
+The period of a pendulum $L$ feet long is $T(L)=2\pi\sqrt{\dfrac{L}{32}}$ seconds.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Find the period of a 2-foot pendulum. \qquad (b) \; How long must the pendulum be for a period of 3 seconds?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $T(2)=2\pi\sqrt{\tfrac2{32}}=2\pi\sqrt{\tfrac1{16}}=2\pi\cdot\tfrac14=\tfrac\pi2\approx1.57$ seconds.\\[3pt]
+\textbf{(b)} \; Isolate --- divide by $2\pi$: \; $\dfrac3{2\pi}=\sqrt{\dfrac L{32}}$. \; Square: \; $\dfrac9{4\pi^2}=\dfrac L{32}$. \; $L=\dfrac{288}{4\pi^2}=\dfrac{72}{\pi^2}\approx7.30$ feet.\\[2pt]
+\hspace*{1em}Check: \; $2\pi\sqrt{\tfrac{72}{32\pi^2}}=2\pi\sqrt{\tfrac9{4\pi^2}}=2\pi\cdot\tfrac3{2\pi}=3$ \checkmark}
+\end{example}
+\end{optional}
+\say{\textbf{One note, if you did the pendulum.} The $2\pi$ is a coefficient, like the $5$ in Example~\ref{ex:higher}(c): isolate before you square. And (a) comes out exactly $\tfrac\pi2$; the slides only show $1.57$. The check in (b) is exact too --- the slides check $7.295$ on a calculator table (slide 15).}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Solve} & Isolate, raise to the index, solve --- \textbf{check every answer in the original}.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+Solving is isolate, raise to the index, solve --- and squaring both sides can manufacture an answer, so every answer is checked in the original equation.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``Solve $\sqrt x=-4$.'' Let the room work it. Someone squares and writes $x=16$. Then: ``Check it.'' $\sqrt{16}=4\neq-4$. \textbf{The students who saw that before squaring have understood Segment~2.}}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 8.5 --- More Radical Equations \vidtag}{video}
+
+\begin{example}[Solve. Check. \vidtag]
+(a)~$3\sqrt x+2=14$ \qquad\qquad (b)~$\sqrt{x+5}=-2$
+\ans{\\[4pt]
+\textbf{(a)} \; Isolate: $\sqrt x=4$, \; $x=16$. Check $3(4)+2=14$ \checkmark\\[3pt]
+\textbf{(b)} \; A principal square root is never negative: \textbf{no solution}. (Squaring gives $x=-1$, and $\sqrt4\neq-2$.)\\[3pt]
+Watch out, in (a): \; $\nope{9x+4=196}$ \; --- isolate the radical \emph{before} squaring.}
+\end{example}
+
+\begin{example}[Solve. Check every answer. \vidtag]
+(a)~$x-\sqrt{x+1}=5$ \qquad\qquad (b)~$\sqrt{5x-4}=x$
+\ans{\\[4pt]
+\textbf{(a)} \; Isolate: $\sqrt{x+1}=x-5$. Square: $x+1=x^2-10x+25 \Rightarrow (x-3)(x-8)=0$.\\[2pt]
+\hspace*{1em}$x=8$: $8-3=5$ \checkmark \quad $x=3$: $3-2=1\neq5$, extraneous. \quad \textbf{$x=8$ only.}\\[3pt]
+\textbf{(b)} \; $5x-4=x^2 \Rightarrow (x-1)(x-4)=0$. \; $\sqrt1=1$ \checkmark, \; $\sqrt{16}=4$ \checkmark \quad \textbf{Both work.}}
+\end{example}
+
+\begin{example}[Solve. Check. \vidtag]
+(a)~$\sqrt{x+12}=2+\sqrt x$ \qquad\qquad (b)~$\sqrt x+\sqrt{x-5}=1$
+\ans{\\[4pt]
+\textbf{(a)} \; $x+12=4+4\sqrt x+x \Rightarrow 8=4\sqrt x \Rightarrow x=4$. \; Check: $4=2+2$ \checkmark\\[3pt]
+\textbf{(b)} \; $\sqrt{x-5}=1-\sqrt x$. Square: $x-5=1-2\sqrt x+x \Rightarrow \sqrt x=3 \Rightarrow x=9$. \; Check: $3+2\neq1$. \quad \textbf{No solution.}\\[3pt]
+Watch out, in (a): \; $\nope{(2+\sqrt x)^2=4+x}$ \; --- FOIL: $4+4\sqrt x+x$.}
+\end{example}
+
+\begin{example}[Solve. Check. \vidtag]
+(a)~$2\sqrt[3]{x+5}=6$ \qquad\qquad (b)~$\sqrt[4]{2x}=-1$
+\ans{\\[4pt]
+\textbf{(a)} \; $\sqrt[3]{x+5}=3 \Rightarrow x+5=27 \Rightarrow x=22$ \checkmark \qquad
+\textbf{(b)} \; An even root is never negative: \textbf{no solution}.}
+\end{example}
+
+\begin{example}[After a car brakes hard, its speed in mph can be estimated from the length $d$, in feet, of its skid marks by $s(d)=\sqrt{24d}$. (a) Find the speed for 150-foot skid marks. (b) How long are the skid marks at 45 mph? \vidtag]
+\ans{%
+\textbf{(a)} \; $s(150)=\sqrt{3600}=60$ mph. \qquad
+\textbf{(b)} \; $45=\sqrt{24d} \Rightarrow 2025=24d \Rightarrow d=84.375$ feet.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

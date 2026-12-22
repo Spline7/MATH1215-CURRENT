@@ -1,0 +1,236 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 8.1 -- Radical Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W9_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{8.1}{Radical Functions}
+\lecturetime{27}{23}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Radicals and rational exponents (Segment 1)}
+\pace{0:05}{0:11}{A radical model (Segment 2)}
+\pace{0:11}{0:16}{Principal roots (Segment 3)}
+\pace{0:16}{0:25}{Simplifying radicals (Segment 4)}
+\pace{0:25}{0:27}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Radicals and rational exponents, Principal root, and Simplifying a radical.}
+
+\begin{cutlist}{4}{23}
+  \item \cut{\textbf{Example~\ref{ex:simp}(d)}, the fifth root} (2 min) --- (a)--(c) already teach exponent $\div$ index; (d) is the same rule with a bigger index.
+  \item \cut{\textbf{Example~\ref{ex:butterfly}(e)}, mass from airspeed} (2 min) --- it previews solving radical equations, which is a later section.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``New chapter. Chapter 7 was fractions with polynomials in them. Chapter 8 is roots --- and the first thing to know is that a root is just an exponent that happens to be a fraction.''}
+
+%---------------------------------------------------------------
+\segment{1. Radicals and rational exponents \pnote{never cut}}{5 min}
+
+\begin{defbox}{Radicals and rational exponents}
+\[ \sqrt[n]{x} \qquad n=\text{\textbf{index}},\quad x=\text{\textbf{radicand}} \qquad(\text{square root: } n=2,\ \text{not written}) \]
+\[ x^{1/n}=\sqrt[n]{x} \qquad\qquad x^{m/n}=\sqrt[n]{x^m}=\big(\sqrt[n]{x}\,\big)^m \]
+\textbf{The denominator of the exponent is the index.} \quad If $x$ is negative, $n$ must be odd.
+\end{defbox}
+
+\begin{example}[Rewrite in radical form.]\label{ex:ratexp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x^{1/5}$
+  \item $w^{2/3}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; The denominator 5 becomes the index: \; $x^{1/5}=\sqrt[5]{x}$.\\[3pt]
+\textbf{(b)} \; Denominator 3 is the index; numerator 2 stays as the power:
+\[ w^{2/3}=\big(w^2\big)^{1/3}=\sqrt[3]{w^2} \qquad\big(\text{also } =(\sqrt[3]{w}\,)^2\big) \]}
+\say{\textbf{Three notes.}\\
+(1) \textbf{Anchor on numbers first, ten seconds:} $25^{1/2}=\sqrt{25}=5$ because $\big(25^{1/2}\big)^2=25^1$ --- the power-of-a-power rule they already trust. $8^{1/3}=\sqrt[3]8=2$. That is the whole reason the notation works.\\
+(2) \textbf{The error to write and cross out is the index from the wrong place}, in (b):
+\[ \nope{w^{2/3}=\sqrt{w^3}} \]
+\textbf{Check with $w=8$}: $8^{2/3}=\big(\sqrt[3]{8}\big)^2=4$, but $\sqrt{8^3}=\sqrt{512}\approx22.6$. ``The root is on the bottom'' --- like a tree.\\
+(3) \textbf{Leave this box up until Segment~4.} Simplifying a radical is this box read backwards: $\sqrt[3]{n^6}=n^{6/3}=n^2$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. A radical model \pnote{never cut (c)--(d); (e) optional}}{6 min}
+
+\begin{example}[Neotropical butterflies. The mean forward airspeed $V$, in meters per second, of a butterfly with body mass $m$ grams is modeled by $V(m)=8.7\sqrt{m}$.]\label{ex:butterfly}
+\begin{enumerate}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em]
+  \item[(a)--(b)] Scatterplot the data and graph the model; describe the fit and the shape. \pnote{from the slides --- say, do not compute}
+  \item[(c)] Estimate the airspeed of a butterfly with mass 0.5 gram.
+  \item[(d)] Give a reasonable domain and range for the model.
+  \item[(e)] Estimate the mass of a butterfly whose airspeed is 5 m/s. \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)--(b)} \; Sketch only:\\[2pt]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=3.6cm,
+  xmin=0,xmax=0.8,ymin=0,ymax=8.5,
+  xlabel={\small $m$ (grams)},ylabel={\small $V$ (m/s)},
+  tick label style={font=\scriptsize},
+  axis lines=left,
+  every axis plot/.append style={color=\answercolor}]
+\addplot[domain=0:0.8,samples=60,thick] {8.7*sqrt(x)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates
+  {(0.1,2.75)(0.13,3.14)(0.16,3.46)(0.21,3.99)(0.25,4.36)(0.3,4.77)(0.4,5.49)(0.63,6.91)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The model passes through the data. Increasing, and \textbf{bending down} --- not linear.\\[3pt]
+\textbf{(c)} \; $V(0.5)=8.7\sqrt{0.5}\approx8.7(0.707)\approx6.15$. \; About 6.15 meters per second.\\[3pt]
+\textbf{(d)} \; Mass must be a small positive number near the data: \textbf{domain $[0.08,\,0.75]$}.
+$V$ is increasing, so the range runs from the left end to the right end:
+\[ V(0.08)=8.7\sqrt{0.08}\approx2.46, \qquad V(0.75)=8.7\sqrt{0.75}\approx7.53 \]
+\textbf{Range $[2.46,\,7.53]$.}}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; Set $V(m)=5$: \; $8.7\sqrt{m}=5 \;\Longrightarrow\; \sqrt{m}=\dfrac{5}{8.7}\approx0.575 \;\Longrightarrow\; m\approx0.575^2\approx0.33$ gram.}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{(a)--(b) are a calculator exercise}; put the slide up and say one sentence: ``the curve goes through the dots, rises, and bends.'' The bend is the shape of every square root function --- fast at first, then slower. Do not spend board time here.\\
+(2) \textbf{(d) is the part with an idea in it.} The domain is a modeling choice, stay near the data, and $[0.08,0.75]$ is one reasonable answer, not \emph{the} answer. The range is \emph{not} a choice: because $V$ only increases, it is the outputs at the two ends of the domain. \textbf{Ask: what about $m=-1$?} A negative mass is meaningless and $\sqrt{-1}$ is not a real number --- the model and the math agree. That sets up Segment~3.\\
+(3) \textbf{If you keep (e):} the slides trace on a calculator. On the board, ``undo the square root by squaring'' is intuitive enough to do now, and it previews solving radical equations later in the chapter. Check: $8.7\sqrt{0.33}\approx4.998$. \checkmark}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Principal roots \pnote{never cut, slide correction included}}{5 min}
+
+\begin{defbox}{Principal root}
+$\sqrt{a}=b$ means $b^2=a$ \textbf{and $b\geq0$}. \quad $\sqrt[n]{a}=b$ means $b^n=a$ (and $b\geq0$ when $n$ is even).
+\[ \sqrt[n]{a^n}=a \ \ \text{if $n$ is odd}, \qquad \sqrt[n]{a^n}=|a| \ \ \text{if $n$ is even} \]
+An \textbf{even} root of a negative number is \textbf{not a real number}. An odd root of a negative number is negative.
+\end{defbox}
+
+\begin{example}[Evaluate without a calculator.]\label{ex:eval}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{36}$ \qquad (b) \; $\sqrt[3]{8}$ \qquad (c) \; $\sqrt[3]{-27}$ \qquad (d) \; $\sqrt[4]{625}$
+\end{enumerate}
+\ans{%
+Rewrite each radicand as a perfect power of the index:
+\[ \textbf{(a)}\ \sqrt{6^2}=6 \qquad \textbf{(b)}\ \sqrt[3]{2^3}=2 \qquad \textbf{(c)}\ \sqrt[3]{(-3)^3}=-3 \qquad \textbf{(d)}\ \sqrt[4]{5^4}=5 \]}
+\say{\textbf{Three notes; the first is a correction to the slides.}\\
+(1) \textbf{8.1 slide 23 is wrong, and it is on the projector.} It writes $\sqrt{(-5)^2}=-5$. Write it on the board and cross it out:
+\[ \nope{\sqrt{(-5)^2}=-5} \qquad\qquad \sqrt{(-5)^2}=\sqrt{25}=5=|-5| \]
+What the slide means is true: \emph{the number 25 has two square roots}, $5$ and $-5$. But \emph{the symbol} $\sqrt{25}$ means only the principal one, $5$. Point at the box: $\sqrt{a^2}=|a|$ --- the slide's own next slide (24) says so. Slide 21's definition has the same gap: it omits $b\geq0$. \textbf{Say ``the board is right, the slide is wrong'' once, plainly}, and move on.\\
+(2) \textbf{(c) is the contrast to point at}: $\sqrt[3]{-27}=-3$ is fine, because $(-3)^3=-27$. But $\sqrt{-36}$ is not a real number --- no real number squares to $-36$. Odd roots of negatives: fine. Even roots of negatives: not real. And $-\sqrt{36}=-6$ is fine --- the minus is outside.\\
+(3) \textbf{(d): factor 625 to find the fourth power.} $625=25\cdot25=5^4$. Anyone who knows their perfect squares can find perfect fourth powers this way.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Simplifying radicals \pnote{never cut (a)--(c), $\sqrt{x^2+25}$ error included; (d) optional}}{9 min}
+
+\begin{defbox}{Simplifying a radical}
+\textbf{Product property:} \; $\sqrt[n]{a\cdot b}=\sqrt[n]{a}\cdot\sqrt[n]{b}$ \quad --- a \textbf{product}, never a sum.\\[3pt]
+\textbf{Rule:} divide each exponent by the index. \textbf{The quotient comes out; the remainder stays in.}\\[3pt]
+\textbf{Simplified when:} no factor of the radicand is a perfect power of the index; every exponent inside is less than the index. \textit{(No fractions inside, no radicals in a denominator --- later.)}
+\end{defbox}
+
+\needspace{12\baselineskip}
+\begin{example}[Simplify. Assume all variables are nonnegative.]\label{ex:simp}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{25x^2}$
+  \item $\sqrt[3]{8m^3n^6}$
+  \item $\sqrt{15x^3y^6}$
+  \item $\sqrt[5]{96a^2b^8c^{10}}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $\sqrt{25x^2}=\sqrt{5^2}\cdot\sqrt{x^2}=5^{2/2}x^{2/2}=5x$\\[3pt]
+\textbf{(b)} \; Index 3: look for cubes. \; $\sqrt[3]{2^3m^3n^6}=2^{3/3}m^{3/3}n^{6/3}=2mn^2$\\[3pt]
+\textbf{(c)} \; Index 2. \; $x^3$: $3\div2=1$ remainder 1. \; $y^6$: $6\div2=3$ remainder 0. \; $15=3\cdot5$, no squares.
+\[ \sqrt{15x^3y^6}=\sqrt{x^2y^6}\cdot\sqrt{15x}=xy^3\sqrt{15x} \]}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; Index 5. \; $96=2^5\cdot3$. \; $a^2$: stays in. \; $b^8$: $8\div5=1$ r 3. \; $c^{10}$: $10\div5=2$ r 0.
+\[ \sqrt[5]{96a^2b^8c^{10}}=\sqrt[5]{2^5b^5c^{10}}\cdot\sqrt[5]{3a^2b^3}=2bc^2\sqrt[5]{3a^2b^3} \]}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is splitting a sum}:
+\[ \nope{\sqrt{x^2+25}=x+5} \]
+\textbf{Check with $x=1$}: $\sqrt{26}\approx5.1$, but $1+5=6$. (Do not pick $x=0$ --- it happens to work, which is how this error survives.) \textbf{The product property splits products, not sums} --- Section 7.2's ``factors, not terms,'' one more time. $\sqrt{x^2+25}$ is already simplified.\\
+(2) \textbf{``Quotient out, remainder in'' is 7.2's division on exponents} --- say so; it makes (c) mechanical. The slides write $x^{2/2}y^{6/2}$, which is the Segment~1 box read backwards: point at it. And in (a), \textbf{``nonnegative'' is why the answer is $5x$ and not $5|x|$} --- Segment~3's box again.\\
+(3) \textbf{In (c), the slide factors 15 as $3\cdot5$ and puts it back}; that is the right habit, because a hidden square ($\sqrt{12x}=2\sqrt{3x}$) only shows up after factoring the number. Ask the room: is $\sqrt{15x}$ done? Yes --- no square divides 15.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Rational exponent} & $x^{m/n}=\sqrt[n]{x^m}$: the denominator is the index.\\
+\textbf{Principal root} & $\sqrt{\phantom{x}}$ means the nonnegative root. Even root of a negative: not real.\\
+\textbf{Simplify} & Exponent $\div$ index: quotient out, remainder in. Products split; \textbf{sums do not}.\\
+\textbf{Check} & A test value in the original and the answer. For a setup: is the answer reasonable?\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+A root is an exponent that is a fraction, its denominator is the index, and simplifying a radical is dividing each exponent by that index.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``Is $\sqrt{9+16}$ equal to $\sqrt9+\sqrt{16}$?'' Let someone say yes, then compute both: $\sqrt{25}=5$ versus $3+4=7$. \textbf{The students who can say why it fails have understood the product property} --- and Section 8.3 starts from this question.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 8.1 --- More Radicals \vidtag}{video}
+
+\begin{example}[(a) Rewrite $y^{3/5}$ in radical form. \quad (b) Evaluate $81^{3/4}$ without a calculator. \vidtag]
+\ans{%
+\textbf{(a)} \; The denominator is the index: \; $\sqrt[5]{y^3}$. \qquad
+\textbf{(b)} \; $\big(\sqrt[4]{81}\big)^3=3^3=27$.\\[3pt]
+Watch out, in (a): \; $\nope{\sqrt[3]{y^5}}$ \; --- the root is on the bottom.}
+\end{example}
+
+\begin{example}[{Evaluate, or say ``not a real number.''\quad (a)~$\sqrt[3]{-64}$ \qquad (b)~$\sqrt[4]{-16}$} \vidtag]
+\ans{%
+\textbf{(a)} \; $(-4)^3=-64$, so $-4$. \qquad \textbf{(b)} \; An even root of a negative: \textbf{not a real number}.}
+\end{example}
+
+\begin{example}[Simplify. \vidtag]
+(a)~$\sqrt{72}$ \qquad\qquad (b)~$\sqrt[3]{-250}$
+\ans{\\[4pt]
+\textbf{(a)} \; Largest square: $36$. \; $\sqrt{36\cdot2}=6\sqrt2$. \qquad
+\textbf{(b)} \; Largest cube: $125$. \; $\sqrt[3]{-125\cdot2}=-5\sqrt[3]2$.\\[3pt]
+Watch out, in (a): \; $\nope{\sqrt{72}=2\sqrt{18}}$ is not finished --- $18$ still has the square $9$.}
+\end{example}
+
+\begin{example}[Simplify. Assume all variables are nonnegative. \vidtag]
+(a)~$\sqrt{75x^7y}$ \qquad\qquad (b)~$\sqrt[3]{24m^5n^9}$
+\ans{\\[4pt]
+\textbf{(a)} \; $75=25\cdot3$; \; $x^7$: $7\div2=3$ r $1$; \; $y$ stays. \quad $5x^3\sqrt{3xy}$\\[3pt]
+\textbf{(b)} \; $24=8\cdot3$; \; $m^5$: $5\div3=1$ r $2$; \; $n^9$: $3$ r $0$. \quad $2mn^3\sqrt[3]{3m^2}$\\[3pt]
+Watch out, in (b): \; $\nope{\sqrt[3]{m^5}=m^2\sqrt[3]{m}}$ \; --- that divided by $2$. Index $3$: divide by $3$.}
+\end{example}
+
+\begin{example}[Simplify. Assume all variables are nonnegative. \vidtag]
+(a)~$\sqrt[4]{32x^9y^5}$ \qquad\qquad (b)~$\sqrt{x^2+9}$
+\ans{\\[4pt]
+\textbf{(a)} \; $32=16\cdot2$; \; $x^9$: $2$ r $1$; \; $y^5$: $1$ r $1$. \quad $2x^2y\sqrt[4]{2xy}$\\[3pt]
+\textbf{(b)} \; Already simplified --- a \emph{sum} does not split. \; $\nope{x+3}$: check $x=1$: $\sqrt{10}\approx3.16\neq4$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

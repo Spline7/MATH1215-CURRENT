@@ -2,226 +2,31 @@
 %  MATH 1215 -- Intermediate Algebra
 %  MIDTERM 1 STUDY GUIDE  (Chapters 1-3)
 %
-%  ---------------------------------------------------------------
-%  THREE BUILDS FROM THIS ONE FILE
-%  ---------------------------------------------------------------
-%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY
-%          Answers omitted entirely; \workspace opens blank room to
-%          work each problem. Post this one.
+%  Layout lives in math1215review.sty (same folder).
 %
-%      \solutionstrue                        ANSWER KEY
-%          Answers in dark red. Your copy.
-%
-%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
-%          Answers typeset in WHITE so the page is identical to the
-%          key and the room to work the problem live is preserved.
-%          White text is still text; select-all recovers it.
-%          Never post this build.
-%
-%  ---------------------------------------------------------------
 %  ORGANIZATION
-%  ---------------------------------------------------------------
-%    PART I  (Modules 1-5)  -- returns on the departmental final.
-%    PART II (Modules 6-7)  -- tool skills needed later.
-%    PART III (Modules 8-10) -- midterm-only material.
+%    PART I   (Modules 1-5)   returns on the departmental final.
+%    PART II  (Modules 6-7)   tool skills needed later.
+%    PART III (Modules 8-10)  midterm-only material.
 %=====================================================================
 
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   (nothing)    answer key, with your instructor notes
+%   student      student copy: no answers or notes, blank room to work.
+%                Post this one.
+%   camera       document-camera copy: answers in white, same pages as
+%                the key. Never post it (select-all shows the answers).
+%   nomap        key without the departmental cross-references
+%   nopatter     key without the instructor notes
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera]{math1215review}
+\usepackage[]{math1215review}
 
-%---------------------------- tablet toggle ------------------------------
-\newif\iftablet
-\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+\reviewtitle{Midterm 1 Study Guide}
+\reviewscope{Chapters 1--3}
 
-\iftablet
-  \documentclass[12pt]{article}
-\else
-  \documentclass[11pt]{article}
-\fi
-
-%---------------------------- packages ------------------------------
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\usepackage{mathptmx}
-\iftablet
-  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
-              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
-              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
-\else
-  \usepackage[letterpaper,margin=0.75in,%
-              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
-\fi
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage[most]{tcolorbox}
-\usepackage{needspace}
-\usepackage{array}
-\usepackage{booktabs}
-\usepackage[makeroom]{cancel}
-
-%---------------------------- toggles -------------------------------
-\newif\ifsolutions
-\solutionstrue         % <-- \solutionstrue builds the ANSWER KEY
-
-% White-text behavior: answers invisible but the page layout identical
-% to the key. Only has any effect when \solutionsfalse.
-% Never post a \keeplayouttrue PDF.
-\newif\ifkeeplayout
-\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
-
-\newif\ifpatter
-\pattertrue             % <-- \patterfalse hides instructor notes
-
-\newcommand{\boardstretch}{1.4}
-
-%---------------------------- colors --------------------------------
-\definecolor{solred}{HTML}{8B1A1A}
-\definecolor{hidden}{HTML}{FFFFFF}
-
-%---------------------------- header --------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textbf{MATH 1215}}
-\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Midterm 1 Study Guide\fi}}
-\rhead{\footnotesize Page \thepage}
-\lfoot{\footnotesize Intermediate Algebra -- Chapters 1--3}
-\rfoot{\footnotesize Fall 2026}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
-%---------------------------- spacing -------------------------------
-\setlength{\parskip}{3pt}
-\setlength{\parindent}{0pt}
-\linespread{1.06}
-\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
-\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
-\abovedisplayskip=7pt \belowdisplayskip=7pt
-\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
-
-%---------------------------- commands ------------------------------
-\newcommand{\say}[1]{\par\vspace{6pt}%
-  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
-
-\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
-
-\newcommand{\answercolor}{solred}
-
-% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
-\newcommand{\ans}[1]{%
-  \ifsolutions
-    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
-  \else
-    \ifkeeplayout
-      \par\vspace{3pt}%
-      \begingroup
-        \renewcommand{\answercolor}{hidden}%
-        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
-        \color{hidden}\textbf{Answer.}~#1%
-      \endgroup
-      \par\vspace{3pt}%
-    \fi
-  \fi}
-
-% Blank work room. Suppressed when the whited-out answer already holds
-% the space open, so the two builds stay the same length.
-\newcommand{\workspace}[1]{%
-  \ifsolutions
-    \vspace{2pt}%
-  \else
-    \ifkeeplayout
-      \vspace{2pt}%
-    \else
-      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
-    \fi
-  \fi}
-
-\newtcolorbox{defbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=black,
-  colbacktitle=white,coltitle=black,
-  fonttitle=\bfseries\small,title={#1},
-  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newtcolorbox{watchbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=black,
-  colbacktitle=white,coltitle=black,
-  fonttitle=\bfseries\small,
-  title={#1\hfill\normalfont\itshape\scriptsize watch out},
-  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newtcolorbox{talkbox}[1]{%
-  enhanced,breakable,
-  colback=white,colframe=black,
-  colbacktitle=white,coltitle=black,
-  fonttitle=\bfseries\small,
-  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
-  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
-  left=7pt,right=7pt,top=5pt,bottom=5pt,
-  toptitle=2pt,bottomtitle=2pt,
-  before skip=9pt,after skip=9pt}
-
-\newcounter{exnum}\setcounter{exnum}{0}
-\newenvironment{example}[1][]{%
-  \par\vspace{9pt}\refstepcounter{exnum}%
-  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
-  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
-
-\newenvironment{excont}[2]{%
-  \par\vspace{9pt}\noindent
-  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
-  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
-
-\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
-
-%------------------------ retained from 3.2--3.5 ---------------------
-\newcommand{\un}[1]{\text{#1}}
-\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
-\newcommand{\co}[2]{\left(#1 \circ #2\right)}
-\newcommand{\fnbox}[1]{\boxed{\,\mathstrut #1\,}}
-\newcommand{\soap}{\textbf{S}ame, \textbf{O}pposite, \textbf{A}lways \textbf{P}ositive}
-\newcommand{\attempt}[1]{\textbf{Attempt #1}}
-
-%------------------------ study guide macros -------------------------
-\newcommand{\weight}[1]{{\small\bfseries[#1]}}
-
-\newcommand{\module}[3]{%
-  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
-  {\large\bfseries #1}\hfill\weight{#3}%
-  \par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}%
-  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
-
-\newcounter{probnum}
-\newenvironment{prob}[1][]{%
-  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
-  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
-  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
-
-\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
-  {\end{enumerate}}
-
-\newcommand{\parttitle}[2]{%
-  \par\vspace{16pt}\needspace{6\baselineskip}
-  \begin{center}\large\bfseries #1\end{center}
-  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
-  \vspace{-4pt}\hrule\vspace{4pt}}
-
-%=====================================================================
 \begin{document}
-
-\begin{center}
-  {\Large\bfseries MATH 1215 -- Intermediate Algebra}\\[3pt]
-  {\large\bfseries Midterm 1 Study Guide \quad$\bullet$\quad Chapters 1--3}\\[3pt]
-  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
-\end{center}
-
-\vspace{3pt}\hrule\vspace{6pt}
 
 \begin{defbox}{How this guide is organized}
 \textbf{All three parts are on the midterm.} 
@@ -234,11 +39,10 @@
 \end{defbox}
 
 %=====================================================================
-\parttitle{PART I}
+\parttitle{PART I}{}
 
 %---------------------------------------------------------------
 \module{MODULE 1 \quad Slope, Intercepts, and What They Mean}{Sections 1.2--1.4}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The two sentences}
 Given a linear model in context, the exam will ask for the slope and
@@ -318,7 +122,6 @@ every later part of the problem wrong while the algebra looks perfect.
 
 %---------------------------------------------------------------
 \module{MODULE 2 \quad Function Notation, Domain, and Range}{Section 1.5}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{What the notation asks}
 $f(3)$ means \textbf{substitute 3 for $x$ and compute}. The answer is a
@@ -376,7 +179,6 @@ so get the habit now.
 
 %---------------------------------------------------------------
 \module{MODULE 3 \quad Identifying Function Type from Data}{Sections 1.6--1.7}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The test, from a table}
 As $x$ increases by 1 each step:
@@ -448,7 +250,6 @@ when fitting a line to data that is only approximately linear.}
 
 %---------------------------------------------------------------
 \module{MODULE 4 \quad Absolute Value Equations}{Section 2.5}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The procedure, in order}
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -485,7 +286,6 @@ if you look.
 
 %---------------------------------------------------------------
 \module{MODULE 5 \quad Exponent Rules and Rational Exponents}{Section 3.1}{Part I}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The rules}
 \begin{align*}
@@ -539,11 +339,10 @@ else combined.
 \end{watchbox}
 \newpage
 %=====================================================================
-\parttitle{PART II}
+\parttitle{PART II}{}
 
 %---------------------------------------------------------------
 \module{MODULE 6 \quad Solving Linear and Literal Equations}{Section 1.1}{Part II}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Two kinds of solving}
 \textbf{A linear equation} has one variable and you isolate it:
@@ -589,7 +388,6 @@ $4x - 24 = x + 6 \Rightarrow 3x = 30 \Rightarrow \boxed{x = 10}$}
 
 %---------------------------------------------------------------
 \module{MODULE 7 \quad Factoring}{Sections 3.4--3.5}{Part II}
-\setcounter{probnum}{0}
 
 \begin{defbox}{The decision tree}
 \textbf{Always factor out the GCF first.} Then count the terms.
@@ -670,11 +468,10 @@ numerator and denominator completely, then simplify.]
 \end{prob}
 \newpage
 %=====================================================================
-\parttitle{PART III}
+\parttitle{PART III}{}
 
 %---------------------------------------------------------------
 \module{MODULE 8 \quad Systems of Linear Equations}{Sections 2.1--2.3}{Part III}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Two methods and three outcomes}
 \textbf{Substitution} works well when one equation is already solved
@@ -717,7 +514,6 @@ So $c = 80$. \textbf{100 adult tickets and 80 child tickets.}}
 
 %---------------------------------------------------------------
 \module{MODULE 9 \quad Linear and Compound Inequalities}{Section 2.4}{Part III}
-\setcounter{probnum}{0}
 
 \begin{defbox}{One rule that differs from equations}
 Solve inequalities exactly as you solve equations, with one exception:
@@ -747,7 +543,6 @@ parenthesis on the other.}
 
 %---------------------------------------------------------------
 \module{MODULE 10 \quad Combining and Composing Functions}{Sections 3.2--3.3}{Part III}
-\setcounter{probnum}{0}
 
 \begin{defbox}{Combining versus composing}
 \textbf{Combining} means arithmetic on outputs:
@@ -785,9 +580,7 @@ $\boxed{22}$}
 \end{prob}
 
 %=====================================================================
-\newpage
-\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
-\vspace{-2pt}\hrule\vspace{6pt}
+\summarypage{ONE-PAGE REVIEW}
 
 \begin{defbox}{Exponent rules}
 \begin{align*}
@@ -850,10 +643,7 @@ Quadratic & symmetric rise then fall & vertex $(h,k)$\\
 \end{enumerate}
 \end{watchbox}
 
-\vfill
-\begin{center}\small\itshape
-Work the problem before you look at the answer.\\
-Part I is the part you will still need in December.
-\end{center}
+\closingnote{Work the problem before you look at the answer.\\
+Part I is the part you will still need in December.}
 
 \end{document}

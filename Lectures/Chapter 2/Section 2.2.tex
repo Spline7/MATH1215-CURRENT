@@ -1,0 +1,315 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 2.2 -- The Substitution Method
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W4_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{2.2}{The Substitution Method}
+\lecturetime{26}{20}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{The substitution method (Segment 1)}
+\pace{0:09}{0:14}{When only one equation is solved for a variable (Segment 2)}
+\optpace{0:14}{0:19}{An application: two salary plans (Segment 3)}
+\pace{0:19}{0:25}{When both variables disappear (Segment 4)}
+\pace{0:25}{0:26}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Solving a system by substitution and Reading the result of a substitution.}
+
+\begin{cutlist}{6}{20}
+  \item \cut{\textbf{Segment~3}, the two salary plans} (5 min) --- if you cut it, Section~2.4 needs 30 extra seconds to state the two models cold.
+  \item \cut{\textbf{The \emph{You try} in Segment~1}} (1 min) --- it finishes the pork-and-chicken question from Section 2.1. If you cut it, say the answer: about $47.7$, so the end of 2047.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The substitution method \pnote{never cut}}{9 min}
+
+\begin{defbox}{Solving a system by substitution}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Solve one of the two equations for one of the variables.
+        \emph{Whenever you get the choice, pick a variable whose
+        coefficient is $1$ or $-1$ --- that is how you avoid fractions.}
+  \item Substitute that expression into the \emph{other} equation. Use parentheses.
+  \item Simplify and solve. One equation, one variable.
+  \item Substitute that answer back into either original equation to get the other variable.
+  \item Check the solution in \emph{both} original equations.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Why it works, in one sentence}
+Two unknowns is one too many to solve, so trade one of them away: if
+$w$ \emph{is} $5k+7$, then anywhere a $w$ appears you are allowed to
+write $5k+7$ instead. After that trade there is one variable left, and
+you have been solving those since Chapter 1.
+\end{talkbox}
+
+\say{Board the five steps, then immediately say the sentence that shrinks them: ``Steps 3, 4 and 5 are solving a linear equation and checking it. You have done that for three weeks. There is exactly one new instruction in this box and it is step 2.'' The box looks like five new things; it is one. Leave the five steps up --- in Section 2.3 you write the elimination steps directly beside them, and the pairing is the point.}
+
+\begin{example}[Solve by substitution, and check.]\label{ex:firstsub} \; $w = 5k + 7$ \quad and \quad $w = -3k + 23$.
+\ans{%
+\textbf{Step 1.} \; $w$ is already alone in the first equation. Nothing to do.\\[3pt]
+\textbf{Step 2.} \; Wherever the second equation says $w$, write $5k+7$:
+\[
+5k + 7 = -3k + 23
+\]
+\textbf{Step 3.} \; One variable. Solve it.
+\begin{align*}
+5k + 7 &= -3k + 23\\
+8k + 7 &= 23 && \text{\small Add } 3k \text{ to both sides.}\\
+8k &= 16 && \text{\small Subtract 7 from both sides.}\\
+k &= 2
+\end{align*}
+\textbf{Step 4.} \; Back into either original equation:
+\[
+w = 5(2) + 7 = 17
+\]
+\textbf{Step 5.} \; Check in both.
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$17 \stackrel{?}{=} 5(2) + 7$ & $17 \stackrel{?}{=} -3(2) + 23$\\[3pt]
+$17 = 17$ \checkmark & $17 = 17$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(2,\,17)$ --- that is $k = 2$, $w = 17$.}
+\say{Three things worth the seconds.\\
+(1) The two-column check is the same format you used in Section 2.1 for verifying a solution. Say so. It is the one piece of continuity between the picture method and the algebra method, and it is worth naming.\\
+(2) When both equations are already solved for the same variable, step 2 \emph{is} setting the two right-hand sides equal to each other. Say that plainly --- ``if $w$ equals both of these, then these equal each other'' --- because almost every model in this book arrives in that form.\\
+(3) The ordered pair is $(2,17)$ and \emph{not} $(17,2)$. The input goes first regardless of which letter it is. This is the most common wrong answer on this section and it is a formatting error, not a math error, which makes it maddening to lose points on. Say it once, firmly.}
+\end{example}
+
+\youtry{Finish the pork-and-chicken question from Example~2.1.5. Solve $\;1.606t + 86.266 = 2.265t + 54.837$. \cuttable\ \ans{$31.429 = 0.659t$, so $t \approx 47.7$ --- the end of 2047. The calculator said 48. Then $P(47.7) \approx 162.9$ million metric tons.}}
+
+%---------------------------------------------------------------
+\segment{2. When only one equation is solved for a variable}{5 min}
+
+\begin{example}[Solve by substitution.]\label{ex:onesolved} \; $2x + 5y = 20$ \quad and \quad $y = 4x - 18$.
+\ans{%
+\textbf{Step 1.} \; The second equation is already solved for $y$.\\[3pt]
+\textbf{Step 2.} \; Substitute $4x - 18$ for $y$ in the first equation. \emph{Parentheses.}
+\[
+2x + 5(4x - 18) = 20
+\]
+\textbf{Step 3.}
+\begin{align*}
+2x + 20x - 90 &= 20 && \text{\small Distribute the 5.}\\
+22x - 90 &= 20\\
+22x &= 110\\
+x &= 5
+\end{align*}
+\textbf{Step 4.} \; $y = 4(5) - 18 = 20 - 18 = 2$.\\[3pt]
+\textbf{Step 5.}
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{First equation} & \textbf{Second equation}\\[3pt]
+$2(5) + 5(2) \stackrel{?}{=} 20$ & $2 \stackrel{?}{=} 4(5) - 18$\\[3pt]
+$10 + 10 = 20$ \checkmark & $2 = 2$ \checkmark
+\end{tabular}
+\end{center}
+The solution is $(5,\,2)$.}
+\say{\textbf{This is the system from 2.1 that we classified without solving} (Example~2.1.4(b)). Open by pointing at it: ``In Section 2.1 we proved this had exactly one answer and admitted we had no way to find it. Watch.'' Then work it in silence to $x = 5$ and let the room have the moment.\\[3pt]
+The one place to slow down is the parentheses in step 2. Write $2x + 5(4x-18)$ and then, beside it, write $2x + 5 \cdot 4x - 18$ and cross it out. Seeing the wrong version once, crossed out, prevents it better than warning against it.}
+\end{example}
+
+\begin{talkbox}{Which variable to solve for}
+When neither equation is solved for anything, pick the variable with a
+coefficient of $1$ or $-1$. Solving $x + 3y = 11$ for $x$ costs nothing;
+solving $7x - 4y = 9$ for $x$ hands you fractions to carry through four
+more lines. Same answer either way --- one route is just much shorter.
+And hold that thought: in Section 2.3 we get a method that does not
+care about coefficients at all.
+\end{talkbox}
+
+\youtry{$x + 3y = 11$ \; and \; $y = 2x - 1$. \ans{$x + 3(2x-1) = 11 \Rightarrow 7x - 3 = 11 \Rightarrow x = 2$, then $y = 2(2)-1 = 3$. Solution $(2,3)$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{3. An application: two salary plans \pnote{optional --- cheap, and it pays off again in Section 2.4}}{5 min}
+
+\begin{example}[Changing the commission structure.]\label{ex:salary} Clear Sign Designs is changing how it pays its sales force. The old plan: \$1000 per month base, plus 8\% commission on sales. The new plan: \$500 per month base, plus 10\% commission on sales.
+
+(a) Write a model for each plan. \; (b) Find the sales amount at which the two plans pay the same.
+
+\ans{%
+\textbf{(a)} \; $s =$ sales made during the month, in dollars.\\
+$O(s) =$ monthly salary in dollars under the old plan.\\
+$N(s) =$ monthly salary in dollars under the new plan.\\[3pt]
+Percents become decimals:
+\[
+O(s) = 1000 + 0.08s \qquad\qquad N(s) = 500 + 0.10s
+\]
+\textbf{(b)} \; The plans pay the same when $N(s) = O(s)$:
+\begin{align*}
+500 + 0.10s &= 1000 + 0.08s\\
+500 + 0.02s &= 1000 && \text{\small Subtract } 0.08s.\\
+0.02s &= 500 && \text{\small Subtract 500.}\\
+s &= 25{,}000
+\end{align*}
+And the salary at that point:
+\[
+N(25{,}000) = 500 + 0.10(25{,}000) = 500 + 2500 = 3000
+\]
+At \$25{,}000 in monthly sales, both plans pay \$3000.}
+\say{The algebra is thirty seconds --- and notice out loud that it is step 2 of substitution, both equations solved for the same thing, set them equal. Spend the rest of the time on the part that is actually the point, and ask it rather than telling it: ``Who wins under the new plan?'' Try $s = 10{,}000$: old pays $1800$, new pays $1500$. Try $s = 40{,}000$: old pays $4200$, new pays $4500$.\\[3pt]
+Then \textbf{stop there and leave the question open} --- do not resolve it into a rule. Say: ``So there is a range where one plan wins and a range where the other does, and right now I have no notation for a range. Hold that.'' You answer it in Section~2.4 with an inequality, and that is what makes Section 2.4 feel earned instead of assigned.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. When both variables disappear \pnote{never cut}}{6 min}
+
+\say{``One more thing in this section and it is the thing people lose points on. Sometimes you do substitution correctly and \emph{every variable vanishes}. Students assume they broke something and start over. They did not. The algebra is telling them the answer --- they just have not been taught to read it. Two minutes from now you will be able to.''}
+
+\begin{example}[Solve, then classify.]\label{ex:vanish}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $r = 4.1t + 6.3$, \quad $3r - 12.3t = 18.9$
+  \item $y = 4x + 9$, \quad $y = 4x - 9$
+  \item $S = 1500 + 0.05c$, \quad $S = 0.05c + 750$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Substitute $4.1t + 6.3$ for $r$:
+\begin{align*}
+3(4.1t + 6.3) - 12.3t &= 18.9\\
+12.3t + 18.9 - 12.3t &= 18.9\\
+18.9 &= 18.9
+\end{align*}
+Every variable is gone and what is left is \textbf{true}. \; Infinitely many solutions; consistent, dependent. Any solution of $r = 4.1t + 6.3$ solves the system.\\[5pt]
+\textbf{(b)} \; Both are solved for $y$, so set them equal:
+\begin{align*}
+4x + 9 &= 4x - 9\\
+9 &= -9
+\end{align*}
+Every variable is gone and what is left is \textbf{false}. \; No solution; inconsistent. (Same slope, different intercepts --- parallel.)\\[5pt]
+\textbf{(c)} \; Both are solved for $S$:
+\begin{align*}
+1500 + 0.05c &= 0.05c + 750\\
+1500 &= 750
+\end{align*}
+False. \; No solution; inconsistent. Also parallel: both have slope $0.05$.}
+\end{example}
+
+\begin{defbox}{Reading the result of a substitution}
+\textbf{You get a value for each variable} $\rightarrow$ one solution.
+Consistent. The lines cross once.\\[3pt]
+\textbf{The variables vanish and a \emph{true} statement remains}
+($18.9 = 18.9$) $\rightarrow$ infinitely many solutions. Consistent,
+dependent. It is one line.\\[3pt]
+\textbf{The variables vanish and a \emph{false} statement remains}
+($9 = -9$) $\rightarrow$ no solution. Inconsistent. The lines are
+parallel.
+\end{defbox}
+
+\ans{%
+\begin{center}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gsl{-1}{4}{-2}{5}
+  \gpt{2}{2}{below right}{}
+  \gnote{0.5}{-5.2}{below}{one solution}
+  \gnote{0.5}{-6.6}{below}{consistent}
+\end{tikzpicture}
+\hspace{1.3em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gnote{0.5}{-5.2}{below}{infinitely many}
+  \gnote{0.5}{-6.6}{below}{consistent, dependent}
+\end{tikzpicture}
+\hspace{1.3em}
+\begin{tikzpicture}[x=\gu,y=\gu,line cap=round]
+  \foreach \i in {-4,...,5} \draw[gray!22,very thin] (\i,-4) -- (\i,6);
+  \foreach \j in {-4,...,6} \draw[gray!22,very thin] (-4,\j) -- (5,\j);
+  \draw[<->,gray!70] (-4,0) -- (5.4,0);
+  \draw[<->,gray!70] (0,-4) -- (0,6.4);
+  \gsl{0.5}{1}{-4}{5}
+  \gsl{0.5}{-2}{-4}{5}
+  \gnote{0.5}{-5.2}{below}{no solution}
+  \gnote{0.5}{-6.6}{below}{inconsistent}
+\end{tikzpicture}
+\end{center}}
+
+\say{\textbf{If the three graphs from Section 2.1 are still on the board, do not redraw them} --- board the reading box underneath them, one case under each picture, left to right, in the order they are already drawn. The visual pairing does more than the words do. If the graphs are gone, the three pictures above take about ninety seconds to draw and they are worth it.\\[3pt]
+Then the line that keeps them from panicking on a quiz: ``Losing all your variables is not an error. It is an answer. True means \emph{always}; false means \emph{never}.'' Say it twice --- once now and once during the close.\\[3pt]
+\textbf{Leave this box up.} Section~2.3 points at it and says nothing new.}
+
+%---------------------------------------------------------------
+\segment{5. Close}{1 min}
+
+\begin{talkbox}{The sentences to close on}
+Substitution is one new instruction --- trade a variable for what it equals --- attached to algebra you already had.
+\\[3pt]
+If the variables all vanish, read what is left: true means infinitely many, false means none.
+\end{talkbox}
+
+\say{\textbf{If you have spare minutes}, run Segment~2 in reverse: you write a solution like $(3,-2)$ and \emph{they} invent a system with that solution. It is harder than it sounds, it forces them to think about what a solution \emph{is}, and every one of their answers is self-checking.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 2.2 --- More Substitution \vidtag}{video}
+
+\begin{example}[Solve and check: \ $y=3x-5$, \ $y=-2x+10$. \vidtag]
+\ans{%
+$3x-5=-2x+10$, \ $5x=15$, \ $x=3$. \ Then \ $y=3(3)-5=4$. \ $\mathbf{(3,4)}$. \quad Check: \ $-2(3)+10=4$ \checkmark}
+\say{Video (not in class). Both are solved for $y$, so set the two right-hand sides equal.}
+\end{example}
+
+\begin{example}[Solve: \ $x-2y=7$, \ $3x+4y=1$. \vidtag]
+\ans{%
+$x=2y+7$. \ Then \ $3(2y+7)+4y=1$, \ $10y+21=1$, \ $y=-2$, \ and \ $x=2(-2)+7=3$. \ $\mathbf{(3,-2)}$.\\ Check: \ $3+4=7$ \checkmark \ and \ $9-8=1$ \checkmark}
+\say{Video (not in class). Solve for the variable with coefficient 1. Parentheses around the whole expression when you substitute.}
+\end{example}
+
+\begin{example}[Solve: \ $4x-y=6$, \ $8x-2y=5$. \vidtag]
+\ans{%
+$y=4x-6$. \ Then \ $8x-2(4x-6)=5$, \ $8x-8x+12=5$, \ $12=5$. \ False: \ \textbf{no solution.}}
+\say{Video (not in class). The variables vanished. That is an answer, not a mistake. False means never.}
+\end{example}
+
+\begin{example}[Solve: \ $y=\tfrac12x+3$, \ $x-2y=-6$. \vidtag]
+\ans{%
+$x-2\left(\tfrac12x+3\right)=-6$, \ $x-x-6=-6$, \ $-6=-6$. \ True: \ \textbf{infinitely many solutions}, every point on the line.}
+\say{Video (not in class). True means always. The two equations are the same line in different clothes.}
+\end{example}
+
+\begin{example}[Plan A costs \$25 per month plus \$0.10 per text. Plan B costs \$40 per month plus \$0.04 per text. For how many texts do they cost the same? \vidtag]
+\ans{%
+$25+0.10t=40+0.04t$, \ $0.06t=15$, \ $t=250$. \ \textbf{At 250 texts, both plans cost \$50.}}
+\say{Video (not in class). Each plan is a model solved for cost, so set them equal. Then ask which plan wins on each side of 250.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

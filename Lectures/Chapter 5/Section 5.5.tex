@@ -1,0 +1,192 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 5.5 -- Exponential Growth and Decay Rates and Compounding Interest
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W14_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{5.5}{Exponential Growth and Decay Rates and Compounding Interest}
+\lecturetime{22}{17}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{Growth and decay rates (Segment 1)}
+\pace{0:08}{0:16}{Compounding interest (Segment 2)}
+\pace{0:16}{0:20}{Compounding continuously, and the number $e$ (Segment 3)}
+\pace{0:20}{0:22}{Close (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{Three here: Growth or decay rate; Compound interest; and The number $e$, and continuous compounding.}
+
+\begin{cutlist}{5}{17}
+  \item \cut{\textbf{The continuous-versus-daily line, Example~\ref{ex:cont}}} (1 min) --- if cut, say: ``Continuous pays two cents more than daily on the \$5000. More often helps less and less.''
+  \item \cut{\textbf{The compounding table, Example~\ref{ex:daily}}} (2 min) --- annually through daily. Nice; the formula is the point.
+  \item \cut{\textbf{Example~\ref{ex:rate}(b)}} (2 min) --- reading a decay rate off a function. (a) already makes $b<1$ from a rate; (b) runs it backward. If cut, say: ``$40(0.85)^x$: $r=0.85-1=-0.15$, so it decays 15\% per step.''
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``Last piece. In the news nobody says `the base is 1.057.' They say `growing 5.7\% a year.' A percent is a multiplication --- so a percent every year is repeated multiplication. That's an exponential.''}
+
+%---------------------------------------------------------------
+\segment{1. Growth and decay rates \pnote{never cut the box, Ex.~\ref{ex:otter}, Ex.~\ref{ex:rate}(a); \ref{ex:rate}(b) optional}}{8 min}
+
+\begin{defbox}{Growth or decay rate \quad(5.5 slide 6)}
+$r$ = the percent change per unit of time, \textbf{as a decimal}. \qquad $b=1+r$ \qquad $r=b-1$\\[3pt]
+Growth: $r>0$, $b>1$. \qquad \textbf{Decay: $r<0$, $0<b<1$} --- losing 8\% leaves 92\%, $b=0.92$.
+\end{defbox}
+
+\say{Write this corner line now: ``$a$ = start (at $x=0$), \; $b$ = the multiplier \textbf{$=1+r$}.''}
+
+\begin{example}[California sea otters, 1914--1975: $O(t)=31.95(1.057)^t$, \; $t$ years since 1900. \; (a) Predict the population in 1960. \; (b) What was the growth rate? \pnote{5.5 Example 2, slides 8--9}]\label{ex:otter}
+\ans{%
+\textbf{(a)} \; $t=60$: \; $O(60)=31.95(1.057)^{60}\approx889$ \textbf{sea otters}.\\[3pt]
+\textbf{(b)} \; $r=b-1=1.057-1=0.057$: \; growing \textbf{5.7\% per year}.}
+\end{example}
+
+\begin{example}[\; (a) A town of $1200$ people loses $8\%$ of its population each year. Write a model and estimate the population after 5 years. \; (b) \cuttable\ What is the rate for $f(x)=40(0.85)^x$? \pnote{board only --- not in the deck}]\label{ex:rate}
+\ans{%
+\textbf{(a)} \; $a=1200$; \; $r=-0.08$, \; $b=1+(-0.08)=0.92$. \qquad $P(t)=1200(0.92)^t$.\\[2pt]
+\hspace*{1em}$P(5)=1200(0.92)^5\approx791$ \textbf{people}. \quad Check: $P(1)=1104$, and $1200-8\%$ of $1200=1104$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $r=0.85-1=-0.15$: \; \textbf{decaying 15\% per unit} of $x$.}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is reading the base as the rate}, in Example~\ref{ex:otter}(b):
+\[ \nope{r=1.057=105.7\%} \]
+\textbf{Check}: 105.7\% growth would more than double the otters every year. ``The 1 in $1.057$ is the otters you already had. The $0.057$ is the new ones.''\\
+(2) \textbf{The error to write and cross out is using the rate as the base}, in Example~\ref{ex:rate}(a):
+\[ \nope{P(t)=1200(0.08)^t} \]
+\textbf{Check}: $P(1)=96$ --- that's losing 92\% in a year. ``Lose 8\%, \emph{keep} 92\%. The base is what's left.''\\
+(3) \textbf{The deck never shows a decay rate} --- every 5.5 slide is growth --- and slide 7 says a start and a rate make a model without ever making one. Example~\ref{ex:rate} is both.\\
+(4) \textbf{Percent to decimal first}: $5.7\%=0.057$. $b=1+5.7=6.7$ is the next most common error.}
+\end{example}
+
+\begin{optional}
+\youtry{Write a model for each. \cuttable \; (a) An \$800 deposit that grows $6\%$ a year. \; (b) An \$800 laptop that loses $6\%$ of its value a year. \ans{\; (a) $800(1.06)^t$ \qquad (b) $800(0.94)^t$}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. Compounding interest \pnote{never cut the example; the table is optional}}{8 min}
+
+\begin{defbox}{Compound interest \quad(5.5 slide 12)}
+$A=P\left(1+\dfrac{r}{n}\right)^{nt}$ \qquad $A$ = amount, \; $P$ = principal (deposit), \; $r$ = annual rate (decimal), \; $n$ = compoundings per year, \; $t$ = years.\\[3pt]
+$n$: \; annually $1$, \; quarterly $4$, \; monthly $12$, \; daily $365$.
+\end{defbox}
+
+\begin{example}[\$5000 is invested at $3\%$ annual interest compounded daily. What is the balance after 4 years? \pnote{5.5 Example 5, slides 13--15}]\label{ex:daily}
+\ans{%
+$P=5000$, \; $r=0.03$, \; $n=365$, \; $t=4$.\\[3pt]
+$A=5000\left(1+\dfrac{0.03}{365}\right)^{365\cdot4}=5000\left(1+\dfrac{0.03}{365}\right)^{1460}\approx5000(1.127491)\approx\$5637.46$.}
+\begin{optional}
+\ans{%
+\textbf{How often matters less than you'd think} --- same \$5000, 3\%, 4 years:\\[3pt]
+\hspace*{1em}\begin{tabular}{@{}lccccc@{}}
+$n$ & $1$ & $4$ & $12$ & $365$ & continuous\\
+$A$ & \$5627.54 & \$5634.96 & \$5636.64 & \$5637.46 & \$5637.48\\
+\end{tabular}}
+\end{optional}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is leaving $t$ out of the exponent}:
+\[ \nope{A=5000\left(1+\tfrac{0.03}{365}\right)^{365}\approx\$5152.27} \]
+\textbf{Check}: \$152 is 3\% of \$5000 --- one year's interest, not four. ``The exponent counts compoundings: 365 a year, for 4 years.''\\
+(2) \textbf{Where the formula comes from} --- the deck never says. A 3\% \emph{annual} rate paid daily pays $\tfrac{0.03}{365}$ each day, so each day multiplies by $1+\tfrac{0.03}{365}$. That's $b=1+r$ again, per day. And there are $365\cdot4$ days. It is $a\cdot b^x$ with $a=P$, $b=1+\tfrac rn$, $x=nt$.\\
+(3) \textbf{Type it all at once, or store.} The deck writes $0.000082192$, which is fine. Rounding $1+\tfrac{0.03}{365}$ to $1.0001$ gives \$5785.94 --- a \$148 error from one rounding.\\
+(4) \textbf{If time is short}, say the central sentence here, ending at ``$nt$ times.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Compounding continuously, and the number $e$ \pnote{never cut the example; the comparison is optional}}{4 min}
+
+\begin{defbox}{The number $e$, and continuous compounding \quad(5.5 slides 16--18)}
+$e\approx2.718281828$ \; (irrational, like $\pi$; between $2$ and $3$). \qquad Compounded \textbf{continuously}: \quad $A=Pe^{rt}$.
+\end{defbox}
+
+\begin{example}[\$2000 is invested at $3\%$ annual interest compounded continuously. What is the balance after 7 years? \pnote{5.5 Example 6, slides 19--20}]\label{ex:cont}
+\ans{%
+$P=2000$, \; $r=0.03$, \; $t=7$. \qquad $A=2000e^{0.03(7)}=2000e^{0.21}\approx\$2467.36$.}
+\begin{optional}
+\ans{%
+\textbf{Example~\ref{ex:daily} continuously}: \; $5000e^{0.03(4)}=5000e^{0.12}\approx\$5637.48$ --- \textbf{two cents} more than daily.}
+\end{optional}
+\say{\textbf{Three notes; the third is the central sentence.}\\
+(1) \textbf{The error to write and cross out is the parentheses on the calculator}:
+\[ \nope{2000\,e^{0.03}\cdot7\approx14{,}426} \]
+\textbf{Check}: \$2000 at 3\% doesn't become \$14{,}000 in seven years. ``The whole $rt$ goes in the exponent: \texttt{2000e\^{}(0.03*7)}.''\\
+(2) \textbf{``Continuously'' is the limit of compounding more and more often} --- the table in Example~\ref{ex:daily} creeps up to it and stops. $e^{rt}$ is $a\cdot b^x$ with $b=e^r$. On the 5.5 slide 17 graph, $e^x$ sits between $2^x$ and $3^x$.\\
+(3) \textbf{Say the central sentence now}: ``A percent change is a multiplication: $b=1+r$, so growth has $b>1$ and decay has $r$ negative; compounding $n$ times a year multiplies by $1+r/n$, $nt$ times, and compounding continuously gives $Pe^{rt}$.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Rate} & $b=1+r$; \; $r=b-1$. Decay: $r<0$.\\
+\textbf{Compounding} & $A=P(1+r/n)^{nt}$. \quad Continuously: $A=Pe^{rt}$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+A percent change is a multiplication: $b=1+r$, so growth has $b>1$ and decay has $r$ negative; compounding $n$ times a year multiplies by $1+r/n$, $nt$ times, and compounding continuously gives $Pe^{rt}$.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}, and it beats another example: ``In your head: what is the rate for $250(1.04)^t$? For $250(0.96)^t$? Find $b$ for the exponential through $(0,5)$ and $(2,45)$. And what is the range of $3(0.5)^x-2$?'' Growth 4\%; decay 4\% ($r=-0.04$); $b^2=9$, $b=3$; $(-2,\infty)$. \textbf{That is all of Chapter 5 in four questions.}}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Five problems, none used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 5.5 --- More Rates and Interest \vidtag}{video}
+
+\begin{example}[Give the growth or decay rate. \ (a) $f(t)=500(1.032)^t$ \quad (b) $g(t)=80(0.91)^t$ \vidtag]
+\ans{%
+\textbf{(a)} \ $r=1.032-1=0.032$: \ \textbf{3.2\% growth} \qquad \textbf{(b)} \ $r=0.91-1=-0.09$: \ \textbf{9\% decay}}
+\say{Video (not in class). $r=b-1$. The 0.91 is what is left, not what is lost.}
+\end{example}
+
+\begin{example}[A \$15,000 motorcycle loses 12\% of its value each year. Write a model and find its value after 4 years. \vidtag]
+\ans{%
+$b=1-0.12=0.88$. \ $\mathbf{V(t)=15000(0.88)^t}$. \quad $V(4)\approx\mathbf{\$8995.43}$}
+\say{Video (not in class). Lose 12\%, keep 88\%. The base is what you keep.}
+\end{example}
+
+\begin{example}[\$3000 is invested at 4\% annual interest, compounded quarterly. Find the balance after 5 years. \vidtag]
+\ans{%
+$A=3000\left(1+\tfrac{0.04}{4}\right)^{4\cdot5}=3000(1.01)^{20}\approx\mathbf{\$3660.57}$}
+\say{Video (not in class). Quarterly: $n=4$, in both places. The exponent counts 20 compoundings.}
+\end{example}
+
+\begin{example}[The same \$3000 at 4\%, compounded continuously, for 5 years. How much more than quarterly? \vidtag]
+\ans{%
+$A=3000e^{0.04\cdot5}=3000e^{0.2}\approx\mathbf{\$3664.21}$: \ \textbf{\$3.64 more.}}
+\say{Video (not in class). The whole $rt$ goes in the exponent: close the parentheses on the calculator.}
+\end{example}
+
+\begin{example}[\$1200 is invested at 6\% annual interest, compounded monthly. Find the balance after 10 years. \vidtag]
+\ans{%
+$A=1200\left(1+\tfrac{0.06}{12}\right)^{120}=1200(1.005)^{120}\approx\mathbf{\$2183.28}$}
+\say{Video (not in class). Do not round $1.005^{120}$ in the middle; type it all at once.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}

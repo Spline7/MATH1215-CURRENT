@@ -1,0 +1,376 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 8.2 -- Graphing Radical Functions
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W9_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{8.2}{Graphing Radical Functions}
+\lecturetime{40}{32}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{The radicand decides the domain (Segment 1)}
+\pace{0:04}{0:16}{Domain and range from the formula (Segment 2)}
+\pace{0:16}{0:22}{Domain and range from a graph (Segment 3)}
+\pace{0:22}{0:38}{Graphing (Segment 4)}
+\pace{0:38}{0:40}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Domain and range of a radical function and Graphing a radical function.}
+
+\begin{cutlist}{8}{32}
+  \item \cut{\textbf{Example~\ref{ex:fromgraph}(b)}, the S-curve from a graph} (2 min) --- Example~\ref{ex:domrange}(c) already did ``odd index: all reals, both ways.''
+  \item \cut{\textbf{The \emph{You try} in Segment~2}} (2 min) --- cuttable standing at the board.
+  \item \cut{\textbf{Example~\ref{ex:graph}(b)}, the graph that goes down} (4 min)
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The radicand decides the domain \pnote{never cut}}{4 min}
+
+\begin{defbox}{Domain and range of a radical function}
+\textbf{Even index} ($\sqrt{\ \ },\ \sqrt[4]{\ \ },\dots$): set the \textbf{radicand $\geq0$} and solve. That is the domain.\\[2pt]
+\textbf{Odd index} ($\sqrt[3]{\ \ },\ \sqrt[5]{\ \ },\dots$): domain is all real numbers.\\[3pt]
+\textbf{Range}, read from the formula:
+\[ y=\sqrt{\ \cdots\ } \;\Rightarrow\; y\geq0 \qquad\quad y=-\sqrt{\ \cdots\ } \;\Rightarrow\; y\leq0 \qquad\quad \text{odd index} \;\Rightarrow\; \text{all reals} \]
+\textbf{Where the radicand is 0}, the graph \textbf{starts} (even) or \textbf{bends} (odd).
+\end{defbox}
+
+\say{\textbf{Two notes; the second is the central sentence.}\\
+(1) \textbf{The error to write and cross out is setting $x$, instead of the radicand, $\geq0$}, for $f(x)=\sqrt{x+3}$:
+\[ \nope{\text{Domain: } x\geq0} \]
+It comes from Section 8.1's ``no negatives under a square root'' --- true, but it is the \emph{radicand} that cannot be negative, not $x$. \textbf{Check with $x=-2$}: $\sqrt{-2+3}=\sqrt1=1$, a perfectly good output from an $x$ the wrong domain threw away. The right line is $x+3\geq0$, so $x\geq-3$ (Example~\ref{ex:domrange}(a), next).\\
+(2) \textbf{Say the central sentence now}: ``Read the radicand first. In a radical function it tells you where the graph starts and where it is allowed to go; in a sum of radicals it tells you what combines --- and when you add, the radicand never changes.'' The second half pays off in Section~8.3. And one honest caveat, said once: \emph{today} nothing is ever added outside the radical; a $+2$ out there would move the range, and that is later.}
+
+%---------------------------------------------------------------
+\segment{2. Domain and range from the formula \pnote{never cut; You try optional}}{12 min}
+
+\begin{example}[Find the domain and range.]\label{ex:domrange}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=\sqrt{x+3}$ \qquad (b) \; $g(x)=-\sqrt{x-9}$ \qquad (c) \; $f(x)=\sqrt[3]{x-7}$ \qquad (d) \; $h(x)=\sqrt{-x+5}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Even index. \; $x+3\geq0 \;\Rightarrow\; x\geq-3$. \quad \domainline{x\geq-3} \quad Nothing in front: \textbf{range $y\geq0$}. \; Starts at $(-3,0)$.\\[4pt]
+\textbf{(b)} \; Even index. \; $x-9\geq0 \;\Rightarrow\; x\geq9$. \quad \domainline{x\geq9} \quad Minus in front: \textbf{range $y\leq0$}. \; Starts at $(9,0)$.\\[4pt]
+\textbf{(c)} \; Odd index. \quad \domainline{\text{all real numbers}} \quad \textbf{Range: all real numbers.} \; Bends at $(7,0)$.\\[4pt]
+\textbf{(d)} \; Even index. \; Divide by $-1$ and \textbf{flip}:
+\[ -x+5\geq0 \;\Longrightarrow\; -x\geq-5 \;\Longrightarrow\; \frac{-x}{-1}\leq\frac{-5}{-1} \;\Longrightarrow\; x\leq5 \]
+\domainline{x\leq5} \quad Nothing in front: \textbf{range $y\geq0$}. \; Starts at $(5,0)$ and goes \emph{left}.}
+\say{\textbf{Three notes; the first is a correction to the slides.}\\
+(1) \textbf{8.2 slide 12 says (b)'s graph ``increases'' from $-\infty$ up to $(9,0)$. It does not.} Write and cross out:
+\[ \nope{g \text{ is increasing}} \qquad\qquad g(9)=0,\ \ g(13)=-2,\ \ g(18)=-3: \ \ g \text{ is \textbf{decreasing}} \]
+The slide's range, $y\leq0$, is right; the word is wrong. It matters because ``increasing'' did real work in Section 8.1: in Example~8.1.2(d), \emph{$V$ is increasing, so the range runs from the left end to the right end}. A student who believes slide 12 will run that argument backwards. (Slide 22 uses the same sentence for a graph that really does increase. Do not bring it up unless someone notices.) \textbf{Say ``the board is right, the slide is wrong'' once, plainly}, and move on.\\
+(2) \textbf{(d) has the error to write and cross out: the unflipped inequality.}
+\[ \nope{-x\geq-5 \;\Rightarrow\; x\geq-5} \qquad\text{and}\qquad \nope{x\geq5} \]
+Both appear on homework. \textbf{Check with $x=6$}: $\sqrt{-6+5}=\sqrt{-1}$, not real --- so $x\geq5$ cannot be the domain. \textbf{Check with $x=0$}: $\sqrt5$, fine, and $0\leq5$. Two test values settle it faster than the rule.\\
+(3) \textbf{The slides confirm every range on a calculator screen. Do not.} Point at the sign in front, say the range, move on. And (c) takes thirty seconds: ``odd index --- negatives are allowed --- all reals both ways.'' It is the contrast that makes (a), (b), (d) mean something.}
+\end{example}
+
+\youtry{Domain and range of $f(x)=\sqrt{2x-6}$ and of $g(x)=-\sqrt[3]{2x-6}$. \cuttable\ \ans{$f$: \; $2x-6\geq0$, \; $x\geq3$; \; range $y\geq0$. \quad $g$: odd index --- domain and range both all real numbers. (The minus does not matter for an odd root.)}}
+
+%---------------------------------------------------------------
+\segment{3. Domain and range from a graph \pnote{never cut (a), (c); (b) optional}}{6 min}
+
+\begin{example}[Find the domain and range from the graph. \pnote{graphs on 8.2 slides 18--19; point, do not redraw}]\label{ex:fromgraph}
+\begin{enumerate}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em]
+  \item[(a)] The curve that starts at $(-5,0)$ and rises to the right (arrow at the right end).
+  \item[(b)] The S-shaped curve through $(-5,0)$, arrows at both ends. \cuttable
+  \item[(c)] The curve that starts at $(5,0)$ and falls to the left (arrow at the left end).
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Inputs start at $-5$ and go right forever: \textbf{domain $x\geq-5$}. \; Outputs start at $0$ and go up forever: \textbf{range $y\geq0$}.\\[3pt]}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; Arrows both ways, both directions: \textbf{domain and range all real numbers}. An odd root.\\[3pt]}
+\end{optional}
+\ans{%
+\textbf{(c)} \; Inputs stop at $5$ and go left forever: \textbf{domain $x\leq5$}. \; Outputs stop at $0$ and go down forever: \textbf{range $y\leq0$}.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the edge of the picture}, in (c):
+\[ \nope{-6\leq y\leq0} \]
+The grid on slide 19 ends near $y=-6$; the graph does not. \textbf{The arrowhead means ``keeps going.''} If someone wants proof: this graph is $y=-\sqrt{5-x}$ (the slide does not say so, but it passes through $(5,0)$, $(0,-2.2)$, $(-35,-6.3)$), and at $x=-95$ it is at $-10$, below the picture.\\
+(2) \textbf{Read the domain off the $x$-axis and the range off the $y$-axis, separately.} The slides draw two arrows, one along each axis (slides 20--22); point at them. A student who reads both from the curve's ``corner'' writes the starting point twice.\\
+(3) \textbf{Tie back to Segment~1}: (a) is the shape of $\sqrt{x+5}$, (c) the shape of $-\sqrt{5-x}$. Where it starts is where the radicand is zero; which way it goes is the two signs. That is Segment~4 in one sentence.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Graphing \pnote{never cut (a), (c), (d); (b) optional}}{16 min}
+
+\begin{defbox}{Graphing a radical function}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Find the \textbf{domain}. The point where the radicand is $0$ is the start (even) or the bend (odd).
+  \item Make a table \textbf{backwards}: choose the \textbf{radicand} to be a perfect square ($0,1,4,9,16,\dots$) or cube ($0,\pm1,\pm8,\pm27,\dots$), \textbf{then solve for $x$}.
+  \item Plot, and connect with a smooth curve. \textbf{Arrow} on the end that keeps going.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Sketch the graph. Label and scale the axes.]\label{ex:graph}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=\sqrt{x+3}$ \qquad (b) \; $f(x)=-\sqrt{x-8}$ \cuttable \qquad (c) \; $g(x)=\sqrt[3]{x+5}$ \qquad (d) \; $h(x)=\sqrt{4-x}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; \domainline{x\geq-3} \; (Example~\ref{ex:domrange}(a)). \; Radicand $x+3=0,4,9,16$:\\[2pt]
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tabular}{c|cccc}
+$x+3$ & $0$ & $4$ & $9$ & $16$\\ \hline
+$x$ & $-3$ & $1$ & $6$ & $13$\\
+$f(x)$ & $0$ & $2$ & $3$ & $4$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[radsketch,xmin=-5,xmax=16,ymin=-1,ymax=5.5,xtick={-3,1,6,13},ytick={2,4}]
+\addplot[domain=-3:15,samples=120,thick,->] {sqrt(x+3)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-3,0)(1,2)(6,3)(13,4)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\\[4pt]}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; \domainline{x\geq8} \; Radicand $x-8=0,4,25,36$; every output negated:\\[2pt]
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tabular}{c|cccc}
+$x-8$ & $0$ & $4$ & $25$ & $36$\\ \hline
+$x$ & $8$ & $12$ & $33$ & $44$\\
+$f(x)$ & $0$ & $-2$ & $-5$ & $-6$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[radsketch,xmin=-3,xmax=50,ymin=-7,ymax=1,xtick={8,33},ytick={-2,-6}]
+\addplot[domain=8:48,samples=120,thick,->] {-sqrt(x-8)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(8,0)(12,-2)(33,-5)(44,-6)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\\[4pt]}
+\end{optional}
+\ans{%
+\textbf{(c)} \; \domainline{\text{all real numbers}} \; Radicand $x+5=-8,-1,0,1,8$:\\[2pt]
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tabular}{c|ccccc}
+$x+5$ & $-8$ & $-1$ & $0$ & $1$ & $8$\\ \hline
+$x$ & $-13$ & $-6$ & $-5$ & $-4$ & $3$\\
+$g(x)$ & $-2$ & $-1$ & $0$ & $1$ & $2$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[radsketch,xmin=-15,xmax=5,ymin=-2.6,ymax=2.6,xtick={-13,-5,3},ytick={-2,2}]
+\addplot[domain=-14.5:4.5,samples=200,thick,<->] {sign(x+5)*abs(x+5)^(1/3)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-13,-2)(-6,-1)(-5,0)(-4,1)(3,2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\\[4pt]
+\textbf{(d)} \; \domainline{x\leq4} \; ($4-x\geq0$). \; Radicand $4-x=0,4,16,25$:\\[2pt]
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tabular}{c|cccc}
+$4-x$ & $0$ & $4$ & $16$ & $25$\\ \hline
+$x$ & $4$ & $0$ & $-12$ & $-21$\\
+$h(x)$ & $0$ & $2$ & $4$ & $5$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[radsketch,xmin=-24,xmax=6,ymin=-1,ymax=6,xtick={-21,-12,4},ytick={2,4}]
+\addplot[domain=-23:4,samples=160,thick,<-] {sqrt(4-x)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(4,0)(0,2)(-12,4)(-21,5)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is the start on the wrong side}, in (a):
+\[ \nope{\sqrt{x+3}\ \text{starts at}\ x=3} \]
+\textbf{Check}: $f(3)=\sqrt6\approx2.45$, not $0$; $f(-3)=\sqrt0=0$. The start is where the \emph{radicand} is zero --- solve $x+3=0$, do not read the sign. Same in (d): $4-x=0$ gives $x=4$.\\
+(2) \textbf{``Choose the radicand, then solve for $x$'' is the whole trick.} Ask the room why the slides chose $x=1,6,13$ for (a) --- someone will see $4,9,16$. A student who picks $x=0,1,2,3$ gets $\sqrt3,\sqrt4,\sqrt5,\sqrt6$: not wrong, just unplottable. \textbf{For (c), the slides use $x+5=\pm64$} ($x=-69$ and $59$), which squeezes the bend into a corner of the grid. The board uses $\pm1$ and $\pm8$; the $\pm1$ points are what show the bend. Both tables are right.\\
+(3) \textbf{The four shapes, said while pointing at all four sketches}: the sign \emph{in front} says up or down; the sign \emph{on $x$} says right or left. (a) up--right, (b) down--right, (d) up--left; (c) goes both ways. Then the payoff from Segment~2: \textbf{same two signs, increasing; different signs, decreasing} --- (a) increases, (b) and (d) decrease. That is slide 12's error, settled by looking. And Example~3(a) on the slides is Example~1(a) again: the domain is already on the board --- say so; it is why Step 1 is fast.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Domain} & Even index: \textbf{radicand $\geq0$}, solve (flip if you divide by a negative). Odd index: all reals.\\
+\textbf{Range} & $\sqrt{\ \ }$ alone: $y\geq0$. Minus in front: $y\leq0$. Odd index: all reals.\\
+\textbf{Graph} & Starts (or bends) where the radicand is $0$. Table: choose the radicand, solve for $x$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+The domain of an even root is wherever the radicand is at least zero, the graph starts where the radicand is exactly zero, and the sign in front decides whether it goes up or down.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 8.2 --- More Radical Graphs \vidtag}{video}
+
+\begin{example}[Find the domain and range. \vidtag]
+(a)~$g(x)=-\sqrt{x+6}$ \qquad\qquad (b)~$h(x)=\sqrt{10-2x}$
+\ans{\\[4pt]
+\textbf{(a)} \; $x+6\geq0$: \; domain $x\geq-6$; \; minus in front: range $y\leq0$.\\[3pt]
+\textbf{(b)} \; $10-2x\geq0 \Rightarrow -2x\geq-10 \Rightarrow x\leq5$ (flip!). \; Domain $x\leq5$; \; range $y\geq0$.\\[3pt]
+Watch out, in (b): \; $\nope{x\geq5}$ \; --- test $x=6$: $\sqrt{-2}$ is not real.}
+\end{example}
+
+\begin{example}[Find the domain and range. The arrow means the graph keeps going. \vidtag]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,width=0.42\linewidth,height=4.6cm,
+  xmin=-7,xmax=4,ymin=-4,ymax=1,xtick={-6,-4,-2,0,2},ytick={-3,-2,-1}]
+  \addplot[domain=-6.5:3,samples=120,thick,<-]{-sqrt(3-x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\ans{%
+Starts at $(3,0)$, goes left and down: \; domain $x\leq3$; \; range $y\leq0$.\\[2pt]
+Watch out: \; $\nope{-3\leq y\leq0}$ \; --- that is where the picture stops, not the graph.}
+\end{example}
+
+\begin{example}[Make a table and sketch the graph of $g(x)=-\sqrt{x+4}$. Is it increasing or decreasing? \vidtag]
+\ans{%
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+Domain $x\geq-4$. Choose the radicand $0,1,4,9$:\\[2pt]
+\begin{tabular}{c|cccc}
+$x+4$ & $0$ & $1$ & $4$ & $9$\\\hline
+$x$ & $-4$ & $-3$ & $0$ & $5$\\
+$g(x)$ & $0$ & $-1$ & $-2$ & $-3$
+\end{tabular}\\[4pt]
+Decreasing. Range $y\leq0$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[vidpar,width=\linewidth,height=4.4cm,xmin=-5,xmax=7,ymin=-4,ymax=0.8,xtick={-4,-3,5},ytick={-3,-2,-1}]
+\addplot[domain=-4:6.5,samples=120,thick,->]{-sqrt(x+4)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-4,0)(-3,-1)(0,-2)(5,-3)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+\end{example}
+
+\begin{example}[{Make a table and sketch the graph of $h(x)=\sqrt[3]{x-1}$. Give the domain and range.} \vidtag]
+\ans{%
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+All reals. Choose the radicand $-8,-1,0,1,8$:\\[2pt]
+\begin{tabular}{c|ccccc}
+$x-1$ & $-8$ & $-1$ & $0$ & $1$ & $8$\\\hline
+$x$ & $-7$ & $0$ & $1$ & $2$ & $9$\\
+$h(x)$ & $-2$ & $-1$ & $0$ & $1$ & $2$
+\end{tabular}\\[4pt]
+Domain and range: all real numbers. Bends at $(1,0)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[vidpar,width=\linewidth,height=4.4cm,xmin=-9,xmax=11,ymin=-2.6,ymax=2.6,xtick={-7,1,9},ytick={-2,2}]
+\addplot[domain=-8.5:10.5,samples=200,thick,<->]{sign(x-1)*abs(x-1)^(1/3)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-7,-2)(0,-1)(1,0)(2,1)(9,2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W9_D2.tex, which covered
+%  8.2, 8.3. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Seventy-five minutes, two sections of Chapter 8, and one object --
+%  the RADICAND -- running through both. Section 8.2 is W9_D1's closing
+%  idea (the forbidden input) turned into a graph: the radicand of an
+%  even root must be >= 0, which gives the domain; the radicand equals 0
+%  where the graph starts; and choosing the radicand to be a perfect
+%  square is how every table on the slides was built. Section 8.3 is
+%  combining like terms with a radical as the "variable": like radicals
+%  have the same index and the same radicand, the coefficients add, and
+%  the radicand never changes. The thread from W9_D1: the product
+%  property splits products, never sums -- and today, read backwards,
+%  a sum of radicals never merges into one radical.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Read the radicand first. In a
+%  radical function it tells you where the graph starts and where it is
+%  allowed to go; in a sum of radicals it tells you what combines -- and
+%  when you add, the radicand never changes." Say it in Segment 1, say
+%  it again in Segment 5 when 3 sqrt5 + 7 sqrt5 becomes 10 sqrt5, and
+%  say it exactly the same way both times.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- index, radicand, principal root, "even root of a negative is
+%       not real" (W9_D1, Segment 8)
+%    -- simplifying a radical: exponent / index, quotient out, remainder
+%       in (W9_D1, Segment 9) -- 8.3 cannot start without it; see the
+%       front matter if W9_D1 stopped early
+%    -- solving a linear inequality, INCLUDING flipping the sign when
+%       dividing by a negative -- Example 25(d) needs it
+%    -- increasing/decreasing, and "if V is increasing the range runs
+%       from the left end to the right end" (W9_D1, Example 22(d))
+%    -- combining like terms; the distributive property
+%    -- perfect squares to 15^2 and perfect cubes to 5^3
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every worked solution, table, and
+%  graph in both decks was checked against the function it claims to
+%  show. Every number is right. 8.2 HAS ONE WRONG SENTENCE, and it must
+%  be corrected on the projector (Segment 2):
+%    -- 8.2 slide 12 says the graph of g(x) = -sqrt(x - 9) "increases
+%       from negative infinity up to" (9, 0). g is DECREASING: x = 9, 13,
+%       18 gives g = 0, -2, -3. The range it states (y <= 0) is right.
+%       The deck uses the same sentence on slide 22 for -sqrt(5 - x),
+%       which really is increasing -- so the two graphs that go in
+%       opposite directions are described with the same words, and one
+%       of the two descriptions is wrong.
+%  Three smaller things, flagged in green where they come up:
+%    -- 8.2 Example 3(a) graphs the same function as Example 1(a),
+%       sqrt(x + 3). Use it: the domain is already on the board.
+%    -- The 8.3 deck has ONE example. It never simplifies a numeric
+%       radical before combining, never combines cube roots, and never
+%       shows two radicals that simplify and STILL do not combine. The
+%       board adds Example 29 (not in the deck) for exactly those.
+%    -- 8.3 slide 6 defines like radicals as having the "same variable
+%       part" outside. That is stricter than necessary (x sqrt5 + 3 sqrt5
+%       = (x + 3) sqrt5 is legal algebra); follow the book, and answer it
+%       only if asked. See Segment 6.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). The images are correct; the descriptions are not:
+%    -- 8.2 slide 7 reads x >= -10 as "x greater than negative 10".
+%    -- 8.2 slide 12 reads -sqrt(x - 9) as sqrt(x - 9).
+%    -- 8.2 slide 13 reads the calculator's cube root as a square root.
+%    -- 8.2 slide 18 places the S-curve's left end at (-40, -30); it is
+%       about (-40, -3.3).
+%    -- 8.2 slide 22 drops both minus signs: "(infinity, 5)" for
+%       (-infinity, 5] and "(infinity, 0" for (-infinity, 0].
+%    -- 8.2 slide 31 reads the function as -sqrt(x - 3) and the first
+%       x-value as -8; the image says -sqrt(x - 8) and 8.
+%  Six in one deck. Worth one email to whoever posts decks.

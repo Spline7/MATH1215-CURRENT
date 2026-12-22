@@ -1,0 +1,360 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 4.1 -- Quadratic Functions and Parabolas
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W10_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{4.1}{Quadratic Functions and Parabolas}
+\lecturetime{26}{21}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{What makes a function quadratic (Segment 1)}
+\pace{0:05}{0:10}{Vertex form into standard form (Segment 2)}
+\pace{0:10}{0:16}{The parabola: vertex, increasing, decreasing (Segment 3)}
+\pace{0:16}{0:22}{Reading a parabola (Segment 4)}
+\optpace{0:22}{0:24}{What the vertex means (Segment 5)}
+\pace{0:24}{0:26}{Close (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Quadratic function and Parabolas.}
+
+\begin{cutlist}{5}{21}
+  \item \cut{\textbf{Example~\ref{ex:quad}(e)}, $2\sqrt x+1$} (1 min) --- (d) is the trap; (e) is a one-sentence tie to 8.5.
+  \item \cut{\textbf{Example~\ref{ex:std}(b)}, $T(m)$ into standard form} (2 min) --- (a) is the technique; (b) adds a minus sign out front. Assign it.
+  \item \cut{\textbf{Example~\ref{ex:mean}}, the vertex in a table} (2 min) --- the only place the vertex gets a meaning in words; cut it late, and if you cut it, say Example~\ref{ex:read}(b)'s meaning sentence anyway.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``New chapter. Look back at Example~8.5.2(a): squaring gave us $x^2-x-6=0$. You have been \emph{solving} quadratics since Chapter 7. Now a quadratic gets to be a function, and gets a graph.'' (This assumes Chapters 7 and 8 come before Chapter 4, the order used in Fall 2026.)}
+
+%---------------------------------------------------------------
+\segment{1. What makes a function quadratic \pnote{never cut (a)--(d); (e) optional}}{5 min}
+
+\begin{defbox}{Quadratic function}
+A function that can be written in either form, with $a\neq0$:\\[3pt]
+\textbf{Standard form} \; $f(x)=ax^2+bx+c$ \qquad\qquad \textbf{Vertex form} \; $f(x)=a(x-h)^2+k$\\[3pt]
+$b$, $c$, $h$, $k$ can be zero. \textbf{Only $a$ cannot}: no $x^2$ term, no quadratic.\\[2pt]
+\textbf{To decide: multiply out and simplify.} Quadratic if an $x^2$ term survives and no higher power appears.
+\end{defbox}
+
+\begin{example}[Is the function quadratic? If it is, write it in standard form and give $a$, $b$, $c$.]\label{ex:quad}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=5-x^2$ \qquad (b) \; $N(t)=-0.036t^2+0.176t+5.136$ \qquad (c) \; $g(x)=(x+5)(x-8)$\\[2pt]
+  (d) \; $h(x)=(x+2)^2-x^2$ \qquad (e) \; $k(x)=2\sqrt x+1$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Yes. \; $f(x)=-x^2+0x+5$: \; $a=-1$, $b=0$, $c=5$.\\[3pt]
+\textbf{(b)} \; Yes, already standard: \; $a=-0.036$, $b=0.176$, $c=5.136$. \; Decimals are allowed.\\[3pt]
+\textbf{(c)} \; FOIL: \; $x^2-8x+5x-40=x^2-3x-40$. \; Yes: \; $a=1$, $b=-3$, $c=-40$.\\[3pt]
+\textbf{(d)} \; $x^2+4x+4-x^2=4x+4$. \quad \textbf{The $x^2$'s cancel: $a=0$. Not quadratic --- linear.}}
+\begin{optional}
+\ans{%
+\textbf{(e)} \; $\sqrt x=x^{1/2}$ (8.5 slide 5). Power $\tfrac12$, not $2$: \textbf{not quadratic.}}
+\end{optional}
+\say{\textbf{Three notes; the first is why this example exists.}\\
+(1) \textbf{The error to write and cross out is deciding by looking}, in (d):
+\[ \nope{h(x)=(x+2)^2-x^2\ \text{is quadratic}} \]
+It has two squares in it and it is a line. \textbf{Check with $x=1$}: $(3)^2-1=8$ and $4(1)+4=8$. Slide 13's sentence, ``the only constant that cannot be zero is $a$,'' is for exactly this: multiply out first, \emph{then} decide. And watch them expand: term by term gives $x^2+4-x^2=4$, a constant, also wrong --- $x=1$ catches it too ($4\neq8$).\\
+(2) \textbf{(a) and (c) are a pair}: (a) is standard form written in the wrong order, (c) is slide 14 --- no visible $x^2$ until you FOIL. ``Standard form is a \emph{form}; the function was quadratic before you rewrote it.'' $b=0$ in (a) is fine; slide 13 says so.\\
+(3) \textbf{(b) is slide 5's $N(t)$}: the letter does not have to be $x$, and the coefficients do not have to be integers. Fifteen seconds. If you do (e), one sentence: ``$\sqrt x$ is a power of $\tfrac12$ --- Section 8.1.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Vertex form into standard form \pnote{never cut (a); (b) optional}}{5 min}
+
+\begin{example}[Multiply out and write in standard form. \pnote{(a) is slide 15}]\label{ex:std}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $f(x)=2(x-3)^2+5$ \qquad (b) \; $T(m)=-(m-8)^2+72$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Square first --- FOIL: \; $f(x)=2(x^2-6x+9)+5$ \; Distribute the 2: \; $2x^2-12x+18+5=2x^2-12x+23$\\[2pt]
+\hspace*{1em}Check $x=0$: \; vertex form $2(9)+5=23$; \; standard form $c=23$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $T(m)=-(m^2-16m+64)+72=-m^2+16m-64+72=-m^2+16m+8$\\[2pt]
+\hspace*{1em}Check $m=0$: \; $-64+72=8$ \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is multiplying before squaring}, in (a):
+\[ \nope{2(x-3)^2+5=(2x-6)^2+5=4x^2-24x+41} \]
+\textbf{Check with $x=0$}: $2(-3)^2+5=23$, but $(-6)^2+5=41$. Order of operations: the exponent belongs to $(x-3)$ alone, so it goes first. And $(x-3)^2$ is FOIL, $x^2-6x+9$, not $x^2+9$ --- slide 15 writes out all four FOIL terms, $x^2-3x-3x+9$.\\
+(2) \textbf{The $x=0$ check is free on every conversion.} In standard form $f(0)=c$, so plug $0$ into the vertex form and compare with $c$. Ten seconds, and it catches both errors in note (1).\\
+(3) \textbf{In (b), the minus sign out front distributes over all three terms}: $-64$, not $+64$. If someone says ``the vertex is $(8,72)$,'' they are right --- ``yes, and that is next class.'' Do not explain it.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. The parabola: vertex, increasing, decreasing \pnote{never cut}}{6 min}
+
+\begin{defbox}{Parabolas \quad(slides 7--11)}
+The graph of a quadratic function is a \textbf{parabola}: a U (opens upward) or an upside-down U (opens downward).\\[2pt]
+The \textbf{vertex} is where it turns around. Opens up: the vertex is the \textbf{lowest} point, a \textbf{minimum}. Opens down: the \textbf{highest} point, a \textbf{maximum}.\\[2pt]
+\textbf{Increasing / decreasing: read left to right}, answer with \textbf{$x$-values}. They switch at the vertex's $x$.
+\end{defbox}
+
+\begin{example}[Make a table and graph $f(x)=x^2$. Give the vertex, and where $f$ is increasing and decreasing. \pnote{slides 16--17}]\label{ex:basic}
+\ans{%
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\begin{tabular}{c|ccccccc}
+$x$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$\\\hline
+$f(x)$ & $9$ & $4$ & $1$ & $0$ & $1$ & $4$ & $9$
+\end{tabular}\\[6pt]
+Opens upward. \; \textbf{Vertex $(0,0)$}, a minimum.\\[2pt]
+Decreasing for $x<0$; \; increasing for $x>0$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[radsketch,width=\linewidth,height=4.6cm,xmin=-3.8,xmax=3.8,ymin=-1,ymax=10.5,
+  xtick={-3,...,3},ytick={2,4,...,10}]
+\addplot[domain=-3.2:3.2,samples=60,thick]{x^2};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-3,9)(-2,4)(-1,1)(0,0)(1,1)(2,4)(3,9)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+\say{\textbf{Three notes; the second is the central sentence.}\\
+(1) \textbf{The error to write and cross out is reading the left half outward from the vertex}:
+\[ \nope{f(x)=x^2\ \text{is increasing for}\ x<0} \]
+From the vertex, the left arm ``goes up.'' \textbf{Check with two test values}: $x=-3$ gives $9$, $x=-1$ gives $1$. The input went \emph{up} and the output went \emph{down}: decreasing. ``Left to right, always'' --- slide 21 is the only place the deck says it. And the answer is about $x$: ``increasing when $y>0$'' is a different wrong answer; watch for it.\\
+(2) \textbf{Point at the table and say the central sentence}: ``$-3$ and $3$ both give $9$. Squaring forgets the sign --- in a function, that folds the graph into a U, and the vertex is where it turns.'' Same fact that manufactured $x=-2$ in Example~8.5.2. Every output above $0$ comes from two inputs; $0$ comes from one, and that is the vertex.\\
+(3) \textbf{Project slides 9 and 10; do not redraw them.} One sentence each: ``Opens up, vertex $(4,1)$, minimum $1$; decreasing for $x<4$, increasing for $x>4$.'' ``Opens down, vertex $(5,4)$, maximum $4$; increasing for $x<5$, decreasing for $x>5$.'' The inequality flips at the vertex's $x$. The deck uses strict $<$ and $>$; at the vertex itself the graph is doing neither. Follow the deck.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Reading a parabola \pnote{never cut}}{6 min}
+
+\begin{example}[Use the graph of $f$ to estimate each. \pnote{4.1 Example 1, slides 19--22 --- project slide 19}]\label{ex:read}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givengraph,xmin=-2.5,xmax=10.5,ymin=-5.5,ymax=5.5,
+  xtick={-2,...,10},ytick={-5,...,5}]
+\addplot[domain=-1.25:5.25,samples=80]{-0.75*(x-2)^2+3};
+\node[font=\scriptsize,anchor=west] at (axis cs:2.8,3.1) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Where is $f$ increasing? Decreasing? Use inequalities. \qquad (b) \; The vertex. What does it mean?\\[2pt]
+  (c) \; The $x$-intercept(s) \qquad (d) \; The $y$-intercept \qquad (e) \; $f(5)$ \qquad (f) \; The $x$-value(s) with $f(x)=-2$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Left to right: increasing for $x<2$, decreasing for $x>2$.\\[3pt]
+\textbf{(b)} \; $(2,3)$. Opens down, so a \textbf{maximum}: the largest output of $f$ is $3$, and it happens at $x=2$.\\[3pt]
+\textbf{(c)} \; $(0,0)$ and $(4,0)$ \qquad \textbf{(d)} \; $(0,0)$ \qquad \textbf{(e)} \; $f(5)\approx-3.5$\\[3pt]
+\textbf{(f)} \; Horizontal line $y=-2$; it crosses twice: \; $x\approx-0.5$ and $x\approx4.5$.}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is swapping input and output}, in (f):
+\[ \nope{f(x)=-2,\ \text{so}\ x=-2} \]
+\textbf{Check}: go to $x=-2$ on the graph --- the curve is below the bottom of the window there. $-2$ is an \emph{output}: draw the horizontal line $y=-2$ and read off the inputs. \textbf{(e) and (f) are a pair}: (e) gives the input and asks for the output; (f) gives the output and asks for the inputs --- and gets two, because squaring forgets the sign.\\
+(2) \textbf{The symmetry check, said not written}: the two answers to (f) are equally far from the vertex's $x$ --- $\tfrac{-0.5+4.5}2=2$. So are the intercepts: $\tfrac{0+4}2=2$. If a student's two readings do not average to the vertex's $x$, one of them is off. In (c)/(d), the origin is \emph{both} intercepts --- students list it once and stop; ask ``is $(0,0)$ on the $y$-axis too?''\\
+(3) \textbf{The deck's estimates are fine; do not correct them.} The curve is $-\tfrac34(x-2)^2+3$ (for you, not the board), so $f(5)=-3.75$ and (f) is $x\approx-0.58,\ 4.58$. Accept anything from $-3.5$ to $-4$ in (e). \textbf{No projector?} Sketch through $(-1,-3.75)$, $(0,0)$, $(1,2.25)$, $(2,3)$, $(3,2.25)$, $(4,0)$, $(5,-3.75)$ --- that is also the point list to give a student using the posted deck's alt text, which omits the vertex and intercepts.}
+\end{example}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. What the vertex means \pnote{optional; not in the deck --- slide 5's $T(m)$}}{2 min}
+
+\begin{example}[For $T(m)=-(m-8)^2+72$, complete the table. Find the vertex and say what it means.]\label{ex:mean}
+\ans{%
+\begin{tabular}{c|ccccc}
+$m$ & $6$ & $7$ & $8$ & $9$ & $10$\\\hline
+$T(m)$ & $68$ & $71$ & $72$ & $71$ & $68$
+\end{tabular}\\[4pt]
+Vertex $(8,72)$, a \textbf{maximum}: the largest value of $T$ is $72$, and it happens when $m=8$.\\[2pt]
+Increasing for $m<8$, decreasing for $m>8$.}
+\end{example}
+\end{optional}
+\say{\textbf{One note, if you did it.} The table is symmetric about $m=8$ because squaring forgets the sign: $m=6$ and $m=10$ both make $(m-8)^2=4$. The meaning sentence is the objective (slide 3, ``explain its meaning''): \emph{the vertex's $y$ is the largest or smallest output; the vertex's $x$ is where it happens.} If you cut this example, say that sentence at Example~\ref{ex:read}(b). And if anyone notices $8$ and $72$ in the formula: ``next class.''}
+
+%---------------------------------------------------------------
+\segment{6. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Quadratic} & $ax^2+bx+c$ or $a(x-h)^2+k$, with $a\neq0$. \textbf{Multiply out, then decide.}\\
+\textbf{Parabola} & A U or an upside-down U. Turns at the \textbf{vertex}: minimum if up, maximum if down.\\
+\textbf{Inc / Dec} & Read left to right, answer in $x$-values. They switch at the vertex's $x$.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentences to close on}
+Squaring forgets the sign: $(-2)^2=2^2$.
+\\[3pt]
+In a function that folds the graph into a U: every output but one comes from two inputs, and the vertex, where the graph turns, is its lowest or highest point.
+\end{talkbox}
+
+\say{\textbf{One question worth asking if you have ninety seconds}: ``For what $x$ is $x^2=-4$? Look at the graph.'' The lowest point is the vertex, $0$; the graph never reaches $-4$.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 4.1 --- More Quadratic Functions \vidtag}{video}
+
+\begin{example}[Is the function quadratic? If it is, write it in standard form and give $a$, $b$, $c$. \vidtag]
+(a)~$g(x)=(2x-1)(x+4)$ \qquad\qquad (b)~$k(x)=(x-3)^2-(x+1)^2$
+\ans{\\[4pt]
+\textbf{(a)} \; FOIL: $2x^2+8x-x-4=2x^2+7x-4$. \; Yes: \; $a=2$, $b=7$, $c=-4$.\\[3pt]
+\textbf{(b)} \; $(x^2-6x+9)-(x^2+2x+1)=-8x+8$. \; The $x^2$'s cancel: \textbf{not quadratic} (linear).\\[3pt]
+Watch out, in (b): \; $\nope{(x-3)^2=x^2+9}$ \; --- the square of a binomial has a middle term.}
+\end{example}
+
+\begin{example}[Multiply out and write in standard form. Check with $x=0$. \vidtag]
+(a)~$g(x)=3(x-2)^2+1$ \qquad\qquad (b)~$h(x)=-2(x+1)^2+5$
+\ans{\\[4pt]
+\textbf{(a)} \; Square first: $3(x^2-4x+4)+1=3x^2-12x+12+1=3x^2-12x+13$. \quad Check: $3(4)+1=13$ \checkmark\\[3pt]
+\textbf{(b)} \; $-2(x^2+2x+1)+5=-2x^2-4x-2+5=-2x^2-4x+3$. \quad Check: $-2+5=3$ \checkmark\\[3pt]
+Watch out, in (a): \; $\nope{3(x-2)^2=(3x-6)^2}$ \; --- square first, then multiply by $3$.}
+\end{example}
+
+\begin{example}[Make a table and graph $g(x)=(x-2)^2$. Give the vertex, and say where $g$ is increasing and decreasing. \vidtag]
+\ans{%
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+\begin{tabular}{c|ccccc}
+$x$ & $0$ & $1$ & $2$ & $3$ & $4$\\\hline
+$g(x)$ & $4$ & $1$ & $0$ & $1$ & $4$
+\end{tabular}\\[6pt]
+Opens up. \textbf{Vertex $(2,0)$}, a minimum.\\[2pt]
+Decreasing for $x<2$; increasing for $x>2$.\\[4pt]
+Watch out: \; $\nope{\text{increasing for } x<2}$ \; --- read left to right: $x=0\to4$, $x=1\to1$, outputs go \emph{down}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[vidpar,width=\linewidth,xmin=-1,xmax=5,ymin=-1,ymax=5,xtick={1,2,3,4},ytick={2,4}]
+\addplot[domain=-0.2:4.2,samples=60,thick]{(x-2)^2};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(0,4)(1,1)(2,0)(3,1)(4,4)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+\end{example}
+
+\begin{example}[Use the graph of $f$. \vidtag]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[givensketch,width=0.5\linewidth,height=5.2cm,
+  xmin=-3,xmax=5,ymin=-5,ymax=6.5,
+  xtick={-3,...,5},ytick={-5,...,6}]
+  \addplot[domain=-2.3:4.3,samples=80,thick]{(x-1)^2-4};
+  \node[font=\scriptsize,anchor=west] at (axis cs:3.6,3.5) {$f$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(a)~Give the vertex. Is it a maximum or a minimum? Where is $f$ increasing? Decreasing?\\[3pt]
+(b)~Give the horizontal and vertical intercepts, and every $x$ with $f(x)=5$.
+\ans{\\[4pt]
+\textbf{(a)} \; Vertex $(1,-4)$, a \textbf{minimum}. \; Decreasing for $x<1$; increasing for $x>1$.\\[3pt]
+\textbf{(b)} \; Horizontal: $(-1,0)$, $(3,0)$. \; Vertical: $(0,-3)$. \; Line $y=5$ crosses at $x=-2$ and $x=4$ (twins across $x=1$).\\[3pt]
+Watch out, in (b): \; $\nope{f(x)=5\text{, so } x=5}$ \; --- $5$ is an \emph{output}.}
+\end{example}
+
+\begin{example}[A ball is tossed upward. Its height in feet after $t$ seconds is $h(t)=-16(t-2)^2+70$. Complete the table, find the vertex, and say what it means. \vidtag]
+\begin{center}
+\begin{tabular}{c|ccccc}
+$t$ & $0$ & $1$ & $2$ & $3$ & $4$\\\hline
+$h(t)$ & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000}
+\end{tabular}
+\end{center}
+\ans{%
+$h(0)=-64+70=6$, \; $h(1)=54$, \; $h(2)=70$, \; $h(3)=54$, \; $h(4)=6$.\\[3pt]
+Vertex $(2,70)$, a \textbf{maximum}: the ball reaches its greatest height, $70$ feet, after $2$ seconds.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W10_D2.tex, which covered
+%  4.1. Segment and example numbers in
+%  these notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT THIS DAY IS
+%  ----------------
+%  Fifty minutes, the second half of 8.5 and all of 4.1. Two sections
+%  from two chapters, and they fit in one short class only because they
+%  run on one fact: SQUARING FORGETS THE SIGN. (-3)^2 = 3^2 = 9. In an
+%  equation (8.5) that is why squaring both sides can manufacture an
+%  answer the original rejects, so every answer is checked. In a
+%  function (4.1) that is why the graph of x^2 is a U: 3 and -3 land at
+%  the same height, so a graph that went down must come back up, and it
+%  turns around at the vertex. Example 37's x = -2 and the left half of
+%  the parabola are the same phenomenon.
+%
+%  THE CENTRAL FACT ABOUT THIS LESSON. "Squaring forgets the sign. In
+%  an equation that manufactures answers, so every answer gets checked
+%  in the original. In a function that folds the graph into a U, and the
+%  vertex is where it turns." Say the first two sentences in Segment 1
+%  and the third in Segment 6, and say all three, the same way, in the
+%  close.
+%
+%  WHAT YOU CAN ASSUME THEY HAVE:
+%    -- W9_D3 Segment 8: the Solving box and Example 36 (isolate, square,
+%       check) -- today opens with the next step
+%    -- (3+sqrt x)^2 = 9 + 6 sqrt x + x, W9_D3 Example 32(d) -- the
+%       corner it lived in is gone; it goes back up before Segment 1
+%    -- solving a quadratic by factoring (Example 37(a) needs it)
+%    -- the principal square root is never negative (W9_D1, Segment 8)
+%    -- FOIL, and (a+b)^2 is NOT a^2 + b^2
+%    -- function notation, f(5), intercepts, reading a graph
+%    -- increasing / decreasing for lines (slide 7 of the 4.1 deck says
+%       "we have learned that a line does not change its direction")
+%
+%  THE PUBLISHER SLIDES THIS TIME. Every number in the 4.1 deck was
+%  checked against its graphs: every one is right, and there is NO
+%  WRONG SENTENCE to correct on the projector today. The 4.1 deck is 22
+%  slides with ONE example (slides 19-22). What it leaves out:
+%    -- 8.5 (carried): THE 8.5 DECK NEVER SHOWS AN EXTRANEOUS ANSWER.
+%       Its steps box (slide 6) says "some answers might not check," and
+%       then nine answers are checked and all nine pass. Board Example 37
+%       (not in the deck) is where one fails. Never cut it.
+%    -- 4.1 slide 13 says "any function that can be put into either of
+%       these two forms is a quadratic function," and slide 14 shows a
+%       factored form that turns out to be quadratic. The deck never
+%       shows the other direction: something with squares in it that is
+%       NOT quadratic because the x^2 terms cancel. Board Example 41(d)
+%       (not in the deck) is that case -- it is what "a cannot be zero"
+%       (slide 13) is for.
+%    -- Slides 9 and 10 state increasing / decreasing intervals and never
+%       say how they were decided. "Reading the graph from left to
+%       right" appears only inside slide 21's solution. The board makes
+%       it a rule and checks it with two test values (Example 43).
+%    -- The deck defines vertex form (slide 6) and never says what a, h,
+%       k do. That is CORRECT for 4.1 -- it is Section 4.2's job. Do not
+%       teach "the vertex is (h, k)" or "a < 0 opens down" today. When a
+%       student notices that T(m) = -(m-8)^2 + 72 has its vertex at
+%       (8, 72), say "yes -- next class," and move on.
+%    -- The three graphs (slides 9, 10, 19) come with no equations. For
+%       you only, they are consistent with f(x) = (1/2)(x-4)^2 + 1,
+%       f(x) = -(1/2)(x-5)^2 + 4 and f(x) = -(3/4)(x-2)^2 + 3. So slide
+%       22's f(5) ~ -3.5 is an estimate of -3.75, and its x ~ -0.5,
+%       4.5 are estimates of 2 -+ sqrt(20/3) ~ -0.58, 4.58. Both are fair
+%       readings of the graph. Do not correct the deck; do not put the
+%       formula on the board.
+%  And the alt text (only matters to a student using a screen reader on
+%  the posted deck). One description is a problem this time:
+%    -- 4.1 slide 19: the graph for the deck's only example is described
+%       as passing through (1, 2), (3, 2) and (5, -4). Those are rounded
+%       (the curve is at 2.25, 2.25 and -3.75), and the description never
+%       mentions the vertex (2, 3) or the intercepts (0, 0) and (4, 0). A
+%       student who cannot see the image cannot answer parts (b), (c),
+%       (d) or (f). If anyone in the room uses the posted deck that way,
+%       give them the point list in Example 44's note.
+%  The rest of the 4.1 alt text was checked and is fine.

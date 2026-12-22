@@ -1,0 +1,121 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Chapter 6 Review -- in the format of the final
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W16_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturereview{6}{In the Format of the Final}
+\lecturetime{16}{14}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{Inverses, points, graphs, and evaluating (Segment 1)}
+\pace{0:09}{0:14}{Condensing (Segment 2)}
+\pace{0:14}{0:16}{Close (Segment 3)}
+\end{pacingplan}
+
+\colorkey{}
+
+\begin{cutlist}{2}{14}
+  \item \cut{\textbf{Example~\ref{ex:condense}(b)}} (2 min) --- the $\tfrac12$ coefficient. If cut, say: ``$\tfrac12$ goes up as a square root.''
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``The last part of today is Chapter 6 the way the final asks it. Same kinds of questions, different numbers. Do each one yourself first; I'll give you a minute, then we go over it.''}
+
+%---------------------------------------------------------------
+\segment{1. Inverses, points, graphs, and evaluating \pnote{core --- exam Q5, Q6}}{9 min}
+
+\needspace{16\baselineskip}
+\begin{example}[Let $f(x)=6^x$. \; (a) Find $\inv f(x)$. \; (b) Find $f(-1)$, $f(0)$, $f(1)$, $f(2)$. \; (c) List four points on the graph of $\inv f$. \; (d) Which two points tell the graph of $6^x$ from the graph of $2^x$? \pnote{board only --- Q5 format}]\label{ex:invreview}
+\ans{%
+\textbf{(a)} \; $\inv f(x)=\log_6x$. \qquad
+\textbf{(b)} \; $\tfrac16$, \; $1$, \; $6$, \; $36$. \qquad
+\textbf{(c)} \; Swap: \; $(\tfrac16,-1)$, \; $(1,0)$, \; $(6,1)$, \; $(36,2)$.\\[4pt]
+\textbf{(d)} \; $(1,6)$ on $6^x$ \; and \; $(6,1)$ on $\log_6x$ --- the anchor $(b,1)$. \; $(0,1)$ and $(1,0)$ are on \emph{every} pair.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[expsketch,width=0.46\linewidth,height=0.46\linewidth,
+  xmin=-2,xmax=8,ymin=-2,ymax=8,xtick={-2,2,4,6,8},ytick={-2,2,4,6,8},
+  title={\scriptsize\color{\answercolor}(d) $6^x$, $\log_6x$, and $y=x$}]
+  \addplot[domain=-2:1.16,samples=60,thick]{6^x};
+  \addplot[domain=-2:1.16,samples=60,thick] ({6^x},{x});
+  \addplot[domain=-2:8,dashed]{x};
+  \addplot[only marks,mark=*,mark size=1.4pt] coordinates {(0,1) (1,6) (1,0) (6,1)};
+  \node[font=\tiny,color=\answercolor,anchor=west] at (axis cs:1.1,6) {$(1,6)$};
+  \node[font=\tiny,color=\answercolor,anchor=north] at (axis cs:6,0.9) {$(6,1)$};
+  \node[font=\tiny,color=\answercolor,anchor=west] at (axis cs:8,1.2) {$\log_6x$};
+  \node[font=\tiny,color=\answercolor,anchor=south] at (axis cs:1.16,8) {$6^x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}}
+\say{\textbf{Four notes.}\\
+(1) \textbf{The error to write and cross out is swapping only some points}, in (c):
+\[ \nope{(-1,\tfrac16),\;(1,0),\;(6,1),\;(36,2)} \]
+\textbf{Check}: the first point wasn't swapped --- it's still on $6^x$. ``Swap \emph{every} pair. A negative $x$ on $6^x$ becomes a negative $y$ on the log.''\\
+(2) \textbf{(a): the final's distractors} are $6x$, $x^6$, $\log x$ (base 10), and $6^x$ itself. Say: ``The inverse of $b^x$ is $\log_b x$ --- same $b$.''\\
+(3) \textbf{(d) is the one to linger on.} A multiple-choice graph question can offer a pair that looks exactly right but has the wrong base. Shape can't tell them apart. \textbf{Find $(1,b)$ on the exponential and $(b,1)$ on the log.} If the pair goes through $(1,2)$ and $(2,1)$, it's base 2.\\
+(4) \textbf{(b) feeds (c)}: on the final, (c) is graded from (b). One wrong value in (b) costs twice.}
+\end{example}
+
+\begin{example}[Let $g(x)=\log_4x$. Find: \; (a) $g(16)$ \quad (b) $g(1)$ \quad (c) $\inv g(-1)$ \pnote{board only --- Q6 format}]\label{ex:evalinv}
+\ans{%
+\textbf{(a)} \; $4^2=16$, so $g(16)=2$. \qquad
+\textbf{(b)} \; $g(1)=0$ --- always. \qquad
+\textbf{(c)} \; $\inv g(x)=4^x$, so $\inv g(-1)=4^{-1}=\tfrac14$.}
+\say{\textbf{Two notes.}\\
+(1) \textbf{The error to write and cross out is evaluating $g$ instead of $\inv g$}, in (c):
+\[ \nope{\inv g(-1)=\log_4(-1)\text{, does not exist}} \]
+\textbf{Check}: the question has a $-1$ exponent on the $g$. ``Inverse of a log is the exponential. $4^{-1}$ is fine --- it's $\tfrac14$.'' Point at the \emph{Without exponents} box: $\tfrac14$, not $4^{-1}$.\\
+(2) \textbf{(b) is free points} --- $\log_b1=0$ for every base. Say: ``If the inside is 1, the answer is 0. Don't reach for the calculator.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Condensing \pnote{never cut (a) --- exam Q8; (b) optional}}{5 min}
+
+\begin{example}[Write as a single logarithm with a coefficient of 1. \; (a) $3\log(2x^2)-2\log y$ \quad (b) \cuttable\ $\tfrac12\log(25x^4)-\log5$ \pnote{board only --- Q8 format}]\label{ex:condense}
+\ans{%
+\textbf{(a)} \; $\log\big((2x^2)^3\big)-\log(y^2)=\log(8x^6)-\log(y^2)=\log\dfrac{8x^6}{y^2}$.\\[2pt]
+\hspace*{1em}Check at $x=y=1$: \; left $3\log2\approx0.903$; \; right $\log8\approx0.903$ \checkmark}
+\begin{optional}
+\ans{%
+\textbf{(b)} \; $\log\big((25x^4)^{1/2}\big)-\log5=\log(5x^2)-\log5=\log\dfrac{5x^2}5=\log(x^2)$.\\[2pt]
+\hspace*{1em}Check at $x=2$: \; left $\tfrac12\log400-\log5\approx0.602$; \; right $\log4\approx0.602$ \checkmark}
+\end{optional}
+\say{\textbf{Three notes.}\\
+(1) \textbf{The error to write and cross out is giving the power to the $x$ only}, in (a):
+\[ \nope{\log(2x^6)-\log(y^2)=\log\dfrac{2x^6}{y^2}} \]
+\textbf{Check}: at $x=y=1$, the left is $0.903$ and $\log2\approx0.301$. ``The 3 goes up on the \emph{whole} inside: $(2x^2)^3=2^3x^6=8x^6$.'' This is exactly where the final's Q8 loses a point.\\
+(2) \textbf{``Coefficient of 1'' means nothing in front.} $\log\frac{8x^6}{y^2}$ is done; $3\log(\dots)$ is not. Same idea as ``without exponents'': read the instructions as part of the answer.\\
+(3) \textbf{Order}: coefficients up first, then minus becomes divide. Point at last class's \emph{Condensing} box if it's still in their notes.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Inverse} & $b^x\leftrightarrow\log_bx$; \; swap every point; \; anchors $(1,b)$ and $(b,1)$.\\
+\textbf{Condense} & Coefficients up on the whole inside, then $+\to\times$, \; $-\to\div$.\\
+\textbf{Always} & Put it back in. Then read the question again.\\
+\end{summarybox}
+
+\say{\textbf{Then open the floor for exam questions.} If nobody asks, one worth asking, in their heads: ``$7^x=49$? \; $\log_{16}x=\tfrac12$? \; $10(2)^t=80$, $t$ years since 2020 --- what year? \; Is $\log(x+1)$ equal to $\log x+\log1$?'' $2$; $4$; $2023$; no --- no rule for a sum. \textbf{Isolate, rewrite, answer the question that was asked.}}
+
+\end{document}

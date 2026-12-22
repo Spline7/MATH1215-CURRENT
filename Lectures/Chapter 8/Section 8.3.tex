@@ -1,0 +1,191 @@
+%=====================================================================
+%  MATH 1215 -- Intermediate Algebra
+%  Section 8.3 -- Adding and Subtracting Radicals
+%
+%  Layout lives in math1215lecture.sty (same folder).
+%
+%  Built from W9_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+% ---- Versions: put any of these in the [ ] below, separated by commas ----
+%   nosolutions  red worked answers turn white (space kept to write in)
+%   nopatter     instructor notes turn white; front-matter page dropped
+%   camera       both of the above: the document-camera copy
+%   novideo      drops the purple video extras
+%   tablet       12pt on the 6.5 x 10.4 in tablet page
+%   Example:     \usepackage[tablet,camera,novideo]{math1215lecture}
+\usepackage[]{math1215lecture}
+
+\lecturesection{8.3}{Adding and Subtracting Radicals}
+\lecturetime{29}{24}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Like radicals (Segment 1)}
+\pace{0:05}{0:09}{Combining what is already like (Segment 2)}
+\pace{0:09}{0:19}{Simplify first (Segment 3)}
+\pace{0:19}{0:27}{Simplify first, with variables (Segment 4)}
+\pace{0:27}{0:29}{Close (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Like radicals.}
+
+\begin{cutlist}{5}{24}
+  \item \cut{\textbf{Example~\ref{ex:simpfirst}(d)}, three terms} (2 min) --- (a) is the whole technique; (d) is (a) with one more term.
+  \item \cut{\textbf{The \emph{You try} in Segment~4}} (3 min) --- cuttable standing at the board.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{\textbf{Transition.} ``Section 8.1 ended with a question: is $\sqrt9+\sqrt{16}$ equal to $\sqrt{25}$? No --- $7$ is not $5$. So a sum of radicals does not merge into one radical. Now: what \emph{can} you do with a sum of radicals? The same thing you do with $5x+7x$.''}
+
+%---------------------------------------------------------------
+\segment{1. Like radicals \pnote{never cut}}{5 min}
+
+\begin{defbox}{Like radicals}
+Radicals are \textbf{like} when they have the \textbf{same index} and the \textbf{same radicand}. Combine them like $5x+7x$:
+\[ 5\sqrt{3x}+7\sqrt{3x}=(5+7)\sqrt{3x}=12\sqrt{3x} \]
+\textbf{Add or subtract the numbers in front. The radicand never changes.}\\[3pt]
+\begin{tabular}{@{}ll@{}}
+Like: & $\sqrt{3x}$ and $8\sqrt{3x}$\\
+Unlike: & $\sqrt[3]{x-7}$ and $\sqrt[3]{x+4}$ \;(radicands differ) \qquad $\sqrt2$ and $\sqrt[3]2$ \;(indexes differ)
+\end{tabular}\\[3pt]
+\textbf{Steps:} (1) Simplify each radical. \;(2) Combine like radicals.
+\end{defbox}
+
+\say{\textbf{Two notes; the second repeats the central sentence.}\\
+(1) \textbf{The error to write and cross out is adding the radicands}:
+\[ \nope{3\sqrt5+7\sqrt5=10\sqrt{10}} \]
+\textbf{Check with a calculator}: $3\sqrt5+7\sqrt5\approx6.71+15.65=22.36$, and $10\sqrt5\approx22.36$, but $10\sqrt{10}\approx31.6$. It is the same mistake as $3x+7x=10x^2$: \textbf{$\sqrt5$ is the unit, like ``apples.''} Three apples and seven apples are ten apples, not ten bigger apples. And point at the middle step of the box: $(5+7)\sqrt{3x}$ is the distributive property --- the slides call it factoring (slide 5); same thing.\\
+(2) \textbf{Say the central sentence again, all of it}: ``Read the radicand first. In a radical function it tells you where the graph starts and where it is allowed to go; in a sum of radicals it tells you what combines --- and when you add, the radicand never changes.''}
+
+%---------------------------------------------------------------
+\segment{2. Combining what is already like \pnote{never cut}}{4 min}
+
+\begin{example}[Add or subtract. Assume all variables are nonnegative.]\label{ex:like}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3\sqrt5+7\sqrt5$ \qquad (b) \; $2x\sqrt{10}-5x\sqrt{10}$ \qquad (c) \; $5\sqrt x+2\sqrt{3x}+4\sqrt x-7\sqrt{3x}$
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $3\sqrt5+7\sqrt5=10\sqrt5$\\[3pt]
+\textbf{(b)} \; $2x\sqrt{10}-5x\sqrt{10}=(2x-5x)\sqrt{10}=-3x\sqrt{10}$\\[3pt]
+\textbf{(c)} \; Group like with like:
+\[ (5\sqrt x+4\sqrt x)+(2\sqrt{3x}-7\sqrt{3x})=9\sqrt x-5\sqrt{3x} \]
+$\sqrt x$ and $\sqrt{3x}$ are unlike. \textbf{Stop.}}
+\say{\textbf{Three notes.}\\
+(1) \textbf{(c) is the point of this example: the answer has two terms, and that is finished.} Ask: ``Can $9\sqrt x-5\sqrt{3x}$ become one term?'' Someone will say $4\sqrt{\ \ }$ of something. Different radicands --- like $9x-5y$. Underline like terms with the same mark first (the slides group with parentheses on slide 9; either works).\\
+(2) \textbf{Someone may ask whether $\sqrt{3x}$ is $3\sqrt x$.} No: \textbf{check with $x=1$}, $\sqrt3\approx1.73$ but $3\sqrt1=3$. The 3 is a factor \emph{inside}, and $3$ is not a perfect square, so it stays in.\\
+(3) \textbf{Slide 6 defines like radicals with ``same variable part'' outside.} That is the book's rule and it is fine for every exercise. If a sharp student asks about $x\sqrt5+3\sqrt5$: it factors to $(x+3)\sqrt5$, which is legal algebra, but the book calls them unlike. Answer if asked; do not raise it. Board (c) is the slides' (d); the slides' (c) is board Example~\ref{ex:var}, after Segment~3.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Simplify first \pnote{never cut (a)--(c), $\sqrt{20}$ error included; (d) optional; not in the deck}}{10 min}
+
+\begin{example}[Simplify each radical, then combine. \pnote{board only --- the 8.3 deck has no numeric problem like this}]\label{ex:simpfirst}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\sqrt{12}+\sqrt{27}$
+  \item $\sqrt8+\sqrt{12}$
+  \item $\sqrt[3]{16}+\sqrt[3]{54}$
+  \item $\sqrt{18}-\sqrt8+\sqrt{50}$ \cuttable
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; Look for squares: \; $\sqrt{4\cdot3}+\sqrt{9\cdot3}=2\sqrt3+3\sqrt3=5\sqrt3$\\[3pt]
+\textbf{(b)} \; $\sqrt{4\cdot2}+\sqrt{4\cdot3}=2\sqrt2+2\sqrt3$ \quad Radicands $2$ and $3$: unlike. \textbf{Stop.} \;(Or factor: $2(\sqrt2+\sqrt3)$.)\\[3pt]
+\textbf{(c)} \; Index 3: look for cubes ($8,27,64,\dots$). \; $\sqrt[3]{8\cdot2}+\sqrt[3]{27\cdot2}=2\sqrt[3]2+3\sqrt[3]2=5\sqrt[3]2$}
+\begin{optional}
+\ans{%
+\textbf{(d)} \; $\sqrt{9\cdot2}-\sqrt{4\cdot2}+\sqrt{25\cdot2}=3\sqrt2-2\sqrt2+5\sqrt2=6\sqrt2$}
+\end{optional}
+\say{\textbf{Three notes; the first is why this example exists.}\\
+(1) \textbf{The error to write and cross out is merging a sum}, in (b):
+\[ \nope{\sqrt8+\sqrt{12}=\sqrt{20}} \]
+\textbf{Check}: $\sqrt8+\sqrt{12}\approx2.83+3.46=6.29$, but $\sqrt{20}\approx4.47$. This is Section 8.1's closing question, $\sqrt9+\sqrt{16}\neq\sqrt{25}$, read in the other direction --- and Section 7.2's ``factors, not terms'' one last time: \textbf{a radical splits over a product and nothing ever merges over a sum.}\\
+(2) \textbf{(a) and (b) are a pair; do them back to back.} Both start with radicands that look unlike. (a) turns out to be like; (b) does not. \textbf{``Like'' is decided \emph{after} simplifying, never before.} Then say the stopping-point trap out loud: leaving $\sqrt{12}+\sqrt{27}$ alone is not \emph{wrong} --- it equals $5\sqrt3$ --- so no test value will catch it. Only the rule does: simplify first.\\
+(3) \textbf{(c) uses Section 8.1's divide-by-the-index rule with index 3}: $16=2^4$, $4\div3=1$ r 1, so $2^1$ comes out and $2^1$ stays in. Students who know only squares will try $16=4\cdot4$ and get stuck: ``index 3 --- look for cubes.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Simplify first, with variables \pnote{never cut; You try optional}}{8 min}
+
+\begin{example}[Add. Assume all variables are nonnegative.]\label{ex:var}
+\[ \sqrt{25x^3yz^5}+2x\sqrt{xyz^5} \]
+\ans{%
+\textbf{Step 1, simplify each radical.} Index 2: exponent $\div$ 2, quotient out, remainder in.\\[2pt]
+First: \; $25=5^2\to5$ out; \; $x^3$: $1$ r $1$; \; $y$: stays; \; $z^5$: $2$ r $1$. \quad $\sqrt{25x^3yz^5}=5xz^2\sqrt{xyz}$\\[2pt]
+Second: \; $x$, $y$ stay; \; $z^5$: $2$ r $1$. \quad $2x\sqrt{xyz^5}=2x\cdot z^2\sqrt{xyz}=2xz^2\sqrt{xyz}$\\[3pt]
+\textbf{Step 2, combine.} Same index, same radicand $xyz$:
+\[ 5xz^2\sqrt{xyz}+2xz^2\sqrt{xyz}=7xz^2\sqrt{xyz} \]}
+\say{\textbf{Two notes.}\\
+(1) \textbf{Two slips to watch for, not to write}: bringing out $25$ instead of $5$ (\textbf{check $x=y=z=1$}: $\sqrt{25}=5$), and forgetting that the $2x$ already outside \emph{multiplies} the $z^2$ that comes out --- $2x\cdot z^2$, not $2x+z^2$. Ask the room what the second term becomes before you write it.\\
+(2) \textbf{This is the slides' Example 1(c), slide 8}; the board pulled it out of order so that the numbers in Segment~3 come first. Same two steps, more letters. The radicand $xyz$ matching is the only reason they combine --- point at the box.}
+\end{example}
+
+\youtry{$3\sqrt{20x}-\sqrt{45x}$ \cuttable\ \ans{$3\sqrt{4\cdot5x}-\sqrt{9\cdot5x}=3\cdot2\sqrt{5x}-3\sqrt{5x}=6\sqrt{5x}-3\sqrt{5x}=3\sqrt{5x}$. \; Check $x=1$: $3\sqrt{20}-\sqrt{45}\approx13.42-6.71=6.71\approx3\sqrt5$. \checkmark}}
+
+%---------------------------------------------------------------
+\segment{5. Close}{2 min}
+
+\begin{summarybox}
+\textbf{Like radicals} & Same index, same radicand. Add the numbers in front; \textbf{the radicand never changes}.\\
+\textbf{Simplify first} & ``Like'' is decided after simplifying: $\sqrt{12}+\sqrt{27}=5\sqrt3$.\\
+\textbf{Check} & A test value. Products split; \textbf{sums do not split and do not merge}.\\
+\end{summarybox}
+
+\begin{talkbox}{The sentence to close on}
+Radicals combine like $x$'s --- same index, same radicand, add the numbers in front --- and ``same radicand'' is decided only after you simplify.
+\end{talkbox}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{None of these are used in class. Work each one out loud, then check it on camera.}
+
+\segment{V. Section 8.3 --- More Adding and Subtracting Radicals \vidtag}{video}
+
+\begin{example}[Add or subtract. Assume all variables are nonnegative. \vidtag]
+(a)~$3\sqrt2+5\sqrt7-\sqrt2+2\sqrt7$ \qquad\qquad (b)~$8x\sqrt{5y}-3x\sqrt{5y}$
+\ans{\\[4pt]
+\textbf{(a)} \; $2\sqrt2+7\sqrt7$ --- two terms, finished. \qquad \textbf{(b)} \; $5x\sqrt{5y}$\\[3pt]
+Watch out: \; $\nope{3\sqrt2+5\sqrt7=8\sqrt9}$ \; --- the radicand never changes.}
+\end{example}
+
+\begin{example}[Simplify each radical, then combine. \vidtag]
+(a)~$\sqrt{50}+\sqrt{18}-\sqrt{32}$ \qquad\qquad (b)~$\sqrt{12}+\sqrt{18}$
+\ans{\\[4pt]
+\textbf{(a)} \; $5\sqrt2+3\sqrt2-4\sqrt2=4\sqrt2$\\[3pt]
+\textbf{(b)} \; $2\sqrt3+3\sqrt2$. \; Radicands $3$ and $2$: unlike. \textbf{Stop.}\\[3pt]
+Watch out, in (b): \; $\nope{\sqrt{12}+\sqrt{18}=\sqrt{30}}$ \; --- a sum never merges under one radical.}
+\end{example}
+
+\begin{example}[Simplify, then combine. Watch the numbers in front. \vidtag]
+(a)~$3\sqrt8+5\sqrt{50}$ \qquad\qquad (b)~$5\sqrt{12}-2\sqrt{75}+\sqrt3$
+\ans{\\[4pt]
+\textbf{(a)} \; $3\cdot2\sqrt2+5\cdot5\sqrt2=6\sqrt2+25\sqrt2=31\sqrt2$\\[3pt]
+\textbf{(b)} \; $5\cdot2\sqrt3-2\cdot5\sqrt3+\sqrt3=10\sqrt3-10\sqrt3+\sqrt3=\sqrt3$\\[3pt]
+Watch out, in (a): \; $\nope{3\sqrt8=3\cdot2+\sqrt2}$ \; --- the $2$ that comes out \emph{multiplies} the $3$.}
+\end{example}
+
+\begin{example}[Higher index: simplify, then combine. \vidtag]
+(a)~$2\sqrt[3]{40}+\sqrt[3]{135}$ \qquad\qquad (b)~$\sqrt[4]{32}+\sqrt[4]{162}$
+\ans{\\[4pt]
+\textbf{(a)} \; Cubes: $2\cdot2\sqrt[3]5+3\sqrt[3]5=7\sqrt[3]5$ \qquad
+\textbf{(b)} \; Fourth powers: $2\sqrt[4]2+3\sqrt[4]2=5\sqrt[4]2$}
+\end{example}
+
+\begin{example}[Add. Assume all variables are nonnegative. \vidtag]
+(a)~$3\sqrt{12y^3}+y\sqrt{27y}$ \qquad\qquad (b)~$\sqrt[3]{16a^4}+a\sqrt[3]{54a}$
+\ans{\\[4pt]
+\textbf{(a)} \; $3\cdot2y\sqrt{3y}+y\cdot3\sqrt{3y}=6y\sqrt{3y}+3y\sqrt{3y}=9y\sqrt{3y}$\\[3pt]
+\textbf{(b)} \; $2a\sqrt[3]{2a}+3a\sqrt[3]{2a}=5a\sqrt[3]{2a}$}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
